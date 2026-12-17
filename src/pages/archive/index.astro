@@ -12,6 +12,7 @@ interface ArchiveItem {
   level: '🔴' | '🟡' | '🟢';
   status: string;
   stem: string;
+  stemImage?: string;
   answer: string;
   archiveCategory: 'duplicate' | 'same-model' | 'calc-concept';
   archiveLabel: string;
@@ -127,6 +128,7 @@ const normalize = (s: string) => s.toLowerCase().replace(/\s+/g, '');
                     <details class="arc-more">
                       <summary>查看原题与答案</summary>
                       <div class="arc-prose prose" set:html={renderRich(q.stem)} />
+                      {q.stemImage && <img class="arc-fig" src={q.stemImage} alt={`${q.title} 配图`} loading="lazy" />}
                       {q.answer && <p class="arc-answer"><strong>答案：</strong><span set:html={renderInline(q.answer)} /></p>}
                     </details>
                   )}
@@ -191,6 +193,7 @@ const normalize = (s: string) => s.toLowerCase().replace(/\s+/g, '');
 .arc-more>summary{font-size:12.5px;font-weight:750;color:var(--primary-600);cursor:pointer;list-style-position:inside;user-select:none}
 .arc-prose{margin-top:8px;font-size:14px;line-height:1.8}
 .arc-prose .katex-display{overflow-x:auto;overflow-y:hidden}
+.arc-fig{display:block;width:100%;max-width:560px;height:auto;margin:8px auto 2px;border:1px solid var(--line-2);border-radius:10px;background:#fff}
 .arc-answer{font-size:13.5px;color:var(--ink-2);margin-top:8px;padding-top:7px;border-top:1px dashed #d5def0}
 .arc-meta{display:flex;flex-wrap:wrap;gap:5px 10px;font-size:12px;color:var(--muted);margin-top:auto;padding-top:9px;border-top:1px solid var(--line-2);line-height:1.6}
 .arc-meta span:not(:last-child)::after{content:"·";margin-left:10px;color:#cbd5e1}
