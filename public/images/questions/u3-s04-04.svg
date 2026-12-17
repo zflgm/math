@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 560" width="760" height="560" role="img" aria-label="风车由四个直径2厘米的半圆组成">
+  <style>
+    .ln{fill:#bfdbfe;stroke:#334155;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+    .t{font-family:"Microsoft YaHei","PingFang SC",sans-serif;fill:#172033;font-size:20px;font-weight:700}
+    .tb{font-size:22px;font-weight:800}
+    .tc{text-anchor:middle}
+  </style>
+
+  <!-- 四个半圆，每个的直径都是 2 cm -->
+  <path d="M380 110 A85 85 0 0 1 380 280 Z" class="ln"/>
+  <path d="M550 280 A85 85 0 0 1 380 280 Z" class="ln"/>
+  <path d="M380 450 A85 85 0 0 1 380 280 Z" class="ln"/>
+  <path d="M210 280 A85 85 0 0 1 380 280 Z" class="ln"/>
+
+  <circle cx="380" cy="280" r="4.5" fill="#172033"/>
+  <g class="t" style="paint-order:stroke;stroke:#fff;stroke-width:6px">
+    <text x="402" y="190">2 cm</text>
+    <text x="466" y="320" text-anchor="middle">2 cm</text>
+    <text x="398" y="390">2 cm</text>
+    <text x="294" y="320" text-anchor="middle">2 cm</text>
+  </g>
+</svg>

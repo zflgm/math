@@ -121,15 +121,20 @@ assert len(out) == 267, len(out)
 assert len({x["id"] for x in out}) == 267
 
 # apply hand-polished overrides if present (e.g. unit01_overrides.json)
-for override_name in ("unit01_overrides.json", "unit02_overrides.json"):
+for override_name in ("unit01_overrides.json", "unit02_overrides.json", "unit03_overrides.json"):
     override_file = BASE / "src/data" / override_name
     if override_file.exists():
-        ov = json.loads(override_file.read_text(encoding="utf-8")).get("ids", {})
+        raw_override = json.loads(override_file.read_text(encoding="utf-8"))
         by_id = {x["id"]: x for x in out}
+        for item in raw_override.get("new", []):
+            if item["id"] not in by_id:
+                out.append(item)
+                by_id[item["id"]] = item
+        ov = raw_override.get("ids", {})
         for qid, patch in ov.items():
             if qid in by_id:
                 by_id[qid].update(patch)
-        print(f"applied {override_name}:", len(ov))
+        print(f"applied {override_name}:", len(ov), "new:", len(raw_override.get("new", [])))
 
 # ---- 第 01 单元逐题复盘后的分拣（2026-12-17） ----
 # 26 道整理中题目按知识归属回到对应单元；01-11 也移去 04
@@ -237,7 +242,7 @@ for x in out:
         active.append(x)
 
 assert len(archived) == 38, len(archived)
-assert len(active) == 229, len(active)
+assert len(active) == 230, len(active)
 assert not (set(ARCHIVE_META) & set(MOVE_TO)), "同一题不能既归档又移动"
 
 (BASE / "src/data/questions.json").write_text(json.dumps(active, ensure_ascii=False, indent=1), encoding="utf-8")

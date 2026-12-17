@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 560" width="760" height="560" role="img" aria-label="四个图形：四角星、内切圆、左右半圆留白、太极形，正方形或圆直径均为4厘米">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <style>
+    .ln{fill:none;stroke:#334155;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+    .fill{fill:#bfdbfe;stroke:none}
+    .sq{fill:#fff;stroke:#334155;stroke-width:2.4}
+    .dash{fill:none;stroke:#94a3b8;stroke-width:1.6;stroke-dasharray:6 5}
+    .t{font-family:"Microsoft YaHei","PingFang SC",sans-serif;fill:#172033;font-size:18px;font-weight:600}
+    .tb{font-size:20px;font-weight:800}
+    .tc{text-anchor:middle}
+    .dim{stroke:#475569;stroke-width:1.7;fill:none;marker-start:url(#arr);marker-end:url(#arr)}
+  </style>
+
+  <!-- ① 四角星：4 段半径 75 的四分之一圆弧（圆心在正方形四个顶点） -->
+  <text x="28" y="42" class="t tb">①</text>
+  <rect x="70" y="55" width="150" height="150" class="sq"/>
+  <path d="M145 55 A75 75 0 0 0 220 130 A75 75 0 0 0 145 205 A75 75 0 0 0 70 130 A75 75 0 0 0 145 55 Z" class="fill"/>
+  <path d="M145 55 A75 75 0 0 0 220 130 A75 75 0 0 0 145 205 A75 75 0 0 0 70 130 A75 75 0 0 0 145 55" class="ln"/>
+  <line x1="70" y1="228" x2="220" y2="228" class="dim"/>
+  <text x="145" y="252" text-anchor="middle" class="t">4 cm</text>
+
+  <!-- ② 正方形内切圆 -->
+  <text x="398" y="42" class="t tb">②</text>
+  <rect x="430" y="55" width="150" height="150" class="dash"/>
+  <circle cx="505" cy="130" r="75" class="fill"/>
+  <circle cx="505" cy="130" r="75" class="ln"/>
+  <line x1="430" y1="228" x2="580" y2="228" class="dim"/>
+  <text x="505" y="252" text-anchor="middle" class="t">4 cm</text>
+
+  <!-- ③ 正方形内左右两个半圆留白，上下涂色 -->
+  <text x="28" y="332" class="t tb">③</text>
+  <rect x="70" y="345" width="150" height="150" class="fill"/>
+  <!-- 左白半圆：直径是正方形的左边 -->
+  <path d="M70 345 A75 75 0 0 1 70 495 Z" fill="#fff"/>
+  <!-- 右白半圆：直径是正方形的右边 -->
+  <path d="M220 495 A75 75 0 0 1 220 345 Z" fill="#fff"/>
+  <rect x="70" y="345" width="150" height="150" class="ln"/>
+  <path d="M70 345 A75 75 0 0 1 70 495" class="ln"/>
+  <path d="M220 495 A75 75 0 0 1 220 345" class="ln"/>
+  <line x1="70" y1="518" x2="220" y2="518" class="dim"/>
+  <text x="145" y="542" text-anchor="middle" class="t">4 cm</text>
+
+  <!-- ④ 直径 4 的圆内太极形涂色 -->
+  <text x="398" y="332" class="t tb">④</text>
+  <line x1="430" y1="345" x2="430" y2="495" class="dash"/>
+  <line x1="580" y1="345" x2="580" y2="495" class="dash"/>
+  <circle cx="505" cy="420" r="75" fill="#fff" class="ln"/>
+  <!-- 上半大圆涂色 -->
+  <path d="M430 420 A75 75 0 0 1 580 420 Z" class="fill"/>
+  <!-- 右下小半圆涂色 -->
+  <path d="M505 420 A37.5 37.5 0 0 0 580 420 Z" class="fill"/>
+  <!-- 左上小半圆留白 -->
+  <path d="M430 420 A37.5 37.5 0 0 1 505 420 Z" fill="#fff"/>
+  <!-- 边界弧线 -->
+  <path d="M430 420 A75 75 0 0 1 580 420" class="ln"/>
+  <path d="M430 420 A37.5 37.5 0 0 1 505 420" class="ln"/>
+  <path d="M505 420 A37.5 37.5 0 0 0 580 420" class="ln"/>
+  <line x1="430" y1="420" x2="580" y2="420" class="dash"/>
+  <line x1="430" y1="518" x2="580" y2="518" class="dim"/>
+  <text x="505" y="542" text-anchor="middle" class="t">4 cm</text>
+</svg>

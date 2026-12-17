@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" width="760" height="430" role="img" aria-label="四个直径12厘米的圆横向并排，用铁丝紧围一圈">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <style>
+    .c{fill:#f8fbff;stroke:#334155;stroke-width:2.6}
+    .belt{fill:none;stroke:#2457d6;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+    .dash{fill:none;stroke:#94a3b8;stroke-width:1.6;stroke-dasharray:6 6}
+    .t{font-family:"Microsoft YaHei","PingFang SC",sans-serif;fill:#172033;font-size:19px;font-weight:600}
+    .tb{font-size:21px;font-weight:800}
+    .tc{text-anchor:middle}
+    .dim{stroke:#475569;stroke-width:1.8;fill:none;marker-start:url(#arr);marker-end:url(#arr)}
+  </style>
+
+  <!-- 四个半径 55、相互外切的圆 -->
+  <circle cx="190" cy="205" r="55" class="c"/>
+  <circle cx="300" cy="205" r="55" class="c"/>
+  <circle cx="410" cy="205" r="55" class="c"/>
+  <circle cx="520" cy="205" r="55" class="c"/>
+  <!-- 上下公切线位置 -->
+  <line x1="190" y1="150" x2="520" y2="150" class="dash"/>
+  <line x1="190" y1="260" x2="520" y2="260" class="dash"/>
+  <!-- 紧围一圈的铁丝：上、下直线 + 左右两个半圆 -->
+  <path d="M190 150 L520 150 A55 55 0 0 1 520 260 L190 260 A55 55 0 0 1 190 150 Z" class="belt"/>
+
+  <!-- 标注一个圆的直径 12 cm -->
+  <line x1="135" y1="333" x2="245" y2="333" class="dim"/>
+  <line x1="135" y1="264" x2="135" y2="343" class="dash"/>
+  <line x1="245" y1="264" x2="245" y2="343" class="dash"/>
+  <text x="190" y="365" text-anchor="middle" class="t tb">12 cm</text>
+
+  <text x="380" y="398" text-anchor="middle" class="t tc">4 个圆直径都是 12 cm，横向并排紧靠</text>
+</svg>
