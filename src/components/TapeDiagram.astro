@@ -54,7 +54,7 @@ const layout = spec.rows.map((row, ri) => {
 const svgHeight = cursorY - ROW_GAP + 10;
 ---
 <details class="diagram-fold" open={!collapsed}>
-  <summary class:list={["diagram-summary", { "summary-hidden": !collapsed }]}>线段图（选看，点击展开）</summary>
+  <summary class:list={["diagram-summary", { "summary-hidden": !collapsed }]}><span class="when-closed">展开线段图（辅助理解）</span><span class="when-open">收起线段图</span></summary>
   <figure class="diagram" data-diagram={name}>
   <figcaption class="diagram-cap">
     <span class="diagram-tag">数量关系图</span>
@@ -102,6 +102,9 @@ const svgHeight = cursorY - ROW_GAP + 10;
 .diagram-summary{display:inline-flex;align-items:center;gap:6px;cursor:pointer;list-style-position:inside;font-size:12.5px;font-weight:750;color:var(--primary-600);background:#f4f8ff;border:1px solid #dbe4f5;border-radius:10px;padding:8px 12px;user-select:none}
 .diagram-summary:hover{background:#eaf2ff}
 .summary-hidden{display:none}
+.when-open{display:none}
+.diagram-fold[open] .when-closed{display:none}
+.diagram-fold[open] .when-open{display:inline}
 .diagram-fold[open] .diagram-summary{margin-bottom:10px}
 .diagram{min-width:0;margin:0;border:1px solid #dbe4f5;border-radius:14px;background:linear-gradient(180deg,#fbfdff 0%,#f5f8ff 100%);padding:14px 16px 12px;overflow:hidden}
 .diagram-cap{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}

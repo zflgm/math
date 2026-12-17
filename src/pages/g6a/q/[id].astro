@@ -23,9 +23,7 @@ const solutionLines = (q.solution || '').split('\n').filter((l) => !/易错/.tes
 const solution = solutionLines.join('\n');
 const animVariants: Record<string, 'S07-16' | 'S12-22' | 'S13-22'> = { 'S07-16': 'S07-16', 'S12-22': 'S12-22', 'S13-22': 'S13-22' };
 const animVariant = animVariants[q.id];
-// 这几类题一步就能看懂，线段图只作“选看”，默认折叠，避免每道题都顶着一张图。
-const optionalDiagrams = new Set(['u1-price', 'u1-groups', 'u1-speeds', 'u1-boys-girls', 'u1-fabric']);
-const diagramCollapsed = optionalDiagrams.has(q.diagram);
+// 第一单元的线段图都是“思路图”，属于解析辅助，不进题目卡，放进解析区并默认折叠。
 const siblings = q.variantOf
   ? (await getCollection('questions')).filter((x) => x.data.variantOf === q.variantOf && x.data.id !== q.id && x.data.status === 'published').map((x) => x.data)
   : [];
@@ -64,17 +62,20 @@ const siblings = q.variantOf
                 </div>
               </div>
               <div class="prose stem" set:html={renderRich(q.stem || q.title)} />
-              {q.diagram && (
-                <div class="stem-diagram">
-                  <TapeDiagram name={q.diagram} collapsed={diagramCollapsed} />
-                </div>
-              )}
             </section>
 
             {q.clue && (
               <section id="clue" class="card block clue-block">
                 <div class="block-label">破题关键</div>
                 <p class="prose" set:html={renderInline(q.clue)} />
+              </section>
+            )}
+
+            {q.diagram && (
+              <section id="diagram" class="card block diagram-block">
+                <div class="block-label">思路图</div>
+                <p class="diagram-hint">文字想不明白时再展开，用线段把数量关系摆出来。</p>
+                <TapeDiagram name={q.diagram} collapsed={true} />
               </section>
             )}
 
@@ -156,7 +157,8 @@ const siblings = q.variantOf
 .stem-tags{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .stem-tags .badge{font-size:12px;padding:3px 8px}
 .stem{font-size:19.5px;line-height:1.95;color:var(--ink);font-weight:500;letter-spacing:.005em}
-.stem-diagram{margin-top:16px}
+.diagram-block{background:linear-gradient(180deg,#fbfdff,#fff)}
+.diagram-hint{font-size:14px;color:var(--muted);line-height:1.7;margin:-4px 0 12px}
 .clue-block{background:linear-gradient(180deg,#f5f8ff,#fff);border-color:#d5e2fb}
 .clue-block .prose{font-size:17.5px;line-height:1.9;color:var(--ink);font-weight:500}
 .solution{font-size:17px;line-height:2;color:#1f2937}
