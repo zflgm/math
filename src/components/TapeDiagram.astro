@@ -1,0 +1,111 @@
+---
+import { diagrams } from '../data/diagrams';
+
+interface Props { name: string }
+const { name } = Astro.props;
+const spec = diagrams[name];
+if (!spec) throw new Error(`Unknown diagram: ${name}`);
+
+const BAR_X = 112;
+const BAR_W = 548;
+const BAR_H = 38;
+const TOP = 16;
+const ROW_GAP = 20;
+const BRACKET_H = 30;
+
+const TONES: Record<string, { fill: string; stroke: string; text: string; sub: string }> = {
+  blue: { fill: '#DCE8FF', stroke: '#9DBBFF', text: '#17346F', sub: '#36568F' },
+  amber: { fill: '#FCE7C5', stroke: '#EDB964', text: '#6E4300', sub: '#825417' },
+  green: { fill: '#D8F1E1', stroke: '#8FD1AC', text: '#125133', sub: '#1E6A45' },
+  rose: { fill: '#FADCDC', stroke: '#EFA7A4', text: '#7C2622', sub: '#8F3A35' },
+  slate: { fill: '#E7ECF4', stroke: '#BFCAE0', text: '#34435C', sub: '#4B5C78' },
+  violet: { fill: '#E8E1FB', stroke: '#BFAEEC', text: '#45307A', sub: '#5A438F' },
+};
+const TONE_CYCLE = ['blue', 'amber', 'green', 'slate', 'violet', 'rose'];
+const BRACKET_COLORS: Record<string, string> = {
+  blue: '#2457D6', rose: '#C2413B', amber: '#B26A00', green: '#197A4B', violet: '#6D4AC4',
+};
+
+let cursorY = TOP;
+const layout = spec.rows.map((row, ri) => {
+  const barY = cursorY;
+  const total = row.segs.reduce((s, x) => s + x.w, 0);
+  let acc = 0;
+  const segs = row.segs.map((seg, si) => {
+    const x = BAR_X + (acc / total) * BAR_W;
+    const w = (seg.w / total) * BAR_W;
+    acc += seg.w;
+    const toneKey = seg.tone ?? TONE_CYCLE[si % TONE_CYCLE.length];
+    return { ...seg, x, w, center: x + w / 2, tone: TONES[toneKey], narrow: w < 88 };
+  });
+  const brackets = (row.brackets ?? []).map((b, bi) => {
+    const startSeg = segs[b.from];
+    const endSeg = segs[b.to - 1];
+    const x1 = startSeg.x;
+    const x2 = endSeg.x + endSeg.w;
+    const toneKey = b.tone ?? TONE_CYCLE[bi % TONE_CYCLE.length];
+    return { ...b, x1, x2, mid: (x1 + x2) / 2, color: BRACKET_COLORS[toneKey] ?? '#2457D6' };
+  });
+  const hasBrackets = brackets.length > 0;
+  const rowH = BAR_H + (hasBrackets ? BRACKET_H : 0) + ROW_GAP;
+  cursorY += rowH;
+  return { row, barY, segs, brackets, hasBrackets, labelY: barY + BAR_H / 2 + 4.5, ri };
+});
+const svgHeight = cursorY - ROW_GAP + 10;
+---
+<figure class="diagram" data-diagram={name}>
+  <figcaption class="diagram-cap">
+    <span class="diagram-tag">数量关系图</span>
+    <strong>{spec.title}</strong>
+  </figcaption>
+  <div class="diagram-canvas">
+    <svg viewBox={`0 0 720 ${svgHeight}`} role="img" aria-label={spec.title} xmlns="http://www.w3.org/2000/svg">
+      {layout.map(({ row, barY, segs, brackets, hasBrackets, labelY }) => (
+        <g>
+          <text x="100" y={labelY} text-anchor="end" font-size="13" font-weight="700" fill="#475569">{row.label}</text>
+          {segs.map((seg) => (
+            <g>
+              <rect x={seg.x + 1} y={barY} width={Math.max(seg.w - 2, 1)} height={BAR_H} rx="7" fill={seg.tone.fill} stroke={seg.tone.stroke} stroke-width="1.2" />
+              {seg.narrow ? (
+                <text x={seg.center} y={barY - 6} text-anchor="middle" font-size="10.5" font-weight="700" fill={seg.tone.text}>{seg.label}</text>
+              ) : seg.sub ? (
+                <>
+                  <text x={seg.center} y={barY + 16} text-anchor="middle" font-size="12.5" font-weight="800" fill={seg.tone.text}>{seg.label}</text>
+                  <text x={seg.center} y={barY + 31} text-anchor="middle" font-size="10.5" font-weight="600" fill={seg.tone.sub}>{seg.sub}</text>
+                </>
+              ) : (
+                <text x={seg.center} y={barY + 23.5} text-anchor="middle" font-size="12.5" font-weight="800" fill={seg.tone.text}>{seg.label}</text>
+              )}
+            </g>
+          ))}
+          {hasBrackets && brackets.map((b) => (
+            <g stroke={b.color} fill="none" stroke-width="1.6">
+              <path d={`M ${b.x1 + 3} ${barY + BAR_H + 2} v 8 H ${b.x2 - 3} v -8`} />
+              <line x1={b.x1 + 3} y1={barY + BAR_H + 10} x2={b.x1 + 3} y2={barY + BAR_H + 14} />
+              <line x1={b.x2 - 3} y1={barY + BAR_H + 10} x2={b.x2 - 3} y2={barY + BAR_H + 14} />
+              <text x={b.mid} y={barY + BAR_H + 27} text-anchor="middle" font-size="11.5" font-weight="750" fill={b.color} stroke="none">{b.text}</text>
+            </g>
+          ))}
+        </g>
+      ))}
+    </svg>
+  </div>
+  {spec.note && <p class="diagram-note">{spec.note}</p>}
+  <p class="diagram-mobile-hint">左右滑动可查看完整图形 →</p>
+</figure>
+
+<style>
+.diagram{min-width:0;margin:0;border:1px solid #dbe4f5;border-radius:14px;background:linear-gradient(180deg,#fbfdff 0%,#f5f8ff 100%);padding:14px 16px 12px;overflow:hidden}
+.diagram-cap{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.diagram-tag{font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--primary-600);background:var(--primary-50);padding:2px 7px;border-radius:5px}
+.diagram-cap strong{font-size:13.5px;font-weight:800;color:var(--ink-2)}
+.diagram-canvas{max-width:100%;overflow-x:auto;overflow-y:hidden;padding-bottom:2px}
+.diagram-canvas svg{display:block;width:100%;min-width:560px;height:auto}
+.diagram-note{margin-top:8px;font-size:12.5px;line-height:1.7;color:var(--muted);border-top:1px dashed #d5def0;padding-top:8px}
+.diagram-mobile-hint{display:none;font-size:11px;color:var(--muted);text-align:right;margin-top:4px}
+@media (max-width:640px){
+  .diagram{padding:12px 12px 10px}
+  .diagram-canvas svg{min-width:540px}
+  .diagram-mobile-hint{display:block}
+}
+</style>

@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import LevelBadge from '../../../components/LevelBadge.astro';
 import PercentDiscountPlayer from '../../../components/PercentDiscountPlayer.astro';
+import TapeDiagram from '../../../components/TapeDiagram.astro';
 import { renderInline, renderRich, extractPitfall } from '../../../lib/render';
 import { unitMap } from '../../../data/units';
 
@@ -16,6 +17,7 @@ export async function getStaticPaths() {
 const { q, prev, next } = Astro.props;
 const unit = unitMap[q.unit];
 const published = q.status === 'published';
+const hasSteps = Boolean(q.steps && q.steps.length);
 const pitfall = extractPitfall(q.solution || '');
 const solutionLines = (q.solution || '').split('\n').filter((l) => !/易错/.test(l));
 const solution = solutionLines.join('\n');
@@ -62,11 +64,16 @@ const siblings = q.variantOf
             <section id="stem" class="card block">
               <div class="block-label">题目</div>
               <div class="prose stem" set:html={renderRich(q.stem || q.title)} />
+              {q.diagram && (
+                <div class="stem-diagram">
+                  <TapeDiagram name={q.diagram} />
+                </div>
+              )}
             </section>
 
             {q.clue && (
               <section id="clue" class="card block clue-block">
-                <div class="block-label">圈条件 · 破题</div>
+                <div class="block-label">破题关键</div>
                 <p class="prose" set:html={renderInline(q.clue)} />
               </section>
             )}
@@ -79,7 +86,22 @@ const siblings = q.variantOf
               </section>
             )}
 
-            {solution && (
+            {hasSteps ? (
+              <section id="solution" class="card block">
+                <div class="block-label">分步解答</div>
+                <div class="solution-steps">
+                  {q.steps.map((s, i) => (
+                    <section class="sol-step" id={`sol-${i + 1}`}>
+                      <div class="sol-step-head">
+                        <span class="sol-step-num">{i + 1}</span>
+                        <h3>{s.title}</h3>
+                      </div>
+                      <div class="sol-step-body prose" set:html={renderRich(s.body)} />
+                    </section>
+                  ))}
+                </div>
+              </section>
+            ) : solution && (
               <section id="solution" class="card block">
                 <div class="block-label">规范解答</div>
                 <div class="prose solution" set:html={renderRich(solution)} />
@@ -121,17 +143,24 @@ const siblings = q.variantOf
         <div class="rail-box card">
           <div class="rail-label">本页目录</div>
           <a href="#stem">题目</a>
-          {published && q.clue && <a href="#clue">圈条件 · 破题</a>}
+          {published && q.clue && <a href="#clue">破题关键</a>}
           {published && animVariant && <a href="#anim">分步动画</a>}
-          {published && solution && <a href="#solution">规范解答</a>}
+          {published && (hasSteps || solution) && <a href="#solution">分步解答</a>}
+          {published && hasSteps && (
+            <div class="rail-steps">
+              {q.steps.map((s, i) => (
+                <a href={`#sol-${i + 1}`}><span>{i + 1}</span>{s.title}</a>
+              ))}
+            </div>
+          )}
           {published && pitfall && <a href="#pitfall">易错提醒</a>}
           {published && q.variantOf && <a href="#variant">同型变式</a>}
         </div>
         {published && q.answer && (
-          <div class="rail-box card answer-box">
-            <div class="rail-label">答案</div>
+          <details class="rail-box card answer-box">
+            <summary>答案（点击展开）</summary>
             <strong>{q.answer}</strong>
-          </div>
+          </details>
         )}
         <div class="rail-box card">
           <div class="rail-label">所在单元</div>
@@ -153,12 +182,24 @@ const siblings = q.variantOf
 .block-label{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:850;letter-spacing:.08em;color:var(--primary-600);margin-bottom:12px}
 .block-label::before{content:"";width:4px;height:13px;border-radius:2px;background:var(--primary)}
 .stem{font-size:18px;line-height:1.95}
+.stem-diagram{margin-top:16px}
 .clue-block{background:linear-gradient(180deg,#f7f9ff,#fff);border-color:#dbe5fb}
 .clue-block .prose{font-size:16px;line-height:1.8;color:var(--ink)}
 .solution{font-size:16px;line-height:1.9}
 .solution :global(p){margin:0 0 12px}
 .solution :global(p:last-child){margin-bottom:0}
 .solution :global(strong){color:var(--ink);font-weight:800}
+.solution-steps{display:flex;flex-direction:column;gap:12px}
+.sol-step{border:1px solid var(--line);border-radius:12px;background:#fcfdff;padding:14px 16px 14px}
+.sol-step-head{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.sol-step-num{width:24px;height:24px;border-radius:50%;background:var(--primary);color:#fff;font-size:12px;font-weight:850;display:grid;place-items:center;flex:none;line-height:1}
+.sol-step-head h3{font-size:15.5px;font-weight:800;color:var(--ink);line-height:1.4}
+.sol-step-body{font-size:15.5px;line-height:1.95;color:var(--ink-2);overflow-x:auto}
+.sol-step-body :global(p){margin:0 0 8px}
+.sol-step-body :global(p:last-child){margin-bottom:0}
+.sol-step-body :global(strong){color:var(--ink);font-weight:800}
+.sol-step-body :global(.katex-display){margin:10px 0;padding:10px 14px;background:#f2f6ff;border:1px solid #dbe6ff;border-radius:9px;overflow-x:auto;overflow-y:hidden}
+.sol-step-body :global(.katex){font-size:1.03em}
 .pitfall{background:#fff8f7;border-color:#f3d6d3}
 .pitfall .block-label{color:var(--danger)}
 .pitfall .block-label::before{background:var(--danger)}
@@ -174,7 +215,14 @@ const siblings = q.variantOf
 .rail-label{font-size:11px;font-weight:850;letter-spacing:.08em;color:var(--muted);margin-bottom:6px}
 .rail-box a{font-size:13px;color:var(--ink-2);padding:6px 8px;border-radius:7px;font-weight:650}
 .rail-box a:hover{text-decoration:none;background:var(--primary-50);color:var(--primary-600)}
-.answer-box strong{font-size:18px;color:var(--primary-600);font-weight:850;line-height:1.5;word-break:break-word}
+.answer-box strong{display:block;margin-top:8px;font-size:18px;color:var(--primary-600);font-weight:850;line-height:1.5;word-break:break-word}
+.answer-box summary{cursor:pointer;list-style:none;font-size:11px;font-weight:850;letter-spacing:.08em;color:var(--muted);display:flex;align-items:center;justify-content:space-between}
+.answer-box summary::-webkit-details-marker{display:none}
+.answer-box summary::after{content:"展开";font-size:11px;font-weight:700;color:var(--primary-600);letter-spacing:0}
+.answer-box[open] summary::after{content:"收起"}
+.rail-steps{display:flex;flex-direction:column;gap:0;padding-left:8px;border-left:2px solid #e3eaf8;margin:2px 0 4px 8px}
+.rail-steps a{display:flex;align-items:center;gap:6px;font-size:12px !important;padding:4px 6px !important;font-weight:600 !important}
+.rail-steps a span{width:15px;height:15px;border-radius:50%;background:#edf2fd;color:var(--primary-600);font-size:9.5px;font-weight:800;display:grid;place-items:center;flex:none}
 .rail-unit{font-size:13px;font-weight:750}
 .empty-card{padding:26px 24px;margin-bottom:18px}
 .empty-card h2{font-size:20px;font-weight:800;margin-bottom:8px}
@@ -186,8 +234,10 @@ const siblings = q.variantOf
 .pager-dir{font-size:11px;font-weight:800;color:var(--primary-600)}
 .pager-name{font-size:13px;font-weight:700;max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:960px){
-  .detail-layout{grid-template-columns:1fr}
+  .detail-layout{grid-template-columns:minmax(0,1fr)}
+  .detail-main{min-width:0}
   .detail-rail{display:none}
   .block{padding:18px}
+  .diagram-canvas{max-width:100%}
 }
 </style>

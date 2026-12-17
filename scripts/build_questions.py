@@ -119,6 +119,17 @@ for i, (qid, s, title, level, summary, sol) in enumerate(new13, 1):
 assert len(out) == 267, len(out)
 # unique ids
 assert len({x["id"] for x in out}) == 267
+
+# apply hand-polished overrides if present (e.g. unit01_overrides.json)
+override_file = BASE / "src/data/unit01_overrides.json"
+if override_file.exists():
+    ov = json.loads(override_file.read_text(encoding="utf-8")).get("ids", {})
+    by_id = {x["id"]: x for x in out}
+    for qid, patch in ov.items():
+        if qid in by_id:
+            by_id[qid].update(patch)
+    print("applied overrides:", len(ov))
+
 (BASE / "src/data/questions.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
 from collections import Counter
 print("total", len(out), Counter(x["unit"] for x in out), Counter(x["status"] for x in out), Counter(x["level"] for x in out))
