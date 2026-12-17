@@ -14,6 +14,7 @@ const questions = defineCollection({
     clue: z.string().default(''),
     stem: z.string().default(''),
     solution: z.string().default(''),
+    stemImage: z.string().default(''),
     diagram: z.string().default(''),
     steps: z.array(z.object({ title: z.string(), body: z.string() })).default([]),
     status: z.enum(['published', 'catalog']).default('catalog'),

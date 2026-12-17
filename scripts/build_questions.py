@@ -184,12 +184,15 @@ ARCHIVE_META = {
     "S16-02": ("calc-concept", "计算·概念·综合", "程序框图读数与分数计算，非应用。", ""),
 }
 
+archive_content_file = BASE / "src/data/archive_content.json"
+archive_content = json.loads(archive_content_file.read_text(encoding="utf-8")) if archive_content_file.exists() else {}
+
 active, archived = [], []
 for x in out:
     qid = x["id"]
     if qid in ARCHIVE_META:
         cat, label, note, canonical = ARCHIVE_META[qid]
-        archived.append({
+        item = {
             **x,
             "archiveCategory": cat,
             "archiveLabel": label,
@@ -197,7 +200,10 @@ for x in out:
             "archiveCanonical": canonical,
             "archivedFrom": x.get("unit", "01"),
             "archivedOn": "2026-12-17",
-        })
+        }
+        if qid in archive_content:
+            item.update(archive_content[qid])
+        archived.append(item)
     else:
         if qid in MOVE_TO:
             x["unit"] = MOVE_TO[qid]

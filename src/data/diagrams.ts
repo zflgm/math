@@ -230,4 +230,116 @@ export const diagrams: Record<string, DiagramSpec> = {
     ],
     note: '二班是一班的 4/3：先把二班换算成总数的分率，再看三班。',
   },
+  'u1-two-oil': {
+    title: '两桶都剩下各自的 4/5',
+    rows: [
+      {
+        label: '两桶共 35 kg',
+        segs: [
+          { w: 1, label: '甲桶 ? kg', tone: 'blue' },
+          { w: 1, label: '乙桶 ? kg', tone: 'slate' },
+        ],
+        brackets: [{ from: 0, to: 2, text: '一共 35 kg' }],
+      },
+      {
+        label: '甲桶 ? kg',
+        segs: [
+          { w: 1, label: '用去 1/5', tone: 'rose' },
+          { w: 4, label: '还剩 12 kg', sub: '甲桶的 4/5', tone: 'blue' },
+        ],
+        brackets: [{ from: 1, to: 2, text: '12 kg ↔ 甲桶的 4/5', tone: 'blue' }],
+      },
+      {
+        label: '乙桶 ? kg',
+        segs: [
+          { w: 1, label: '用去 1/5', tone: 'rose' },
+          { w: 4, label: '还剩 ? kg', sub: '乙桶的 4/5', tone: 'amber' },
+        ],
+        brackets: [{ from: 1, to: 2, text: '乙桶的 4/5 是多少？', tone: 'amber' }],
+      },
+    ],
+    note: '两桶都以自己的原有油量为单位“1”；先由甲桶剩下 12 kg 求出甲桶原重。',
+  },
+  'u1-rope-remain': {
+    title: '第二次用去“余下”的 2/3',
+    rows: [
+      {
+        label: '全长 10 m',
+        segs: [
+          { w: 1, label: '第一次用', sub: '全长的 1/4', tone: 'blue' },
+          { w: 2, label: '第二次用', sub: '余下的 2/3', tone: 'amber' },
+          { w: 1, label: '还剩 ? m', tone: 'green' },
+        ],
+        brackets: [{ from: 1, to: 3, text: '第一次用完余下的 3/4', tone: 'amber' }],
+      },
+    ],
+    note: '第一次用完剩下全长的 3/4；第二次的 2/3 挂在这 3/4 上，不是全长。',
+  },
+  'u1-bike-mid': {
+    title: '3 km 是“4/5”比“1/2”多出来的部分',
+    rows: [
+      {
+        label: '这段路 ? km',
+        segs: [
+          { w: 5, label: '到中点', sub: '全程的 1/2', tone: 'blue' },
+          { w: 3, label: '超过中点 3 km', sub: '全程的 4/5－1/2', tone: 'rose' },
+          { w: 2, label: '剩下', sub: '全程的 1/5', tone: 'slate' },
+        ],
+        brackets: [{ from: 1, to: 2, text: '3 km ↔ 全程的 3/10', tone: 'rose' }],
+      },
+    ],
+    note: '先把中点的 1/2 和骑到的 4/5 对齐，超过中点的那一截正好是 3 km。',
+  },
+  'u1-rope-count': {
+    title: '先求还剩多少米，再看能做几个',
+    rows: [
+      {
+        label: '红绳 15 m',
+        segs: [
+          { w: 1, label: '已用 1/6', tone: 'rose' },
+          { w: 5, label: '还能用 ? m', sub: '全长的 5/6', tone: 'blue' },
+        ],
+        brackets: [{ from: 1, to: 2, text: '还能用：15×5/6＝12.5 m', tone: 'blue' }],
+      },
+    ],
+    note: '每个宣传栏用 7/12 m；用剩下的长度去除，得数有零头按去尾法取整。',
+  },
+  'u1-four-money': {
+    title: '都换算成“占四人总数”的几分之几',
+    rows: [
+      {
+        label: '四人共 ? 元',
+        segs: [
+          { w: 20, label: '甲', sub: '总数的 1/3', tone: 'blue' },
+          { w: 15, label: '乙', sub: '总数的 1/4', tone: 'amber' },
+          { w: 12, label: '丙', sub: '总数的 1/5', tone: 'violet' },
+          { w: 13, label: '丁 910 元', sub: '总数的 ?', tone: 'green' },
+        ],
+        brackets: [{ from: 3, to: 4, text: '910 元 ↔ 总数的 13/60', tone: 'green' }],
+      },
+    ],
+    note: '甲占 1/3、乙占 1/4、丙占 1/5，剩下的 13/60 就是丁。',
+  },
+  'u1-square-paint': {
+    title: '红色的 3/4 是“另一半”的 3/4',
+    rows: [
+      {
+        label: '整张纸 2 dm²',
+        segs: [
+          { w: 1, label: '一半：蓝色', sub: '1 dm²', tone: 'blue' },
+          { w: 1, label: '另一半 ? dm²', tone: 'slate' },
+        ],
+        brackets: [{ from: 1, to: 2, text: '另一半：2÷2＝1 dm²', tone: 'slate' }],
+      },
+      {
+        label: '另一半 1 dm²',
+        segs: [
+          { w: 3, label: '红色 ? dm²', sub: '另一半的 3/4', tone: 'rose' },
+          { w: 1, label: '没涂', sub: '另一半的 1/4', tone: 'slate' },
+        ],
+        brackets: [{ from: 0, to: 1, text: '红色 ↔ 1 dm² 的 3/4', tone: 'rose' }],
+      },
+    ],
+    note: '先把“另一半”的面积求出来，再把它看作单位“1”。',
+  },
 };

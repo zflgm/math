@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" width="760" height="230" role="img" aria-label="两幅线段图">
+  <style>
+    .t{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#172033}
+    .s{font-size:17px;font-weight:600}
+    .b{font-size:18px;font-weight:800}
+    .m{font-size:16px;font-weight:700;fill:#1d46b3}
+    .o{font-size:16px;font-weight:700;fill:#b45309}
+    .ln{stroke:#334155;stroke-width:2;fill:none;stroke-linecap:round}
+    .br{stroke:#64748b;stroke-width:2;fill:none;stroke-linecap:round}
+  </style>
+
+  <!-- (1) -->
+  <text x="8" y="26" class="t b">(1)</text>
+  <!-- whole bracket -->
+  <path d="M30 48 V40 H290 V48" class="br"/>
+  <rect x="128" y="16" width="66" height="26" fill="#fff"/>
+  <text x="161" y="36" text-anchor="middle" class="t s">一共？页</text>
+  <!-- bar: 4 equal parts -->
+  <rect x="30" y="58" width="65" height="34" fill="#2457d6"/>
+  <rect x="95" y="58" width="65" height="34" fill="#f1f5f9"/>
+  <rect x="160" y="58" width="65" height="34" fill="#f1f5f9"/>
+  <rect x="225" y="58" width="65" height="34" fill="#f1f5f9"/>
+  <rect x="30" y="58" width="260" height="34" fill="none" stroke="#334155" stroke-width="2"/>
+  <path d="M95 58 V92 M160 58 V92 M225 58 V92" class="ln"/>
+  <text x="62" y="80" text-anchor="middle" class="t b" style="fill:#fff">45 页</text>
+  <!-- quarter bracket -->
+  <path d="M30 104 V114 H95 V104" class="br"/>
+  <text x="108" y="118" class="t m">看了全书的 1/4</text>
+
+  <!-- divider -->
+  <path d="M365 28 V200" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- (2) -->
+  <text x="388" y="26" class="t b">(2)</text>
+  <!-- fan bar: 4 parts -->
+  <text x="420" y="58" class="t s">风扇：？台</text>
+  <rect x="420" y="68" width="55" height="32" fill="#e8f0ff" stroke="#334155" stroke-width="2"/>
+  <rect x="475" y="68" width="55" height="32" fill="#e8f0ff" stroke="#334155" stroke-width="2"/>
+  <rect x="530" y="68" width="55" height="32" fill="#e8f0ff" stroke="#334155" stroke-width="2"/>
+  <rect x="585" y="68" width="55" height="32" fill="#e8f0ff" stroke="#334155" stroke-width="2"/>
+  <!-- AC bar: 5 parts (4 + 1 extra) -->
+  <text x="420" y="126" class="t s">空调：180 台</text>
+  <rect x="420" y="136" width="55" height="32" fill="#e8f0ff" stroke="#334155" stroke-width="2"/>
+  <rect x="475" y="136" width="55" height="32" fill="#e8f0ff" stroke="#334155" stroke-width="2"/>
+  <rect x="530" y="136" width="55" height="32" fill="#e8f0ff" stroke="#334155" stroke-width="2"/>
+  <rect x="585" y="136" width="55" height="32" fill="#e8f0ff" stroke="#334155" stroke-width="2"/>
+  <rect x="640" y="136" width="55" height="32" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <!-- extra bracket -->
+  <path d="M640 178 V188 H695 V178" stroke="#b45309" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <text x="667" y="210" text-anchor="middle" class="t o">多 1/4</text>
+  <text x="420" y="188" class="t o">空调比风扇多 1/4</text>
+</svg>
