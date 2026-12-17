@@ -24,7 +24,7 @@ const sample = ['s07-16', 's12-22', 's13-22'].map((id) => all.find((q) => q.data
       <div class="hero-panel card" aria-label="题库概况">
         <div class="stat"><strong>{total}</strong><span>精选题目</span></div>
         <div class="stat"><strong>{hard}</strong><span>🔴 思路难点</span></div>
-        <div class="stat"><strong>{published.length}</strong><span>已上线详解</span></div>
+        <div class="stat"><strong>{published.length}</strong><span>已精讲</span></div>
         <div class="stat"><strong>{units.length}</strong><span>学习单元</span></div>
         <div class="panel-note">先做精，再做大。当前版本先把六年级上册做扎实。</div>
       </div>
@@ -55,7 +55,7 @@ const sample = ['s07-16', 's12-22', 's13-22'].map((id) => all.find((q) => q.data
             <div class="unit-top"><span class="unit-no">{u.id}</span><span class="unit-count">{list.length} 题</span></div>
             <h3>{u.title}</h3>
             <p>{u.description}</p>
-            <div class="unit-meta"><span class="badge badge-red">🔴 {hardN}</span><span class="small muted">已上线 {pub}</span></div>
+            <div class="unit-meta"><span class="badge badge-red">🔴 {hardN}</span><span class="small muted">已精讲 {pub}</span></div>
           </a>
         );
       })}
@@ -72,7 +72,7 @@ const sample = ['s07-16', 's12-22', 's13-22'].map((id) => all.find((q) => q.data
     <div class="sample-grid">
       {sample.map((q) => (
         <a class="sample-card card" href={`/g6a/q/${q.data.id.toLowerCase()}/`}>
-          <div class="sample-top"><span class="qid">{q.data.id}</span><span class="badge badge-green">动画</span></div>
+          <div class="sample-top"><span class="badge badge-green">分步动画</span></div>
           <h3>{q.data.title}</h3>
           <p>{q.data.clue}</p>
           <span class="sample-link">进入讲解 →</span>
@@ -114,7 +114,7 @@ const sample = ['s07-16', 's12-22', 's13-22'].map((id) => all.find((q) => q.data
 .sample-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .sample-card{padding:18px;display:flex;flex-direction:column;gap:10px;color:inherit;transition:border-color .16s,box-shadow .16s,transform .16s}
 .sample-card:hover{text-decoration:none;border-color:#c7d7fb;box-shadow:var(--shadow-2);transform:translateY(-1px)}
-.sample-top{display:flex;justify-content:space-between;align-items:center}
+.sample-top{display:flex;justify-content:flex-end;align-items:center}
 .sample-card h3{font-size:17px;font-weight:800;line-height:1.4}
 .sample-card p{font-size:13px;color:var(--muted);line-height:1.65;flex:1}
 .sample-link{font-size:13px;font-weight:800;color:var(--primary-600)}

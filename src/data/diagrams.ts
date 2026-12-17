@@ -33,7 +33,7 @@ export interface DiagramSpec {
  */
 export const diagrams: Record<string, DiagramSpec> = {
   'u1-shelf': {
-    title: '三层书架：先求总数，再换单位“1”',
+    title: '先求总数，再换单位“1”',
     rows: [
       {
         label: '全部图书',
@@ -55,7 +55,7 @@ export const diagrams: Record<string, DiagramSpec> = {
     note: '先由“总数的 1/3 是 500 本”求总数；再把中下层看作新的单位“1”。',
   },
   'u1-pages': {
-    title: '读书页数：已读的 3/7 是两天合起来的',
+    title: '已读的 3/7 是两天合起来的',
     rows: [
       {
         label: '全书 ? 页',
@@ -70,7 +70,7 @@ export const diagrams: Record<string, DiagramSpec> = {
     note: '先看清：3/7 是两天合起来的，不是第二天一天的。',
   },
   'u1-trip': {
-    title: '客车行程：60 km 夹在哪两段之间',
+    title: '60 km 夹在哪两段之间',
     rows: [
       {
         label: '全程 ? km',
@@ -85,7 +85,7 @@ export const diagrams: Record<string, DiagramSpec> = {
     note: '“每 1 h 行 1/12”要先乘 3；60 km 对应的是 2/5 与前 3 h 分率的差。',
   },
   'u1-price': {
-    title: '故事书价格：降价的一截就是 1/4',
+    title: '降价的一截就是 1/4',
     rows: [
       {
         label: '原价 ? 元',
@@ -99,7 +99,7 @@ export const diagrams: Record<string, DiagramSpec> = {
     note: '“比原价降低 1/4”说明原价是单位“1”。',
   },
   'u1-groups': {
-    title: '美术组 → 科技组 → 体育组：连续倒推',
+    title: '连续倒推：两次换单位“1”',
     rows: [
       {
         label: '科技组 ? 人',
@@ -121,7 +121,7 @@ export const diagrams: Record<string, DiagramSpec> = {
     note: '两句话的单位“1”不同：先由美术组求科技组，再由科技组求体育组。',
   },
   'u1-speeds': {
-    title: '列车速度：两次单位“1”不一样',
+    title: '两次单位“1”不一样',
     rows: [
       {
         label: '快速列车 ?',
@@ -143,7 +143,7 @@ export const diagrams: Record<string, DiagramSpec> = {
     note: '第一句单位“1”是普通列车（已知，用乘）；第二句单位“1”变成高速列车（未知，用除）。',
   },
   'u1-cable': {
-    title: '电缆：第二次用去“剩下”的 2/5',
+    title: '第二次用去“剩下”的 2/5',
     rows: [
       {
         label: '全长 ? m',
@@ -158,7 +158,7 @@ export const diagrams: Record<string, DiagramSpec> = {
     note: '第二次的 2/5 挂在第一次剩下的 2/3 上，不是全长。',
   },
   'u1-apples': {
-    title: '苹果：第二天卖掉“余下”的一半',
+    title: '第二天卖掉“余下”的一半',
     rows: [
       {
         label: '整批 ? kg',
@@ -173,7 +173,7 @@ export const diagrams: Record<string, DiagramSpec> = {
     note: '第二次的 1/2 挂在第一天卖完后余下的 4/5 上，不是整批。',
   },
   'u1-boys-girls': {
-    title: '男女生人数：把 51 人分成 17 份',
+    title: '把 51 人分成 17 份',
     rows: [
       {
         label: '全班 51 人',
@@ -187,7 +187,7 @@ export const diagrams: Record<string, DiagramSpec> = {
     note: '男生占女生的 8/9：把女生看成 9 份，男生就是 8 份。',
   },
   'u1-fabric': {
-    title: '运动服布料：多出来的 0.5 m 是哪一份',
+    title: '多出来的 0.5 m 是哪一份',
     rows: [
       {
         label: '上衣 ? m',
@@ -201,7 +201,7 @@ export const diagrams: Record<string, DiagramSpec> = {
     note: '裤子占上衣的 2/3，多出来的部分占上衣的 1－2/3。',
   },
   'u1-sum-diff': {
-    title: '甲乙两数：和是 9 份，差是 1 份',
+    title: '和是 9 份，差是 1 份',
     rows: [
       {
         label: '甲、乙之和 ?',
@@ -216,7 +216,7 @@ export const diagrams: Record<string, DiagramSpec> = {
     note: '先把和看成 9 份：甲占 4 份，乙占 5 份，相差 1 份。',
   },
   'u1-tree': {
-    title: '三个班植树：把总数分成 10 份',
+    title: '把总数分成 10 份',
     rows: [
       {
         label: '三个班共 ? 棵',

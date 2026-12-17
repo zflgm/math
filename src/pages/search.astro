@@ -16,11 +16,11 @@ const index = all.map((q) => ({
   href: `/g6a/q/${q.data.id.toLowerCase()}/`,
 }));
 ---
-<BaseLayout title="搜索题目｜小学数学培优" description="按题号、知识点或来源搜索六年级上册培优题库。">
+<BaseLayout title="搜索题目｜小学数学培优" description="按知识点、标题关键词搜索六年级上册培优题目。">
   <div class="container search-page">
     <nav class="breadcrumb"><a href="/">首页</a><span class="sep">/</span><span class="current">搜索</span></nav>
     <h1>搜索题目</h1>
-    <p class="muted sub">输入题号、标题关键词、知识点或试卷来源，例如“S07-16”“打折”“圆”。</p>
+    <p class="muted sub">输入标题关键词或知识点，例如“打折”“分数”“圆”。</p>
 
     <div class="search-box card">
       <span class="search-ico" aria-hidden="true">⌕</span>
@@ -37,7 +37,7 @@ const index = all.map((q) => ({
       </div>
       <select id="unit" aria-label="按单元筛选">
         <option value="all">全部单元</option>
-        {units.map((u) => <option value={u.id}>{u.id} · {u.title}</option>)}
+        {units.map((u) => <option value={u.id}>第 {u.id} 单元 · {u.title}</option>)}
       </select>
     </div>
 
@@ -62,7 +62,7 @@ const index = all.map((q) => ({
 #unit{border:1px solid var(--line);border-radius:9px;background:var(--surface);padding:7px 10px;font-size:13px;color:var(--ink-2);font-weight:650;min-height:36px}
 .count{font-size:13px;margin:16px 0 10px}
 .results{display:flex;flex-direction:column;gap:8px}
-.r{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:13px 16px;background:var(--surface);border:1px solid var(--line);border-radius:11px;color:inherit}
+.r{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;padding:13px 16px;background:var(--surface);border:1px solid var(--line);border-radius:11px;color:inherit}
 .r:hover{text-decoration:none;border-color:#c7d7fb;background:var(--primary-50)}
 .r-id{font-family:var(--font-mono);font-size:12px;font-weight:800;color:var(--primary-600);white-space:nowrap}
 .r-main{min-width:0}
@@ -70,7 +70,7 @@ const index = all.map((q) => ({
 .r-meta{display:block;font-size:12px;color:var(--muted);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .r-right{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);white-space:nowrap}
 .empty{text-align:center;padding:32px 0;font-size:14px}
-@media (max-width:640px){.r{grid-template-columns:auto 1fr}.r-right{display:none}}
+@media (max-width:640px){.r{grid-template-columns:1fr}.r-right{display:none}}
 </style>
 
 <script is:inline>
@@ -98,9 +98,8 @@ const index = all.map((q) => ({
     empty.hidden = list.length > 0;
     results.innerHTML = list.slice(0, 120).map((q) => `
       <a class="r" href="${q.href}">
-        <span class="r-id">${q.id}</span>
-        <span class="r-main"><span class="r-title">${escapeHtml(q.title)}</span><span class="r-meta">${escapeHtml(q.unitTitle)} · ${escapeHtml(q.source)} · ${q.level}</span></span>
-        <span class="r-right">${q.status === 'published' ? '已上线' : '目录卡'} →</span>
+        <span class="r-main"><span class="r-title">${escapeHtml(q.title)}</span><span class="r-meta">第 ${escapeHtml(q.unit)} 单元 · ${escapeHtml(q.unitTitle)} · ${escapeHtml(q.level)}</span></span>
+        <span class="r-right">${q.status === 'published' ? '进入讲解' : '整理中'} →</span>
       </a>`).join('');
     if (list.length > 120) results.insertAdjacentHTML('beforeend', `<p class="muted" style="text-align:center;font-size:13px">仅显示前 120 条，请继续输入关键词缩小范围。</p>`);
   }

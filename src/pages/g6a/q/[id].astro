@@ -30,32 +30,23 @@ const siblings = q.variantOf
   ? (await getCollection('questions')).filter((x) => x.data.variantOf === q.variantOf && x.data.id !== q.id && x.data.status === 'published').map((x) => x.data)
   : [];
 ---
-<BaseLayout title={`${q.id} ${q.title}｜六年级上册`} description={q.clue || q.title}>
+<BaseLayout title={`${q.title}｜六年级上册`} description={q.clue || q.title}>
   <div class="container">
-    <nav class="breadcrumb" aria-label="面包屑">
+    <nav class="breadcrumb detail-breadcrumb" aria-label="面包屑">
       <a href="/">首页</a><span class="sep">/</span>
       <a href="/g6a/">六年级上册</a><span class="sep">/</span>
-      <a href={`/g6a/unit-${q.unit}/`}>{unit.title}</a><span class="sep">/</span>
-      <span class="current">{q.id}</span>
+      <span class="current">{unit.title}</span>
     </nav>
 
     <div class="detail-layout">
       <main class="detail-main">
-        <header class="q-head">
-          <div class="q-head-top">
-            <span class="qid">{q.id}</span>
-            <LevelBadge level={q.level} />
-            {published ? <span class="badge badge-blue">已上线</span> : <span class="badge badge-gray">目录卡</span>}
-            {q.animModel && <span class="badge badge-green">分步动画</span>}
-          </div>
-          <h1>{q.title}</h1>
-          <p class="q-source">{q.source}{q.tags?.length ? ` · ${q.tags.join(' / ')}` : ''}</p>
-        </header>
+        <h1 class="sr-only">{q.title}</h1>
 
         {!published ? (
           <section class="card empty-card">
-            <h2>这道题已经收入题库目录</h2>
-            <p>它的完整题干、分步详解与配图正在整理中。当前可以先看它的等级与来源，方便备课时定位。</p>
+            <LevelBadge level={q.level} compact />
+            <h2>这道题正在整理中</h2>
+            <p>完整题干与分步详解还在准备中，可以先看同单元的其他题目。</p>
             {q.clue && <p class="clue">{q.clue}</p>}
             <div class="empty-actions">
               <a class="btn btn-primary" href={`/g6a/unit-${q.unit}/`}>返回「{unit.title}」</a>
@@ -65,7 +56,14 @@ const siblings = q.variantOf
         ) : (
           <>
             <section id="stem" class="card block">
-              <div class="block-label">题目</div>
+              <div class="stem-top">
+                <div class="block-label">题目</div>
+                <div class="stem-tags">
+                  <LevelBadge level={q.level} compact />
+                  {q.title.includes('课后作业') && <span class="badge badge-gray">课后作业</span>}
+                  {q.animModel && <span class="badge badge-green">分步动画</span>}
+                </div>
+              </div>
               <div class="prose stem" set:html={renderRich(q.stem || q.title)} />
               {q.diagram && (
                 <div class="stem-diagram">
@@ -141,51 +139,23 @@ const siblings = q.variantOf
           {next ? <a class="btn pager-btn pager-right" href={`/g6a/q/${next.id.toLowerCase()}/`}><span class="pager-dir">下一题 →</span><span class="pager-name">{next.title}</span></a> : <span></span>}
         </nav>
       </main>
-
-      <aside class="detail-rail no-print" aria-label="页内导航">
-        <div class="rail-box card">
-          <div class="rail-label">本页目录</div>
-          <a href="#stem">题目</a>
-          {published && q.clue && <a href="#clue">破题关键</a>}
-          {published && animVariant && <a href="#anim">分步动画</a>}
-          {published && (hasSteps || solution) && <a href="#solution">分步解答</a>}
-          {published && hasSteps && (
-            <div class="rail-steps">
-              {q.steps.map((s, i) => (
-                <a href={`#sol-${i + 1}`}><span>{i + 1}</span>{s.title}</a>
-              ))}
-            </div>
-          )}
-          {published && pitfall && <a href="#pitfall">易错提醒</a>}
-          {published && q.variantOf && <a href="#variant">同型变式</a>}
-        </div>
-        {published && q.answer && (
-          <details class="rail-box card answer-box">
-            <summary>答案（点击展开）</summary>
-            <strong>{q.answer}</strong>
-          </details>
-        )}
-        <div class="rail-box card">
-          <div class="rail-label">所在单元</div>
-          <a class="rail-unit" href={`/g6a/unit-${q.unit}/`}>{q.unit} · {unit.title}</a>
-        </div>
-      </aside>
     </div>
   </div>
 </BaseLayout>
 
 <style>
-.detail-layout{display:grid;grid-template-columns:minmax(0,1fr) 232px;gap:28px;align-items:start;padding-bottom:40px}
-.q-head{padding:4px 0 18px}
-.q-head-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.qid{font-family:var(--font-mono);font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.03em}
-.q-head h1{font-size:clamp(24px,3vw,32px);font-weight:850;line-height:1.3;letter-spacing:-.015em}
-.q-source{margin-top:8px;font-size:13px;color:var(--muted)}
+.detail-layout{max-width:860px;margin:0 auto;padding-bottom:40px}
+.detail-breadcrumb{max-width:860px;margin:0 auto}
+.detail-main{min-width:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .block{padding:24px 26px;margin-bottom:16px}
 .block-label{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:850;letter-spacing:.05em;color:var(--primary-600);margin-bottom:14px}
 .block-label::before{content:"";width:4px;height:16px;border-radius:2px;background:var(--primary)}
-#stem .block-label{font-size:15.5px;letter-spacing:.04em;color:#1b4fd1;background:#eef4ff;padding:5px 12px 5px 10px;border-radius:8px;margin-bottom:14px}
+#stem .block-label{font-size:15.5px;letter-spacing:.04em;color:#1b4fd1;background:#eef4ff;padding:5px 12px 5px 10px;border-radius:8px;margin-bottom:0}
 #stem .block-label::before{height:17px}
+.stem-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.stem-tags{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.stem-tags .badge{font-size:12px;padding:3px 8px}
 .stem{font-size:19.5px;line-height:1.95;color:var(--ink);font-weight:500;letter-spacing:.005em}
 .stem-diagram{margin-top:16px}
 .clue-block{background:linear-gradient(180deg,#f5f8ff,#fff);border-color:#d5e2fb}
@@ -215,20 +185,6 @@ const siblings = q.variantOf
 .variant-item:hover{text-decoration:none;border-color:#c7d7fb;background:var(--primary-50)}
 .variant-title{flex:1}
 .variant-arrow{color:var(--primary-600);font-weight:800}
-.detail-rail{position:sticky;top:88px;display:flex;flex-direction:column;gap:12px}
-.rail-box{padding:14px 14px 12px;display:flex;flex-direction:column;gap:4px}
-.rail-label{font-size:12px;font-weight:850;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
-.rail-box a{font-size:13.5px;color:var(--ink-2);padding:6px 8px;border-radius:7px;font-weight:650}
-.rail-box a:hover{text-decoration:none;background:var(--primary-50);color:var(--primary-600)}
-.answer-box strong{display:block;margin-top:8px;font-size:19px;color:var(--primary-600);font-weight:850;line-height:1.5;word-break:break-word}
-.answer-box summary{cursor:pointer;list-style:none;font-size:12.5px;font-weight:850;letter-spacing:.04em;color:var(--ink-2);display:flex;align-items:center;justify-content:space-between}
-.answer-box summary::-webkit-details-marker{display:none}
-.answer-box summary::after{content:"展开";font-size:12px;font-weight:750;color:var(--primary-600);letter-spacing:0}
-.answer-box[open] summary::after{content:"收起"}
-.rail-steps{display:flex;flex-direction:column;gap:0;padding-left:8px;border-left:2px solid #e3eaf8;margin:2px 0 4px 8px}
-.rail-steps a{display:flex;align-items:center;gap:6px;font-size:12.5px !important;padding:4px 6px !important;font-weight:600 !important}
-.rail-steps a span{width:15px;height:15px;border-radius:50%;background:#edf2fd;color:var(--primary-600);font-size:9.5px;font-weight:800;display:grid;place-items:center;flex:none}
-.rail-unit{font-size:13px;font-weight:750}
 .empty-card{padding:26px 24px;margin-bottom:18px}
 .empty-card h2{font-size:20px;font-weight:800;margin-bottom:8px}
 .empty-card p{font-size:14px;color:var(--muted);line-height:1.8}
@@ -239,9 +195,6 @@ const siblings = q.variantOf
 .pager-dir{font-size:11px;font-weight:800;color:var(--primary-600)}
 .pager-name{font-size:13px;font-weight:700;max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:960px){
-  .detail-layout{grid-template-columns:minmax(0,1fr)}
-  .detail-main{min-width:0}
-  .detail-rail{display:none}
   .block{padding:18px 16px}
   .stem{font-size:18.5px}
   .clue-block .prose{font-size:16.5px}
