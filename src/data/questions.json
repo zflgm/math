@@ -418,7 +418,7 @@
   "animModel": "",
   "variantOf": "",
   "order": 11,
-  "diagram": "u1-bus-metro",
+  "diagram": "",
   "steps": [
    {
     "title": "找单位“1”：地铁人数",
@@ -820,7 +820,7 @@
   "animModel": "",
   "variantOf": "",
   "order": 21,
-  "diagram": "u1-bus-metro",
+  "diagram": "",
   "steps": [
    {
     "title": "找单位“1”：地铁人数",

@@ -23,6 +23,9 @@ const solutionLines = (q.solution || '').split('\n').filter((l) => !/易错/.tes
 const solution = solutionLines.join('\n');
 const animVariants: Record<string, 'S07-16' | 'S12-22' | 'S13-22'> = { 'S07-16': 'S07-16', 'S12-22': 'S12-22', 'S13-22': 'S13-22' };
 const animVariant = animVariants[q.id];
+// 这几类题一步就能看懂，线段图只作“选看”，默认折叠，避免每道题都顶着一张图。
+const optionalDiagrams = new Set(['u1-price', 'u1-groups', 'u1-speeds', 'u1-boys-girls', 'u1-fabric']);
+const diagramCollapsed = optionalDiagrams.has(q.diagram);
 const siblings = q.variantOf
   ? (await getCollection('questions')).filter((x) => x.data.variantOf === q.variantOf && x.data.id !== q.id && x.data.status === 'published').map((x) => x.data)
   : [];
@@ -66,7 +69,7 @@ const siblings = q.variantOf
               <div class="prose stem" set:html={renderRich(q.stem || q.title)} />
               {q.diagram && (
                 <div class="stem-diagram">
-                  <TapeDiagram name={q.diagram} />
+                  <TapeDiagram name={q.diagram} collapsed={diagramCollapsed} />
                 </div>
               )}
             </section>
