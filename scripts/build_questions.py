@@ -121,20 +121,22 @@ assert len(out) == 267, len(out)
 assert len({x["id"] for x in out}) == 267
 
 # apply hand-polished overrides if present (e.g. unit01_overrides.json)
-override_file = BASE / "src/data/unit01_overrides.json"
-if override_file.exists():
-    ov = json.loads(override_file.read_text(encoding="utf-8")).get("ids", {})
-    by_id = {x["id"]: x for x in out}
-    for qid, patch in ov.items():
-        if qid in by_id:
-            by_id[qid].update(patch)
-    print("applied overrides:", len(ov))
+for override_name in ("unit01_overrides.json", "unit02_overrides.json"):
+    override_file = BASE / "src/data" / override_name
+    if override_file.exists():
+        ov = json.loads(override_file.read_text(encoding="utf-8")).get("ids", {})
+        by_id = {x["id"]: x for x in out}
+        for qid, patch in ov.items():
+            if qid in by_id:
+                by_id[qid].update(patch)
+        print(f"applied {override_name}:", len(ov))
 
 # ---- 第 01 单元逐题复盘后的分拣（2026-12-17） ----
 # 26 道整理中题目按知识归属回到对应单元；01-11 也移去 04
 MOVE_TO = {
     "6A-01-11": "04",
-    "S06-04": "02", "S11-11": "02",
+    "S07-13": "04", "S08-23": "04",
+    "S11-11": "02",
     "S03-03": "03", "S03-04": "03", "S03-11": "03", "S03-17": "03",
     "S04-16": "03", "S04-18": "03", "S04-12": "03", "S04-19": "03",
     "S10-15": "03", "S10-07": "03", "S14-08": "03", "S14-10": "03", "S16-22": "03",
@@ -142,6 +144,22 @@ MOVE_TO = {
     "S15-04": "04", "S15-06": "04", "S16-06": "04",
     "S01-17": "05", "S12-04": "05",
     "S16-13": "07",
+}
+
+# 第 02 单元复盘时，随迁移一并补上题干/答案的目录卡（仍为 catalog，待第 04 单元复盘再定稿）。
+MOVE_PATCH = {
+    "S07-13": {
+        "title": "师徒零件合格率",
+        "stem": "师徒两人一起加工一批零件。师傅加工的零件中，合格的比不合格的多 54 个，合格率为 95%；徒弟比师傅少加工 20 个零件，其中不合格的有 8 个。这批零件的合格率为（　）。",
+        "answer": "89%",
+        "clue": "师傅：不合格 x 个，合格 x＋54 个，合格率 95%；徒弟比师傅少 20 个、不合格 8 个。先反推师傅总数，再算总合格率。",
+    },
+    "S08-23": {
+        "title": "效率提高百分之几",
+        "stem": "某工程队修一条路，原计划 15 天完成，实际用 12 天就修完了。工作效率比原计划提高了百分之多少？",
+        "answer": "25%",
+        "clue": "原效率 1/15，实际效率 1/12；用“提高的部分÷原效率”求百分之几。",
+    },
 }
 
 # 33 道不进入当前题表，移入资料归档数据库（页面 /archive/）
@@ -155,6 +173,11 @@ ARCHIVE_META = {
     "6A-01-19": ("duplicate", "同题重复", "与 01-09「男女生人数」同题。", "6a-01-09"),
     "6A-01-20": ("duplicate", "同题重复", "与 01-10「做衣服的布料」同题。", "6a-01-10"),
     "6A-01-21": ("duplicate", "同题重复", "与 01-11「公交与地铁」同题；01-11 已移去第 04 单元。", "6a-01-11"),
+    # 第 02 单元同题重复（4 道）
+    "6A-02-05": ("duplicate", "同题重复", "与第 02 单元「还剩 100 个零件」同题，仅个别措辞不同；保留 6A-02-01。", "6a-02-01"),
+    "6A-02-06": ("duplicate", "同题重复", "与第 02 单元「机器提速」同题，仅个别措辞不同；保留 6A-02-02。", "6a-02-02"),
+    "6A-02-07": ("duplicate", "同题重复", "与第 02 单元「工期缩短」同题，仅个别措辞不同；保留 6A-02-03。", "6a-02-03"),
+    "6A-02-08": ("duplicate", "同题重复", "与「操场追及」同题；两道均为环形追及，按跨单元题一并归档。", ""),
     # 同型过多或过易
     "S01-05": ("same-model", "同型归档", "一步分数乘法（2.4×5/6、6/7×5/6），过于基础，不足以占培优题位。", ""),
     "S02-03": ("same-model", "同型归档", "一步“量÷率”，与 01-04 同型且更简单，已有 01-04 作代表。", ""),
@@ -168,7 +191,11 @@ ARCHIVE_META = {
     "S12-02": ("same-model", "同型归档", "基础填空辨析，难度不足；且混入 25% 百分数，归属较杂。", ""),
     "S13-03": ("same-model", "同型归档", "分率 vs 具体量同型组；已有 S02-05、S05-20 两道代表。", ""),
     "S13-19": ("same-model", "同型归档", "连续两个分率正向连乘；01-05、01-06 已占该模型 2 道代表位。", ""),
-    # 计算 / 概念 / 综合，不属于分数应用题
+    # 第 02 单元同型归档（2 道）
+    "S01-18": ("same-model", "同型归档", "连续求一个数的几分之几；第 01 单元 6A-01-05「美术组人数」已是同型代表，且第 01 单元已冻结，归档留存。", ""),
+    "S06-04": ("same-model", "同型归档", "行程外衣、结构与 6A-02-01「还剩 100 个零件」相同：先求已完成的 7/8，再由剩余 1/8 对应 60 km 反推全程；同型留一道代表即可。", "6a-02-01"),
+    # 计算 / 概念 / 综合，不属于当前单元主线
+    "6A-02-04": ("calc-concept", "跨单元·行程", "环形追及，属行程问题；用“一圈＝1”与速度差求解，暂不列入工程问题主线，归档备查。", ""),
     "S01-04": ("calc-concept", "计算·概念·综合", "分数比较/等式性质，不是分数应用题；与 S11-04 同型，归档留存。", ""),
     "S01-16": ("calc-concept", "计算·概念·综合", "分数四则运算，非应用题，且较基础。", ""),
     "S01-21": ("calc-concept", "计算·概念·综合", "分数简算/奥数内容，非应用。", ""),
@@ -206,10 +233,12 @@ for x in out:
     else:
         if qid in MOVE_TO:
             x["unit"] = MOVE_TO[qid]
+        if qid in MOVE_PATCH:
+            x.update(MOVE_PATCH[qid])
         active.append(x)
 
-assert len(archived) == 32, len(archived)
-assert len(active) == 235, len(active)
+assert len(archived) == 39, len(archived)
+assert len(active) == 228, len(active)
 assert not (set(ARCHIVE_META) & set(MOVE_TO)), "同一题不能既归档又移动"
 
 (BASE / "src/data/questions.json").write_text(json.dumps(active, ensure_ascii=False, indent=1), encoding="utf-8")

@@ -342,4 +342,48 @@ export const diagrams: Record<string, DiagramSpec> = {
     ],
     note: '先把“另一半”的面积求出来，再把它看作单位“1”。',
   },
+  'u2-remain': {
+    title: '剩下的 100 个对应总量的 1/15',
+    rows: [
+      {
+        label: '一批零件 ? 个（总量＝1）',
+        segs: [
+          { w: 14, label: '合作 3 小时完成', sub: '每小时 1/5＋1/9', tone: 'blue' },
+          { w: 1, label: '还剩 100 个', sub: '占总量 ?', tone: 'rose' },
+        ],
+        brackets: [{ from: 0, to: 2, text: '总量“1”＝全部零件', }],
+      },
+    ],
+    note: '先求两人合作 3 小时完成几分之几，再用剩下的 100 个反推总量。',
+  },
+  'u2-diff': {
+    title: '合作时间相同：数量比＝效率比',
+    rows: [
+      {
+        label: '小雅（1/9）',
+        segs: [{ w: 5, label: '5 份', tone: 'blue' }],
+        brackets: [{ from: 0, to: 1, text: '5 份是 ? 道', tone: 'blue' }],
+      },
+      {
+        label: '壮壮（1/15）',
+        segs: [{ w: 3, label: '3 份', tone: 'amber' }],
+        brackets: [{ from: 0, to: 1, text: '比小雅少 2 份＝60 道', tone: 'amber' }],
+      },
+    ],
+    note: '效率比 1/9∶1/15＝5∶3；时间相同，数量比也是 5∶3。',
+  },
+  'u2-exit': {
+    title: '先算乙后来 18 天完成的量',
+    rows: [
+      {
+        label: '整项工程（总量＝1）',
+        segs: [
+          { w: 3, label: '两队合做 ? 天', sub: '合作效率 1/36＋1/45', tone: 'blue' },
+          { w: 2, label: '乙独做 18 天', sub: '完成 ?', tone: 'amber' },
+        ],
+        brackets: [{ from: 0, to: 2, text: '总量“1”＝整项工程', }],
+      },
+    ],
+    note: '乙后来 18 天完成的部分已知算法；剩下那一部分才是两队合作完成的。',
+  },
 };
