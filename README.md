@@ -62,7 +62,15 @@ npm run build
 
 编辑 Obsidian 目录后重新运行脚本即可；新增已上线题目时，同步补充 `stem`、`clue`、`solution` 并将 `status` 改为 `published`。
 
-## Cloudflare Pages
+## 部署
+
+### GitHub Pages（当前生产链路）
+
+`main` 分支推送后由 `.github/workflows/deploy.yml` 自动执行 `npm ci && npm run build`，把 `dist/` 发布到 GitHub Pages；`public/CNAME` 会随构建产物一起输出，自定义域名为 `edu.654519996.xyz`。
+
+首次启用需在仓库 Settings → Pages 把 Source 设为 **GitHub Actions**。
+
+### Cloudflare Pages（可选/镜像）
 
 - 连接仓库：`zflgm/math`
 - 生产分支：`main`
