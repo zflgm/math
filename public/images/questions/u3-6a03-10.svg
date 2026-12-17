@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="760" height="440" role="img" aria-label="正方形内画最大的圆，四个角的阴影面积一共8.6平方厘米">
+  <style>
+    .ln{fill:none;stroke:#334155;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+    .dash{fill:none;stroke:#475569;stroke-width:1.8;stroke-dasharray:7 6}
+    .t{font-family:"Microsoft YaHei","PingFang SC",sans-serif;fill:#172033;font-size:20px;font-weight:600}
+    .tb{font-size:22px;font-weight:800}
+  </style>
+
+  <rect x="230" y="60" width="260" height="260" fill="#bfdbfe" stroke="#334155" stroke-width="2.8"/>
+  <circle cx="360" cy="190" r="130" fill="#ffffff" stroke="#334155" stroke-width="2.8"/>
+  <line x1="360" y1="190" x2="490" y2="190" class="dash"/>
+  <circle cx="360" cy="190" r="4.5" fill="#172033"/>
+  <text x="340" y="212" class="t tb">O</text>
+  <text x="430" y="178" text-anchor="middle" class="t tb" style="paint-order:stroke;stroke:#ffffff;stroke-width:5px">r</text>
+  <text x="360" y="105" text-anchor="middle" class="t" style="fill:#1e3a8a">四个角是阴影</text>
+
+  <text x="380" y="368" text-anchor="middle" class="t">正方形内画一个最大的圆</text>
+  <text x="380" y="402" text-anchor="middle" class="t tb">四个角的阴影面积一共 8.6 cm²</text>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 465" width="760" height="465" role="img" aria-label="半径15厘米的圆内接正方形，空白部分是正方形，涂色部分是四个弓形">
+  <style>
+    .ln{fill:none;stroke:#334155;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+    .dash{fill:none;stroke:#475569;stroke-width:1.8;stroke-dasharray:7 6}
+    .t{font-family:"Microsoft YaHei","PingFang SC",sans-serif;fill:#172033;font-size:20px;font-weight:600}
+    .tb{font-size:22px;font-weight:800}
+  </style>
+
+  <circle cx="380" cy="220" r="145" fill="#bfdbfe" stroke="#334155" stroke-width="2.8"/>
+  <polygon points="235,220 380,75 525,220 380,365" fill="#ffffff" stroke="#334155" stroke-width="2.8" stroke-linejoin="round"/>
+  <line x1="380" y1="220" x2="525" y2="220" class="dash"/>
+  <circle cx="380" cy="220" r="4.5" fill="#172033"/>
+  <text x="360" y="242" class="t tb">O</text>
+  <text x="455" y="208" text-anchor="middle" class="t tb" style="paint-order:stroke;stroke:#ffffff;stroke-width:6px">r = 15 cm</text>
+  <text x="380" y="410" text-anchor="middle" class="t">圆的半径是 15 cm，空白部分是正方形</text>
+  <text x="380" y="442" text-anchor="middle" class="t" style="fill:#475569">求涂色部分（四个弓形）的面积</text>
+</svg>

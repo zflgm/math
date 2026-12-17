@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" width="760" height="480" role="img" aria-label="圆内接正方形，连接圆心和四个顶点，下面一个三角形涂色面积为108平方厘米">
+  <style>
+    .ln{fill:none;stroke:#334155;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+    .t{font-family:"Microsoft YaHei","PingFang SC",sans-serif;fill:#172033;font-size:20px;font-weight:600}
+    .tb{font-size:22px;font-weight:800}
+  </style>
+
+  <circle cx="380" cy="230" r="160" fill="#f8fafc" stroke="#334155" stroke-width="2.8"/>
+  <rect x="267" y="117" width="226" height="226" fill="#ffffff" stroke="#334155" stroke-width="2.8"/>
+  <polygon points="380,230 267,343 493,343" fill="#93c5fd"/>
+  <line x1="380" y1="230" x2="267" y2="117" class="ln"/>
+  <line x1="380" y1="230" x2="493" y2="117" class="ln"/>
+  <line x1="380" y1="230" x2="267" y2="343" class="ln"/>
+  <line x1="380" y1="230" x2="493" y2="343" class="ln"/>
+  <circle cx="380" cy="230" r="4.5" fill="#172033"/>
+  <text x="380" y="212" text-anchor="middle" class="t tb" style="paint-order:stroke;stroke:#ffffff;stroke-width:6px">O</text>
+
+  <text x="380" y="420" text-anchor="middle" class="t">圆的内接正方形，O 是圆心</text>
+  <text x="380" y="454" text-anchor="middle" class="t tb">涂色（蓝色）部分的面积是 108 cm²，求圆的面积</text>
+</svg>

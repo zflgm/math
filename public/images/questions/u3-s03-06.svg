@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330" role="img" aria-label="三个边长相等的正方形，涂色部分都是正方形减去一个同样大小的圆">
+  <defs>
+    <clipPath id="sq1"><rect x="50" y="70" width="160" height="160"/></clipPath>
+  </defs>
+  <style>
+    .ln{fill:none;stroke:#334155;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+    .t{font-family:"Microsoft YaHei","PingFang SC",sans-serif;fill:#172033;font-size:20px;font-weight:600}
+    .tb{font-size:22px;font-weight:800}
+  </style>
+
+  <rect x="50" y="70" width="160" height="160" fill="#bfdbfe"/>
+  <g clip-path="url(#sq1)">
+    <circle cx="50" cy="70" r="80" fill="#ffffff" stroke="#334155" stroke-width="2.6"/>
+    <circle cx="210" cy="70" r="80" fill="#ffffff" stroke="#334155" stroke-width="2.6"/>
+    <circle cx="50" cy="230" r="80" fill="#ffffff" stroke="#334155" stroke-width="2.6"/>
+    <circle cx="210" cy="230" r="80" fill="#ffffff" stroke="#334155" stroke-width="2.6"/>
+  </g>
+  <rect x="50" y="70" width="160" height="160" class="ln"/>
+  <text x="130" y="268" text-anchor="middle" class="t tb">①</text>
+
+  <rect x="275" y="70" width="160" height="160" fill="#bfdbfe"/>
+  <circle cx="355" cy="150" r="80" fill="#ffffff" stroke="#334155" stroke-width="2.6"/>
+  <rect x="275" y="70" width="160" height="160" class="ln"/>
+  <text x="355" y="268" text-anchor="middle" class="t tb">②</text>
+
+  <rect x="500" y="70" width="160" height="160" fill="#bfdbfe"/>
+  <path d="M 500 70 A 80 80 0 0 1 500 230 Z" fill="#ffffff" stroke="#334155" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M 660 70 A 80 80 0 0 0 660 230 Z" fill="#ffffff" stroke="#334155" stroke-width="2.6" stroke-linejoin="round"/>
+  <rect x="500" y="70" width="160" height="160" class="ln"/>
+  <text x="580" y="268" text-anchor="middle" class="t tb">③</text>
+
+  <text x="355" y="308" text-anchor="middle" class="t" style="fill:#475569">三个正方形的边长都相等，蓝色部分为涂色部分</text>
+</svg>

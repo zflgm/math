@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 410" width="760" height="410" role="img" aria-label="外方内圆与外圆内方两个图形，圆的半径都是r">
+  <style>
+    .ln{fill:none;stroke:#334155;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+    .dash{fill:none;stroke:#475569;stroke-width:1.8;stroke-dasharray:7 6}
+    .t{font-family:"Microsoft YaHei","PingFang SC",sans-serif;fill:#172033;font-size:20px;font-weight:600}
+    .tb{font-size:22px;font-weight:800}
+  </style>
+
+  <rect x="60" y="70" width="220" height="220" class="ln"/>
+  <circle cx="170" cy="180" r="110" fill="#bfdbfe" stroke="#334155" stroke-width="2.8"/>
+  <line x1="170" y1="180" x2="280" y2="180" class="dash"/>
+  <circle cx="170" cy="180" r="4" fill="#172033"/>
+  <text x="220" y="168" text-anchor="middle" class="t tb" style="paint-order:stroke;stroke:#ffffff;stroke-width:5px">r</text>
+  <text x="170" y="338" text-anchor="middle" class="t tb">（1）外方内圆</text>
+
+  <circle cx="560" cy="180" r="115" fill="#bfdbfe" stroke="#334155" stroke-width="2.8"/>
+  <polygon points="445,180 560,65 675,180 560,295" fill="#ffffff" stroke="#334155" stroke-width="2.8" stroke-linejoin="round"/>
+  <line x1="560" y1="180" x2="675" y2="180" class="dash"/>
+  <circle cx="560" cy="180" r="4" fill="#172033"/>
+  <text x="620" y="168" text-anchor="middle" class="t tb" style="paint-order:stroke;stroke:#ffffff;stroke-width:5px">r</text>
+  <text x="560" y="338" text-anchor="middle" class="t tb">（2）外圆内方</text>
+
+  <text x="380" y="388" text-anchor="middle" class="t" style="fill:#475569">两个图中圆的半径都设为 r</text>
+</svg>

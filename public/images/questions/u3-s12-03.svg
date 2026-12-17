@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" width="760" height="500" role="img" aria-label="平行四边形ABCD，底AD是圆的直径，顶点B在圆上，OB垂直于AD">
+  <style>
+    .ln{fill:none;stroke:#334155;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+    .t{font-family:"Microsoft YaHei","PingFang SC",sans-serif;fill:#172033;font-size:20px;font-weight:600}
+    .tb{font-size:23px;font-weight:800}
+  </style>
+
+  <circle cx="380" cy="260" r="140" fill="#e0f2fe" stroke="#334155" stroke-width="2.8"/>
+  <polygon points="240,260 380,120 660,120 520,260" fill="none" stroke="#334155" stroke-width="2.8" stroke-linejoin="round"/>
+  <line x1="380" y1="120" x2="380" y2="260" class="ln"/>
+  <polyline points="366,260 366,246 380,246" fill="none" stroke="#475569" stroke-width="2"/>
+  <circle cx="380" cy="260" r="4.5" fill="#172033"/>
+
+  <text x="222" y="268" class="t tb">A</text>
+  <text x="382" y="104" text-anchor="middle" class="t tb">B</text>
+  <text x="672" y="130" class="t tb">C</text>
+  <text x="536" y="268" class="t tb">D</text>
+  <text x="360" y="288" class="tb" style="font-family:serif;font-weight:700;fill:#172033">O</text>
+
+  <text x="380" y="452" text-anchor="middle" class="t">平行四边形 ABCD 的底 AD 是圆的直径，OB 是高</text>
+  <text x="380" y="482" text-anchor="middle" class="t tb">平行四边形面积是 32 cm²，求圆的面积</text>
+</svg>
