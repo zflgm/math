@@ -24,7 +24,8 @@ npm run preview  # 本地预览 dist/
 
 ```
 src/
-  data/questions.json     267 道六上培优题库（唯一数据源）
+  data/questions.json     234 道六上培优题库（当前题表，唯一数据源）
+  data/archive.json       33 道资料归档（未进入当前题表的题目）
   data/units.ts           7 个单元元数据
   content.config.ts       题库 schema（Zod）
   layouts/BaseLayout.astro
@@ -36,9 +37,10 @@ src/
     g6a/unit-[unit].astro 单元页
     g6a/q/[id].astro      题目详情页
     search.astro          站内搜索（纯前端索引）
+    archive/index.astro   资料归档（归档题目 + 旧站快照入口）
     sitemap.xml.ts        站点地图
 public/
-  legacy/                 旧站归档（/legacy/）
+  legacy/                 旧站页面快照（/legacy/）
   CNAME                   edu.654519996.xyz
   _headers / _redirects   Cloudflare Pages 配置
 scripts/
@@ -47,9 +49,9 @@ scripts/
 
 ## 题库状态
 
-- 总计 **267** 道：🔴 154 / 🟡 99 / 🟢 14。
-- **80 道已上线完整详解**：六上讲义 77 道 + 百分数“先卖后打折”打样 3 道（`S07-16` / `S12-22` / `S13-22`，共用 `PercentDiscountPlayer` 分步动画）。
-- **187 道为目录卡**：已录入题号、标题、等级、来源与关键词；完整题干与详解待补录。目录卡在列表与详情页均明确标注“目录卡”，不会伪装成已上线内容。
+- 当前题表 **234** 道：🔴 140 / 🟡 82 / 🟢 12；其中 01 单元逐题复盘后保留 23 道（12 道已精讲 + 11 道整理中）。
+- **72 道已上线完整详解**；**162 道为目录卡**：已录入题号、标题、等级、来源与关键词；完整题干与详解待补录。目录卡在列表与详情页均明确标注“目录卡”，不会伪装成已上线内容。
+- **资料归档 33 道**：同题重复 8 / 同型归档 12 / 计算·概念·综合 13，统一在 `/archive/` 公开展示，不删除数据；旧站快照仍在 `/legacy/`。
 
 ## 数据更新
 

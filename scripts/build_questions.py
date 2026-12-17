@@ -130,6 +130,85 @@ if override_file.exists():
             by_id[qid].update(patch)
     print("applied overrides:", len(ov))
 
-(BASE / "src/data/questions.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+# ---- 第 01 单元逐题复盘后的分拣（2026-12-17） ----
+# 26 道整理中题目按知识归属回到对应单元；01-11 也移去 04
+MOVE_TO = {
+    "6A-01-11": "04",
+    "S06-04": "02", "S11-11": "02",
+    "S03-03": "03", "S03-04": "03", "S03-11": "03", "S03-17": "03",
+    "S04-16": "03", "S04-18": "03", "S04-12": "03", "S04-19": "03",
+    "S10-15": "03", "S10-07": "03", "S14-08": "03", "S14-10": "03", "S16-22": "03",
+    "S07-07": "04", "S07-10": "04", "S07-14": "04", "S08-24": "04", "S08-19": "04",
+    "S15-04": "04", "S15-06": "04", "S16-06": "04",
+    "S01-17": "05", "S12-04": "05",
+    "S16-13": "07",
+}
+
+# 33 道不进入当前题表，移入资料归档数据库（页面 /archive/）
+ARCHIVE_META = {
+    # 同题重复（已精讲副本）
+    "6A-01-14": ("duplicate", "同题重复", "与 01-04「故事书原价」同题，仅少问“现价”；01-04 题干更完整。", "6a-01-04"),
+    "6A-01-15": ("duplicate", "同题重复", "与 01-05「美术组人数」同题，只改文字写法。", "6a-01-05"),
+    "6A-01-16": ("duplicate", "同题重复", "与 01-06「列车速度」同题。", "6a-01-06"),
+    "6A-01-17": ("duplicate", "同题重复", "与 01-07「电缆」同题。", "6a-01-07"),
+    "6A-01-18": ("duplicate", "同题重复", "与 01-08「苹果」同题。", "6a-01-08"),
+    "6A-01-19": ("duplicate", "同题重复", "与 01-09「男女生人数」同题。", "6a-01-09"),
+    "6A-01-20": ("duplicate", "同题重复", "与 01-10「做衣服的布料」同题。", "6a-01-10"),
+    "6A-01-21": ("duplicate", "同题重复", "与 01-11「公交与地铁」同题；01-11 已移去第 04 单元。", "6a-01-11"),
+    # 同型过多或过易
+    "S01-05": ("same-model", "同型归档", "一步分数乘法（2.4×5/6、6/7×5/6），过于基础，不足以占培优题位。", ""),
+    "S02-03": ("same-model", "同型归档", "一步“量÷率”，与 01-04 同型且更简单，已有 01-04 作代表。", ""),
+    "S05-02": ("same-model", "同型归档", "连续取用/连续乘分率；正向连续已留 S01-12 作代表。", ""),
+    "S05-19": ("same-model", "同型归档", "两个单位“1”连续关系；01-05、01-06 已占满 2 道代表位。", ""),
+    "S06-03": ("same-model", "同型归档", "连续取剩余（只求分率），与 S01-12 同型，留一道代表即可。", ""),
+    "S09-04": ("same-model", "同型归档", "分率 vs 具体量同型组；已留 S02-05（纯辨析）+ S05-20（综合应用）。", ""),
+    "S11-12": ("same-model", "同型归档", "连续取剩余·正向具体量；与 S01-12 同型，留 S01-12 作代表。", ""),
+    "S11-10": ("same-model", "同型归档", "连续两个分率正向连乘；01-05、01-06 已占该模型 2 道代表位。", ""),
+    "S11-13": ("same-model", "同型归档", "一步分数乘法 + 相遇，较简单；行程分率已有 01-03。", ""),
+    "S12-02": ("same-model", "同型归档", "基础填空辨析，难度不足；且混入 25% 百分数，归属较杂。", ""),
+    "S13-03": ("same-model", "同型归档", "分率 vs 具体量同型组；已有 S02-05、S05-20 两道代表。", ""),
+    "S13-19": ("same-model", "同型归档", "连续两个分率正向连乘；01-05、01-06 已占该模型 2 道代表位。", ""),
+    # 计算 / 概念 / 综合，不属于分数应用题
+    "S01-04": ("calc-concept", "计算·概念·综合", "分数比较/等式性质，不是分数应用题；与 S11-04 同型，归档留存。", ""),
+    "S01-16": ("calc-concept", "计算·概念·综合", "分数四则运算，非应用题，且较基础。", ""),
+    "S01-20": ("calc-concept", "计算·概念·综合", "容斥原理，非分数应用；暂存综合思维。", ""),
+    "S01-21": ("calc-concept", "计算·概念·综合", "分数简算/奥数内容，非应用。", ""),
+    "S02-01": ("calc-concept", "计算·概念·综合", "倒数概念题，非应用。", ""),
+    "S02-06": ("calc-concept", "计算·概念·综合", "几何展开图 + 倒数概念，非分数应用。", ""),
+    "S02-09": ("calc-concept", "计算·概念·综合", "运算律简算，非应用。", ""),
+    "S02-19": ("calc-concept", "计算·概念·综合", "归一/间隔问题（楼层数−1），分数只是计算外壳。", ""),
+    "S11-17": ("calc-concept", "计算·概念·综合", "分数除法计算/方程类，非应用题。", ""),
+    "S11-04": ("calc-concept", "计算·概念·综合", "分数比较，非应用；与 S01-04 同型。", ""),
+    "S11-14": ("calc-concept", "计算·概念·综合", "倒数与运算说理，非应用。", ""),
+    "S11-09": ("calc-concept", "计算·概念·综合", "统计表读取 + 单位换算，非分数应用。", ""),
+    "S16-02": ("calc-concept", "计算·概念·综合", "程序框图读数与分数计算，非应用。", ""),
+}
+
+active, archived = [], []
+for x in out:
+    qid = x["id"]
+    if qid in ARCHIVE_META:
+        cat, label, note, canonical = ARCHIVE_META[qid]
+        archived.append({
+            **x,
+            "archiveCategory": cat,
+            "archiveLabel": label,
+            "archiveNote": note,
+            "archiveCanonical": canonical,
+            "archivedFrom": x.get("unit", "01"),
+            "archivedOn": "2026-12-17",
+        })
+    else:
+        if qid in MOVE_TO:
+            x["unit"] = MOVE_TO[qid]
+        active.append(x)
+
+assert len(archived) == 33, len(archived)
+assert len(active) == 234, len(active)
+assert not (set(ARCHIVE_META) & set(MOVE_TO)), "同一题不能既归档又移动"
+
+(BASE / "src/data/questions.json").write_text(json.dumps(active, ensure_ascii=False, indent=1), encoding="utf-8")
+(BASE / "src/data/archive.json").write_text(json.dumps(archived, ensure_ascii=False, indent=1), encoding="utf-8")
 from collections import Counter
-print("total", len(out), Counter(x["unit"] for x in out), Counter(x["status"] for x in out), Counter(x["level"] for x in out))
+print("active", len(active), Counter(x["unit"] for x in active), Counter(x["status"] for x in active), Counter(x["level"] for x in active))
+print("archive", len(archived), Counter(x["archiveCategory"] for x in archived))

@@ -1,0 +1,240 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LevelBadge from '../../components/LevelBadge.astro';
+import { renderRich, renderInline } from '../../lib/render';
+import archiveRaw from '../../data/archive.json';
+
+interface ArchiveItem {
+  id: string;
+  title: string;
+  unit: string;
+  source: string;
+  level: '🔴' | '🟡' | '🟢';
+  status: string;
+  stem: string;
+  answer: string;
+  archiveCategory: 'duplicate' | 'same-model' | 'calc-concept';
+  archiveLabel: string;
+  archiveNote: string;
+  archiveCanonical: string;
+  archivedFrom: string;
+  archivedOn: string;
+}
+const entries = archiveRaw as ArchiveItem[];
+
+const groups = [
+  {
+    key: 'duplicate',
+    label: '同题重复',
+    desc: '同一道题被收录了不止一次。保留题干更完整的一道，其余留档备查。',
+    items: entries.filter((q) => q.archiveCategory === 'duplicate'),
+  },
+  {
+    key: 'same-model',
+    label: '同型归档',
+    desc: '同类模型已有 1～2 道代表；这些题仍有价值，但暂不进入当前题表。',
+    items: entries.filter((q) => q.archiveCategory === 'same-model'),
+  },
+  {
+    key: 'calc-concept',
+    label: '计算 · 概念 · 综合',
+    desc: '计算、概念或综合类，不属于「分数应用」；先归档，等以后单独归类。',
+    items: entries.filter((q) => q.archiveCategory === 'calc-concept'),
+  },
+] as const;
+
+const countOf = (key: string) => entries.filter((q) => q.archiveCategory === key).length;
+const normalize = (s: string) => s.toLowerCase().replace(/\s+/g, '');
+---
+
+<BaseLayout title="资料归档｜小学数学 · 培优" description="暂未进入当前培优题表的题目与原实验站页面快照，按原因整理归档，方便以后复盘和补充题库。">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="/">首页</a><span class="sep">/</span>
+      <span class="current">资料归档</span>
+    </nav>
+
+    <header class="archive-hero">
+      <div class="hero-copy">
+        <span class="eyebrow">资料归档 · 六年级上册</span>
+        <h1>资料归档</h1>
+        <p class="lead">这里保存暂未进入当前培优题表的题目，以及原实验版站点的页面快照。它们不会被删除，按原因整理在这里，方便以后复盘、调整单元或补充题库时随时查阅。</p>
+      </div>
+      <div class="stats-card card" aria-label="归档概况">
+        <div class="stat"><strong>{entries.length}</strong><span>归档题目</span></div>
+        <div class="stat"><strong>{countOf('duplicate')}</strong><span>同题重复</span></div>
+        <div class="stat"><strong>{countOf('same-model')}</strong><span>同型归档</span></div>
+        <div class="stat"><strong>{countOf('calc-concept')}</strong><span>计算·概念·综合</span></div>
+      </div>
+    </header>
+
+    <section class="legacy-card card" aria-label="旧站快照">
+      <div class="legacy-main">
+        <span class="legacy-tag">旧站快照</span>
+        <h2>原实验版「应用题动画课」完整存档</h2>
+        <p>改版前的实验站点全部页面原样保留，包括旧版讲义与动画页面。它只作为资料参考，不再更新。</p>
+      </div>
+      <a class="btn" href="/legacy/">进入旧站快照 →</a>
+    </section>
+
+    <section class="archive-db" aria-label="归档题目">
+      <div class="sec-head">
+        <div>
+          <h2 class="section-title">归档题目</h2>
+          <p class="section-sub">按归档原因分组；可搜索题目、编号或归档说明。</p>
+        </div>
+      </div>
+
+      <div class="toolbar card no-print">
+        <div class="chips" role="group" aria-label="按归档原因筛选">
+          <button class="chip on" type="button" data-cat="all">全部 <b>{entries.length}</b></button>
+          {groups.map((g) => (
+            <button class="chip" type="button" data-cat={g.key}>{g.label} <b>{g.items.length}</b></button>
+          ))}
+        </div>
+        <label class="arc-search">
+          <span aria-hidden="true">⌕</span>
+          <input id="arcSearch" type="search" placeholder="搜索题目 / 编号 / 说明" autocomplete="off" />
+        </label>
+      </div>
+
+      <div class="arc-list">
+        {groups.map((g) => (
+          <section class="arc-group" data-group={g.key}>
+            <div class="group-head">
+              <div>
+                <h3>{g.label} <span class="group-count">{g.items.length} 道</span></h3>
+                <p>{g.desc}</p>
+              </div>
+            </div>
+            <div class="arc-grid">
+              {g.items.map((q) => (
+                <article class="arc-card card" data-cat={q.archiveCategory} data-hay={normalize(`${q.id} ${q.title} ${q.archiveNote} ${q.source} ${q.archiveLabel}`)}>
+                  <div class="arc-top">
+                    <span class="arc-id">{q.id}</span>
+                    <LevelBadge level={q.level} compact />
+                    {q.archiveCanonical && (
+                      <a class="arc-link" href={`/g6a/q/${q.archiveCanonical}/`}>看同题精讲 →</a>
+                    )}
+                  </div>
+                  <h4>{q.title}</h4>
+                  <p class="arc-note">{q.archiveNote}</p>
+                  {q.stem && (
+                    <details class="arc-more">
+                      <summary>查看原题与答案</summary>
+                      <div class="arc-prose prose" set:html={renderRich(q.stem)} />
+                      {q.answer && <p class="arc-answer"><strong>答案：</strong><span set:html={renderInline(q.answer)} /></p>}
+                    </details>
+                  )}
+                  <div class="arc-meta">
+                    <span>原第 {Number(q.archivedFrom)} 单元</span>
+                    <span>{q.status === 'published' ? '原已精讲' : '原整理中'}</span>
+                    <span>{q.source}</span>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+      <p class="arc-empty" id="arcEmpty" hidden>没有找到匹配的归档题目，换个关键词试试。</p>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+.archive-hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr);gap:32px;align-items:center;padding:18px 0 24px}
+.eyebrow{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--primary-600);background:var(--primary-50);padding:4px 10px;border-radius:999px;margin-bottom:12px}
+.archive-hero h1{font-size:clamp(28px,4vw,40px);line-height:1.2;letter-spacing:-.02em;font-weight:850}
+.lead{margin-top:12px;color:var(--ink-2);font-size:16px;line-height:1.85;max-width:660px}
+.stats-card{padding:18px 20px;display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
+.stat{display:flex;flex-direction:column;gap:2px}
+.stat strong{font-size:26px;font-weight:850;line-height:1.1;letter-spacing:-.02em;color:var(--ink)}
+.stat span{font-size:12px;color:var(--muted);font-weight:650}
+.legacy-card{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 20px;background:linear-gradient(180deg,#fbfcff,#f5f8ff);border-color:#d9e4fa;margin-bottom:28px}
+.legacy-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--primary-600);background:var(--primary-50);padding:2px 8px;border-radius:6px;margin-bottom:6px}
+.legacy-main h2{font-size:17px;font-weight:800;line-height:1.4}
+.legacy-main p{font-size:13.5px;color:var(--muted);line-height:1.7;margin-top:4px}
+.archive-db .sec-head{margin-bottom:12px}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;margin-bottom:20px;flex-wrap:wrap;position:sticky;top:70px;z-index:20}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700;color:var(--ink-2);min-height:34px}
+.chip b{font-weight:800;color:var(--muted);margin-left:2px}
+.chip:hover{border-color:#cbd5e1;background:var(--surface-2)}
+.chip.on{background:var(--primary);border-color:var(--primary);color:#fff}
+.chip.on b{color:rgba(255,255,255,.82)}
+.arc-search{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--surface);min-width:230px;flex:0 1 280px}
+.arc-search:focus-within{border-color:#9db7f5;box-shadow:0 0 0 3px rgba(36,87,214,.1)}
+.arc-search span{color:var(--muted);font-size:16px;line-height:1}
+.arc-search input{border:0;outline:0;background:transparent;padding:8px 0;width:100%;font-size:14px;min-height:34px;color:var(--ink)}
+.arc-group{margin-bottom:26px}
+.arc-group[hidden]{display:none}
+.group-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:10px}
+.group-head h3{font-size:17px;font-weight:800;line-height:1.4;display:flex;align-items:center;gap:8px}
+.group-count{font-size:12px;font-weight:750;color:var(--muted);background:#eef2f7;padding:2px 8px;border-radius:999px}
+.group-head p{font-size:13px;color:var(--muted);line-height:1.65;margin-top:3px}
+.arc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.arc-card{padding:16px 18px;display:flex;flex-direction:column;min-width:0}
+.arc-card[hidden]{display:none}
+.arc-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.arc-id{font-family:var(--font-mono);font-size:11.5px;font-weight:750;color:var(--muted);background:#f1f5f9;border:1px solid var(--line-2);padding:1px 7px;border-radius:6px;white-space:nowrap}
+.arc-link{margin-left:auto;font-size:12.5px;font-weight:750;white-space:nowrap}
+.arc-card h4{font-size:17px;font-weight:800;line-height:1.5;color:var(--ink);margin-bottom:6px;overflow-wrap:anywhere}
+.arc-note{font-size:13.5px;line-height:1.8;color:var(--ink-2);margin-bottom:10px}
+.arc-more{margin:0 0 10px;border:1px dashed #d5def0;border-radius:10px;background:#fbfdff;padding:7px 11px}
+.arc-more>summary{font-size:12.5px;font-weight:750;color:var(--primary-600);cursor:pointer;list-style-position:inside;user-select:none}
+.arc-prose{margin-top:8px;font-size:14px;line-height:1.8}
+.arc-prose .katex-display{overflow-x:auto;overflow-y:hidden}
+.arc-answer{font-size:13.5px;color:var(--ink-2);margin-top:8px;padding-top:7px;border-top:1px dashed #d5def0}
+.arc-meta{display:flex;flex-wrap:wrap;gap:5px 10px;font-size:12px;color:var(--muted);margin-top:auto;padding-top:9px;border-top:1px solid var(--line-2);line-height:1.6}
+.arc-meta span:not(:last-child)::after{content:"·";margin-left:10px;color:#cbd5e1}
+.arc-empty{text-align:center;padding:36px 0;color:var(--muted);font-size:14px}
+@media (max-width:900px){
+  .archive-hero{grid-template-columns:1fr;gap:18px}
+  .stats-card{grid-template-columns:repeat(4,1fr)}
+}
+@media (max-width:720px){
+  .toolbar{position:static}
+  .arc-grid{grid-template-columns:1fr}
+  .legacy-card{align-items:flex-start;flex-direction:column;gap:12px}
+  .arc-search{flex:1 1 100%;min-width:0}
+  .stats-card{grid-template-columns:repeat(2,1fr)}
+  .archive-hero{padding-top:8px}
+}
+</style>
+
+<script>
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('.archive-db .chip')];
+  const cards = [...document.querySelectorAll<HTMLElement>('.arc-card')];
+  const groups = [...document.querySelectorAll<HTMLElement>('.arc-group')];
+  const searchInput = document.getElementById('arcSearch') as HTMLInputElement | null;
+  const empty = document.getElementById('arcEmpty');
+  let activeCat = 'all';
+
+  function applyFilter() {
+    const q = (searchInput?.value || '').toLowerCase().trim();
+    const key = q.replace(/\s+/g, '');
+    let shown = 0;
+    cards.forEach((card) => {
+      const catOk = activeCat === 'all' || card.dataset.cat === activeCat;
+      const hay = card.dataset.hay || '';
+      const textOk = !key || hay.includes(key);
+      const ok = catOk && textOk;
+      card.hidden = !ok;
+      if (ok) shown++;
+    });
+    groups.forEach((group) => {
+      const any = [...group.querySelectorAll<HTMLElement>('.arc-card')].some((c) => !c.hidden);
+      group.hidden = !any;
+    });
+    if (empty) empty.hidden = shown > 0;
+  }
+
+  chips.forEach((chip) => chip.addEventListener('click', () => {
+    chips.forEach((c) => c.classList.remove('on'));
+    chip.classList.add('on');
+    activeCat = chip.dataset.cat || 'all';
+    applyFilter();
+  }));
+  searchInput?.addEventListener('input', applyFilter);
+</script>

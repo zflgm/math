@@ -2,6 +2,7 @@
 const path = Astro.url.pathname;
 const isHome = path === '/';
 const isG6a = path.startsWith('/g6a');
+const isArchive = path.startsWith('/archive') || path.startsWith('/legacy');
 ---
 <header class="site-header">
   <div class="container">
@@ -12,7 +13,7 @@ const isG6a = path.startsWith('/g6a');
     <nav class="nav-links" aria-label="主导航">
       <a href="/" aria-current={isHome ? 'page' : undefined}>首页</a>
       <a href="/g6a/" aria-current={isG6a ? 'page' : undefined}>六年级上册</a>
-      <a href="/legacy/">旧站存档</a>
+      <a href="/archive/" aria-current={isArchive ? 'page' : undefined}>资料归档</a>
     </nav>
     <span class="header-spacer"></span>
     <a class="search-link" href="/search/" aria-label="搜索题目">
