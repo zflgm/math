@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="760" height="440" role="img" aria-label="200米赛跑从半圆形弯道起跑，道宽1.4米，求相邻起跑线相差">
+  <style>
+    .ln{fill:none;stroke:#334155;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+    .thin{fill:none;stroke:#475569;stroke-width:2.0;stroke-linecap:round;stroke-linejoin:round}
+    .ln2{fill:none;stroke:#2563eb;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+    .fill{fill:#bfdbfe;stroke:none}
+    .fill2{fill:#dbeafe;stroke:none}
+    .fill3{fill:#eff6ff;stroke:none}
+    .green{fill:#f0fdf4;stroke:none}
+    .white{fill:#fff;stroke:none}
+    .wln{fill:#fff;stroke:#334155;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+    .t{font-family:"Microsoft YaHei","PingFang SC",sans-serif;fill:#172033;font-size:19px;font-weight:600}
+    .tb{font-family:"Microsoft YaHei","PingFang SC",sans-serif;fill:#172033;font-size:21px;font-weight:800}
+    .ts{font-family:"Microsoft YaHei","PingFang SC",sans-serif;fill:#172033;font-size:16px;font-weight:600}
+    .tc{text-anchor:middle}
+    .tr{text-anchor:end}
+    .dash{fill:none;stroke:#64748b;stroke-width:2;stroke-dasharray:8 6}
+    .dashS{fill:none;stroke:#94a3b8;stroke-width:1.8;stroke-dasharray:6 5}
+    .arrow{fill:none;stroke:#475569;stroke-width:1.8;marker-start:url(#ar);marker-end:url(#ar)}
+    .lead{fill:none;stroke:#475569;stroke-width:1.8}
+  </style>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 z" fill="#475569"/></marker></defs>
+<text x="380" y="42" class="tb tc">200 m 赛跑（4 条跑道示意）</text>
+
+<rect x="130" y="89" width="500" height="252" rx="126" ry="126" class="fill2"/>
+<rect x="144" y="103" width="472" height="224" rx="112" ry="112" class="fill3"/>
+<rect x="158" y="117" width="444" height="196" rx="98" ry="98" class="fill3"/>
+<rect x="172" y="131" width="416" height="168" rx="84" ry="84" class="fill3"/>
+<rect x="186" y="145" width="388" height="140" rx="70" ry="70" class="white"/>
+<rect x="186" y="145" width="388" height="140" rx="70" ry="70" class="ln"/>
+<rect x="172" y="131" width="416" height="168" rx="84" ry="84" class="thin"/>
+<rect x="158" y="117" width="444" height="196" rx="98" ry="98" class="thin"/>
+<rect x="144" y="103" width="472" height="224" rx="112" ry="112" class="thin"/>
+<rect x="130" y="89" width="500" height="252" rx="126" ry="126" class="ln"/>
+<path d="M270 117 A98 98 0 0 0 270 313" fill="none" stroke="#2563eb" stroke-width="6" stroke-linecap="round"/>
+<text x="108" y="210" class="tb">弯</text>
+<text x="108" y="238" class="tb">道</text>
+<text x="640" y="190" class="t">每条跑道</text>
+<text x="640" y="216" class="t">宽 1.4 m</text>
+<line x1="626" y1="188" x2="602" y2="188" class="lead"/>
+<text x="380" y="382" class="t tc">200 m 赛跑：从弯道处起跑，全程只经过一个半圆弯道</text>
+<text x="380" y="414" class="t tc">直道部分一样长，差别只在这一个弯道</text>
+
+</svg>

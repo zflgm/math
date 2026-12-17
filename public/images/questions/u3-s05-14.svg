@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 415" width="760" height="415" role="img" aria-label="400米跑道最内圈400米，每条跑道宽1.25米，判断起跑线相差7.85米">
+  <style>
+    .ln{fill:none;stroke:#334155;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+    .thin{fill:none;stroke:#475569;stroke-width:2.0;stroke-linecap:round;stroke-linejoin:round}
+    .ln2{fill:none;stroke:#2563eb;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+    .fill{fill:#bfdbfe;stroke:none}
+    .fill2{fill:#dbeafe;stroke:none}
+    .fill3{fill:#eff6ff;stroke:none}
+    .green{fill:#f0fdf4;stroke:none}
+    .white{fill:#fff;stroke:none}
+    .wln{fill:#fff;stroke:#334155;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+    .t{font-family:"Microsoft YaHei","PingFang SC",sans-serif;fill:#172033;font-size:19px;font-weight:600}
+    .tb{font-family:"Microsoft YaHei","PingFang SC",sans-serif;fill:#172033;font-size:21px;font-weight:800}
+    .ts{font-family:"Microsoft YaHei","PingFang SC",sans-serif;fill:#172033;font-size:16px;font-weight:600}
+    .tc{text-anchor:middle}
+    .tr{text-anchor:end}
+    .dash{fill:none;stroke:#64748b;stroke-width:2;stroke-dasharray:8 6}
+    .dashS{fill:none;stroke:#94a3b8;stroke-width:1.8;stroke-dasharray:6 5}
+    .arrow{fill:none;stroke:#475569;stroke-width:1.8;marker-start:url(#ar);marker-end:url(#ar)}
+    .lead{fill:none;stroke:#475569;stroke-width:1.8}
+  </style>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 z" fill="#475569"/></marker></defs>
+<text x="380" y="42" class="tb tc">标准 400 m 跑道（判断起跑线相差）</text>
+
+<rect x="142" y="117" width="476" height="196" rx="98" ry="98" class="fill"/>
+<rect x="160" y="135" width="440" height="160" rx="80" ry="80" class="wln"/>
+<rect x="142" y="117" width="476" height="196" rx="98" ry="98" class="ln"/>
+<path d="M240 145 A92 92 0 0 0 240 285" fill="none" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/>
+<path d="M520 145 A92 92 0 0 1 520 285" fill="none" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/>
+<text x="380" y="220" class="t tc">最内圈长 400 m</text>
+<line x1="240" y1="308" x2="520" y2="308" class="arrow"/>
+<text x="380" y="336" class="t tc">两条直道</text>
+<text x="640" y="200" class="t">每条跑道</text>
+<text x="640" y="226" class="t">宽 1.25 m</text>
+<line x1="620" y1="220" x2="598" y2="220" class="lead"/>
+<text x="380" y="386" class="t tc">跑一整圈 400 m：经过两个弯道，合起来是一个整圆</text>
+
+</svg>
