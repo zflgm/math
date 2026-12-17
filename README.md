@@ -1,0 +1,79 @@
+# 小学数学 · 培优（六年级上册）
+
+面向课堂投影与备课的六年级上册数学培优站点。按“年级 → 学期 → 教材单元”组织，题目按“题目 → 圈条件 → 分步动画 → 规范解答 → 易错提醒 → 同型变式”六段呈现。
+
+## 技术栈
+
+- Astro 6（静态输出，部署到 Cloudflare Pages）
+- TypeScript + Content Collections（`file()` loader 读取 `src/data/questions.json`）
+- KaTeX 渲染题干与解答中的 LaTeX 公式
+- 原生 CSS + 原生 JS（无前端框架运行时）
+
+## 本地开发
+
+需要 Node.js 22（`>=22.0.0`）。
+
+```bash
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # 输出到 dist/
+npm run preview  # 本地预览 dist/
+```
+
+## 目录结构
+
+```
+src/
+  data/questions.json     267 道六上培优题库（唯一数据源）
+  data/units.ts           7 个单元元数据
+  content.config.ts       题库 schema（Zod）
+  layouts/BaseLayout.astro
+  components/             Header / Footer / LevelBadge / QuestionCard / PercentDiscountPlayer
+  lib/render.ts           Markdown-lite + KaTeX 渲染
+  pages/
+    index.astro           首页
+    g6a/index.astro       六上全部题目（可按等级筛选）
+    g6a/unit-[unit].astro 单元页
+    g6a/q/[id].astro      题目详情页
+    search.astro          站内搜索（纯前端索引）
+    sitemap.xml.ts        站点地图
+public/
+  legacy/                 旧站归档（/legacy/）
+  CNAME                   edu.654519996.xyz
+  _headers / _redirects   Cloudflare Pages 配置
+scripts/
+  build_questions.py      从 Obsidian 数据源重建 questions.json
+```
+
+## 题库状态
+
+- 总计 **267** 道：🔴 154 / 🟡 99 / 🟢 14。
+- **80 道已上线完整详解**：六上讲义 77 道 + 百分数“先卖后打折”打样 3 道（`S07-16` / `S12-22` / `S13-22`，共用 `PercentDiscountPlayer` 分步动画）。
+- **187 道为目录卡**：已录入题号、标题、等级、来源与关键词；完整题干与详解待补录。目录卡在列表与详情页均明确标注“目录卡”，不会伪装成已上线内容。
+
+## 数据更新
+
+题库数据由 `scripts/build_questions.py` 从 Obsidian `重构设计/` 下的 `liushang77.json` 与 `s1_13_177.json` 合并生成：
+
+```bash
+python scripts/build_questions.py
+npm run build
+```
+
+编辑 Obsidian 目录后重新运行脚本即可；新增已上线题目时，同步补充 `stem`、`clue`、`solution` 并将 `status` 改为 `published`。
+
+## Cloudflare Pages
+
+- 连接仓库：`zflgm/math`
+- 生产分支：`main`
+- 构建命令：`npm run build`
+- 输出目录：`dist`
+- 环境变量：`NODE_VERSION=22`
+
+## 部署验证清单
+
+- `npm run build` 生成 278 个静态页面
+- 桌面 1440px / 移动 390px 无横向溢出
+- 动画：6 步切换、100 格模型（已卖/剩下）、利润条、上一题/下一题/重置正常
+- 搜索：题号、关键词、单元、等级组合筛选正常
+- 打印：隐藏导航/侧栏/控制器，保留题干与解答

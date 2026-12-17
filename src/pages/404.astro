@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="页面没有找到｜小学数学培优">
+  <div class="container nf">
+    <div class="nf-code">404</div>
+    <h1>这道题不在题库里</h1>
+    <p class="muted">页面可能已经移动，或者链接写错了。可以从下面的入口重新开始。</p>
+    <div class="nf-actions">
+      <a class="btn btn-primary" href="/">回到首页</a>
+      <a class="btn" href="/g6a/">六年级上册</a>
+      <a class="btn" href="/search/">搜索题目</a>
+    </div>
+  </div>
+</BaseLayout>
+<style>
+.nf{text-align:center;padding:80px 16px 100px}
+.nf-code{font-family:var(--font-mono);font-size:56px;font-weight:850;color:var(--primary);line-height:1;letter-spacing:-.04em}
+.nf h1{font-size:26px;font-weight:850;margin-top:14px}
+.nf p{font-size:14px;margin-top:8px}
+.nf-actions{display:flex;justify-content:center;gap:10px;margin-top:22px;flex-wrap:wrap}
+</style>

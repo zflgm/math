@@ -1,0 +1,113 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { unitMap, units } from '../data/units';
+const all = (await getCollection('questions')).sort((a, b) => a.data.order - b.data.order);
+const index = all.map((q) => ({
+  id: q.data.id,
+  title: q.data.title,
+  source: q.data.source,
+  level: q.data.level,
+  unit: q.data.unit,
+  unitTitle: unitMap[q.data.unit]?.title ?? '',
+  status: q.data.status,
+  clue: q.data.clue ?? '',
+  tags: q.data.tags ?? [],
+  href: `/g6a/q/${q.data.id.toLowerCase()}/`,
+}));
+---
+<BaseLayout title="搜索题目｜小学数学培优" description="按题号、知识点或来源搜索六年级上册培优题库。">
+  <div class="container search-page">
+    <nav class="breadcrumb"><a href="/">首页</a><span class="sep">/</span><span class="current">搜索</span></nav>
+    <h1>搜索题目</h1>
+    <p class="muted sub">输入题号、标题关键词、知识点或试卷来源，例如“S07-16”“打折”“圆”。</p>
+
+    <div class="search-box card">
+      <span class="search-ico" aria-hidden="true">⌕</span>
+      <input id="q" type="search" placeholder="搜索 267 道题…" autocomplete="off" aria-label="搜索题目" />
+      <button class="btn btn-sm btn-ghost" type="button" id="clear">清空</button>
+    </div>
+
+    <div class="filters">
+      <div class="chips" data-levels>
+        <button class="chip on" type="button" data-v="all">全部等级</button>
+        <button class="chip" type="button" data-v="🔴">🔴 难点</button>
+        <button class="chip" type="button" data-v="🟡">🟡 好题</button>
+        <button class="chip" type="button" data-v="🟢">🟢 新题型</button>
+      </div>
+      <select id="unit" aria-label="按单元筛选">
+        <option value="all">全部单元</option>
+        {units.map((u) => <option value={u.id}>{u.id} · {u.title}</option>)}
+      </select>
+    </div>
+
+    <p class="muted count" id="count"></p>
+    <div id="results" class="results"></div>
+    <p id="empty" class="muted empty" hidden>没有找到匹配的题目，换个关键词试试。</p>
+  </div>
+  <script type="application/json" id="q-index" set:html={JSON.stringify(index)}></script>
+</BaseLayout>
+
+<style is:global>
+.search-page{padding-bottom:48px}
+.search-page h1{font-size:var(--fs-h1);font-weight:850;margin-top:4px;letter-spacing:-.02em}
+.sub{margin-top:8px;font-size:14px}
+.search-box{display:flex;align-items:center;gap:8px;padding:8px 10px 8px 14px;margin-top:18px}
+.search-ico{font-size:20px;color:var(--muted);line-height:1}
+.search-box input{flex:1;border:0;outline:0;background:transparent;font-size:16px;color:var(--ink);min-width:0;padding:8px 2px}
+.filters{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;flex-wrap:wrap}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700;color:var(--ink-2);min-height:34px}
+.chip.on{background:var(--primary);border-color:var(--primary);color:#fff}
+#unit{border:1px solid var(--line);border-radius:9px;background:var(--surface);padding:7px 10px;font-size:13px;color:var(--ink-2);font-weight:650;min-height:36px}
+.count{font-size:13px;margin:16px 0 10px}
+.results{display:flex;flex-direction:column;gap:8px}
+.r{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:13px 16px;background:var(--surface);border:1px solid var(--line);border-radius:11px;color:inherit}
+.r:hover{text-decoration:none;border-color:#c7d7fb;background:var(--primary-50)}
+.r-id{font-family:var(--font-mono);font-size:12px;font-weight:800;color:var(--primary-600);white-space:nowrap}
+.r-main{min-width:0}
+.r-title{display:block;font-size:15px;font-weight:750;line-height:1.45}
+.r-meta{display:block;font-size:12px;color:var(--muted);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.r-right{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);white-space:nowrap}
+.empty{text-align:center;padding:32px 0;font-size:14px}
+@media (max-width:640px){.r{grid-template-columns:auto 1fr}.r-right{display:none}}
+</style>
+
+<script is:inline>
+  const index = JSON.parse(document.getElementById('q-index').textContent || '[]');
+  const input = document.getElementById('q');
+  const unitSel = document.getElementById('unit');
+  const results = document.getElementById('results');
+  const count = document.getElementById('count');
+  const empty = document.getElementById('empty');
+  const clear = document.getElementById('clear');
+  const chips = [...document.querySelectorAll('[data-levels] .chip')];
+  let level = 'all';
+  const norm = (s) => (s || '').toLowerCase();
+  function render() {
+    const kw = norm(input.value.trim());
+    const u = unitSel.value;
+    const list = index.filter((q) => {
+      if (level !== 'all' && q.level !== level) return false;
+      if (u !== 'all' && q.unit !== u) return false;
+      if (!kw) return true;
+      const hay = norm([q.id, q.title, q.source, q.unitTitle, q.clue, ...(q.tags || [])].join(' '));
+      return kw.split(/\s+/).every((w) => hay.includes(w));
+    });
+    count.textContent = `共 ${list.length} 道题` + (kw ? `，关键词“${input.value.trim()}”` : '');
+    empty.hidden = list.length > 0;
+    results.innerHTML = list.slice(0, 120).map((q) => `
+      <a class="r" href="${q.href}">
+        <span class="r-id">${q.id}</span>
+        <span class="r-main"><span class="r-title">${escapeHtml(q.title)}</span><span class="r-meta">${escapeHtml(q.unitTitle)} · ${escapeHtml(q.source)} · ${q.level}</span></span>
+        <span class="r-right">${q.status === 'published' ? '已上线' : '目录卡'} →</span>
+      </a>`).join('');
+    if (list.length > 120) results.insertAdjacentHTML('beforeend', `<p class="muted" style="text-align:center;font-size:13px">仅显示前 120 条，请继续输入关键词缩小范围。</p>`);
+  }
+  function escapeHtml(s) { return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+  input.addEventListener('input', render);
+  unitSel.addEventListener('change', render);
+  clear.addEventListener('click', () => { input.value = ''; render(); input.focus(); });
+  chips.forEach((c) => c.addEventListener('click', () => { chips.forEach((x) => x.classList.remove('on')); c.classList.add('on'); level = c.dataset.v; render(); }));
+  render();
+</script>

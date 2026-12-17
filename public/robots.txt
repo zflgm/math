@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /legacy/
+
+Sitemap: https://edu.654519996.xyz/sitemap.xml

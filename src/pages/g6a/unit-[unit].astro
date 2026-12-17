@@ -1,0 +1,70 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import QuestionCard from '../../components/QuestionCard.astro';
+import { units, unitMap } from '../../data/units';
+export async function getStaticPaths() {
+  return units.map((u) => ({ params: { unit: u.id } }));
+}
+const unitId = Astro.params.unit!;
+const unit = unitMap[unitId];
+const all = await getCollection('questions');
+const list = all.filter((q) => q.data.unit === unitId).sort((a, b) => a.data.order - b.data.order);
+const idx = units.findIndex((u) => u.id === unitId);
+const prevUnit = idx > 0 ? units[idx - 1] : null;
+const nextUnit = idx < units.length - 1 ? units[idx + 1] : null;
+const hard = list.filter((q) => q.data.level === '🔴').length;
+const pub = list.filter((q) => q.data.status === 'published').length;
+---
+<BaseLayout title={`${unit.title}｜六年级上册 · 小学数学培优`} description={unit.description}>
+  <div class="container">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="/">首页</a><span class="sep">/</span>
+      <a href="/g6a/">六年级上册</a><span class="sep">/</span>
+      <span class="current">{unit.title}</span>
+    </nav>
+
+    <header class="unit-hero">
+      <div>
+        <span class="unit-no">第 {unit.id} 单元</span>
+        <h1>{unit.title}</h1>
+        <p>{unit.description}</p>
+      </div>
+      <div class="unit-stats card">
+        <div><strong>{list.length}</strong><span>精选</span></div>
+        <div><strong>{hard}</strong><span>🔴 难点</span></div>
+        <div><strong>{pub}</strong><span>已上线</span></div>
+      </div>
+    </header>
+
+    {list.length === 0 ? (
+      <p class="muted">本单元题目整理中。</p>
+    ) : (
+      <div class="q-grid">
+        {list.map((q) => <QuestionCard q={q.data} />)}
+      </div>
+    )}
+
+    <nav class="pager" aria-label="单元切换">
+      {prevUnit ? <a class="btn" href={`/g6a/unit-${prevUnit.id}/`}>← {prevUnit.title}</a> : <span></span>}
+      <a class="btn" href="/g6a/">回到目录</a>
+      {nextUnit ? <a class="btn" href={`/g6a/unit-${nextUnit.id}/`}>{nextUnit.title} →</a> : <span></span>}
+    </nav>
+  </div>
+</BaseLayout>
+
+<style>
+.unit-hero{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:10px 0 24px}
+.unit-no{display:inline-block;font-family:var(--font-mono);font-size:12px;font-weight:800;color:var(--primary-600);background:var(--primary-50);padding:3px 8px;border-radius:6px;margin-bottom:8px}
+.unit-hero h1{font-size:var(--fs-h1);font-weight:850;letter-spacing:-.02em;line-height:1.25}
+.unit-hero p{color:var(--muted);font-size:15px;margin-top:8px;max-width:640px}
+.unit-stats{display:flex;gap:0;padding:12px 4px;flex:none}
+.unit-stats div{display:flex;flex-direction:column;align-items:center;padding:0 16px;border-right:1px solid var(--line)}
+.unit-stats div:last-child{border-right:0}
+.unit-stats strong{font-size:22px;font-weight:850;line-height:1.2}
+.unit-stats span{font-size:11px;color:var(--muted);font-weight:650;white-space:nowrap}
+.q-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:36px;flex-wrap:wrap}
+@media (max-width:960px){.q-grid{grid-template-columns:repeat(2,1fr)}.unit-hero{flex-direction:column;align-items:flex-start}}
+@media (max-width:640px){.q-grid{grid-template-columns:1fr}.unit-stats div{padding:0 12px}}
+</style>

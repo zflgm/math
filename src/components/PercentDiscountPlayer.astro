@@ -1,0 +1,207 @@
+---
+interface Props { variant: 'S07-16' | 'S12-22' | 'S13-22' }
+const { variant } = Astro.props;
+---
+<div class="pct-player" data-pct data-variant={variant} tabindex="0" aria-label="百分数利润模型分步动画">
+  <div class="pct-head">
+    <div class="pct-stat"><span>成本</span><strong data-cost>—</strong></div>
+    <div class="pct-stat"><span>定价</span><strong data-price>—</strong></div>
+    <div class="pct-stat"><span>总量</span><strong>100 件</strong></div>
+    <div class="pct-stat pct-stat-accent"><span>实际利润占原定</span><strong data-target>—</strong></div>
+  </div>
+  <div class="pct-body">
+    <div class="pct-legend">
+      <span><i class="dot dot-sold"></i><b data-sold-label>已卖</b></span>
+      <span><i class="dot dot-rest"></i><b data-rest-label>剩下</b></span>
+    </div>
+    <div class="pct-grid" data-grid aria-hidden="true"></div>
+    <div class="pct-profit">
+      <div class="pct-profit-row">
+        <span>原定利润</span>
+        <div class="pct-track"><div class="pct-fill pct-fill-base" data-profit-base></div></div>
+        <strong data-expected>—</strong>
+      </div>
+      <div class="pct-profit-row">
+        <span>实际总利润</span>
+        <div class="pct-track"><div class="pct-fill pct-fill-actual" data-profit-actual></div><div class="pct-target-line" data-target-line></div></div>
+        <strong data-actual>—</strong>
+      </div>
+    </div>
+  </div>
+  <p class="pct-caption" data-caption aria-live="polite"></p>
+  <div class="player-controls">
+    <button class="btn btn-sm" type="button" data-prev disabled>← 上一步</button>
+    <button class="btn btn-sm btn-primary" type="button" data-play>▶ 播放</button>
+    <button class="btn btn-sm" type="button" data-next>下一步 →</button>
+    <button class="btn btn-sm btn-ghost" type="button" data-reset>重置</button>
+    <span class="player-progress" data-progress>第 1 步 / 共 6 步</span>
+    <span class="player-dots" data-dots></span>
+  </div>
+</div>
+
+<style>
+.pct-player{margin-top:6px;outline:none}
+.pct-player:focus-visible{outline:2px solid var(--primary);outline-offset:4px;border-radius:12px}
+.pct-head{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.pct-stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:1px;min-width:0}
+.pct-stat span{font-size:11px;color:var(--muted);font-weight:650}
+.pct-stat strong{font-size:15px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pct-stat-accent{background:var(--primary-50);border-color:var(--primary-100)}
+.pct-stat-accent strong{color:var(--primary-600)}
+.pct-body{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+.pct-legend{display:flex;gap:16px;font-size:12px;color:var(--muted);margin-bottom:8px;flex-wrap:wrap}
+.pct-legend span{display:inline-flex;align-items:center;gap:5px}
+.dot{width:9px;height:9px;border-radius:3px;display:inline-block}
+.dot-sold{background:var(--primary)}
+.dot-rest{background:#f59e0b}
+.pct-grid{display:grid;grid-template-columns:repeat(25,1fr);gap:3px}
+.pct-grid :global(.cell){display:block;width:100%;aspect-ratio:1;min-height:8px;border-radius:3px;background:#e5ebf5;transition:background .24s ease,transform .24s ease,opacity .24s ease}
+.pct-grid :global(.cell.sold){background:var(--primary)}
+.pct-grid :global(.cell.rest){background:#f59e0b}
+.pct-grid :global(.cell.dim){opacity:.35}
+.pct-grid :global(.cell.pop){transform:scale(1.12)}
+.pct-profit{margin-top:14px;display:flex;flex-direction:column;gap:7px}
+.pct-profit-row{display:grid;grid-template-columns:66px 1fr 68px;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.pct-profit-row strong{text-align:right;font-size:12px;color:var(--ink);font-weight:800;white-space:nowrap}
+.pct-track{position:relative;height:10px;border-radius:999px;background:#eef2f7;overflow:hidden}
+.pct-fill{height:100%;border-radius:999px;transition:width .35s cubic-bezier(.2,.7,.2,1)}
+.pct-fill-base{width:100%;background:#cbd5e1}
+.pct-fill-actual{width:0;background:linear-gradient(90deg,var(--primary),#5b86f0)}
+.pct-target-line{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--danger);opacity:0;transition:opacity .2s}
+.pct-caption{font-size:14px;line-height:1.7;color:var(--ink-2);margin-top:12px;min-height:48px}
+.pct-caption strong{color:var(--primary-600)}
+@media (max-width:720px){
+  .pct-head{grid-template-columns:repeat(2,1fr)}
+  .pct-grid{grid-template-columns:repeat(20,1fr)}
+  .pct-profit-row{grid-template-columns:64px 1fr 58px;font-size:11px}
+  .player-dots{display:none}
+}
+</style>
+
+<script is:inline define:vars={{ variant }}>
+  const CFG = {
+    'S07-16': {
+      mode: 'forward', cost: 100, price: 150, total: 100, sold: 60, targetPct: 70,
+      expected: 5000, actual: 3500, restProfit: 500, restUnitProfit: 12.5, salePrice: 112.5,
+      result: '75%（七五折）',
+      steps: [
+        '先把数设好：每件成本 <strong>100 元</strong>，一共 <strong>100 件</strong>。这样“百分数”都能直接变成钱。',
+        '按 50% 的利润定价：每件售价 <strong>150 元</strong>；原期望总利润是 100×50＝<strong>5000 元</strong>。',
+        '先卖出这批耳机的 <strong>60%</strong>，也就是 60 件：这批货已经赚了 60×50＝<strong>3000 元</strong>。',
+        '全部卖完后，实际总利润只有原期望的 70%：5000×70%＝<strong>3500 元</strong>。',
+        '还差 3500－3000＝<strong>500 元</strong>，要由剩下的 40 件赚出来：每件只赚 500÷40＝<strong>12.5 元</strong>，折后价 112.5 元。',
+        '折扣＝折后价÷定价＝112.5÷150＝<strong>0.75</strong>，即按定价的 <strong>75%</strong> 销售，也就是 <strong>七五折</strong>。',
+      ],
+    },
+    'S12-22': {
+      mode: 'forward', cost: 100, price: 150, total: 100, sold: 70, targetPct: 82,
+      expected: 5000, actual: 4100, restProfit: 600, restUnitProfit: 20, salePrice: 120,
+      result: '80%（八折）',
+      steps: [
+        '设每件成本 <strong>100 元</strong>，一共 <strong>100 件</strong>。',
+        '按 50% 利润率定价：每件售价 <strong>150 元</strong>；原定总利润 100×50＝<strong>5000 元</strong>。',
+        '先卖出了 <strong>70%</strong>，也就是 70 件，已经赚了 70×50＝<strong>3500 元</strong>。',
+        '实际总利润是原定利润的 82%：5000×82%＝<strong>4100 元</strong>。',
+        '剩下 30 件还要赚 4100－3500＝<strong>600 元</strong>：每件赚 600÷30＝<strong>20 元</strong>，折后价 120 元。',
+        '折扣＝120÷150＝<strong>0.8</strong>，即按定价的 <strong>80%</strong> 销售，也就是 <strong>八折</strong>。',
+      ],
+    },
+    'S13-22': {
+      mode: 'reverse', cost: 50, price: 80, total: 100, sold: 85, targetPct: 88,
+      expected: 3000, actual: 2640, restProfit: 0, restUnitProfit: 6, salePrice: 56,
+      result: '85%',
+      steps: [
+        '每件进价 50 元，一共 100 件；按 60% 利润率定价：售价 50×1.6＝<strong>80 元</strong>，每件原定利润 30 元。',
+        '打七折促销时，售价 80×70%＝<strong>56 元</strong>，每件只赚 56－50＝<strong>6 元</strong>。',
+        '原定总利润是 3000 元，实际总利润是 3000×88%＝<strong>2640 元</strong>。',
+        '设打折前卖出 <strong>x 件</strong>，那么打折后卖出 <strong>100－x 件</strong>；原价每件赚 30 元，七折每件赚 6 元。',
+        '列方程：30x＋6(100－x)＝2640，解得 24x＝2040，<strong>x＝85</strong>。',
+        '所以这批衣服在卖出总量的 <strong>85%</strong> 之后开始打折。',
+      ],
+    },
+  };
+  const cfg = CFG[variant];
+  const root = document.querySelector(`[data-pct][data-variant="${variant}"]`);
+  if (root) {
+    const $ = (sel) => root.querySelector(sel);
+    const grid = $('[data-grid]');
+    for (let i = 0; i < 100; i++) {
+      const c = document.createElement('span');
+      c.className = 'cell';
+      c.dataset.i = String(i);
+      grid.appendChild(c);
+    }
+    const cells = [...grid.children];
+    const dots = $('[data-dots]');
+    cfg.steps.forEach((_, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'player-dot'; b.setAttribute('aria-label', `第 ${i + 1} 步`);
+      b.addEventListener('click', () => go(i));
+      dots.appendChild(b);
+    });
+    const dotEls = [...dots.children];
+    const totalSteps = cfg.steps.length;
+    let step = 0, timer = null;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    $('[data-cost]').textContent = `${cfg.cost} 元/件`;
+    $('[data-price]').textContent = `${cfg.price} 元`;
+    $('[data-target]').textContent = `${cfg.targetPct}%`;
+    $('[data-expected]').textContent = `${cfg.expected} 元`;
+    $('[data-sold-label]').textContent = cfg.mode === 'forward' ? `已卖 ${cfg.sold} 件` : `原价卖 x 件`;
+    $('[data-rest-label]').textContent = cfg.mode === 'forward' ? `剩下 ${cfg.total - cfg.sold} 件` : `七折卖 100−x 件`;
+
+    function paint() {
+      const sold = cfg.sold;
+      cells.forEach((c, i) => {
+        c.classList.remove('sold', 'rest', 'dim', 'pop');
+        c.style.opacity = '';
+        if (step < 1) return;
+        if (step === 1) { c.style.opacity = '.35'; return; }
+        if (i < sold) c.classList.add('sold');
+        else c.classList.add('rest');
+        if (cfg.mode === 'reverse' && step < 4) c.classList.add('dim');
+        if (cfg.mode === 'reverse' && step === 4 && i === sold - 1) c.classList.add('pop');
+      });
+      const ratio = step < 2 ? 0 : cfg.actual / cfg.expected;
+      $('[data-profit-actual]').style.width = `${step < 2 ? 0 : ratio * 100}%`;
+      $('[data-target-line]').style.opacity = step >= 2 ? '1' : '0';
+      $('[data-target-line]').style.left = `${cfg.targetPct}%`;
+      $('[data-actual]').textContent = step < 2 ? '—' : `${cfg.actual} 元`;
+      $('[data-caption]').innerHTML = cfg.steps[step];
+      $('[data-progress]').textContent = `第 ${step + 1} 步 / 共 ${totalSteps} 步`;
+      $('[data-prev]').disabled = step === 0;
+      $('[data-next]').disabled = step === totalSteps - 1;
+      $('[data-next]').textContent = step === totalSteps - 1 ? '已讲完' : '下一步 →';
+      dotEls.forEach((d, i) => d.setAttribute('aria-current', i === step ? 'true' : 'false'));
+    }
+    function go(n) {
+      const next = Math.max(0, Math.min(totalSteps - 1, n));
+      step = next; paint();
+    }
+    function stop() {
+      if (timer) { clearInterval(timer); timer = null; }
+      $('[data-play]').textContent = '▶ 播放';
+    }
+    function play() {
+      if (timer) { stop(); return; }
+      if (step === totalSteps - 1) step = 0;
+      paint();
+      $('[data-play]').textContent = '❚❚ 暂停';
+      timer = setInterval(() => {
+        if (step >= totalSteps - 1) { stop(); return; }
+        step++; paint();
+      }, reduced ? 1200 : 2400);
+    }
+    $('[data-next]').addEventListener('click', () => { stop(); go(step + 1); });
+    $('[data-prev]').addEventListener('click', () => { stop(); go(step - 1); });
+    $('[data-reset]').addEventListener('click', () => { stop(); go(0); });
+    $('[data-play]').addEventListener('click', play);
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); stop(); go(step + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); stop(); go(step - 1); }
+      if (e.key === ' ') { e.preventDefault(); play(); }
+    });
+    paint();
+  }
+</script>

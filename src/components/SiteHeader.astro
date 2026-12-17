@@ -1,0 +1,22 @@
+---
+const path = Astro.url.pathname;
+const isHome = path === '/';
+const isG6a = path.startsWith('/g6a');
+---
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="/" aria-label="小学数学培优 · 首页">
+      <span class="brand-mark" aria-hidden="true">π</span>
+      <span>小学数学 · 培优</span>
+    </a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="/" aria-current={isHome ? 'page' : undefined}>首页</a>
+      <a href="/g6a/" aria-current={isG6a ? 'page' : undefined}>六年级上册</a>
+      <a href="/legacy/">旧站存档</a>
+    </nav>
+    <span class="header-spacer"></span>
+    <a class="search-link" href="/search/" aria-label="搜索题目">
+      <span aria-hidden="true">⌕</span> 搜索
+    </a>
+  </div>
+</header>

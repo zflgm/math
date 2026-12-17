@@ -1,0 +1,11 @@
+---
+interface Props { level: string; compact?: boolean }
+const { level, compact = false } = Astro.props;
+const map: Record<string, { label: string; cls: string }> = {
+  '🔴': { label: compact ? '难点' : '🔴 难点', cls: 'badge-red' },
+  '🟡': { label: compact ? '好题' : '🟡 好题', cls: 'badge-yellow' },
+  '🟢': { label: compact ? '新题型' : '🟢 新题型', cls: 'badge-green' },
+};
+const item = map[level] ?? { label: level, cls: 'badge-gray' };
+---
+<span class={`badge ${item.cls}`}>{item.label}</span>

@@ -1,0 +1,111 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import QuestionCard from '../../components/QuestionCard.astro';
+import { units } from '../../data/units';
+const all = (await getCollection('questions')).sort((a, b) => a.data.order - b.data.order);
+const byUnit = Object.fromEntries(units.map((u) => [u.id, all.filter((q) => q.data.unit === u.id)]));
+const total = all.length;
+const hard = all.filter((q) => q.data.level === '🔴').length;
+const good = all.filter((q) => q.data.level === '🟡').length;
+const fresh = all.filter((q) => q.data.level === '🟢').length;
+---
+<BaseLayout title="六年级上册 · 全部题目｜小学数学培优">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="/">首页</a><span class="sep">/</span><span class="current">六年级上册</span>
+    </nav>
+    <header class="page-head">
+      <div>
+        <span class="eyebrow">六年级上册 · 2024 人教版</span>
+        <h1>本册 267 道精选</h1>
+        <p class="muted">按单元排列。先看 🔴 难点，再看 🟡 好题与 🟢 新题型；已上线详解的题带“已上线”标记。</p>
+      </div>
+      <div class="head-counts">
+        <span class="badge badge-red">🔴 {hard}</span>
+        <span class="badge badge-yellow">🟡 {good}</span>
+        <span class="badge badge-green">🟢 {fresh}</span>
+        <span class="badge badge-gray">共 {total}</span>
+      </div>
+    </header>
+
+    <div class="filter-bar card no-print" role="group" aria-label="按等级筛选">
+      <span class="filter-label">筛选</span>
+      <button class="chip on" type="button" data-filter="all">全部</button>
+      <button class="chip" type="button" data-filter="🔴">🔴 难点</button>
+      <button class="chip" type="button" data-filter="🟡">🟡 好题</button>
+      <button class="chip" type="button" data-filter="🟢">🟢 新题型</button>
+      <a class="btn btn-sm" href="/search/" style="margin-left:auto">搜索题目 →</a>
+    </div>
+
+    <div data-question-list>
+      {units.map((u) => {
+        const list = byUnit[u.id] ?? [];
+        if (!list.length) return null;
+        return (
+          <section class="unit-block" data-unit={u.id}>
+            <div class="unit-head">
+              <div class="unit-title-row">
+                <span class="unit-no">{u.id}</span>
+                <h2>{u.title}</h2>
+                <span class="muted small">{list.length} 题</span>
+              </div>
+              <p class="muted small">{u.description}</p>
+            </div>
+            <div class="q-grid">
+              {list.map((q) => <div class="q-cell" data-level={q.data.level}><QuestionCard q={q.data} /></div>)}
+            </div>
+          </section>
+        );
+      })}
+    </div>
+    <p class="empty-msg muted" data-empty hidden>当前筛选下没有题目。</p>
+  </div>
+</BaseLayout>
+
+<style>
+.eyebrow{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--primary-600);background:var(--primary-50);padding:4px 10px;border-radius:999px;margin-bottom:10px}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:10px 0 18px}
+.page-head h1{font-size:var(--fs-h1);font-weight:850;letter-spacing:-.02em;line-height:1.25}
+.page-head p{margin-top:8px;max-width:680px;font-size:14px}
+.head-counts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.filter-bar{display:flex;align-items:center;gap:8px;padding:10px 12px;margin-bottom:26px;flex-wrap:wrap;position:sticky;top:70px;z-index:20}
+.filter-label{font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.06em;margin-right:2px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700;color:var(--ink-2);min-height:34px}
+.chip:hover{border-color:#cbd5e1;background:var(--surface-2)}
+.chip.on{background:var(--primary);border-color:var(--primary);color:#fff}
+.unit-block{margin-bottom:34px}
+.unit-head{margin-bottom:12px}
+.unit-title-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.unit-title-row h2{font-size:20px;font-weight:800;line-height:1.3}
+.unit-no{font-family:var(--font-mono);font-size:12px;font-weight:800;color:var(--primary-600);background:var(--primary-50);padding:2px 7px;border-radius:6px}
+.unit-head p{margin-top:4px;font-size:13px}
+.q-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.q-cell[hidden]{display:none}
+.empty-msg{text-align:center;padding:30px 0}
+@media (max-width:960px){.q-grid{grid-template-columns:repeat(2,1fr)}.page-head{flex-direction:column;align-items:flex-start}.head-counts{justify-content:flex-start}}
+@media (max-width:640px){.q-grid{grid-template-columns:1fr}.filter-bar{position:static}}
+</style>
+
+<script is:inline>
+  const chips = [...document.querySelectorAll('.chip')];
+  const cells = [...document.querySelectorAll('.q-cell')];
+  const blocks = [...document.querySelectorAll('.unit-block')];
+  const empty = document.querySelector('[data-empty]');
+  chips.forEach((chip) => chip.addEventListener('click', () => {
+    chips.forEach((c) => c.classList.remove('on'));
+    chip.classList.add('on');
+    const f = chip.dataset.filter;
+    let shown = 0;
+    cells.forEach((cell) => {
+      const ok = f === 'all' || cell.dataset.level === f;
+      cell.hidden = !ok;
+      if (ok) shown++;
+    });
+    blocks.forEach((b) => {
+      const any = [...b.querySelectorAll('.q-cell')].some((c) => !c.hidden);
+      b.hidden = !any;
+    });
+    if (empty) empty.hidden = shown > 0;
+  }));
+</script>
