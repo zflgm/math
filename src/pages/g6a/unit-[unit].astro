@@ -26,7 +26,7 @@ const pub = list.filter((q) => q.data.status === 'published').length;
 
     <header class="unit-hero">
       <div>
-        <span class="unit-no">第 {unit.id} 单元</span>
+        <span class="unit-no">第 {Number(unit.id)} 单元</span>
         <h1>{unit.title}</h1>
         <p>{unit.description}</p>
       </div>
@@ -41,7 +41,7 @@ const pub = list.filter((q) => q.data.status === 'published').length;
       <p class="muted">本单元题目整理中。</p>
     ) : (
       <div class="q-grid">
-        {list.map((q) => <QuestionCard q={q.data} />)}
+        {list.map((q, i) => <QuestionCard q={q.data} index={i + 1} />)}
       </div>
     )}
 

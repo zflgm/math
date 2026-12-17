@@ -3,8 +3,13 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { unitMap, units } from '../data/units';
 const all = (await getCollection('questions')).sort((a, b) => a.data.order - b.data.order);
+const seqMap: Record<string, number> = {};
+for (const u of units) {
+  all.filter((q) => q.data.unit === u.id).forEach((q, i) => { seqMap[q.data.id] = i + 1; });
+}
 const index = all.map((q) => ({
   id: q.data.id,
+  seq: seqMap[q.data.id] ?? 0,
   title: q.data.title,
   source: q.data.source,
   level: q.data.level,
@@ -37,7 +42,7 @@ const index = all.map((q) => ({
       </div>
       <select id="unit" aria-label="按单元筛选">
         <option value="all">全部单元</option>
-        {units.map((u) => <option value={u.id}>第 {u.id} 单元 · {u.title}</option>)}
+        {units.map((u) => <option value={u.id}>第 {Number(u.id)} 单元 · {u.title}</option>)}
       </select>
     </div>
 
@@ -91,14 +96,14 @@ const index = all.map((q) => ({
       if (level !== 'all' && q.level !== level) return false;
       if (u !== 'all' && q.unit !== u) return false;
       if (!kw) return true;
-      const hay = norm([q.id, q.title, q.source, q.unitTitle, q.clue, ...(q.tags || [])].join(' '));
+      const hay = norm([`第${q.seq}题`, q.id, q.title, q.source, q.unitTitle, q.clue, ...(q.tags || [])].join(' '));
       return kw.split(/\s+/).every((w) => hay.includes(w));
     });
     count.textContent = `共 ${list.length} 道题` + (kw ? `，关键词“${input.value.trim()}”` : '');
     empty.hidden = list.length > 0;
     results.innerHTML = list.slice(0, 120).map((q) => `
       <a class="r" href="${q.href}">
-        <span class="r-main"><span class="r-title">${escapeHtml(q.title)}</span><span class="r-meta">第 ${escapeHtml(q.unit)} 单元 · ${escapeHtml(q.unitTitle)} · ${escapeHtml(q.level)}</span></span>
+        <span class="r-main"><span class="r-title">第 ${q.seq} 题 · ${escapeHtml(q.title)}</span><span class="r-meta">第 ${Number(q.unit)} 单元 · ${escapeHtml(q.unitTitle)} · ${escapeHtml(q.level)}</span></span>
         <span class="r-right">${q.status === 'published' ? '进入讲解' : '整理中'} →</span>
       </a>`).join('');
     if (list.length > 120) results.insertAdjacentHTML('beforeend', `<p class="muted" style="text-align:center;font-size:13px">仅显示前 120 条，请继续输入关键词缩小范围。</p>`);

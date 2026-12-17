@@ -6,14 +6,18 @@ interface Props {
     tags?: string[]; animModel?: string; variantOf?: string;
   };
   showStatus?: boolean;
+  index?: number;
 }
-const { q } = Astro.props;
+const { q, index } = Astro.props;
 const published = q.status === 'published';
 const href = `/g6a/q/${q.id.toLowerCase()}/`;
 ---
 <a class="qcard" href={href}>
   <div class="qcard-top">
-    <LevelBadge level={q.level} compact />
+    <div class="qcard-left">
+      {index != null && <span class="qnum">第 {index} 题</span>}
+      <LevelBadge level={q.level} compact />
+    </div>
     <div class="qcard-flags">
       {q.animModel && <span class="badge badge-green">动画</span>}
       {q.variantOf && <span class="badge badge-gray">变式</span>}
@@ -26,6 +30,8 @@ const href = `/g6a/q/${q.id.toLowerCase()}/`;
 .qcard{display:flex;flex-direction:column;gap:10px;padding:16px 16px 15px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);color:inherit;transition:border-color .16s,box-shadow .16s,transform .16s}
 .qcard:hover{text-decoration:none;border-color:#c7d7fb;box-shadow:var(--shadow-2);transform:translateY(-1px)}
 .qcard-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.qcard-left{display:flex;align-items:center;gap:8px;min-width:0}
+.qnum{font-size:13px;font-weight:850;color:var(--primary-600);letter-spacing:.01em;white-space:nowrap}
 .qcard-flags{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
 .qcard-top .badge{font-size:11.5px;padding:1px 7px}
 .qtitle{font-size:16.5px;font-weight:750;line-height:1.45;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
