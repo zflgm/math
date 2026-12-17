@@ -386,4 +386,19 @@ export const diagrams: Record<string, DiagramSpec> = {
     ],
     note: '乙后来 18 天完成的部分已知算法；剩下那一部分才是两队合作完成的。',
   },
+  'u2-chase': {
+    title: '同向走：每分钟多走的圈数＝效率差',
+    rows: [
+      {
+        label: '小明 8 分钟/圈',
+        segs: [{ w: 5, label: '每分钟 1/8 圈', tone: 'blue' }],
+        brackets: [{ from: 0, to: 1, text: '每分钟比爷爷多 ? 圈', tone: 'rose' }],
+      },
+      {
+        label: '爷爷 10 分钟/圈',
+        segs: [{ w: 4, label: '每分钟 1/10 圈', tone: 'amber' }],
+      },
+    ],
+    note: '一圈看作“1”。每分钟追近“1/8－1/10”圈；追近一整圈时，小明就超出爷爷一圈。',
+  },
 };
