@@ -434,28 +434,6 @@
   "archivedOn": "2026-12-17"
  },
  {
-  "id": "S01-20",
-  "title": "既唱歌又跳舞（容斥）",
-  "unit": "01",
-  "source": "新收录第01套·第20题",
-  "level": "🟡",
-  "tags": [],
-  "answer": "20 人",
-  "clue": "",
-  "stem": "六（1）班有 48 人，其中 $\\dfrac{2}{3}$ 喜欢唱歌，$\\dfrac{3}{4}$ 喜欢跳舞，没有人既不喜欢唱歌也不喜欢跳舞。既喜欢唱歌又喜欢跳舞的有多少人？",
-  "solution": "",
-  "status": "catalog",
-  "animModel": "",
-  "variantOf": "",
-  "order": 1011,
-  "archiveCategory": "calc-concept",
-  "archiveLabel": "计算·概念·综合",
-  "archiveNote": "容斥原理，不属于分数应用主线；边界题，暂存综合思维，可随时捞回。",
-  "archiveCanonical": "",
-  "archivedFrom": "01",
-  "archivedOn": "2026-12-17"
- },
- {
   "id": "S01-21",
   "title": "分数裂项（附加）",
   "unit": "01",

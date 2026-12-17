@@ -27,10 +27,6 @@ CONTENT = {
 （3）$\left(\dfrac{3}{16}-\dfrac{1}{8}\right)\times 16$""",
         "answer": "（1）1/7；（2）1/10；（3）1",
     },
-    "S01-20": {
-        "stem": r"六（1）班有 48 人，其中 $\dfrac{2}{3}$ 喜欢唱歌，$\dfrac{3}{4}$ 喜欢跳舞，没有人既不喜欢唱歌也不喜欢跳舞。既喜欢唱歌又喜欢跳舞的有多少人？",
-        "answer": "20 人",
-    },
     "S01-21": {
         "stem": r"""$\dfrac{1}{2\times 3}$ 可拆为 $\dfrac{1}{2}-\dfrac{1}{3}$，原理是 $\dfrac{1}{2\times 3}=\dfrac{3-2}{2\times 3}=\dfrac{（　）}{2\times 3}-\dfrac{（　）}{2\times 3}=\dfrac{1}{2}-\dfrac{1}{3}$。
 

@@ -171,7 +171,6 @@ ARCHIVE_META = {
     # 计算 / 概念 / 综合，不属于分数应用题
     "S01-04": ("calc-concept", "计算·概念·综合", "分数比较/等式性质，不是分数应用题；与 S11-04 同型，归档留存。", ""),
     "S01-16": ("calc-concept", "计算·概念·综合", "分数四则运算，非应用题，且较基础。", ""),
-    "S01-20": ("calc-concept", "计算·概念·综合", "容斥原理，不属于分数应用主线；边界题，暂存综合思维，可随时捞回。", ""),
     "S01-21": ("calc-concept", "计算·概念·综合", "分数简算/奥数内容，非应用。", ""),
     "S02-01": ("calc-concept", "计算·概念·综合", "倒数概念题，非应用。", ""),
     "S02-06": ("calc-concept", "计算·概念·综合", "几何展开图 + 倒数概念，非分数应用；原题配正方体展开图，归档页未附原图。", ""),
@@ -209,8 +208,8 @@ for x in out:
             x["unit"] = MOVE_TO[qid]
         active.append(x)
 
-assert len(archived) == 33, len(archived)
-assert len(active) == 234, len(active)
+assert len(archived) == 32, len(archived)
+assert len(active) == 235, len(active)
 assert not (set(ARCHIVE_META) & set(MOVE_TO)), "同一题不能既归档又移动"
 
 (BASE / "src/data/questions.json").write_text(json.dumps(active, ensure_ascii=False, indent=1), encoding="utf-8")
