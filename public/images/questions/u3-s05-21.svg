@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 490" width="760" height="490" role="img" aria-label="三角形花坛三个顶点各画半径为2米的圆">
+  <style>
+    .ln{fill:none;stroke:#334155;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+    .thin{fill:none;stroke:#475569;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .fill{fill:#bfdbfe;stroke:none}
+    .white{fill:#fff;stroke:none}
+    .t{font-family:"Microsoft YaHei","PingFang SC",sans-serif;fill:#172033;font-size:19px;font-weight:600}
+    .t14{font-size:15px;font-weight:600}
+    .tb{font-size:21px;font-weight:800}
+    .tc{text-anchor:middle}
+    .tr{text-anchor:end}
+    .dash{fill:none;stroke:#64748b;stroke-width:1.8;stroke-dasharray:7 6}
+  </style>
+<circle cx="255" cy="110" r="62" fill="#fff" class="thin"/><circle cx="145" cy="340" r="62" fill="#fff" class="thin"/><circle cx="410" cy="350" r="62" fill="#fff" class="thin"/><path d="M255.0 110.0 L288.6 162.1 A62 62 0 0 1 228.2 165.9 Z" class="fill"/><path d="M145.0 340.0 L171.8 284.1 A62 62 0 0 1 207.0 342.3 Z" class="fill"/><path d="M410.0 350.0 L348.0 347.7 A62 62 0 0 1 376.4 297.9 Z" class="fill"/><path d="M255 110 L145 340 L410 350 Z" class="ln"/><text x="380" y="460" class="t tc">三个顶点各画半径为 2 m 的圆；圆与花坛重合处种月季，外侧扇形作草坪</text></svg>
