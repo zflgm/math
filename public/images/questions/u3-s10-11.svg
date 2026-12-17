@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" width="760" height="500" role="img" aria-label="圆的面积等于长方形面积，长方形中空白部分是四分之一圆，其余为涂色部分">
+  <style>
+    .rect{fill:#bfdbfe;stroke:none}
+    .ln{fill:none;stroke:#334155;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+    .t{font-family:"Microsoft YaHei","PingFang SC",sans-serif;fill:#172033;font-size:19px;font-weight:600}
+    .tb{font-size:21px;font-weight:800}
+    .tc{text-anchor:middle}
+    .dash{fill:none;stroke:#475569;stroke-width:1.8;stroke-dasharray:7 6}
+  </style>
+
+  <!-- 圆：圆心 O(230,230)，半径 130 px -->
+  <!-- 长方形：从 O 向右、向下，宽取 πr≈408，高 r=130 -->
+  <rect x="230" y="230" width="408" height="130" class="rect"/>
+  <!-- 长方形内的四分之一圆留白 -->
+  <path d="M230 230 L360 230 A130 130 0 0 1 230 360 Z" fill="#fff"/>
+  <!-- 长方形边界 -->
+  <path d="M230 230 H638 V360 H230 Z" class="ln"/>
+  <!-- 整圆轮廓 -->
+  <circle cx="230" cy="230" r="130" class="ln"/>
+  <!-- 圆心与两条半径 -->
+  <line x1="230" y1="230" x2="360" y2="230" class="dash"/>
+  <line x1="230" y1="230" x2="230" y2="360" class="dash"/>
+  <circle cx="230" cy="230" r="4.5" fill="#172033"/>
+  <text x="204" y="224" class="t tb">O</text>
+  <text x="286" y="216" text-anchor="middle" class="t">r</text>
+  <text x="196" y="302" text-anchor="end" class="t">r</text>
+
+  <!-- 标注 -->
+  <text x="486" y="306" text-anchor="middle" class="tb" style="fill:#1e3a8a">涂色部分</text>
+  <text x="296" y="300" text-anchor="middle" class="t" style="fill:#475569">空白</text>
+  <text x="294" y="324" text-anchor="middle" class="t" style="fill:#475569">1/4 圆</text>
+  <text x="430" y="200" text-anchor="middle" class="t">长方形的长 = πr</text>
+
+  <text x="380" y="466" text-anchor="middle" class="t tc">圆的面积 = 长方形的面积，圆的周长是 50.24 cm</text>
+</svg>

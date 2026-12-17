@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" width="760" height="520" role="img" aria-label="半径2厘米、弧长10厘米的扇形">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <style>
+    .fill{fill:#bfdbfe;stroke:none}
+    .ln{fill:none;stroke:#334155;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+    .t{font-family:"Microsoft YaHei","PingFang SC",sans-serif;fill:#172033;font-size:19px;font-weight:600}
+    .tb{font-size:21px;font-weight:800}
+    .tc{text-anchor:middle}
+    .dash{fill:none;stroke:#94a3b8;stroke-width:1.8;stroke-dasharray:7 6}
+    .arrow{stroke:#475569;stroke-width:1.8;fill:none;marker-end:url(#arr)}
+  </style>
+
+  <!-- 圆心 O(360,260)，半径 160 px；空白小扇形的圆心角约 73.5° -->
+  <path d="M488.1 355.8 A160 160 0 1 1 488.1 164.2 L360 260 Z" class="fill"/>
+  <!-- 大扇形边界 -->
+  <path d="M360 260 L488.1 355.8 A160 160 0 1 1 488.1 164.2 L360 260" class="ln"/>
+  <!-- 空白部分虚线提示 -->
+  <line x1="360" y1="260" x2="488.1" y2="355.8" class="dash"/>
+  <line x1="360" y1="260" x2="488.1" y2="164.2" class="dash"/>
+
+  <circle cx="360" cy="260" r="4.5" fill="#172033"/>
+  <text x="336" y="286" class="tb">O</text>
+
+  <!-- 半径标注 -->
+  <text x="424" y="330" text-anchor="middle" class="t" style="paint-order:stroke;stroke:#bfdbfe;stroke-width:5px">r = 2 cm</text>
+
+  <!-- 弧长标注 -->
+  <text x="560" y="116" text-anchor="middle" class="tb">弧长 10 cm</text>
+  <path d="M548 134 C510 110 470 102 430 108" class="arrow"/>
+
+  <text x="380" y="496" text-anchor="middle" class="t tc">涂色的是一个扇形：半径 2 cm，弧长 10 cm</text>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 590" width="760" height="590" role="img" aria-label="圆心角120度的扇环，内半径7.5厘米，环宽3厘米">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <style>
+    .fill{fill:#bfdbfe;stroke:none}
+    .ln{fill:none;stroke:#334155;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+    .t{font-family:"Microsoft YaHei","PingFang SC",sans-serif;fill:#172033;font-size:19px;font-weight:600}
+    .tb{font-size:21px;font-weight:800}
+    .tc{text-anchor:middle}
+    .dimr{stroke:#475569;stroke-width:1.8;fill:none;marker-end:url(#arr)}
+    .dim{stroke:#475569;stroke-width:1.8;fill:none;marker-start:url(#arr);marker-end:url(#arr)}
+  </style>
+
+  <!-- 圆心 O(220,300)；内半径 7.5 cm = 165 px，外半径 10.5 cm = 231 px -->
+  <path d="M302.5 157.1 L335.5 100.0 A231 231 0 0 1 335.5 500.0 L302.5 442.9 A165 165 0 0 0 302.5 157.1 Z" class="fill"/>
+
+  <!-- 扇环边界 -->
+  <path d="M335.5 100.0 A231 231 0 0 1 335.5 500.0" class="ln"/>
+  <path d="M302.5 442.9 A165 165 0 0 0 302.5 157.1" class="ln"/>
+  <line x1="220" y1="300" x2="335.5" y2="100.0" class="ln"/>
+  <line x1="220" y1="300" x2="335.5" y2="500.0" class="ln"/>
+
+  <!-- 圆心 O -->
+  <circle cx="220" cy="300" r="4.5" fill="#172033"/>
+  <text x="196" y="326" class="t tb">O</text>
+
+  <!-- 120° 标注 -->
+  <path d="M255 239.4 A70 70 0 0 1 255 360.6" class="ln" style="stroke-width:2"/>
+  <text x="286" y="334" text-anchor="middle" class="t tb">120°</text>
+
+  <!-- 内半径 7.5 cm，沿水平方向 -->
+  <line x1="220" y1="300" x2="385" y2="300" class="dimr"/>
+  <text x="302" y="286" text-anchor="middle" class="t" style="paint-order:stroke;stroke:#bfdbfe;stroke-width:5px">7.5 cm</text>
+
+  <!-- 环宽 3 cm -->
+  <line x1="385" y1="300" x2="451" y2="300" class="dim"/>
+  <line x1="385" y1="284" x2="385" y2="316" stroke="#475569" stroke-width="1.8"/>
+  <line x1="451" y1="284" x2="451" y2="316" stroke="#475569" stroke-width="1.8"/>
+  <text x="418" y="276" text-anchor="middle" class="t tb">3 cm</text>
+
+  <text x="380" y="566" text-anchor="middle" class="t tc">图中的 7.5 cm 是内半径，3 cm 是环宽</text>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 600" width="760" height="600" role="img" aria-label="五个同心圆，半径依次1到5厘米，从外到内第1、3、5层涂色">
+  <style>
+    .blue{fill:#bfdbfe;stroke:#334155;stroke-width:2.4}
+    .white{fill:#fff;stroke:#334155;stroke-width:2.4}
+    .t{font-family:"Microsoft YaHei","PingFang SC",sans-serif;fill:#172033;font-size:19px;font-weight:600}
+    .tb{font-size:21px;font-weight:800}
+    .tc{text-anchor:middle}
+    .dim{stroke:#475569;stroke-width:1.8;fill:none}
+  </style>
+
+  <!-- 同心圆：半径 1～5 cm，每 1 cm = 55 px -->
+  <circle cx="380" cy="285" r="275" class="blue"/>
+  <circle cx="380" cy="285" r="220" class="white"/>
+  <circle cx="380" cy="285" r="165" class="blue"/>
+  <circle cx="380" cy="285" r="110" class="white"/>
+  <circle cx="380" cy="285" r="55" class="blue"/>
+
+  <circle cx="380" cy="285" r="4" fill="#172033"/>
+  <text x="356" y="278" class="tb">O</text>
+
+  <!-- 半径标注（中心向右） -->
+  <line x1="380" y1="285" x2="655" y2="285" stroke="#334155" stroke-width="1.8"/>
+  <g class="t" text-anchor="middle">
+    <text x="407" y="276">1</text>
+    <text x="462" y="276">2</text>
+    <text x="517" y="276">3</text>
+    <text x="572" y="276">4</text>
+    <text x="627" y="276">5</text>
+  </g>
+  <text x="665" y="270" class="t">cm</text>
+
+  <text x="380" y="578" text-anchor="middle" class="t tc">五个同心圆的半径依次是 1、2、3、4、5 cm</text>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" width="760" height="470" role="img" aria-label="四分之一圆分成A、B、C三个区域，半径依次增加3厘米、4厘米、2厘米">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <style>
+    .region{fill:#eff6ff;stroke:#334155;stroke-width:2.6;stroke-linejoin:round}
+    .ln{fill:none;stroke:#334155;stroke-width:2.8;stroke-linecap:round}
+    .t{font-family:"Microsoft YaHei","PingFang SC",sans-serif;fill:#172033;font-size:19px;font-weight:600}
+    .tb{font-size:21px;font-weight:800}
+    .tc{text-anchor:middle}
+    .dim{stroke:#475569;stroke-width:1.8;fill:none;marker-start:url(#arr);marker-end:url(#arr)}
+    .ext{stroke:#64748b;stroke-width:1.6}
+  </style>
+
+  <!-- 圆心 (190,350)，9 cm = 324 px（36 px/cm） -->
+  <!-- A：半径 0～3（108） -->
+  <path d="M190 350 L190 242 A108 108 0 0 1 298 350 Z" class="region"/>
+  <!-- B：半径 3～7（108～252） -->
+  <path d="M190 242 A252 252 0 0 1 442 350 L298 350 A108 108 0 0 0 190 242 Z" class="region"/>
+  <!-- C：半径 7～9（252～324） -->
+  <path d="M190 98 A324 324 0 0 1 514 350 L442 350 A252 252 0 0 0 190 98 Z" class="region"/>
+
+  <!-- 区域字母 -->
+  <g class="tb" text-anchor="middle">
+    <text x="250" y="312" style="font-size:24px">A</text>
+    <text x="290" y="260" style="font-size:24px">B</text>
+    <text x="390" y="155" style="font-size:24px">C</text>
+  </g>
+
+  <!-- 底边上的三段尺寸 -->
+  <line x1="190" y1="350" x2="190" y2="395" class="ext"/>
+  <line x1="298" y1="350" x2="298" y2="395" class="ext"/>
+  <line x1="442" y1="350" x2="442" y2="395" class="ext"/>
+  <line x1="514" y1="350" x2="514" y2="395" class="ext"/>
+  <line x1="190" y1="382" x2="298" y2="382" class="dim"/>
+  <line x1="298" y1="382" x2="442" y2="382" class="dim"/>
+  <line x1="442" y1="382" x2="514" y2="382" class="dim"/>
+  <text x="244" y="420" text-anchor="middle" class="t">3 cm</text>
+  <text x="370" y="420" text-anchor="middle" class="t">4 cm</text>
+  <text x="478" y="420" text-anchor="middle" class="t">2 cm</text>
+
+  <circle cx="190" cy="350" r="4.5" fill="#172033"/>
+  <text x="174" y="374" class="t tb">O</text>
+</svg>

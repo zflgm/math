@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400" role="img" aria-label="圆形花坛周长12.56米，半径增加3米后求新面积">
+  <style>
+    .c1{fill:#dcfce7;stroke:#334155;stroke-width:2.6}
+    .c2{fill:#bfdbfe;stroke:#334155;stroke-width:2.8}
+    .t{font-family:"Microsoft YaHei","PingFang SC",sans-serif;fill:#172033;font-size:19px;font-weight:600}
+    .tb{font-size:21px;font-weight:800}
+    .tc{text-anchor:middle}
+    .arrow{stroke:#2457d6;stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  </style>
+
+  <!-- 原来 r = 2 m（60 px） -->
+  <circle cx="170" cy="190" r="60" class="c1"/>
+  <line x1="170" y1="190" x2="230" y2="190" stroke="#15803d" stroke-width="2"/>
+  <text x="170" y="292" text-anchor="middle" class="t tb">原花坛</text>
+  <text x="170" y="322" text-anchor="middle" class="t">周长 12.56 m</text>
+  <text x="170" y="350" text-anchor="middle" class="t">半径？</text>
+
+  <!-- 箭头：半径增加 3 m -->
+  <path d="M290 190 H390" class="arrow"/>
+  <path d="M378 176 L394 190 L378 204" class="arrow"/>
+  <text x="340" y="160" text-anchor="middle" class="t tb">半径增加 3 m</text>
+
+  <!-- 新花坛 r = 5 m（150 px） -->
+  <circle cx="570" cy="190" r="150" class="c2"/>
+  <line x1="570" y1="190" x2="720" y2="190" stroke="#1d4ed8" stroke-width="2.2"/>
+  <text x="645" y="176" text-anchor="middle" class="t" style="fill:#1d4ed8;font-weight:800">新半径</text>
+  <text x="570" y="372" text-anchor="middle" class="t tb">半径增加后的花坛，面积是多少？</text>
+</svg>

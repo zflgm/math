@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" width="760" height="430" role="img" aria-label="12寸披萨与8寸加6寸披萨的大小比较">
+  <style>
+    .p12{fill:#fde68a;stroke:#b45309;stroke-width:2.6}
+    .p8{fill:#bfdbfe;stroke:#1d4ed8;stroke-width:2.6}
+    .p6{fill:#bbf7d0;stroke:#15803d;stroke-width:2.6}
+    .t{font-family:"Microsoft YaHei","PingFang SC",sans-serif;fill:#172033;font-size:18px;font-weight:600}
+    .tb{font-size:20px;font-weight:800}
+    .tc{text-anchor:middle}
+    .vs{font-size:24px;font-weight:800;fill:#475569}
+  </style>
+
+  <!-- 12寸：直径约30 cm，画成 r=120 -->
+  <circle cx="175" cy="190" r="120" class="p12"/>
+  <text x="175" y="185" text-anchor="middle" class="tb">12 寸</text>
+  <text x="175" y="212" text-anchor="middle" class="t">直径约 30 cm</text>
+
+  <text x="355" y="200" text-anchor="middle" class="vs">换成</text>
+
+  <!-- 8寸：直径约20 cm，r=80 -->
+  <circle cx="490" cy="190" r="80" class="p8"/>
+  <text x="490" y="185" text-anchor="middle" class="tb">8 寸</text>
+  <text x="490" y="212" text-anchor="middle" class="t">约 20 cm</text>
+
+  <!-- 6寸：直径约15 cm，r=60 -->
+  <circle cx="665" cy="205" r="60" class="p6"/>
+  <text x="665" y="200" text-anchor="middle" class="tb">6 寸</text>
+  <text x="665" y="226" text-anchor="middle" class="t">约 15 cm</text>
+
+  <!-- 尺寸标注：12寸的直径 -->
+  <line x1="55" y1="330" x2="295" y2="330" stroke="#b45309" stroke-width="2"/>
+  <line x1="55" y1="316" x2="55" y2="340" stroke="#b45309" stroke-width="2"/>
+  <line x1="295" y1="316" x2="295" y2="340" stroke="#b45309" stroke-width="2"/>
+  <text x="175" y="362" text-anchor="middle" class="t" style="fill:#92400e;font-weight:800">12 寸的直径：30 cm</text>
+
+  <text x="380" y="408" text-anchor="middle" class="t tc">12、8、6 寸都指披萨的直径，换法是否划算要看面积</text>
+</svg>
