@@ -129,7 +129,7 @@ export const diagrams: Record<string, DiagramSpec> = {
           { w: 4, label: '普通列车 120', sub: '4 份（单位“1”）', tone: 'blue' },
           { w: 1, label: '多 1/4', tone: 'amber' },
         ],
-        brackets: [{ from: 0, to: 1, text: '普通列车的 5/4', tone: 'amber' }],
+        brackets: [{ from: 0, to: 2, text: '普通列车的 5/4', tone: 'amber' }],
       },
       {
         label: '高速列车 ?',
@@ -285,7 +285,7 @@ export const diagrams: Record<string, DiagramSpec> = {
           { w: 3, label: '超过中点 3 km', sub: '全程的 4/5－1/2', tone: 'rose' },
           { w: 2, label: '剩下', sub: '全程的 1/5', tone: 'slate' },
         ],
-        brackets: [{ from: 1, to: 2, text: '3 km ↔ 全程的 3/10', tone: 'rose' }],
+        brackets: [{ from: 1, to: 2, text: '3 km ↔ 全程的几分之几？', tone: 'rose' }],
       },
     ],
     note: '先把中点的 1/2 和骑到的 4/5 对齐，超过中点的那一截正好是 3 km。',
@@ -299,10 +299,10 @@ export const diagrams: Record<string, DiagramSpec> = {
           { w: 1, label: '已用 1/6', tone: 'rose' },
           { w: 5, label: '还能用 ? m', sub: '全长的 5/6', tone: 'blue' },
         ],
-        brackets: [{ from: 1, to: 2, text: '还能用：15×5/6＝12.5 m', tone: 'blue' }],
+        brackets: [{ from: 1, to: 2, text: '还能用 ? m（全长的 5/6）', tone: 'blue' }],
       },
     ],
-    note: '每个宣传栏用 7/12 m；用剩下的长度去除，得数有零头按去尾法取整。',
+    note: '每个宣传栏用 7/12 m；先求还能用多少米，再看里面有几个 7/12 m，得数有零头按去尾法取整。',
   },
   'u1-four-money': {
     title: '都换算成“占四人总数”的几分之几',
@@ -315,10 +315,10 @@ export const diagrams: Record<string, DiagramSpec> = {
           { w: 12, label: '丙', sub: '总数的 1/5', tone: 'violet' },
           { w: 13, label: '丁 910 元', sub: '总数的 ?', tone: 'green' },
         ],
-        brackets: [{ from: 3, to: 4, text: '910 元 ↔ 总数的 13/60', tone: 'green' }],
+        brackets: [{ from: 3, to: 4, text: '910 元 ↔ 总数的几分之几？', tone: 'green' }],
       },
     ],
-    note: '甲占 1/3、乙占 1/4、丙占 1/5，剩下的 13/60 就是丁。',
+    note: '甲、乙、丙的分率通分后，剩下的那一份分率对应丁的 910 元。',
   },
   'u1-square-paint': {
     title: '红色的 3/4 是“另一半”的 3/4',
@@ -326,27 +326,27 @@ export const diagrams: Record<string, DiagramSpec> = {
       {
         label: '整张纸 2 dm²',
         segs: [
-          { w: 1, label: '一半：蓝色', sub: '1 dm²', tone: 'blue' },
+          { w: 1, label: '一半：蓝色', sub: '2÷2=? dm²', tone: 'blue' },
           { w: 1, label: '另一半 ? dm²', tone: 'slate' },
         ],
-        brackets: [{ from: 1, to: 2, text: '另一半：2÷2＝1 dm²', tone: 'slate' }],
+        brackets: [{ from: 1, to: 2, text: '另一半的面积：2÷2＝? dm²', tone: 'slate' }],
       },
       {
-        label: '另一半 1 dm²',
+        label: '另一半 ? dm²',
         segs: [
           { w: 3, label: '红色 ? dm²', sub: '另一半的 3/4', tone: 'rose' },
           { w: 1, label: '没涂', sub: '另一半的 1/4', tone: 'slate' },
         ],
-        brackets: [{ from: 0, to: 1, text: '红色 ↔ 1 dm² 的 3/4', tone: 'rose' }],
+        brackets: [{ from: 0, to: 1, text: '红色 ↔ 另一半的 3/4', tone: 'rose' }],
       },
     ],
     note: '先把“另一半”的面积求出来，再把它看作单位“1”。',
   },
   'u2-remain': {
-    title: '剩下的 100 个对应总量的 1/15',
+    title: '剩下的 100 个对应总量的几分之几？',
     rows: [
       {
-        label: '一批零件 ? 个（总量＝1）',
+        label: '总量 ? 个',
         segs: [
           { w: 14, label: '合作 3 小时完成', sub: '每小时 1/5＋1/9', tone: 'blue' },
           { w: 1, label: '还剩 100 个', sub: '占总量 ?', tone: 'rose' },
@@ -357,26 +357,24 @@ export const diagrams: Record<string, DiagramSpec> = {
     note: '先求两人合作 3 小时完成几分之几，再用剩下的 100 个反推总量。',
   },
   'u2-diff': {
-    title: '合作时间相同：数量比＝效率比',
+    title: '同一时间：数量比＝效率比',
     rows: [
       {
-        label: '小雅（1/9）',
-        segs: [{ w: 5, label: '5 份', tone: 'blue' }],
-        brackets: [{ from: 0, to: 1, text: '5 份是 ? 道', tone: 'blue' }],
-      },
-      {
-        label: '壮壮（1/15）',
-        segs: [{ w: 3, label: '3 份', tone: 'amber' }],
-        brackets: [{ from: 0, to: 1, text: '比小雅少 2 份＝60 道', tone: 'amber' }],
+        label: '合作时间相同',
+        segs: [
+          { w: 5, label: '小雅 5 份', sub: '每小时 1/9', tone: 'blue' },
+          { w: 3, label: '壮壮 3 份', sub: '每小时 1/15', tone: 'amber' },
+        ],
+        brackets: [{ from: 0, to: 2, text: '共 8 份；相差 2 份 ↔ 60 道', tone: 'rose' }],
       },
     ],
-    note: '效率比 1/9∶1/15＝5∶3；时间相同，数量比也是 5∶3。',
+    note: '效率比 1/9∶1/15＝5∶3；时间相同，工作量比也是 5∶3。把相差的 2 份对应 60 道，就能求出一份是多少。',
   },
   'u2-exit': {
     title: '先算乙后来 18 天完成的量',
     rows: [
       {
-        label: '整项工程（总量＝1）',
+        label: '整项工程 ?',
         segs: [
           { w: 3, label: '两队合做 ? 天', sub: '合作效率 1/36＋1/45', tone: 'blue' },
           { w: 2, label: '乙独做 18 天', sub: '完成 ?', tone: 'amber' },
@@ -387,18 +385,17 @@ export const diagrams: Record<string, DiagramSpec> = {
     note: '乙后来 18 天完成的部分已知算法；剩下那一部分才是两队合作完成的。',
   },
   'u2-chase': {
-    title: '同向走：每分钟多走的圈数＝效率差',
+    title: '同向走：每分钟走的路程比＝速度比',
     rows: [
       {
-        label: '小明 8 分钟/圈',
-        segs: [{ w: 5, label: '每分钟 1/8 圈', tone: 'blue' }],
-        brackets: [{ from: 0, to: 1, text: '每分钟比爷爷多 ? 圈', tone: 'rose' }],
-      },
-      {
-        label: '爷爷 10 分钟/圈',
-        segs: [{ w: 4, label: '每分钟 1/10 圈', tone: 'amber' }],
+        label: '每分钟走的路程',
+        segs: [
+          { w: 5, label: '小明', sub: '1/8 圈/分', tone: 'blue' },
+          { w: 4, label: '爷爷', sub: '1/10 圈/分', tone: 'amber' },
+        ],
+        brackets: [{ from: 0, to: 2, text: '每分钟相差 ? 圈', tone: 'rose' }],
       },
     ],
-    note: '一圈看作“1”。每分钟追近“1/8－1/10”圈；追近一整圈时，小明就超出爷爷一圈。',
+    note: '一圈看作“1”。每分走的路程比是 1/8∶1/10＝5∶4；小明每分钟比爷爷多走 1/8－1/10 圈，多走满一整圈时，小明就超出爷爷一整圈。',
   },
 };
