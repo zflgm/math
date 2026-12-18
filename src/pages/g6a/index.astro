@@ -12,14 +12,10 @@ const fresh = all.filter((q) => q.data.level === '🟢').length;
 ---
 <BaseLayout title="六年级上册 · 全部题目｜小学数学培优">
   <div class="container">
-    <nav class="breadcrumb" aria-label="面包屑">
-      <a href="/">首页</a><span class="sep">/</span><span class="current">六年级上册</span>
-    </nav>
     <header class="page-head">
-      <div>
-        <span class="eyebrow">六年级上册 · 2024 人教版</span>
-        <h1>本册 {total} 道精选</h1>
-        <p class="muted">按单元排列，共 {units.length} 个单元；可按难度筛选，每道题都配有逐题精讲，点开就能学。</p>
+      <div class="title-row">
+        <h1>六年级上册</h1>
+        <span class="title-meta">2024 人教版 · {units.length} 个单元</span>
       </div>
     </header>
 
@@ -68,10 +64,10 @@ const fresh = all.filter((q) => q.data.level === '🟢').length;
 </BaseLayout>
 
 <style>
-.eyebrow{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--primary-600);background:var(--primary-50);padding:4px 10px;border-radius:999px;margin-bottom:10px}
-.page-head{padding:10px 0 18px}
+.page-head{padding:6px 0 12px}
+.title-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
 .page-head h1{font-size:var(--fs-h1);font-weight:850;letter-spacing:-.02em;line-height:1.25}
-.page-head p{margin-top:8px;max-width:760px;font-size:14px}
+.title-meta{font-size:13px;color:var(--muted);font-weight:650}
 .filter-bar{display:flex;align-items:center;justify-content:space-between;gap:10px 12px;padding:10px 12px;margin-bottom:20px;flex-wrap:wrap;position:sticky;top:70px;z-index:20}
 .filter-chips{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
 .chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700;color:var(--ink-2);min-height:34px;transition:border-color .16s,background .16s,color .16s}
