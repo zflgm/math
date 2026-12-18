@@ -537,6 +537,7 @@
    "title": "太极图",
    "stem": "中国传统文化中，太极图（俗称阴阳鱼）是由黑白两条完全相同的游鱼组成的图形，具有对称之美。如下图所示，已知图中大圆的半径是 10 cm，求涂色部分的面积。",
    "stemImage": "/images/questions/u3-s04-14.svg",
+   "animModel": "taiji",
    "clue": "两条“游鱼”完全相同，中间的 S 形曲线把大圆平均分成两半；涂色的一条鱼正好是大圆面积的一半。",
    "answer": "157 cm²",
    "steps": [
@@ -937,6 +938,7 @@
    "title": "正方形里的叶形",
    "stem": "如图，正方形的边长是 4 cm。分别以左下角、右上角为圆心，以边长为半径画两个四分之一圆，两弧围成的涂色部分（叶形）的面积是多少平方厘米？",
    "stemImage": "/images/questions/u3-6a03-03.svg",
+   "animModel": "leaf-square",
    "clue": "叶形不是一整块扇形，它由两片完全相同的“弓形”拼成；每片弓形＝一个四分之一圆－一个直角三角形。",
    "answer": "9.12 cm²",
    "steps": [
@@ -969,6 +971,7 @@
    "title": "半圆拼三角形与割补求面积",
    "stem": "请计算下面图（1）和图（4）中涂色部分的面积。（图（1）单位 dm，图（4）单位 cm）",
    "stemImage": "/images/questions/u3-s03-10.svg",
+   "animModel": "semicircle-cut",
    "clue": "图（1）是半圆和三角形拼在一起，直接相加；图（4）里两块弓形大小相等，一块多出来、一块缺进去，正好抵消。",
    "answer": "（1）57.12 dm²；（4）35 cm²",
    "steps": [
@@ -1145,6 +1148,7 @@
    "title": "两个半圆叠拼的涂色面积",
    "stem": "下图是由两个相同的半圆叠拼成的图形。三角形 ABC 是一个等腰直角三角形，AB=BC=8 cm，图中涂色部分的面积是多少平方厘米？（π 取 3）",
    "stemImage": "/images/questions/u3-s05-22.svg",
+   "animModel": "two-semicircle",
    "clue": "两个半圆的直径分别是 AB 和 BC，半径都是 4 cm。涂色部分＝两个半圆面积和－三角形面积。",
    "answer": "16 cm²",
    "steps": [

@@ -12,6 +12,10 @@ import DogYardPlayer from '../../../components/DogYardPlayer.astro';
 import CowQuarterPlayer from '../../../components/CowQuarterPlayer.astro';
 import SheepTrianglePlayer from '../../../components/SheepTrianglePlayer.astro';
 import CowWarehousePlayer from '../../../components/CowWarehousePlayer.astro';
+import TaijiPlayer from '../../../components/TaijiPlayer.astro';
+import LeafSquarePlayer from '../../../components/LeafSquarePlayer.astro';
+import SemicircleCutPlayer from '../../../components/SemicircleCutPlayer.astro';
+import TwoSemiPlayer from '../../../components/TwoSemiPlayer.astro';
 import TapeDiagram from '../../../components/TapeDiagram.astro';
 import { renderInline, renderRich, extractPitfall } from '../../../lib/render';
 import { unitMap } from '../../../data/units';
@@ -45,6 +49,10 @@ const animHints: Record<string, string> = {
   'cow-quarter': '牛拴在草地一角：跟着绳子扫过 1/4 个圆，再看剩下的草地有多少。',
   'sheep-triangle': '小羊拴在正三角形顶点：先扫大扇形，再看绳子绕过两个底角各补出一个小扇形。',
   'cow-warehouse': '牛拴在仓库外：每一步只讲一块——先看路线怎么走（三条路线互不接力），再看扫出的图形。',
+  'taiji': '太极图：先看 S 形曲线把圆分成两条鱼，再把白鱼转 180° 压到蓝鱼上，验证它们一样大。',
+  'leaf-square': '叶形：先看两个 1/4 圆怎么画出来，重叠处就是叶形；再用“1/4 圆 − 直角三角形”算出一片弓形。',
+  'semicircle-cut': '图（1）直接相加；图（4）把两块不规则阴影拆成“三角形 ± 弓形”，两片弓形一加一减正好抵消。',
+  'two-semicircle': '两个半圆叠在三角形上：先看两个半圆和弧的交点 D，再用“两个半圆和 − 三角形”求涂色。',
 };
 const animHint = animHints[animModel] || '跟着步骤走：每点一次“下一步”，数量关系就多露出一点。也可以按 ← → 键切换。';
 // 第一单元的线段图都是“思路图”，属于解析辅助，不进题目卡，放进解析区并默认折叠。
@@ -135,6 +143,10 @@ const siblings = q.variantOf
                 {animModel === 'cow-quarter' && <CowQuarterPlayer />}
                 {animModel === 'sheep-triangle' && <SheepTrianglePlayer />}
                 {animModel === 'cow-warehouse' && <CowWarehousePlayer />}
+      {animModel === 'taiji' && <TaijiPlayer />}
+      {animModel === 'leaf-square' && <LeafSquarePlayer />}
+      {animModel === 'semicircle-cut' && <SemicircleCutPlayer />}
+      {animModel === 'two-semicircle' && <TwoSemiPlayer />}
                 {(animModel === 'pct-discount' || !animModel) && pctVariant && <PercentDiscountPlayer variant={pctVariant} />}
               </section>
             )}

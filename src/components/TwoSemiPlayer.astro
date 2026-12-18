@@ -1,0 +1,224 @@
+---
+const A = [300, 180], B = [300, 420], C = [540, 420], D = [420, 300];
+const tri = `M${A[0]} ${A[1]} L${B[0]} ${B[1]} L${C[0]} ${C[1]} Z`;
+const semi1 = `M${A[0]} ${A[1]} A120 120 0 0 1 ${B[0]} ${B[1]}`;
+const semi2 = `M${B[0]} ${B[1]} A120 120 0 0 1 ${C[0]} ${C[1]}`;
+const semi1Fill = `M${A[0]} ${A[1]} A120 120 0 0 1 ${B[0]} ${B[1]} Z`;
+const semi2Fill = `M${B[0]} ${B[1]} A120 120 0 0 1 ${C[0]} ${C[1]} Z`;
+const leaf = `M${B[0]} ${B[1]} A120 120 0 0 0 ${D[0]} ${D[1]} A120 120 0 0 0 ${B[0]} ${B[1]} Z`;
+const bowA = `M${A[0]} ${A[1]} A120 120 0 0 1 ${D[0]} ${D[1]} L${A[0]} ${A[1]} Z`;
+const bowC = `M${D[0]} ${D[1]} A120 120 0 0 1 ${C[0]} ${C[1]} L${D[0]} ${D[1]} Z`;
+---
+<div class="ts-player" data-ts-player tabindex="0" aria-label="两个半圆叠拼求涂色面积的分步动画">
+  <div class="ts-head">
+    <div class="ts-stat"><span>三角形 ABC</span><strong>32 cm²</strong></div>
+    <div class="ts-stat"><span>两个半圆的和</span><strong data-sum>0 cm²</strong></div>
+    <div class="ts-stat"><span>一片弓形</span><strong data-bow>—</strong></div>
+    <div class="ts-stat ts-stat-accent"><span>涂色部分</span><strong data-area>0 cm²</strong></div>
+  </div>
+
+  <div class="ts-stage">
+    <svg viewBox="238 150 336 330" role="img" aria-label="等腰直角三角形ABC，AB等于BC等于8厘米，以AB、BC为直径向三角形内侧作两个半圆，两弧交于斜边上的D点">
+      <path class="ts-tri" d={tri}/>
+
+      <path class="ts-semi ts-semi-a" data-s1-fill d={semi1Fill}/>
+      <path class="ts-semi ts-semi-b" data-s2-fill d={semi2Fill}/>
+
+      <path class="ts-shade" data-bow-a d={bowA}/>
+      <path class="ts-shade" data-leaf d={leaf}/>
+      <path class="ts-shade" data-bow-c d={bowC}/>
+
+      <path class="ts-arc ts-arc-a" data-s1-arc d={semi1}/>
+      <path class="ts-arc ts-arc-b" data-s2-arc d={semi2}/>
+
+      <circle cx={A[0]} cy={A[1]} r="4.5" fill="#172033"/>
+      <circle cx={B[0]} cy={B[1]} r="4.5" fill="#172033"/>
+      <circle cx={C[0]} cy={C[1]} r="4.5" fill="#172033"/>
+      <circle class="ts-dot-d" data-dot-d cx={D[0]} cy={D[1]} r="4.5" fill="#172033"/>
+      <text class="ts-letter" x="276" y="176">A</text>
+      <text class="ts-letter" x="272" y="444">B</text>
+      <text class="ts-letter" x="552" y="444">C</text>
+      <text class="ts-letter" x="436" y="294">D</text>
+
+      <text class="ts-side" x="256" y="306">8 cm</text>
+      <text class="ts-side" x="428" y="452">8 cm</text>
+    </svg>
+  </div>
+
+  <div class="ts-legend">
+    <span><i class="ts-dot ts-dot-a"></i>半圆①：直径 AB</span>
+    <span><i class="ts-dot ts-dot-b"></i>半圆②：直径 BC</span>
+    <span><i class="ts-dot ts-dot-s"></i>涂色部分（弓形）</span>
+  </div>
+
+  <p class="ts-caption" data-caption aria-live="polite"></p>
+
+  <div class="player-controls">
+    <button class="btn btn-sm" type="button" data-prev disabled>← 上一步</button>
+    <button class="btn btn-sm btn-primary" type="button" data-play>▶ 播放</button>
+    <button class="btn btn-sm" type="button" data-next>下一步 →</button>
+    <button class="btn btn-sm btn-ghost" type="button" data-reset>重置</button>
+    <span class="player-progress" data-progress>第 1 步 / 共 6 步</span>
+    <span class="player-dots" data-dots></span>
+  </div>
+</div>
+
+<style>
+.ts-player{margin-top:6px;outline:none}
+.ts-player:focus-visible{outline:2px solid var(--primary);outline-offset:4px;border-radius:12px}
+.ts-head{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.ts-stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:1px;min-width:0}
+.ts-stat span{font-size:11px;color:var(--muted);font-weight:650}
+.ts-stat strong{font-size:15px;font-weight:800;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ts-stat-accent{background:var(--primary-50);border-color:var(--primary-100)}
+.ts-stat-accent strong{color:var(--primary-600)}
+.ts-stage{background:linear-gradient(180deg,#fbfdff,#f8fbff);border:1px solid var(--line);border-radius:14px;padding:4px 10px;overflow:hidden}
+.ts-stage svg{display:block;width:100%;height:auto;max-height:440px;margin:0 auto}
+.ts-tri{fill:#fff;stroke:#334155;stroke-width:2.2;stroke-linejoin:round}
+.ts-semi{fill-opacity:.3;opacity:0}
+.ts-semi-a{fill:#3b82f6}
+.ts-semi-b{fill:#16a34a}
+.ts-shade{fill:#ea580c;fill-opacity:.55;stroke:#ea580c;stroke-width:2.2;opacity:0}
+.ts-arc{fill:none;stroke-width:3.4;stroke-linecap:round}
+.ts-arc-a{stroke:#2563eb}
+.ts-arc-b{stroke:#16a34a}
+.ts-diag{display:none}
+.ts-letter{font-family:var(--font-sans);font-size:13px;font-weight:800;fill:#172033}
+.ts-side{font-family:var(--font-sans);font-size:11px;font-weight:750;fill:#475569;text-anchor:middle;paint-order:stroke;stroke:#f8fbff;stroke-width:4px}
+.ts-arc-label{display:none}
+.ts-arc-label-b{display:none}
+.ts-legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;font-size:12px;color:var(--ink-2);font-weight:650}
+.ts-legend span{display:inline-flex;align-items:center;gap:6px}
+.ts-dot{width:10px;height:10px;border-radius:3px;display:inline-block}
+.ts-dot-a{background:#93c5fd;border:1.5px solid #2563eb}
+.ts-dot-b{background:#bbf7d0;border:1.5px solid #16a34a}
+.ts-dot-s{background:#fdba74;border:1.5px solid #ea580c}
+.ts-mark{display:none}
+.ts-dot-d{opacity:0;transition:opacity .3s ease}
+.ts-caption{font-size:14px;line-height:1.75;color:var(--ink-2);margin-top:12px;min-height:50px}
+.ts-caption strong{color:var(--primary-600)}
+@media (max-width:720px){.ts-head{grid-template-columns:repeat(2,1fr)}.player-dots{display:none}}
+</style>
+
+<script is:inline>
+  const root = document.querySelector('[data-ts-player]');
+  if (root) {
+    const $ = (sel) => root.querySelector(sel);
+    const s1Fill = $('[data-s1-fill]'), s2Fill = $('[data-s2-fill]');
+    const arc1 = $('[data-s1-arc]'), arc2 = $('[data-s2-arc]');
+    const bowA = $('[data-bow-a]'), leaf = $('[data-leaf]'), bowC = $('[data-bow-c]');
+    const dots = $('[data-dots]');
+    const L1 = arc1.getTotalLength(), L2 = arc2.getTotalLength();
+    arc1.style.strokeDasharray = `${L1} ${L1}`;
+    arc2.style.strokeDasharray = `${L2} ${L2}`;
+    arc1.style.strokeDashoffset = String(L1);
+    arc2.style.strokeDashoffset = String(L2);
+    const steps = [
+      { s1: 0, s2: 0, shade: 0, sum: '0 cm²', bow: '—', area: '—', html: '等腰直角三角形 ABC：AB＝BC＝8 cm，∠B 是直角，面积 8×8÷2＝32 cm²。题目以 AB、BC 为直径，向三角形<b>里面</b>各画一个半圆。' },
+      { s1: 1, s2: 0, shade: 0, sum: '24 cm²', bow: '—', area: '—', html: '先画半圆①：以 AB 为直径（半径 4 cm），弧从 A 鼓到 B。面积 3.14×4²÷2＝<strong>24 cm²</strong>（π 取 3）。' },
+      { s1: 1, s2: 1, shade: 0, sum: '48 cm²', bow: '—', area: '—', html: '半圆②：以 BC 为直径，弧从 B 鼓到 C，也是 24 cm²。两条弧正好在斜边 AC 上的 <b>D</b> 点相交。两个半圆一共 24＋24＝<strong>48 cm²</strong>。' },
+      { s1: 1, s2: 1, shade: 1, sum: '48 cm²', bow: '—', area: '—', html: '涂色的三块出现了：A 处一片弓形、C 处一片弓形，B 处的叶形其实是<b>两片</b>弓形。注意 D 点把斜边分成 AD＝DC，四片弓形都一样大。' },
+      { s1: 1, s2: 1, shade: 1, sum: '48 cm²', bow: '—', area: '16 cm²', html: '用容斥算更快：48 cm² 正好等于「涂色部分 + 整个三角形」——三角形内部每一块都被某个半圆盖住，而 B 处的叶形被两个半圆各盖了一次，加起来刚好把三角形算了一整遍。所以涂色 = 48−32＝<strong>16 cm²</strong>。' },
+      { s1: 1, s2: 1, shade: 1, sum: '48 cm²', bow: '4 cm²', area: '16 cm²', html: '再验一遍：每片弓形 = 1/4 圆 − 直角三角形 = 3×4²÷4−4×4÷2＝12−8＝4 cm²，四片就是 4×4＝<strong>16 cm²</strong>。答：涂色部分的面积是 16 cm²。' },
+    ];
+    let step = 0, cur = { s1: 0, s2: 0, shade: 0 }, raf = null, playTimer = null, playing = false, lastAnimMs = 0;
+    const totalSteps = steps.length;
+
+    steps.forEach((_, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'player-dot'; b.setAttribute('aria-label', `第 ${i + 1} 步`);
+      b.addEventListener('click', () => { stopPlay(); go(i); });
+      dots.appendChild(b);
+    });
+    const dotEls = [...dots.children];
+
+    function render(state) {
+      const clamp = (v) => Math.max(0, Math.min(1, v));
+      const s1 = clamp(state.s1), s2 = clamp(state.s2), sh = clamp(state.shade);
+      arc1.style.strokeDashoffset = String(L1 * (1 - s1));
+      arc2.style.strokeDashoffset = String(L2 * (1 - s2));
+      s1Fill.style.opacity = String(Math.max(0, (s1 - .35) / .65));
+      s2Fill.style.opacity = String(Math.max(0, (s2 - .35) / .65));
+      bowA.style.opacity = String(sh);
+      leaf.style.opacity = String(sh);
+      bowC.style.opacity = String(sh);
+      $('[data-dot-d]').style.opacity = s2 > .55 ? '1' : '0';
+    }
+    function cancelAnim() { if (raf) { cancelAnimationFrame(raf); raf = null; } }
+    function animateTo(target, duration) {
+      cancelAnim();
+      const from = { ...cur };
+      const keys = ['s1', 's2', 'shade'];
+      let same = true;
+      keys.forEach((k) => { if (Math.abs(target[k] - from[k]) > .001) same = false; });
+      if (duration <= 0 || same) { cur = { ...target }; render(cur); lastAnimMs = 0; return; }
+      const start = performance.now();
+      lastAnimMs = duration;
+      function frame(now) {
+        const t = Math.min(1, (now - start) / duration);
+        const e = t * t * (3 - 2 * t);
+        const next = {};
+        keys.forEach((k) => { next[k] = from[k] + (target[k] - from[k]) * e; });
+        cur = next;
+        render(cur);
+        if (t < 1) raf = requestAnimationFrame(frame);
+        else { raf = null; cur = { ...target }; render(cur); }
+      }
+      raf = requestAnimationFrame(frame);
+    }
+    function paintStep() {
+      const s = steps[step];
+      $('[data-caption]').innerHTML = s.html;
+      $('[data-sum]').textContent = s.sum;
+      $('[data-bow]').textContent = s.bow;
+      $('[data-area]').textContent = s.area;
+      $('[data-progress]').textContent = `第 ${step + 1} 步 / 共 ${totalSteps} 步`;
+      $('[data-prev]').disabled = step === 0;
+      $('[data-next]').disabled = step === totalSteps - 1;
+      $('[data-next]').textContent = step === totalSteps - 1 ? '已讲完' : '下一步 →';
+      dotEls.forEach((d, i) => d.setAttribute('aria-current', i === step ? 'true' : 'false'));
+    }
+    function go(n) {
+      const next = Math.max(0, Math.min(totalSteps - 1, n));
+      step = next; paintStep();
+      const s = steps[step];
+      let diff = 0;
+      ['s1', 's2', 'shade'].forEach((k) => { diff = Math.max(diff, Math.abs(s[k] - cur[k])); });
+      let dur = 0;
+      if (diff > .001) dur = (step === 1 || step === 2) ? 1900 : 1200;
+      animateTo({ s1: s.s1, s2: s.s2, shade: s.shade }, dur);
+      if (playing && step === totalSteps - 1) {
+        setTimeout(() => { if (playing && step === totalSteps - 1) stopPlay(); }, lastAnimMs + 1100);
+      }
+    }
+    function stopPlay() {
+      playing = false;
+      if (playTimer) { clearTimeout(playTimer); playTimer = null; }
+      $('[data-play]').textContent = '▶ 播放';
+    }
+    function playNext() {
+      if (!playing) return;
+      if (step >= totalSteps - 1) { stopPlay(); return; }
+      go(step + 1);
+      playTimer = setTimeout(playNext, lastAnimMs + 1500);
+    }
+    function togglePlay() {
+      if (playing) { stopPlay(); return; }
+      if (step === totalSteps - 1) { cancelAnim(); step = 0; cur = { s1: 0, s2: 0, shade: 0 }; paintStep(); render(cur); }
+      playing = true;
+      $('[data-play]').textContent = '❚❚ 暂停';
+      playNext();
+    }
+    $('[data-next]').addEventListener('click', () => { stopPlay(); go(step + 1); });
+    $('[data-prev]').addEventListener('click', () => { stopPlay(); go(step - 1); });
+    $('[data-play]').addEventListener('click', togglePlay);
+    $('[data-reset]').addEventListener('click', () => { stopPlay(); cancelAnim(); step = 0; cur = { s1: 0, s2: 0, shade: 0 }; paintStep(); render(cur); });
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); stopPlay(); go(step + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); stopPlay(); go(step - 1); }
+      if (e.key === ' ') { e.preventDefault(); togglePlay(); }
+    });
+    paintStep();
+    render(cur);
+  }
+</script>

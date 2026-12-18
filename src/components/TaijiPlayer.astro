@@ -1,0 +1,185 @@
+---
+const CX = 380, CY = 300, R = 190, r = 95;
+const TOP = CY - R, BOT = CY + R;
+const blueFish = `M${CX} ${TOP} A${R} ${R} 0 0 1 ${CX} ${BOT} A${r} ${r} 0 0 0 ${CX} ${CY} A${r} ${r} 0 0 1 ${CX} ${TOP} Z`;
+const whiteFish = `M${CX} ${TOP} A${R} ${R} 0 0 0 ${CX} ${BOT} A${r} ${r} 0 0 0 ${CX} ${CY} A${r} ${r} 0 0 1 ${CX} ${TOP} Z`;
+---
+<div class="taiji-player" data-taiji-player tabindex="0" aria-label="太极图分步动画：一条S形曲线把大圆分成两条完全相同的鱼">
+  <div class="taiji-head">
+    <div class="taiji-stat"><span>大圆半径</span><strong>10 cm</strong></div>
+    <div class="taiji-stat"><span>大圆面积</span><strong>314 cm²</strong></div>
+    <div class="taiji-stat"><span>白色鱼旋转</span><strong data-rot>0°</strong></div>
+    <div class="taiji-stat taiji-stat-accent"><span>涂色（一条鱼）</span><strong data-area>0 cm²</strong></div>
+  </div>
+
+  <div class="taiji-stage">
+    <svg viewBox="150 40 520 480" role="img" aria-label="半径10厘米的大圆被S形曲线分成两条完全相同的鱼形，涂色部分占大圆的一半">
+      <circle class="taiji-ring" cx={CX} cy={CY} r={R}/>
+
+      <g class="taiji-fish" data-fish-blue>
+        <path class="taiji-blue" d={blueFish}/>
+        <circle class="taiji-eye taiji-eye-light" cx="415" cy="162" r="20"/>
+      </g>
+
+      <g class="taiji-fish" data-fish-white>
+        <path class="taiji-white" d={whiteFish}/>
+        <circle class="taiji-eye taiji-eye-dark" cx="352" cy="436" r="20"/>
+      </g>
+
+      <line class="taiji-radius" x1={CX} y1={CY} x2={CX + R} y2={CY}/>
+      <circle class="taiji-center" cx={CX} cy={CY} r="4.5"/>
+      <text class="taiji-radius-text" x="578" y="306">r = 10 cm</text>
+      <text class="taiji-turn" data-turn x="380" y="74">白鱼绕圆心旋转 180°</text>
+    </svg>
+  </div>
+
+  <p class="taiji-caption" data-caption aria-live="polite"></p>
+
+  <div class="player-controls">
+    <button class="btn btn-sm" type="button" data-prev disabled>← 上一步</button>
+    <button class="btn btn-sm btn-primary" type="button" data-play>▶ 播放</button>
+    <button class="btn btn-sm" type="button" data-next>下一步 →</button>
+    <button class="btn btn-sm btn-ghost" type="button" data-reset>重置</button>
+    <span class="player-progress" data-progress>第 1 步 / 共 4 步</span>
+    <span class="player-dots" data-dots></span>
+  </div>
+</div>
+
+<style>
+.taiji-player{margin-top:6px;outline:none}
+.taiji-player:focus-visible{outline:2px solid var(--primary);outline-offset:4px;border-radius:12px}
+.taiji-head{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.taiji-stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:1px;min-width:0}
+.taiji-stat span{font-size:11px;color:var(--muted);font-weight:650}
+.taiji-stat strong{font-size:15px;font-weight:800;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.taiji-stat-accent{background:var(--primary-50);border-color:var(--primary-100)}
+.taiji-stat-accent strong{color:var(--primary-600)}
+.taiji-stage{background:linear-gradient(180deg,#fbfdff,#f8fbff);border:1px solid var(--line);border-radius:14px;padding:4px 10px;overflow:hidden}
+.taiji-stage svg{display:block;width:100%;height:auto;max-height:470px;margin:0 auto}
+.taiji-ring{fill:#fff;stroke:#334155;stroke-width:3}
+.taiji-fish{opacity:0;transition:opacity .4s ease}
+.taiji-blue{fill:#93c5fd;stroke:#2563eb;stroke-width:2.2;stroke-linejoin:round}
+.taiji-white{fill:#f8fafc;stroke:#64748b;stroke-width:2.2;stroke-linejoin:round;transition:fill-opacity .3s ease}
+.taiji-eye{stroke:#1e3a8a;stroke-width:1.8}
+.taiji-eye-light{fill:#f8fbff}
+.taiji-eye-dark{fill:#93c5fd}
+.taiji-radius{stroke:#64748b;stroke-width:2;stroke-dasharray:6 5}
+.taiji-center{fill:#172033}
+.taiji-radius-text{font-family:var(--font-sans);font-size:15px;font-weight:750;fill:#475569;paint-order:stroke;stroke:#f8fbff;stroke-width:4px}
+.taiji-turn{font-family:var(--font-sans);font-size:17px;font-weight:800;fill:#1d4ed8;text-anchor:middle;opacity:0;transition:opacity .35s ease;paint-order:stroke;stroke:#eff6ff;stroke-width:6px}
+.taiji-player.show-turn .taiji-turn{opacity:1}
+.taiji-caption{font-size:14px;line-height:1.75;color:var(--ink-2);margin-top:12px;min-height:50px}
+.taiji-caption strong{color:var(--primary-600)}
+@media (max-width:720px){.taiji-head{grid-template-columns:repeat(2,1fr)}.player-dots{display:none}}
+</style>
+
+<script is:inline>
+  const root = document.querySelector('[data-taiji-player]');
+  if (root) {
+    const $ = (sel) => root.querySelector(sel);
+    const blue = $('[data-fish-blue]'), white = $('[data-fish-white]'), whitePath = white.querySelector('.taiji-white');
+    const dots = $('[data-dots]');
+    const steps = [
+      { fish: 0, rot: 0, area: '0 cm²', rotTxt: '0°', html: '大圆的半径是 10 cm，面积 3.14×10²＝314 cm²。接下来看圆里那条 S 形的分界线。' },
+      { fish: 1, rot: 0, area: '157 cm²', rotTxt: '0°', html: '一条 S 形曲线从圆的最上面走到最下面，把大圆分成了两条鱼：蓝色一条、白色一条。题目说两条游鱼的形状、大小完全相同 —— 也就是大圆被平均分成了两份。' },
+      { fish: 1, rot: 180, area: '157 cm²', rotTxt: '180°', html: '验证一下：把白色鱼绕圆心旋转 180°，它和蓝色鱼严丝合缝地重合在一起，说明两条鱼真的一样大，谁也不少一块。' },
+      { fish: 1, rot: 180, area: '157 cm²', rotTxt: '180°', html: '所以涂色部分的面积就是大圆的一半：3.14×10²＝314（cm²），314÷2＝<strong>157 cm²</strong>。答：涂色部分的面积是 157 cm²。' },
+    ];
+    let step = 0, cur = { fish: 0, rot: 0 }, raf = null, playTimer = null, playing = false, lastAnimMs = 0;
+    const totalSteps = steps.length;
+
+    steps.forEach((_, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'player-dot'; b.setAttribute('aria-label', `第 ${i + 1} 步`);
+      b.addEventListener('click', () => { stopPlay(); go(i); });
+      dots.appendChild(b);
+    });
+    const dotEls = [...dots.children];
+
+    function render(state) {
+      const fish = Math.max(0, Math.min(1, state.fish));
+      const rot = state.rot;
+      blue.style.opacity = String(fish);
+      white.style.opacity = String(fish);
+      white.setAttribute('transform', `rotate(${rot.toFixed(2)} 380 300)`);
+      const mid = rot > 1 && rot < 179;
+      whitePath.style.fillOpacity = rot >= 179 ? '0.5' : (mid ? '0.55' : '1');
+      $('[data-area]').textContent = rot >= 179.5 ? '157 cm²' : (fish > .5 ? '157 cm²' : '0 cm²');
+      $('[data-rot]').textContent = `${Math.round(rot)}°`;
+    }
+    function cancelAnim() { if (raf) { cancelAnimationFrame(raf); raf = null; } }
+    function animateTo(target, duration) {
+      cancelAnim();
+      const from = { ...cur };
+      const same = Math.abs(target.fish - from.fish) < .001 && Math.abs(target.rot - from.rot) < .001;
+      if (duration <= 0 || same) { cur = { ...target }; render(cur); lastAnimMs = 0; return; }
+      const start = performance.now();
+      lastAnimMs = duration;
+      function frame(now) {
+        const t = Math.min(1, (now - start) / duration);
+        const e = t * t * (3 - 2 * t);
+        cur = {
+          fish: from.fish + (target.fish - from.fish) * e,
+          rot: from.rot + (target.rot - from.rot) * e,
+        };
+        render(cur);
+        if (t < 1) raf = requestAnimationFrame(frame);
+        else { raf = null; cur = { ...target }; render(cur); }
+      }
+      raf = requestAnimationFrame(frame);
+    }
+    function paintStep() {
+      const s = steps[step];
+      $('[data-caption]').innerHTML = s.html;
+      root.classList.toggle('show-turn', step >= 2);
+      $('[data-turn]').textContent = step >= 3 ? '转 180° 后完全重合，两条鱼一样大' : '白鱼绕圆心旋转 180°';
+      $('[data-progress]').textContent = `第 ${step + 1} 步 / 共 ${totalSteps} 步`;
+      $('[data-prev]').disabled = step === 0;
+      $('[data-next]').disabled = step === totalSteps - 1;
+      $('[data-next]').textContent = step === totalSteps - 1 ? '已讲完' : '下一步 →';
+      dotEls.forEach((d, i) => d.setAttribute('aria-current', i === step ? 'true' : 'false'));
+    }
+    function go(n) {
+      const next = Math.max(0, Math.min(totalSteps - 1, n));
+      step = next; paintStep();
+      const s = steps[step];
+      const diff = Math.max(Math.abs(s.fish - cur.fish), Math.abs(s.rot - cur.rot) / 180);
+      let dur = 0;
+      if (diff > .001) dur = s.rot !== cur.rot ? 2400 : 1400;
+      animateTo({ fish: s.fish, rot: s.rot }, dur);
+      if (playing && step === totalSteps - 1) {
+        setTimeout(() => { if (playing && step === totalSteps - 1) stopPlay(); }, lastAnimMs + 1100);
+      }
+    }
+    function stopPlay() {
+      playing = false;
+      if (playTimer) { clearTimeout(playTimer); playTimer = null; }
+      $('[data-play]').textContent = '▶ 播放';
+    }
+    function playNext() {
+      if (!playing) return;
+      if (step >= totalSteps - 1) { stopPlay(); return; }
+      go(step + 1);
+      playTimer = setTimeout(playNext, lastAnimMs + 1500);
+    }
+    function togglePlay() {
+      if (playing) { stopPlay(); return; }
+      if (step === totalSteps - 1) { cancelAnim(); step = 0; cur = { fish: 0, rot: 0 }; paintStep(); render(cur); }
+      playing = true;
+      $('[data-play]').textContent = '❚❚ 暂停';
+      playNext();
+    }
+    $('[data-next]').addEventListener('click', () => { stopPlay(); go(step + 1); });
+    $('[data-prev]').addEventListener('click', () => { stopPlay(); go(step - 1); });
+    $('[data-play]').addEventListener('click', togglePlay);
+    $('[data-reset]').addEventListener('click', () => { stopPlay(); cancelAnim(); step = 0; cur = { fish: 0, rot: 0 }; paintStep(); render(cur); });
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); stopPlay(); go(step + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); stopPlay(); go(step - 1); }
+      if (e.key === ' ') { e.preventDefault(); togglePlay(); }
+    });
+    paintStep();
+    render(cur);
+  }
+</script>
+
