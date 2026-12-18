@@ -8,7 +8,7 @@ const Rbig = 280, Rt = 112, Rl = 168, Rin = 56;
 <div class="wh-player" data-wh-player tabindex="0" aria-label="长方形仓库外拴牛、绳子绕角并进入仓库的活动范围分步动画">
   <div class="wh-head">
     <div class="wh-stat"><span>仓库外大扇形</span><strong data-big>0 m²</strong></div>
-    <div class="wh-stat"><span>两个角小扇形</span><strong data-corners>0 m²</strong></div>
+    <div class="wh-stat"><span>角上小扇形</span><strong data-corners>0 m²</strong></div>
     <div class="wh-stat"><span>仓库内半圆</span><strong data-inner>0 m²</strong></div>
     <div class="wh-stat wh-stat-accent"><span>活动总面积</span><strong data-total>0 m²</strong></div>
   </div>
@@ -26,6 +26,10 @@ const Rbig = 280, Rt = 112, Rl = 168, Rin = 56;
       <path class="wh-wall" d="M310 300 V412 H478"/>
       <line class="wh-door-line" x1="478" y1="356" x2="478" y2="412"/>
 
+      <path class="wh-route wh-route-t" d="M310 300 H478" pathLength="100"/>
+      <path class="wh-route wh-route-l" d="M310 300 V412" pathLength="100"/>
+      <path class="wh-route wh-route-door" d="M310 300 H478 V356" pathLength="100"/>
+
       <text class="wh-house-label" x="360" y="354">仓库</text>
       <text class="wh-house-size" x="360" y="376">12 m × 8 m</text>
       <text class="wh-letter" x="293" y="292">A</text>
@@ -36,10 +40,16 @@ const Rbig = 280, Rt = 112, Rl = 168, Rin = 56;
       <text class="wh-door-label" x="588" y="392">门 4 m</text>
 
       <text class="wh-label-big" x="310" y="88">半径 20 m，270°</text>
-      <text class="wh-label-corner wh-label-t" x="546" y="338">剩 8 m</text>
+      <text class="wh-label-corner wh-label-t" x="550" y="366">剩 8 m</text>
       <text class="wh-label-corner wh-label-l" x="392" y="552">剩 12 m</text>
       <text class="wh-label-inner wh-label-in1" x="447" y="350">4 m</text>
       <text class="wh-label-inner wh-label-in2" x="447" y="366">半圆</text>
+
+      <text class="wh-route-label wh-route-top-label" x="394" y="286">12 m</text>
+      <text class="wh-route-label wh-route-left-label" x="298" y="360" text-anchor="end">8 m</text>
+      <text class="wh-route-label wh-route-right-label" x="490" y="332">4 m</text>
+      <circle class="wh-route-d" cx="478" cy="356" r="5.5" fill="#d97706"/>
+      <text class="wh-route-d-label" x="490" y="368">D</text>
 
       <line class="wh-rope" data-big-rope x1={Ax} y1={Ay} x2={Ax} y2={Ay}/>
       <line class="wh-rope" data-t-rope x1={Tx} y1={Ty} x2={Tx} y2={Ty}/>
@@ -64,7 +74,7 @@ const Rbig = 280, Rt = 112, Rl = 168, Rin = 56;
     <button class="btn btn-sm btn-primary" type="button" data-play>▶ 播放</button>
     <button class="btn btn-sm" type="button" data-next>下一步 →</button>
     <button class="btn btn-sm btn-ghost" type="button" data-reset>重置</button>
-    <span class="player-progress" data-progress>第 1 步 / 共 6 步</span>
+    <span class="player-progress" data-progress>第 1 步 / 共 9 步</span>
     <span class="player-dots" data-dots></span>
   </div>
 </div>
@@ -98,6 +108,15 @@ const Rbig = 280, Rt = 112, Rl = 168, Rin = 56;
 .wh-player.show-t .wh-label-t{opacity:1}
 .wh-player.show-l .wh-label-l{opacity:1}
 .wh-player.show-in .wh-label-in1,.wh-player.show-in .wh-label-in2{opacity:1}
+.wh-route{fill:none;stroke:#d97706;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;opacity:0;stroke-dasharray:100;stroke-dashoffset:100;transition:opacity .25s ease,stroke-dashoffset .85s ease}
+.wh-player.show-route-t .wh-route-t,.wh-player.show-route-l .wh-route-l,.wh-player.show-route-door .wh-route-door{opacity:1;stroke-dashoffset:0}
+.wh-route-label{font-family:var(--font-sans);font-size:15px;font-weight:800;fill:#b45309;opacity:0;transition:opacity .25s ease;paint-order:stroke;stroke:#f8fbff;stroke-width:5px}
+.wh-player.show-route-t .wh-route-top-label,.wh-player.show-route-door .wh-route-top-label{opacity:1}
+.wh-player.show-route-l .wh-route-left-label{opacity:1}
+.wh-player.show-route-door .wh-route-right-label{opacity:1}
+.wh-route-d{opacity:0;transition:opacity .25s ease}
+.wh-route-d-label{font-family:var(--font-sans);font-size:17px;font-weight:800;fill:#b45309;opacity:0;transition:opacity .25s ease;paint-order:stroke;stroke:#f8fbff;stroke-width:4px}
+.wh-player.show-route-door .wh-route-d,.wh-player.show-route-door .wh-route-d-label{opacity:1}
 .wh-rope{stroke:#d97706;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:7 5;opacity:0}
 .wh-dot{opacity:0}
 .wh-badge text{font-family:var(--font-sans);font-size:14px;font-weight:800;fill:#78350f}
@@ -130,12 +149,15 @@ const Rbig = 280, Rt = 112, Rl = 168, Rin = 56;
       return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
     }
     const steps = [
-      { big: 0, t: 0, l: 0, inn: 0, bigVal: '0 m²', cornersVal: '0 m²', innerVal: '0 m²', total: '0 m²', html: '长方形仓库长 12 m、宽 8 m；右侧下半段开了一个 4 m 的门。牛拴在左上角 A 处，绳长 20 m。' },
-      { big: 1, t: 0, l: 0, inn: 0, bigVal: '942 m²', cornersVal: '0 m²', innerVal: '0 m²', total: '942 m²', html: '仓库的直角挡住 90°，仓库外能扫过 360°−90°＝270°（3/4 个圆），半径 20 m：3.14×20²×3/4＝<strong>942 m²</strong>。' },
-      { big: 1, t: 1, l: 0, inn: 0, bigVal: '942 m²', cornersVal: '50.24 m²', innerVal: '0 m²', total: '992.24 m²', html: '绳子沿上边到右上角用去 12 m，还剩 20−12＝8 m；绕右上角再扫 1/4 个圆：3.14×8²÷4＝<strong>50.24 m²</strong>。' },
-      { big: 1, t: 1, l: 1, inn: 0, bigVal: '942 m²', cornersVal: '163.28 m²', innerVal: '0 m²', total: '1105.28 m²', html: '绳子沿左边到左下角用去 8 m，还剩 20−8＝12 m；绕左下角扫 1/4 个圆：3.14×12²÷4＝<strong>113.04 m²</strong>，两个角共 163.28 m²。' },
-      { big: 1, t: 1, l: 1, inn: 1, bigVal: '942 m²', cornersVal: '163.28 m²', innerVal: '25.12 m²', total: '1130.4 m²', html: '沿上边 12 m，再沿右边向下 4 m 到门框上端，共用 16 m，还剩 4 m；在仓库内扫出半径 4 m 的半圆：3.14×4²÷2＝<strong>25.12 m²</strong>。' },
-      { big: 1, t: 1, l: 1, inn: 1, bigVal: '942 m²', cornersVal: '163.28 m²', innerVal: '25.12 m²', total: '1130.4 m²', html: '合计：942＋50.24＋113.04＋25.12＝<strong>1130.4 m²</strong>。用 π 检验：300π＋16π＋36π＋8π＝360π＝1130.4 m²。' },
+      { big: 0, t: 0, l: 0, inn: 0, bigVal: '0 m²', cornersVal: '0 m²', innerVal: '0 m²', total: '0 m²', html: '先认清位置：仓库长 12 m、宽 8 m；右侧下半段是 4 m 宽的门，门框上端记作 D。牛拴在左上角 A，绳长 20 m。' },
+      { big: 1, t: 0, l: 0, inn: 0, bigVal: '942 m²', cornersVal: '0 m²', innerVal: '0 m²', total: '942 m²', html: '第一块（仓库外大扇形）：仓库的直角挡住 90°，牛在仓库外能绕 A 扫过 360°−90°＝270°，半径 20 m：3.14×20²×3/4＝<strong>942 m²</strong>。' },
+      { big: 1, t: 0, l: 0, inn: 0, bigVal: '942 m²', cornersVal: '0 m²', innerVal: '0 m²', total: '942 m²', html: '第二块的第 1 小步（绳子怎么走）：从 A 沿仓库上边向右走到右上角 T，用去 12 m，还剩 20−12＝8 m。这是单独的一条路线。' },
+      { big: 1, t: 1, l: 0, inn: 0, bigVal: '942 m²', cornersVal: '50.24 m²', innerVal: '0 m²', total: '992.24 m²', html: '第二块（右上角小扇形）：绳子绕过 T，在仓库右侧扫出 1/4 个圆，半径 8 m：3.14×8²÷4＝<strong>50.24 m²</strong>。' },
+      { big: 1, t: 1, l: 0, inn: 0, bigVal: '942 m²', cornersVal: '50.24 m²', innerVal: '0 m²', total: '992.24 m²', html: '第三块的第 1 小步（换一条路线）：这次从 A 沿仓库左边向下走到左下角 L，用去 8 m，还剩 20−8＝12 m。注意：不是接着上一个角继续走，而是换一条路线。' },
+      { big: 1, t: 1, l: 1, inn: 0, bigVal: '942 m²', cornersVal: '163.28 m²', innerVal: '0 m²', total: '1105.28 m²', html: '第三块（左下角小扇形）：绳子绕过 L，在仓库下方扫出 1/4 个圆，半径 12 m：3.14×12²÷4＝<strong>113.04 m²</strong>。两个角合计 163.28 m²。' },
+      { big: 1, t: 1, l: 1, inn: 0, bigVal: '942 m²', cornersVal: '163.28 m²', innerVal: '0 m²', total: '1105.28 m²', html: '第四块的第 1 小步（进仓库的路线）：从 A 沿上边到 T 用去 12 m，再沿右侧墙向下到门框上端 D 用去 4 m，共用 16 m，还剩 20−16＝4 m。这是第三条路线。' },
+      { big: 1, t: 1, l: 1, inn: 1, bigVal: '942 m²', cornersVal: '163.28 m²', innerVal: '25.12 m²', total: '1130.4 m²', html: '第四块（仓库内半圆）：绳子在 D 点进入仓库，以 D 为圆心、4 m 为半径，扫过 180°，扫出半圆：3.14×4²÷2＝<strong>25.12 m²</strong>。' },
+      { big: 1, t: 1, l: 1, inn: 1, bigVal: '942 m²', cornersVal: '163.28 m²', innerVal: '25.12 m²', total: '1130.4 m²', html: '汇总：大扇形 942＋右上角 50.24＋左下角 113.04＋仓库内半圆 25.12＝<strong>1130.4 m²</strong>。含 π 检验：300π＋16π＋36π＋8π＝360π＝1130.4 m²。' },
     ];
     let step = 0, cur = { big: 0, t: 0, l: 0, inn: 0 }, raf = null, playTimer = null, playing = false, lastAnimMs = 0;
     const totalSteps = steps.length;
@@ -215,9 +237,12 @@ const Rbig = 280, Rt = 112, Rl = 168, Rin = 56;
       $('[data-inner]').textContent = s.innerVal;
       $('[data-total]').textContent = s.total;
       root.classList.toggle('show-big', step >= 1);
-      root.classList.toggle('show-t', step >= 2);
-      root.classList.toggle('show-l', step >= 3);
-      root.classList.toggle('show-in', step >= 4);
+      root.classList.toggle('show-t', step >= 3);
+      root.classList.toggle('show-l', step >= 5);
+      root.classList.toggle('show-in', step >= 7);
+      root.classList.toggle('show-route-t', step === 2 || step === 3);
+      root.classList.toggle('show-route-l', step === 4 || step === 5);
+      root.classList.toggle('show-route-door', step === 6 || step === 7);
       $('[data-progress]').textContent = `第 ${step + 1} 步 / 共 ${totalSteps} 步`;
       $('[data-prev]').disabled = step === 0;
       $('[data-next]').disabled = step === totalSteps - 1;
@@ -229,9 +254,14 @@ const Rbig = 280, Rt = 112, Rl = 168, Rin = 56;
       step = next; paintStep();
       const target = { big: steps[step].big, t: steps[step].t, l: steps[step].l, inn: steps[step].inn };
       const changed = ['big', 't', 'l', 'inn'].find((k) => Math.abs(target[k] - cur[k]) > .001);
-      let dur = 0;
-      if (changed) dur = changed === 'big' ? 3000 : (changed === 'l' ? 2000 : 1800);
-      animateTo(target, dur);
+      const routeStep = step === 2 || step === 4 || step === 6;
+      if (changed) {
+        let dur = changed === 'big' ? 3000 : (changed === 'l' ? 2000 : 1800);
+        animateTo(target, dur);
+      } else {
+        animateTo(target, 0);
+        if (routeStep) lastAnimMs = 1300;
+      }
       if (playing && step === totalSteps - 1) {
         setTimeout(() => { if (playing && step === totalSteps - 1) stopPlay(); }, lastAnimMs + 1100);
       }
