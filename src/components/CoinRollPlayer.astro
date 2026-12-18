@@ -28,6 +28,17 @@
       <path class="coin-trail" data-trail
         d="M165 130 L165 270 A35 35 0 0 0 200 305 L480 305 A35 35 0 0 0 515 270 L515 130 A35 35 0 0 0 480 95 L200 95 A35 35 0 0 0 165 130"/>
 
+      <g class="coin-partition" data-partition aria-hidden="true">
+        <path class="coin-partition-arc" d="M130 130 A70 70 0 0 1 200 60"/>
+        <path class="coin-partition-cut" d="M130 130 H200 M200 60 V130"/>
+        <path class="coin-partition-arc" d="M480 60 A70 70 0 0 1 550 130"/>
+        <path class="coin-partition-cut" d="M480 60 V130 M480 130 H550"/>
+        <path class="coin-partition-arc" d="M550 270 A70 70 0 0 1 480 340"/>
+        <path class="coin-partition-cut" d="M550 270 H480 M480 270 V340"/>
+        <path class="coin-partition-arc" d="M200 340 A70 70 0 0 1 130 270"/>
+        <path class="coin-partition-cut" d="M200 340 V270 M200 270 H130"/>
+      </g>
+
       <rect class="coin-rect" x="200" y="130" width="280" height="140"/>
       <text class="coin-rect-label" x="340" y="191">长 4 cm</text>
       <text class="coin-rect-label coin-rect-label-sub" x="340" y="219">宽 2 cm</text>
@@ -69,10 +80,16 @@
 .coin-start{fill:none;stroke:#cbd5e1;stroke-width:1.8;stroke-dasharray:6 5}
 .coin-start-label{font-family:var(--font-sans);font-size:13px;font-weight:700;fill:#94a3b8;text-anchor:end}
 .coin-trail{fill:none;stroke:#bfdbfe;stroke-width:70;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.coin-partition{opacity:0;transition:opacity .3s ease;pointer-events:none}
+.coin-player.is-summary .coin-partition{opacity:1}
+.coin-partition-arc,.coin-partition-cut{fill:none;stroke:#2563eb;stroke-width:2;stroke-dasharray:7 5;stroke-linecap:round}
+.coin-partition-arc{stroke-width:2.2;opacity:.9}
+.coin-partition-cut{opacity:.8}
 .coin-rect{fill:#fff;stroke:#334155;stroke-width:2.8}
 .coin-rect-label{font-family:var(--font-sans);font-size:18px;font-weight:750;fill:#172033;text-anchor:middle}
 .coin-rect-label-sub{font-size:15px;font-weight:650;fill:#475569}
-.coin-token{filter:drop-shadow(0 2px 3px rgba(15,23,42,.14))}
+.coin-token{filter:drop-shadow(0 2px 3px rgba(15,23,42,.14));transition:opacity .28s ease}
+.coin-player.is-summary .coin-token{opacity:0}
 .coin-caption{font-size:14px;line-height:1.75;color:var(--ink-2);margin-top:12px;min-height:50px}
 .coin-caption strong{color:var(--primary-600)}
 @media (max-width:720px){
@@ -115,7 +132,7 @@
       { dist: ends[5], straight: 8, corners: 3, html: '到右上角，转过 90°，扫出<strong>第 3 个 1/4 圆</strong>。' },
       { dist: ends[6], straight: 12, corners: 3, html: '沿上边向左滚 <strong>长 4 cm</strong>，扫出第四条长 4 cm、宽 1 cm 的条带，面积 <strong>4×1＝4 cm²</strong>。' },
       { dist: ends[7], straight: 12, corners: 4, html: '左上角转过 90° 回到起点，扫出<strong>第 4 个 1/4 圆</strong>，一圈正好闭合。四个角合起来是一个<strong>半径 1 cm 的整圆</strong>。' },
-      { dist: ends[7], straight: 12, corners: 4, html: '四条直边条带：长 4＋4＋2＋2＝<strong>12 cm</strong>，面积 12×1＝<strong>12 cm²</strong>；四个角合起来：3.14×1²＝<strong>3.14 cm²</strong>；扫过总面积 <strong>12＋3.14＝15.14 cm²</strong>。' },
+      { dist: ends[7], straight: 12, corners: 4, html: '四条直边条带：长 4＋4＋2＋2＝<strong>12 cm</strong>，面积 12×1＝<strong>12 cm²</strong>；四个角合起来：3.14×1²＝<strong>3.14 cm²</strong>；扫过总面积 <strong>12＋3.14＝15.14 cm²</strong>。虚线把四个角的 <strong>1/4 圆</strong>和四条直边条带分开了。' },
     ];
     const totalSteps = steps.length;
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -205,6 +222,7 @@
       $('[data-corners]').textContent = `${s.corners} / 4`;
       $('[data-area]').textContent = `${formatArea(s.straight + s.corners * 0.785)} cm²`;
       $('[data-caption]').innerHTML = s.html;
+      root.classList.toggle('is-summary', step === totalSteps - 1);
       $('[data-progress]').textContent = `第 ${step + 1} 步 / 共 ${totalSteps} 步`;
       $('[data-prev]').disabled = step === 0;
       $('[data-next]').disabled = step === totalSteps - 1;
