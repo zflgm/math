@@ -1,6 +1,12 @@
+---
+import { liveStages } from '../data/stages';
+---
 <footer class="site-footer">
   <div class="container">
-    <span>小学数学 · 培优题库　·　六年级上册（2024 人教版）</span>
-    <span><a href="/archive/">资料归档</a>　·　<a href="/g6a/">六年级上册目录</a></span>
+    <span>小学数学 · 培优题库　·　六年级数学（2024 人教版）</span>
+    <span>
+      {liveStages.map((s) => (<><a href={s.href}>{s.name}目录</a>　·　</>))}
+      <a href="/archive/">资料归档</a>
+    </span>
   </div>
 </footer>

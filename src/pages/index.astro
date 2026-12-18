@@ -1,141 +1,163 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { units } from '../data/units';
+import { stages } from '../data/stages';
+
 const all = await getCollection('questions');
 const total = all.length;
-const hard = all.filter((q) => q.data.level === '🔴').length;
-const counts = Object.fromEntries(units.map((u) => [u.id, all.filter((q) => q.data.unit === u.id)]));
 const animCount = all.filter((q) => q.data.animModel).length;
-const sample = ['s07-16', 's12-22', 's13-22'].map((id) => all.find((q) => q.data.id.toLowerCase() === id)).filter(Boolean);
+
+const stageData = stages.map((s) => {
+  const unitIds = new Set(s.units.map((u) => u.id));
+  const list = all.filter((q) => unitIds.has(q.data.unit));
+  return {
+    ...s,
+    anchorId: 'stage-' + s.id,
+    unitRows: s.units.map((u) => ({
+      ...u,
+      count: all.filter((x) => x.data.unit === u.id).length,
+      href: s.href + 'unit-' + u.id + '/',
+    })),
+    total: list.length,
+    anim: list.filter((x) => x.data.animModel).length,
+  };
+});
+const liveStages = stageData.filter((s) => s.status === 'live');
+const soonStages = stageData.filter((s) => s.status === 'soon');
+const liveUnitCount = liveStages.reduce((n, s) => n + s.units.length, 0);
+const desc = `六年级数学培优题库：六年级上册 ${total} 道精讲题目已上线，${animCount} 道重点模型配分步动画；六年级下册、小升初筹备中。`;
 ---
-<BaseLayout title="小学数学 · 培优｜六年级上册">
-  <section class="hero">
-    <div class="container">
-      <div class="hero-copy">
-        <span class="eyebrow">2024 人教版 · 六年级上册</span>
-        <h1>把一道题讲透，<br />再去做下一道。</h1>
-        <p class="lead">按年级、学期、单元整理的六年级上册数学培优题库。每题都有题目、破题关键和完整解答，重点模型还配有分步动画。</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="/g6a/">进入六年级上册 →</a>
-          <a class="btn" href="#sample">看打样题</a>
-        </div>
-      </div>
-      <div class="hero-panel card" aria-label="题库概况">
-        <div class="stat"><strong>{total}</strong><span>道精讲</span></div>
-        <div class="stat"><strong>{units.length}</strong><span>个学习单元</span></div>
-        <div class="stat"><strong>{hard}</strong><span>道思路难点</span></div>
-        <div class="stat"><strong>{animCount}</strong><span>道分步动画</span></div>
-        <div class="panel-note">先做精，再做大。当前版本先把六年级上册做扎实。</div>
-      </div>
-    </div>
-  </section>
-
-  <section class="features container" aria-label="页面特点">
-    <div class="feature card"><span class="f-ico">①</span><div><h2>分层精讲</h2><p>破题关键、分步解答、易错提醒、同型变式，按题型需要分层呈现。</p></div></div>
-    <div class="feature card"><span class="f-ico">②</span><div><h2>分步动画</h2><p>重点模型一步一步演示数量变化，可暂停、可回放。</p></div></div>
-    <div class="feature card"><span class="f-ico">③</span><div><h2>投影与打印</h2><p>大字号、少装饰，投屏清楚，打印也能直接当讲义。</p></div></div>
-  </section>
-
-  <section class="container units-section">
-    <div class="sec-head">
+<BaseLayout title="小学数学培优｜六年级数学精讲题库" description={desc}>
+  <div class="container home">
+    <header class="home-head">
       <div>
-        <h2 class="section-title">六年级上册 · 学习单元</h2>
-        <p class="section-sub">按教学顺序组织；点击进入单元查看全部精选题目。</p>
+        <h1>六年级数学 · 培优题库</h1>
+        <p class="home-sub">按「学段 → 单元 → 题目」整理。每题都有破题关键和规范解答，重点模型配分步动画。</p>
       </div>
-      <a class="btn btn-sm" href="/g6a/">全部题目 →</a>
-    </div>
-    <div class="unit-grid">
-      {units.map((u) => {
-        const list = counts[u.id] ?? [];
-        const hardN = list.filter((q) => q.data.level === '🔴').length;
-        return (
-          <a class="unit-card card" href={`/g6a/unit-${u.id}/`}>
-            <div class="unit-top"><span class="unit-no">第 {Number(u.id)} 单元</span><span class="unit-arrow" aria-hidden="true">→</span></div>
-            <h3>{u.title}</h3>
-            <p>{u.description}</p>
-            <div class="unit-meta"><span class="unit-total">{list.length} 题</span><span class="badge badge-red">🔴 难点 {hardN}</span></div>
+      <div class="home-stats" aria-label="题库概况">
+        <span><strong>{total}</strong> 道精讲</span>
+        <i aria-hidden="true">·</i>
+        <span><strong>{liveUnitCount}</strong> 个单元</span>
+        <i aria-hidden="true">·</i>
+        <span><strong>{animCount}</strong> 道分步动画</span>
+      </div>
+    </header>
+
+    <div class="stage-grid">
+      {liveStages.map((s) => (
+        <section class="stage-card card is-live" aria-labelledby={s.anchorId}>
+          <header class="stage-head">
+            <div class="stage-title-row">
+              <h2 id={s.anchorId}>{s.name}</h2>
+              <span class="badge badge-green">已上线</span>
+            </div>
+            <p class="stage-meta">{s.tag} · {s.units.length} 个单元 · {s.total} 题 · {s.anim} 个动画</p>
+          </header>
+          <ol class="unit-index">
+            {s.unitRows.map((u) => (
+              <li>
+                <a class="unit-row" href={u.href}>
+                  <span class="u-no">第 {Number(u.id)} 单元</span>
+                  <span class="u-title">{u.title}</span>
+                  <span class="u-count">{u.count} 题</span>
+                  <span class="u-arrow" aria-hidden="true">→</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+          <a class="stage-enter" href={s.href}>
+            <span>进入{s.name} · 全部 {s.total} 题</span>
+            <span aria-hidden="true">→</span>
           </a>
-        );
-      })}
-    </div>
-  </section>
-
-  <section class="container sample-section" id="sample">
-    <div class="sec-head">
-      <div>
-        <h2 class="section-title">打样题 · 百分数“先卖后打折”</h2>
-        <p class="section-sub">三道同型压轴题放在一起讲：一个动画模型，服务三道题。</p>
-      </div>
-      <span class="badge badge-blue sample-badge">1 个模型 · 3 道题</span>
-    </div>
-    <div class="sample-grid">
-      {sample.map((q) => (
-        <a class="sample-card card" href={`/g6a/q/${q.data.id.toLowerCase()}/`}>
-          <div class="sample-top"><span class="badge badge-green">分步动画</span></div>
-          <h3>{q.data.title}</h3>
-          <p>{q.data.clue}</p>
-          <span class="sample-link">进入讲解 →</span>
-        </a>
+        </section>
+      ))}
+      {soonStages.map((s) => (
+        <section class="stage-card card is-soon" aria-labelledby={s.anchorId}>
+          <header class="stage-head">
+            <div class="stage-title-row">
+              <h2 id={s.anchorId}>{s.name}</h2>
+              <span class="badge badge-gray">筹备中</span>
+            </div>
+            <p class="stage-meta">{s.tag}</p>
+          </header>
+          <div class="soon-body">
+            <p>{s.brief}</p>
+          </div>
+          <span class="stage-enter is-disabled">上线后开放</span>
+        </section>
       ))}
     </div>
-  </section>
+
+    <section class="about" aria-labelledby="about-title">
+      <h2 id="about-title" class="about-title">关于本站</h2>
+      <div class="about-grid">
+        <div class="about-item">
+          <h3>每道题的固定结构</h3>
+          <p>题目 → 破题关键 → 规范解答；重点模型配分步动画，可暂停、可回放。</p>
+        </div>
+        <div class="about-item">
+          <h3>按“第几题”找题</h3>
+          <p>题目按「学段 → 单元 → 第几题」编排，页面上只显示“第 N 单元 第 M 题”，不用内部编号。</p>
+        </div>
+        <div class="about-item">
+          <h3>只做三块内容</h3>
+          <p>六年级上册、六年级下册、小升初；其他年级暂不收录，做透比做全重要。</p>
+        </div>
+      </div>
+    </section>
+  </div>
 </BaseLayout>
 
 <style>
-.hero{padding:56px 0 28px;background:radial-gradient(900px 360px at 78% -10%,#e7efff 0%,rgba(231,239,255,0) 65%)}
-.hero .container{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(300px,.7fr);gap:44px;align-items:center}
-.eyebrow{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--primary-600);background:var(--primary-50);padding:4px 10px;border-radius:999px;margin-bottom:14px}
-.hero h1{font-size:clamp(30px,4.4vw,46px);line-height:1.2;letter-spacing:-.02em;font-weight:850}
-.lead{margin-top:16px;color:var(--ink-2);font-size:17px;line-height:1.8;max-width:640px}
-.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
-.hero-panel{padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
-.stat{display:flex;flex-direction:column;gap:2px}
-.stat strong{font-size:28px;font-weight:850;line-height:1.1;letter-spacing:-.02em;color:var(--ink)}
-.stat span{font-size:12px;color:var(--muted);font-weight:650}
-.panel-note{grid-column:1/-1;border-top:1px solid var(--line);padding-top:12px;font-size:13px;color:var(--muted);line-height:1.6}
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:10px}
-.feature{display:flex;gap:12px;padding:16px}
-.f-ico{width:28px;height:28px;border-radius:8px;background:var(--primary-50);color:var(--primary-600);display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}
-.feature h2{font-size:15px;font-weight:800;line-height:1.4}
-.feature p{font-size:13px;color:var(--muted);line-height:1.6;margin-top:2px}
-.units-section,.sample-section{margin-top:48px}
-.sample-section{scroll-margin-top:84px}
-.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px}
-.unit-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
-.unit-card{padding:18px;display:flex;flex-direction:column;gap:8px;color:inherit;transition:border-color .16s,box-shadow .16s,transform .16s;grid-column:span 3}
-.unit-card:nth-child(n+5){grid-column:span 4}
-.unit-card:hover{text-decoration:none;border-color:#c7d7fb;box-shadow:var(--shadow-2);transform:translateY(-1px)}
-.unit-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.unit-no{font-family:var(--font-mono);font-size:12px;font-weight:800;color:var(--primary-600);background:var(--primary-50);padding:2px 7px;border-radius:6px;white-space:nowrap}
-.unit-arrow{color:#b6c4dc;font-size:15px;font-weight:800;line-height:1;transition:color .16s,transform .16s}
-.unit-card:hover .unit-arrow{color:var(--primary-600);transform:translateX(2px)}
-.unit-card h3{font-size:18px;font-weight:800;line-height:1.35}
-.unit-card p{font-size:13px;color:var(--muted);line-height:1.65;flex:1}
-.unit-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px}
-.unit-total{font-size:12.5px;color:var(--muted);font-weight:700}
-.sample-badge{flex:none;align-self:flex-end}
-.sample-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.sample-card{padding:18px;display:flex;flex-direction:column;gap:10px;color:inherit;transition:border-color .16s,box-shadow .16s,transform .16s}
-.sample-card:hover{text-decoration:none;border-color:#c7d7fb;box-shadow:var(--shadow-2);transform:translateY(-1px)}
-.sample-top{display:flex;justify-content:flex-end;align-items:center}
-.sample-card h3{font-size:17px;font-weight:800;line-height:1.4}
-.sample-card p{font-size:13px;color:var(--muted);line-height:1.65;flex:1}
-.sample-link{font-size:13px;font-weight:800;color:var(--primary-600);transition:transform .16s}
-.sample-card:hover .sample-link{transform:translateX(2px)}
-@media (max-width:1080px){
-  .hero .container{grid-template-columns:1fr;gap:26px}
-  .unit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .unit-card,.unit-card:nth-child(n+5){grid-column:auto}
-  .unit-card:last-child:nth-child(odd){grid-column:1/-1}
-  .sample-grid{grid-template-columns:repeat(2,1fr)}
-  .features{grid-template-columns:1fr}
+.home{padding-top:30px}
+.home-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px 28px;flex-wrap:wrap;margin-bottom:18px}
+.home-head h1{font-size:var(--fs-h1);font-weight:850;letter-spacing:-.02em;line-height:1.25}
+.home-sub{margin-top:6px;color:var(--muted);font-size:14px;line-height:1.6}
+.home-stats{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);font-weight:650;white-space:nowrap;padding-bottom:4px}
+.home-stats strong{font-size:20px;font-weight:850;color:var(--ink);letter-spacing:-.01em;margin-right:2px}
+.home-stats i{color:#cbd5e1;font-style:normal}
+
+.stage-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.stage-card{display:flex;flex-direction:column;border-radius:16px;overflow:hidden}
+.is-live{border-color:#d3ddec}
+.stage-head{padding:15px 18px 13px;background:#f7f9fd;border-bottom:1px solid #cbd8eb}
+.stage-title-row{display:flex;align-items:center;gap:8px}
+.stage-title-row h2{font-size:21px;font-weight:800;line-height:1.3;letter-spacing:-.01em}
+.stage-meta{margin-top:4px;font-size:12.5px;font-weight:650;color:var(--muted);line-height:1.5}
+.unit-index{list-style:none;display:flex;flex-direction:column;gap:2px;padding:8px;flex:1}
+.unit-row{display:grid;grid-template-columns:62px minmax(0,1fr) auto 14px;align-items:center;column-gap:10px;padding:8px 10px;border-radius:9px;color:var(--ink-2);font-size:14.5px;line-height:1.35;transition:background .14s,color .14s}
+.unit-row:hover{background:var(--primary-50);text-decoration:none;color:var(--ink)}
+.unit-row:hover .u-arrow{color:var(--primary-600);transform:translateX(2px)}
+.u-no{font-family:var(--font-mono);font-size:12px;font-weight:800;color:var(--primary-600);white-space:nowrap}
+.u-title{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.u-count{font-size:12.5px;color:var(--muted);font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
+.u-arrow{color:#b6c4dc;font-weight:800;font-size:14px;line-height:1;transition:color .14s,transform .14s}
+.stage-enter{margin:0 14px 14px;padding:9px 14px;border-radius:10px;background:var(--primary);color:#fff;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:8px;transition:background .16s}
+.stage-enter:hover{background:var(--primary-600);text-decoration:none}
+
+.is-soon{background:var(--surface-2);border:1px dashed #d5deec;box-shadow:none}
+.is-soon .stage-head{background:transparent;border-bottom:1px dashed #dde5f0}
+.is-soon .stage-title-row h2{color:var(--ink-2)}
+.is-soon .stage-meta{color:var(--muted-2)}
+.soon-body{flex:1;display:flex;align-items:center;justify-content:center;padding:22px 20px}
+.soon-body p{font-size:13.5px;line-height:1.8;color:var(--muted);max-width:290px;text-align:center}
+.stage-enter.is-disabled{background:#eef2f7;color:var(--muted);justify-content:center;cursor:default}
+
+.about{margin-top:16px;padding:15px 20px 17px;background:var(--surface);border:1px solid #d3ddec;border-radius:16px;box-shadow:var(--shadow-1)}
+.about-title{font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.08em;margin-bottom:8px}
+.about-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 26px}
+.about-item h3{font-size:14px;font-weight:800;line-height:1.5}
+.about-item p{font-size:13px;color:var(--muted);line-height:1.65;margin-top:2px}
+
+@media (max-width:960px){
+  .stage-grid{grid-template-columns:1fr}
+  .about-grid{grid-template-columns:1fr}
+  .soon-body{padding:18px 20px}
+  .soon-body p{max-width:none;text-align:left}
 }
 @media (max-width:640px){
-  .hero{padding-top:34px}
-  .unit-grid,.sample-grid{grid-template-columns:1fr}
-  .unit-card:last-child:nth-child(odd){grid-column:auto}
-  .sec-head{align-items:flex-start;flex-direction:column}
-  .sample-badge{align-self:flex-start}
+  .home{padding-top:20px}
+  .home-head h1{font-size:24px}
+  .stage-title-row h2{font-size:19px}
 }
 </style>
