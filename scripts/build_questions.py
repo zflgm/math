@@ -34,7 +34,7 @@ out = []
 
 # 1) 六上 77 (full detailed)
 for i, x in enumerate(liushang, 1):
-    ans = extract_answer(x["solution"])
+    ans = x.get("answer") or extract_answer(x["solution"])
     out.append({
         "id": x["id"], "title": x["title"].rstrip("，,、；;：:（(—- "), "unit": x["unit"],
         "source": x["source"], "level": x["level"],
@@ -135,6 +135,20 @@ for override_name in ("unit01_overrides.json", "unit02_overrides.json", "unit03_
             if qid in by_id:
                 by_id[qid].update(patch)
         print(f"applied {override_name}:", len(ov), "new:", len(raw_override.get("new", [])))
+
+# 第 05 单元旧稿的配图原先只写了 Obsidian 本地图片名，网页上会露出 ![](文件名)。
+# 这里改为 public 下的正式图片字段，并把题干里的本地图片占位符去掉。
+UNIT05_IMAGE = {
+    "6A-05-01": "/images/questions/u5-grid-robot.png",
+    "6A-05-02": "/images/questions/u5-grid-diagonal.png",
+    "6A-05-04": "/images/questions/u5-route-map.png",
+    "6A-05-05": "/images/questions/u5-venue-map.png",
+    "6A-05-06": "/images/questions/u5-school-xiaoming.png",
+}
+for x in out:
+    if x["id"] in UNIT05_IMAGE:
+        x["stemImage"] = UNIT05_IMAGE[x["id"]]
+        x["stem"] = re.sub(r"!\[[^\]]*\]\([^)]*\)\s*", "", x["stem"]).strip()
 
 # ---- 第 01 单元逐题复盘后的分拣（2026-12-17） ----
 # 26 道整理中题目按知识归属回到对应单元；01-11 也移去 04
@@ -237,7 +251,30 @@ ARCHIVE_META = {
     "S14-21": ("calc-concept", "计算·概念·综合", "无原卷，仅旧题库摘要；题意与图不明。", ""),
     "S15-11": ("calc-concept", "计算·概念·综合", "无原卷，仅旧题库摘要；条件表述需核实。", ""),
     "S16-22": ("calc-concept", "计算·概念·综合", "无原卷，仅旧题库摘要；题意不完整。", ""),
+    # 全量逐句质检发现的旧稿同题重复（11 道，2026-12-18）
+    # 第 04 单元：课后作业与讲义正文重复
+    "6A-04-04": ("duplicate", "同题重复", "与 6A-04-01「下载进度」同题；旧条目 answer/clue 为空，已按精讲完整副本补齐后归档。", "6a-04-01"),
+    "6A-04-05": ("duplicate", "同题重复", "与 6A-04-02「六个不合格」同题；旧条目 answer/clue 为空，已按精讲完整副本补齐后归档。", "6a-04-02"),
+    "6A-04-06": ("duplicate", "同题重复", "与 6A-04-03「补条件」同题；旧条目缺选项和 answer/clue，已按完整副本补齐后归档。", "6a-04-03"),
+    "6A-04-11": ("duplicate", "同题重复", "与 6A-04-07「哪个商场更省」同题；已按精讲完整副本补齐后归档。", "6a-04-07"),
+    "6A-04-12": ("duplicate", "同题重复", "与 6A-04-08「国债还是存银行」同题；已按精讲完整副本补齐后归档。", "6a-04-08"),
+    "6A-04-13": ("duplicate", "同题重复", "与 6A-04-09「洗衣机定价」同题；已按精讲完整副本补齐后归档。", "6a-04-09"),
+    # 第 05 单元：课后作业与讲义正文重复，旧条目题干被截断
+    "6A-05-07": ("duplicate", "同题重复", "与 6A-05-01「机器人送快递」同题；旧条目题干缺子问，已补全题干和配图后归档。", "6a-05-01"),
+    "6A-05-08": ("duplicate", "同题重复", "与 6A-05-02「45° 是几格」同题；旧条目题干缺子问，已补全题干和配图后归档。", "6a-05-02"),
+    "6A-05-09": ("duplicate", "同题重复", "与 6A-05-03「一艘渔船」同题；旧条目题干缺第（2）问，已补全题干后归档。", "6a-05-03"),
+    "6A-05-10": ("duplicate", "同题重复", "与 6A-05-04「读路线图」同题；旧条目题干缺子问和配图，已补全题干后归档。", "6a-05-04"),
+    "6A-05-11": ("duplicate", "同题重复", "与 6A-05-05「商场在谁的那边」同题；旧条目只剩比例尺，已补全题干和配图后归档。", "6a-05-05"),
 }
+
+# 新归档的重复题按保留副本补齐完整题干、答案和配图。
+ARCHIVE_COPY_FROM = {
+    "6A-04-04": "6A-04-01", "6A-04-05": "6A-04-02", "6A-04-06": "6A-04-03",
+    "6A-04-11": "6A-04-07", "6A-04-12": "6A-04-08", "6A-04-13": "6A-04-09",
+    "6A-05-07": "6A-05-01", "6A-05-08": "6A-05-02", "6A-05-09": "6A-05-03",
+    "6A-05-10": "6A-05-04", "6A-05-11": "6A-05-05",
+}
+BY_ID = {x["id"]: x for x in out}
 
 archive_content_file = BASE / "src/data/archive_content.json"
 archive_content = json.loads(archive_content_file.read_text(encoding="utf-8")) if archive_content_file.exists() else {}
@@ -256,6 +293,11 @@ for x in out:
             "archivedFrom": x.get("unit", "01"),
             "archivedOn": "2026-12-17",
         }
+        if qid in ARCHIVE_COPY_FROM:
+            src = BY_ID[ARCHIVE_COPY_FROM[qid]]
+            for key in ("title", "stem", "stemImage", "answer", "clue"):
+                if key in src:
+                    item[key] = src[key]
         if qid in archive_content:
             item.update(archive_content[qid])
         archived.append(item)
@@ -266,14 +308,14 @@ for x in out:
             x.update(MOVE_PATCH[qid])
         active.append(x)
 
-assert len(archived) == 60, len(archived)
-assert len(active) == 208, len(active)
+assert len(archived) == 71, len(archived)
+assert len(active) == 197, len(active)
 assert not (set(ARCHIVE_META) & set(MOVE_TO)), "同一题不能既归档又移动"
 
 (BASE / "src/data/questions.json").write_text(json.dumps(active, ensure_ascii=False, indent=1), encoding="utf-8")
 (BASE / "src/data/archive.json").write_text(json.dumps(archived, ensure_ascii=False, indent=1), encoding="utf-8")
 from collections import Counter
 print("active", len(active), Counter(x["unit"] for x in active), Counter(x["status"] for x in active), Counter(x["level"] for x in active))
-assert sum(1 for x in active if x["status"] == "published") == 130
+assert sum(1 for x in active if x["status"] == "published") == 119
 assert sum(1 for x in active if x["status"] == "catalog") == 78
 print("archive", len(archived), Counter(x["archiveCategory"] for x in archived))

@@ -70,6 +70,6 @@ export function extractPitfall(solution: string): string {
   if (strict) return strict[1].trim();
   const m = solution.match(/易错[^\n]*\n?([^\n]*)/);
   if (!m) return '';
-  const line = (m[0] || '').replace(/^易错\*{0,2}[ \u3000]*/, '').trim();
+  const line = (m[0] || '').replace(/^易错\*{0,2}[ \u3000]*[:：]?[ \u3000]*/, '').trim();
   return line;
 }
