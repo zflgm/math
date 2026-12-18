@@ -165,7 +165,7 @@ const bcx = 571, bcy = 202;
       lastAnimMs = duration;
       function frame(now) {
         const t = Math.min(1, (now - start) / duration);
-        const eased = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        const eased = t * t * (3 - 2 * t);
         cur = {
           lp: from.lp + (target.lp - from.lp) * eased,
           rp: from.rp + (target.rp - from.rp) * eased,
@@ -203,7 +203,7 @@ const bcx = 571, bcy = 202;
       paintStep();
       const target = steps[step];
       const diff = Math.max(Math.abs(target.lp - cur.lp), Math.abs(target.rp - cur.rp));
-      const dur = reduced ? 0 : (diff < .01 ? 0 : Math.max(500, Math.min(1300, diff * 1500)));
+      const dur = reduced ? 0 : (diff < .01 ? 0 : Math.max(2200, Math.round(diff * 2600)));
       animateTo({ lp: target.lp, rp: target.rp }, dur);
       if (playing && step === totalSteps - 1) {
         setTimeout(() => { if (playing && step === totalSteps - 1) stopPlay(); }, lastAnimMs + 900);

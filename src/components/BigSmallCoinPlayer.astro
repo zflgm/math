@@ -151,7 +151,7 @@ const marks = [
       lastAnimMs = duration;
       function frame(now) {
         const t = Math.min(1, (now - start) / duration);
-        const eased = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        const eased = t * t * (3 - 2 * t);
         curP = from + (target - from) * eased;
         render(curP);
         if (t < 1) raf = requestAnimationFrame(frame);
@@ -180,7 +180,7 @@ const marks = [
       paintStep();
       const target = steps[step].p;
       const diff = Math.abs(target - curP);
-      const dur = reduced ? 0 : (diff < .01 ? 0 : Math.max(520, Math.min(1400, diff * 1350)));
+      const dur = reduced ? 0 : (diff < .01 ? 0 : Math.max(2200, Math.round(diff * 6600)));
       animateTo(target, dur);
       if (playing && step === totalSteps - 1) {
         setTimeout(() => { if (playing && step === totalSteps - 1) stopPlay(); }, lastAnimMs + 900);
