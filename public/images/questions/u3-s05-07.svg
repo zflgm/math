@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="760" height="440" role="img" aria-label="长方形内两个半圆重叠，中间叶形重叠部分留白，上方标3，下方标3，求涂色部分周长">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="760" height="440" role="img" aria-label="长方形由三个相同小正方形拼成，两块涂色部分各由一条长3的直边和两段四分之一圆弧围成，求涂色部分周长">
   <defs>
     <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#475569"/></marker>
   </defs>
@@ -11,22 +11,32 @@
     .dim{stroke:#475569;stroke-width:1.8;fill:none;marker-start:url(#arr);marker-end:url(#arr)}
     .ext{stroke:#64748b;stroke-width:1.6}
   </style>
-  <!-- 两个半圆先涂蓝，重叠的叶形留白 -->
-  <path d="M65 95 A210 210 0 0 0 485 95 Z" class="fill"/>
-  <path d="M275 305 A210 210 0 0 1 695 305 Z" class="fill"/>
-  <path d="M485 95 A210 210 0 0 1 275 305 A210 210 0 0 1 485 95 Z" fill="#ffffff"/>
-  <!-- 外框 -->
+
+  <!-- 左蓝块：上边 L→T；弧 T→B 圆心(485,305)；弧 B→L 圆心(65,305) -->
+  <path d="M65 95 L485 95 A210 210 0 0 0 275 305 A210 210 0 0 0 65 95 Z" class="fill"/>
+  <!-- 右蓝块：下边 B→R；弧 R→T 圆心(695,95)；弧 T→B 圆心(275,95) -->
+  <path d="M275 305 L695 305 A210 210 0 0 1 485 95 A210 210 0 0 1 275 305 Z" class="fill"/>
+
+  <!-- 长方形外框 -->
   <rect x="65" y="95" width="630" height="210" fill="none" class="ln"/>
-  <!-- 两个半圆的弧线 -->
-  <path d="M65 95 A210 210 0 0 0 485 95" class="ln"/>
-  <path d="M275 305 A210 210 0 0 1 695 305" class="ln"/>
-  <!-- 上边左段标3 -->
+
+  <!-- 四段四分之一圆弧 -->
+  <path d="M65 95 A210 210 0 0 1 275 305" class="ln"/>
+  <path d="M485 95 A210 210 0 0 0 275 305" class="ln"/>
+  <path d="M485 95 A210 210 0 0 1 275 305" class="ln"/>
+  <path d="M485 95 A210 210 0 0 0 695 305" class="ln"/>
+
+  <!-- 上边 L 到 T 标 3 -->
+  <line x1="65" y1="95" x2="65" y2="48" class="ext"/>
+  <line x1="485" y1="95" x2="485" y2="48" class="ext"/>
   <line x1="65" y1="62" x2="485" y2="62" class="dim"/>
   <rect x="254" y="45" width="42" height="30" fill="#fff"/><text x="275" y="69" text-anchor="middle" class="tb">3</text>
-  <!-- 下边右段标3 -->
-  <line x1="275" y1="330" x2="275" y2="390" class="ext"/>
-  <line x1="695" y1="330" x2="695" y2="390" class="ext"/>
+
+  <!-- 下边 B 到 R 标 3 -->
+  <line x1="275" y1="305" x2="275" y2="392" class="ext"/>
+  <line x1="695" y1="305" x2="695" y2="392" class="ext"/>
   <line x1="275" y1="380" x2="695" y2="380" class="dim"/>
   <rect x="464" y="363" width="42" height="30" fill="#fff"/><text x="485" y="387" text-anchor="middle" class="tb">3</text>
-  <text x="380" y="426" class="t tc">两个半圆重叠，中间叶形为重叠部分，留白</text>
+
+  <text x="380" y="426" class="t tc">每块涂色部分＝1 条长 3 的直边＋2 段四分之一圆弧</text>
 </svg>
