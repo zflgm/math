@@ -21,15 +21,37 @@ const subjectData = subjects.map((s) => {
 });
 const firstLive = Math.max(0, subjectData.findIndex((s) => s.status === 'live'));
 const desc = '六年级培优题库：数学六年级上册已上线，六年级下册、小升初与英语筹备中。按学科、学段、单元逐级进入。';
+const methodSteps = [
+  {
+    no: '第一遍',
+    title: '读题定位',
+    text: '先读题、圈画关键条件和陷阱词，在图上标出位置；说出题目在问什么、已知什么、坑在哪、第一步从哪里入手。这一遍先不动笔算。',
+  },
+  {
+    no: '第二遍',
+    title: '看思路、对答案',
+    text: '对照破题关键、思路图和规范解答，重点看“第一步为什么这样想”，标出第一遍漏掉的条件或陷阱。',
+  },
+  {
+    no: '第三遍',
+    title: '自己独立做',
+    text: '盖住答案，隔一段时间完整重做一遍；卡住的地方先做记号，做完再对照检查。',
+  },
+  {
+    no: '第四遍',
+    title: '总结整理',
+    text: '把模型、关键突破口、易错点和二级结论记下来，隔几天反复重做同类题，直到能独立讲出来。',
+  },
+];
 ---
 <BaseLayout title="六年级 · 培优题库｜数学 · 英语" description={desc}>
   <div class="container home">
     <header class="home-head">
       <h1>六年级 · 培优题库</h1>
-      <p class="home-sub">选择学科和学段，直接进入单元。</p>
+      <p class="home-sub">选择学科和学段进入单元；也可以查看学习方法论。</p>
     </header>
 
-    <div class="subject-tabs" role="tablist" aria-label="选择学科">
+    <div class="subject-tabs" role="tablist" aria-label="选择学科或学习方法">
       {subjectData.map((s, i) => (
         <button
           class="subject-tab"
@@ -44,6 +66,17 @@ const desc = '六年级培优题库：数学六年级上册已上线，六年级
           {s.status !== 'live' && <span class="tab-note">筹备中</span>}
         </button>
       ))}
+      <button
+        class="subject-tab"
+        type="button"
+        role="tab"
+        id="tab-method"
+        aria-controls="panel-method"
+        aria-selected="false"
+        data-subject-tab="method"
+      >
+        <span>学习方法论</span>
+      </button>
     </div>
 
     {subjectData.filter((s) => s.status === 'live').map((s, i) => (
@@ -113,6 +146,28 @@ const desc = '六年级培优题库：数学六年级上册已上线，六年级
       </section>
     ))}
 
+    <section class="subject-panel method-panel" id="panel-method" role="tabpanel" aria-labelledby="tab-method" data-subject-panel="method" hidden>
+      <article class="method-card card">
+        <header class="method-head">
+          <div>
+            <span class="method-kicker">数学 · 大题与难题</span>
+            <h2>四轮学习法</h2>
+          </div>
+          <p class="method-brief">不求“做过”，求下次遇到同类题能自己独立做出来。</p>
+        </header>
+        <ol class="method-steps">
+          {methodSteps.map((st, i) => (
+            <li class="method-step">
+              <span class="method-no">{st.no}</span>
+              <h3>{st.title}</h3>
+              <p>{st.text}</p>
+            </li>
+          ))}
+        </ol>
+        <p class="method-note">适用于数学大题、难题和易错题；基础送分题不必每题走四轮。</p>
+      </article>
+    </section>
+
     <section class="about" aria-labelledby="about-title">
       <h2 id="about-title" class="about-title">关于本站</h2>
       <div class="about-grid">
@@ -173,6 +228,18 @@ const desc = '六年级培优题库：数学六年级上册已上线，六年级
 .subject-soon-title h2{font-size:20px;font-weight:800;letter-spacing:-.01em;color:var(--ink-2)}
 .subject-soon p{font-size:13.5px;line-height:1.8;color:var(--muted);max-width:440px}
 
+.method-card{padding:20px 22px 16px;border-color:#d3ddec}
+.method-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.method-kicker{display:block;font-family:var(--font-mono);font-size:12px;font-weight:800;color:var(--primary-600);letter-spacing:.02em}
+.method-head h2{font-size:22px;font-weight:850;line-height:1.3;letter-spacing:-.01em;margin-top:2px}
+.method-brief{font-size:13px;color:var(--muted);line-height:1.6}
+.method-steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.method-step{padding:12px 14px 13px;border:1px solid #dbe4f2;border-radius:12px;background:#f8faff}
+.method-no{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--primary);color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.02em}
+.method-step h3{font-size:15.5px;font-weight:800;line-height:1.4;margin-top:7px}
+.method-step p{font-size:12.5px;line-height:1.75;color:var(--muted);margin-top:4px}
+.method-note{font-size:12.5px;color:var(--muted-2);line-height:1.6;margin-top:10px}
+
 .about{margin-top:16px;padding:15px 20px 17px;background:var(--surface);border:1px solid #d3ddec;border-radius:16px;box-shadow:var(--shadow-1)}
 .about-title{font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.08em;margin-bottom:8px}
 .about-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 26px}
@@ -181,6 +248,7 @@ const desc = '六年级培优题库：数学六年级上册已上线，六年级
 
 @media (max-width:960px){
   .stage-grid{grid-template-columns:1fr}
+  .method-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
   .about-grid{grid-template-columns:1fr}
   .soon-body{padding:18px 20px}
   .soon-body p{max-width:none;text-align:left}
@@ -189,6 +257,7 @@ const desc = '六年级培优题库：数学六年级上册已上线，六年级
   .home{padding-top:20px}
   .home-head h1{font-size:24px}
   .stage-head h2{font-size:19px}
+  .method-steps{grid-template-columns:1fr}
 }
 </style>
 
