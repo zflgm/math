@@ -1456,6 +1456,7 @@
    "title": "游戏币绕长方形扫过的面积",
    "stem": "如下图所示，一枚直径是 1 cm 的游戏币沿着长是 4 cm、宽是 2 cm 的长方形绕一圈，它扫过的面积是多少平方厘米？",
    "stemImage": "/images/questions/u3-s05-23.svg",
+   "animModel": "coin-roll",
    "clue": "扫过的区域分两部分：四条直边外侧各扫出一条宽 1 cm 的长方形条带；四个角各扫出半径 1 cm 的四分之一圆。",
    "answer": "15.14 cm²",
    "steps": [

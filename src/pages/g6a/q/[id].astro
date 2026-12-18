@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import LevelBadge from '../../../components/LevelBadge.astro';
 import PercentDiscountPlayer from '../../../components/PercentDiscountPlayer.astro';
+import CoinRollPlayer from '../../../components/CoinRollPlayer.astro';
 import TapeDiagram from '../../../components/TapeDiagram.astro';
 import { renderInline, renderRich, extractPitfall } from '../../../lib/render';
 import { unitMap } from '../../../data/units';
@@ -21,8 +22,10 @@ const hasSteps = Boolean(q.steps && q.steps.length);
 const pitfall = extractPitfall(q.solution || '');
 const solutionLines = (q.solution || '').split('\n').filter((l) => !/易错/.test(l));
 const solution = solutionLines.join('\n');
-const animVariants: Record<string, 'S07-16' | 'S12-22' | 'S13-22'> = { 'S07-16': 'S07-16', 'S12-22': 'S12-22', 'S13-22': 'S13-22' };
-const animVariant = animVariants[q.id];
+const pctVariants: Record<string, 'S07-16' | 'S12-22' | 'S13-22'> = { 'S07-16': 'S07-16', 'S12-22': 'S12-22', 'S13-22': 'S13-22' };
+const pctVariant = pctVariants[q.id];
+const isCoinRoll = q.animModel === 'coin-roll';
+const hasAnim = Boolean(pctVariant || isCoinRoll);
 // 第一单元的线段图都是“思路图”，属于解析辅助，不进题目卡，放进解析区并默认折叠。
 const allQuestions = await getCollection('questions');
 const unitNumbers = new Map(
@@ -98,11 +101,11 @@ const siblings = q.variantOf
               </section>
             )}
 
-            {animVariant && (
+            {hasAnim && (
               <section id="anim" class="card block">
                 <div class="block-label">分步动画</div>
-                <p class="anim-hint">跟着步骤走：每点一次“下一步”，数量关系就多露出一点。也可以按 ← → 键切换。</p>
-                <PercentDiscountPlayer variant={animVariant} />
+                <p class="anim-hint">{isCoinRoll ? '跟着游戏币滚一圈：每点一次“下一步”，扫过的区域就多露出一块。也可以按 ← → 键切换。' : '跟着步骤走：每点一次“下一步”，数量关系就多露出一点。也可以按 ← → 键切换。'}</p>
+                {isCoinRoll ? <CoinRollPlayer /> : pctVariant && <PercentDiscountPlayer variant={pctVariant} />}
               </section>
             )}
 

@@ -1,0 +1,267 @@
+---
+---
+<div class="coin-player" data-coin-player tabindex="0" aria-label="游戏币沿长方形滚动分步动画">
+  <div class="coin-head">
+    <div class="coin-stat"><span>游戏币直径</span><strong>1 cm</strong></div>
+    <div class="coin-stat"><span>已扫直边长度</span><strong data-straight>0 cm</strong></div>
+    <div class="coin-stat"><span>四个角（1/4 圆）</span><strong data-corners>0 / 4</strong></div>
+    <div class="coin-stat coin-stat-accent"><span>已扫过面积</span><strong data-area>0 cm²</strong></div>
+  </div>
+
+  <div class="coin-stage">
+    <svg viewBox="0 0 680 400" role="img" aria-label="游戏币沿长 4 厘米、宽 2 厘米的长方形外侧滚动一圈，扫过的区域逐步出现">
+      <defs>
+        <radialGradient id="cr-gold" cx="35%" cy="30%" r="78%">
+          <stop offset="0" stop-color="#fff7cc"/>
+          <stop offset=".48" stop-color="#fcd34d"/>
+          <stop offset="1" stop-color="#d97706"/>
+        </radialGradient>
+        <radialGradient id="cr-inner" cx="35%" cy="30%" r="78%">
+          <stop offset="0" stop-color="#fef9c3"/>
+          <stop offset="1" stop-color="#fbbf24"/>
+        </radialGradient>
+      </defs>
+
+      <circle class="coin-start" cx="165" cy="130" r="35"/>
+      <text class="coin-start-label" x="118" y="125">起点</text>
+
+      <path class="coin-trail" data-trail
+        d="M165 130 L165 270 A35 35 0 0 0 200 305 L480 305 A35 35 0 0 0 515 270 L515 130 A35 35 0 0 0 480 95 L200 95 A35 35 0 0 0 165 130"/>
+
+      <rect class="coin-rect" x="200" y="130" width="280" height="140"/>
+      <text class="coin-rect-label" x="340" y="191">长 4 cm</text>
+      <text class="coin-rect-label coin-rect-label-sub" x="340" y="219">宽 2 cm</text>
+
+      <g class="coin-token" data-coin transform="translate(165 130)">
+        <circle cx="2" cy="3" r="35" fill="rgba(15,23,42,.14)"/>
+        <circle r="35" fill="url(#cr-gold)" stroke="#b45309" stroke-width="2.4"/>
+        <circle r="29" fill="url(#cr-inner)" stroke="#d97706" stroke-width="1.3"/>
+        <circle r="26" fill="none" stroke="#fef3c7" stroke-width="2" stroke-dasharray="3 4.2" opacity=".95"/>
+        <path d="M0-13 L3.8-4.2 L13.3-4.0 L5.8 1.9 L8.2 11.0 L0 6.2 L-8.2 11.0 L-5.8 1.9 L-13.3-4.0 L-3.8-4.2 Z" fill="#b45309" opacity=".85"/>
+        <path d="M-21-15 A26 26 0 0 1 -9-27" fill="none" stroke="#fffbeb" stroke-width="3.6" stroke-linecap="round" opacity=".82"/>
+      </g>
+    </svg>
+  </div>
+
+  <p class="coin-caption" data-caption aria-live="polite"></p>
+
+  <div class="player-controls">
+    <button class="btn btn-sm" type="button" data-prev disabled>← 上一步</button>
+    <button class="btn btn-sm btn-primary" type="button" data-play>▶ 播放</button>
+    <button class="btn btn-sm" type="button" data-next>下一步 →</button>
+    <button class="btn btn-sm btn-ghost" type="button" data-reset>重置</button>
+    <span class="player-progress" data-progress>第 1 步 / 共 10 步</span>
+    <span class="player-dots" data-dots></span>
+  </div>
+</div>
+
+<style>
+.coin-player{margin-top:6px;outline:none}
+.coin-player:focus-visible{outline:2px solid var(--primary);outline-offset:4px;border-radius:12px}
+.coin-head{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.coin-stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:1px;min-width:0}
+.coin-stat span{font-size:11px;color:var(--muted);font-weight:650}
+.coin-stat strong{font-size:15px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.coin-stat-accent{background:var(--primary-50);border-color:var(--primary-100)}
+.coin-stat-accent strong{color:var(--primary-600)}
+.coin-stage{background:linear-gradient(180deg,#fbfdff,#f8fbff);border:1px solid var(--line);border-radius:14px;padding:4px 10px;overflow:hidden}
+.coin-stage svg{display:block;width:100%;height:auto;max-height:430px;margin:0 auto}
+.coin-start{fill:none;stroke:#cbd5e1;stroke-width:1.8;stroke-dasharray:6 5}
+.coin-start-label{font-family:var(--font-sans);font-size:13px;font-weight:700;fill:#94a3b8;text-anchor:end}
+.coin-trail{fill:none;stroke:#bfdbfe;stroke-width:70;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.coin-rect{fill:#fff;stroke:#334155;stroke-width:2.8}
+.coin-rect-label{font-family:var(--font-sans);font-size:18px;font-weight:750;fill:#172033;text-anchor:middle}
+.coin-rect-label-sub{font-size:15px;font-weight:650;fill:#475569}
+.coin-token{filter:drop-shadow(0 2px 3px rgba(15,23,42,.14))}
+.coin-caption{font-size:14px;line-height:1.75;color:var(--ink-2);margin-top:12px;min-height:50px}
+.coin-caption strong{color:var(--primary-600)}
+@media (max-width:720px){
+  .coin-head{grid-template-columns:repeat(2,1fr)}
+  .player-dots{display:none}
+}
+</style>
+
+<script is:inline>
+  const root = document.querySelector('[data-coin-player]');
+  if (root) {
+    const $ = (sel) => root.querySelector(sel);
+    const trail = $('[data-trail]');
+    const coin = $('[data-coin]');
+    const dots = $('[data-dots]');
+    const R = 35;
+    const ARC = Math.PI * R / 2;
+    const segs = [
+      { type: 'line', len: 140, x0: 165, y0: 130, x1: 165, y1: 270 },
+      { type: 'arc', len: ARC, cx: 200, cy: 270, a0: Math.PI, a1: Math.PI / 2 },
+      { type: 'line', len: 280, x0: 200, y0: 305, x1: 480, y1: 305 },
+      { type: 'arc', len: ARC, cx: 480, cy: 270, a0: Math.PI / 2, a1: 0 },
+      { type: 'line', len: 140, x0: 515, y0: 270, x1: 515, y1: 130 },
+      { type: 'arc', len: ARC, cx: 480, cy: 130, a0: 0, a1: -Math.PI / 2 },
+      { type: 'line', len: 280, x0: 480, y0: 95, x1: 200, y1: 95 },
+      { type: 'arc', len: ARC, cx: 200, cy: 130, a0: -Math.PI / 2, a1: -Math.PI },
+    ];
+    const ends = [];
+    let acc = 0;
+    segs.forEach((s) => { acc += s.len; ends.push(acc); });
+    const total = acc;
+
+    const steps = [
+      { dist: 0, straight: 0, corners: 0, html: '游戏币的直径是 <strong>1 cm</strong>，贴着长方形<strong>外侧</strong>滚动，扫过区域的宽度就是 <strong>1 cm</strong>。从左上角出发，先沿左边向下滚。' },
+      { dist: ends[0], straight: 2, corners: 0, html: '左边是长方形的<strong>宽 2 cm</strong>：向下滚 2 cm，扫出一条长 2 cm、宽 1 cm 的条带，面积 <strong>2×1＝2 cm²</strong>。' },
+      { dist: ends[1], straight: 2, corners: 1, html: '到左下角，游戏币绕顶点转过 <strong>90°</strong>，扫出 <strong>1/4 个圆</strong>。这个圆的半径等于游戏币的直径 1 cm。' },
+      { dist: ends[2], straight: 6, corners: 1, html: '接着沿下边滚 <strong>长 4 cm</strong>，又扫出一条 4 cm、宽 1 cm 的条带，面积 <strong>4×1＝4 cm²</strong>。' },
+      { dist: ends[3], straight: 6, corners: 2, html: '到右下角，再转过 90°，扫出<strong>第 2 个 1/4 圆</strong>。' },
+      { dist: ends[4], straight: 8, corners: 2, html: '沿右边向上滚 <strong>宽 2 cm</strong>，扫出第三条长 2 cm、宽 1 cm 的条带，面积 <strong>2×1＝2 cm²</strong>。' },
+      { dist: ends[5], straight: 8, corners: 3, html: '到右上角，转过 90°，扫出<strong>第 3 个 1/4 圆</strong>。' },
+      { dist: ends[6], straight: 12, corners: 3, html: '沿上边向左滚 <strong>长 4 cm</strong>，扫出第四条长 4 cm、宽 1 cm 的条带，面积 <strong>4×1＝4 cm²</strong>。' },
+      { dist: ends[7], straight: 12, corners: 4, html: '左上角转过 90° 回到起点，扫出<strong>第 4 个 1/4 圆</strong>，一圈正好闭合。四个角合起来是一个<strong>半径 1 cm 的整圆</strong>。' },
+      { dist: ends[7], straight: 12, corners: 4, html: '四条直边条带：长 4＋4＋2＋2＝<strong>12 cm</strong>，面积 12×1＝<strong>12 cm²</strong>；四个角合起来：3.14×1²＝<strong>3.14 cm²</strong>；扫过总面积 <strong>12＋3.14＝15.14 cm²</strong>。' },
+    ];
+    const totalSteps = steps.length;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    trail.style.strokeDasharray = `${total} ${total}`;
+    trail.style.strokeDashoffset = `${total}`;
+
+    steps.forEach((_, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'player-dot';
+      b.setAttribute('aria-label', `第 ${i + 1} 步`);
+      b.addEventListener('click', () => { stopPlay(); go(i); });
+      dots.appendChild(b);
+    });
+    const dotEls = [...dots.children];
+
+    function pointAt(d) {
+      let rem = Math.max(0, Math.min(total, d));
+      for (const s of segs) {
+        if (rem <= s.len + 1e-6) {
+          const t = s.len ? Math.max(0, Math.min(1, rem / s.len)) : 0;
+          if (s.type === 'line') {
+            return [s.x0 + (s.x1 - s.x0) * t, s.y0 + (s.y1 - s.y0) * t];
+          }
+          const a = s.a0 + (s.a1 - s.a0) * t;
+          return [s.cx + R * Math.cos(a), s.cy + R * Math.sin(a)];
+        }
+        rem -= s.len;
+      }
+      const last = segs[segs.length - 1];
+      return [last.cx + R * Math.cos(last.a1), last.cy + R * Math.sin(last.a1)];
+    }
+
+    function render(d) {
+      const dist = Math.max(0, Math.min(total, d));
+      if (dist < 0.4) {
+        trail.style.opacity = '0';
+      } else {
+        trail.style.opacity = '1';
+        trail.style.strokeDashoffset = String(total - dist);
+      }
+      const [x, y] = pointAt(dist);
+      const deg = -(dist / R) * 180 / Math.PI;
+      coin.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${deg.toFixed(2)})`);
+    }
+
+    let step = 0;
+    let curDist = 0;
+    let raf = null;
+    let playTimer = null;
+    let playing = false;
+    let lastAnimMs = 0;
+
+    function cancelAnim() {
+      if (raf) { cancelAnimationFrame(raf); raf = null; }
+    }
+
+    function animateTo(target, duration) {
+      cancelAnim();
+      const from = curDist;
+      if (reduced || duration <= 0 || Math.abs(target - from) < 0.5) {
+        curDist = target;
+        render(target);
+        lastAnimMs = 0;
+        return;
+      }
+      const start = performance.now();
+      lastAnimMs = duration;
+      function frame(now) {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        curDist = from + (target - from) * eased;
+        render(curDist);
+        if (t < 1) raf = requestAnimationFrame(frame);
+        else { raf = null; curDist = target; render(target); }
+      }
+      raf = requestAnimationFrame(frame);
+    }
+
+    function formatArea(v) {
+      return String(Math.round(v * 1000) / 1000);
+    }
+
+    function paintStep() {
+      const s = steps[step];
+      $('[data-straight]').textContent = `${s.straight} cm`;
+      $('[data-corners]').textContent = `${s.corners} / 4`;
+      $('[data-area]').textContent = `${formatArea(s.straight + s.corners * 0.785)} cm²`;
+      $('[data-caption]').innerHTML = s.html;
+      $('[data-progress]').textContent = `第 ${step + 1} 步 / 共 ${totalSteps} 步`;
+      $('[data-prev]').disabled = step === 0;
+      $('[data-next]').disabled = step === totalSteps - 1;
+      $('[data-next]').textContent = step === totalSteps - 1 ? '已讲完' : '下一步 →';
+      dotEls.forEach((d, i) => d.setAttribute('aria-current', i === step ? 'true' : 'false'));
+    }
+
+    function go(n) {
+      const next = Math.max(0, Math.min(totalSteps - 1, n));
+      step = next;
+      paintStep();
+      const target = steps[step].dist;
+      const diff = Math.abs(target - curDist);
+      const dur = reduced ? 0 : Math.max(420, Math.min(1300, diff / 0.22));
+      animateTo(target, dur);
+      if (playing && step === totalSteps - 1) {
+        setTimeout(() => { if (playing && step === totalSteps - 1) stopPlay(); }, lastAnimMs + 900);
+      }
+    }
+
+    function stopPlay() {
+      playing = false;
+      if (playTimer) { clearTimeout(playTimer); playTimer = null; }
+      $('[data-play]').textContent = '▶ 播放';
+    }
+
+    function playNext() {
+      if (!playing) return;
+      if (step >= totalSteps - 1) { stopPlay(); return; }
+      go(step + 1);
+      playTimer = setTimeout(playNext, lastAnimMs + (reduced ? 900 : 1500));
+    }
+
+    function togglePlay() {
+      if (playing) { stopPlay(); return; }
+      if (step === totalSteps - 1) {
+        cancelAnim();
+        step = 0; curDist = 0; paintStep(); render(0);
+      }
+      playing = true;
+      $('[data-play]').textContent = '❚❚ 暂停';
+      playNext();
+    }
+
+    $('[data-next]').addEventListener('click', () => { stopPlay(); go(step + 1); });
+    $('[data-prev]').addEventListener('click', () => { stopPlay(); go(step - 1); });
+    $('[data-play]').addEventListener('click', togglePlay);
+    $('[data-reset]').addEventListener('click', () => {
+      stopPlay(); cancelAnim(); step = 0; curDist = 0; paintStep(); render(0);
+    });
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); stopPlay(); go(step + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); stopPlay(); go(step - 1); }
+      if (e.key === ' ') { e.preventDefault(); togglePlay(); }
+    });
+
+    paintStep();
+    render(0);
+  }
+</script>
