@@ -10,7 +10,7 @@ interface Props {
   description?: string;
   noindex?: boolean;
 }
-const { title, description = '小学数学六年级上册 · 培优题库：难点精讲、分步动画、规范解答。', noindex = false } = Astro.props;
+const { title, description = '六年级 · 培优题库：数学与英语，难点精讲、分步动画、规范解答。', noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>

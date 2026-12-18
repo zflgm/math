@@ -1,14 +1,14 @@
 ---
-import { liveStages } from '../data/stages';
+import { liveStages } from '../data/subjects';
 const path = Astro.url.pathname;
 const isHome = path === '/';
 const isArchive = path.startsWith('/archive') || path.startsWith('/legacy');
 ---
 <header class="site-header">
   <div class="container">
-    <a class="brand" href="/" aria-label="小学数学培优 · 首页">
-      <span class="brand-mark" aria-hidden="true">π</span>
-      <span class="brand-text">小学数学 · 培优</span>
+    <a class="brand" href="/" aria-label="六年级培优 · 首页">
+      <span class="brand-mark" aria-hidden="true">优</span>
+      <span class="brand-text">六年级 · 培优</span>
     </a>
     <nav class="nav-links" aria-label="主导航">
       <a href="/" aria-current={isHome ? 'page' : undefined}>首页</a>

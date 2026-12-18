@@ -1,38 +1,48 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { stages } from '../data/stages';
+import { subjects } from '../data/subjects';
 
 const all = await getCollection('questions');
 const total = all.length;
 const animCount = all.filter((q) => q.data.animModel).length;
 
-const stageData = stages.map((s) => {
-  const unitIds = new Set(s.units.map((u) => u.id));
-  const list = all.filter((q) => unitIds.has(q.data.unit));
+const subjectData = subjects.map((s) => {
+  const stagesData = s.stages.map((st) => {
+    const unitIds = new Set(st.units.map((u) => u.id));
+    const list = all.filter((q) => unitIds.has(q.data.unit));
+    return {
+      ...st,
+      anchorId: 'stage-' + st.id,
+      unitRows: st.units.map((u) => ({
+        ...u,
+        count: all.filter((x) => x.data.unit === u.id).length,
+        href: st.href + 'unit-' + u.id + '/',
+      })),
+      total: list.length,
+      anim: list.filter((x) => x.data.animModel).length,
+    };
+  });
   return {
     ...s,
-    anchorId: 'stage-' + s.id,
-    unitRows: s.units.map((u) => ({
-      ...u,
-      count: all.filter((x) => x.data.unit === u.id).length,
-      href: s.href + 'unit-' + u.id + '/',
-    })),
-    total: list.length,
-    anim: list.filter((x) => x.data.animModel).length,
+    tabId: 'tab-' + s.id,
+    panelId: 'panel-' + s.id,
+    liveStageCards: stagesData.filter((st) => st.status === 'live'),
+    soonStageCards: stagesData.filter((st) => st.status === 'soon'),
   };
 });
-const liveStages = stageData.filter((s) => s.status === 'live');
-const soonStages = stageData.filter((s) => s.status === 'soon');
-const liveUnitCount = liveStages.reduce((n, s) => n + s.units.length, 0);
-const desc = `六年级数学培优题库：六年级上册 ${total} 道精讲题目已上线，${animCount} 道重点模型配分步动画；六年级下册、小升初筹备中。`;
+const firstLive = Math.max(0, subjectData.findIndex((s) => s.status === 'live'));
+const liveUnitCount = subjectData
+  .filter((s) => s.status === 'live')
+  .reduce((n, s) => n + s.liveStageCards.reduce((m, st) => m + st.units.length, 0), 0);
+const desc = `六年级培优题库：数学六年级上册 ${total} 道精讲题目已上线，${animCount} 道重点模型配分步动画；英语、六年级下册、小升初筹备中。`;
 ---
-<BaseLayout title="小学数学培优｜六年级数学精讲题库" description={desc}>
+<BaseLayout title="六年级 · 培优题库｜数学 · 英语" description={desc}>
   <div class="container home">
     <header class="home-head">
       <div>
-        <h1>六年级数学 · 培优题库</h1>
-        <p class="home-sub">按「学段 → 单元 → 题目」整理。每题都有破题关键和规范解答，重点模型配分步动画。</p>
+        <h1>六年级 · 培优题库</h1>
+        <p class="home-sub">按「学科 → 学段 → 单元 → 题目」整理。每题都有破题关键和规范解答，重点模型配分步动画。</p>
       </div>
       <div class="home-stats" aria-label="题库概况">
         <span><strong>{total}</strong> 道精讲</span>
@@ -43,50 +53,97 @@ const desc = `六年级数学培优题库：六年级上册 ${total} 道精讲�
       </div>
     </header>
 
-    <div class="stage-grid">
-      {liveStages.map((s) => (
-        <section class="stage-card card is-live" aria-labelledby={s.anchorId}>
-          <header class="stage-head">
-            <div class="stage-title-row">
-              <h2 id={s.anchorId}>{s.name}</h2>
-              <span class="badge badge-green">已上线</span>
-            </div>
-            <p class="stage-meta">{s.tag} · {s.units.length} 个单元 · {s.total} 题 · {s.anim} 个动画</p>
-          </header>
-          <ol class="unit-index">
-            {s.unitRows.map((u) => (
-              <li>
-                <a class="unit-row" href={u.href}>
-                  <span class="u-no">第 {Number(u.id)} 单元</span>
-                  <span class="u-title">{u.title}</span>
-                  <span class="u-count">{u.count} 题</span>
-                  <span class="u-arrow" aria-hidden="true">→</span>
-                </a>
-              </li>
-            ))}
-          </ol>
-          <a class="stage-enter" href={s.href}>
-            <span>进入{s.name} · 全部 {s.total} 题</span>
-            <span aria-hidden="true">→</span>
-          </a>
-        </section>
-      ))}
-      {soonStages.map((s) => (
-        <section class="stage-card card is-soon" aria-labelledby={s.anchorId}>
-          <header class="stage-head">
-            <div class="stage-title-row">
-              <h2 id={s.anchorId}>{s.name}</h2>
-              <span class="badge badge-gray">筹备中</span>
-            </div>
-            <p class="stage-meta">{s.tag}</p>
-          </header>
-          <div class="soon-body">
-            <p>{s.brief}</p>
-          </div>
-          <span class="stage-enter is-disabled">上线后开放</span>
-        </section>
+    <div class="subject-tabs" role="tablist" aria-label="选择学科">
+      {subjectData.map((s, i) => (
+        <button
+          class="subject-tab"
+          type="button"
+          role="tab"
+          id={s.tabId}
+          aria-controls={s.panelId}
+          aria-selected={i === firstLive ? 'true' : 'false'}
+          data-subject-tab={s.id}
+        >
+          <span>{s.name}</span>
+          {s.status !== 'live' && <span class="tab-note">筹备中</span>}
+        </button>
       ))}
     </div>
+
+    {subjectData.filter((s) => s.status === 'live').map((s, i) => (
+      <section
+        class="subject-panel"
+        id={s.panelId}
+        role="tabpanel"
+        aria-labelledby={s.tabId}
+        data-subject-panel={s.id}
+        hidden={i !== firstLive}
+      >
+        <div class="stage-grid">
+          {s.liveStageCards.map((st) => (
+            <section class="stage-card card is-live" aria-labelledby={st.anchorId}>
+              <header class="stage-head">
+                <div class="stage-title-row">
+                  <h2 id={st.anchorId}>{st.name}</h2>
+                  <span class="badge badge-green">已上线</span>
+                </div>
+                <p class="stage-meta">{st.tag} · {st.units.length} 个单元 · {st.total} 题 · {st.anim} 个动画</p>
+              </header>
+              <ol class="unit-index">
+                {st.unitRows.map((u) => (
+                  <li>
+                    <a class="unit-row" href={u.href}>
+                      <span class="u-no">第 {Number(u.id)} 单元</span>
+                      <span class="u-title">{u.title}</span>
+                      <span class="u-count">{u.count} 题</span>
+                      <span class="u-arrow" aria-hidden="true">→</span>
+                    </a>
+                  </li>
+                ))}
+              </ol>
+              <a class="stage-enter" href={st.href}>
+                <span>进入{st.name} · 全部 {st.total} 题</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </section>
+          ))}
+          {s.soonStageCards.map((st) => (
+            <section class="stage-card card is-soon" aria-labelledby={st.anchorId}>
+              <header class="stage-head">
+                <div class="stage-title-row">
+                  <h2 id={st.anchorId}>{st.name}</h2>
+                  <span class="badge badge-gray">筹备中</span>
+                </div>
+                <p class="stage-meta">{st.tag}</p>
+              </header>
+              <div class="soon-body">
+                <p>{st.brief}</p>
+              </div>
+              <span class="stage-enter is-disabled">上线后开放</span>
+            </section>
+          ))}
+        </div>
+      </section>
+    ))}
+
+    {subjectData.filter((s) => s.status !== 'live').map((s) => (
+      <section
+        class="subject-panel"
+        id={s.panelId}
+        role="tabpanel"
+        aria-labelledby={s.tabId}
+        data-subject-panel={s.id}
+        hidden
+      >
+        <div class="subject-soon">
+          <div class="subject-soon-title">
+            <h2>{s.name}</h2>
+            <span class="badge badge-gray">筹备中</span>
+          </div>
+          <p>{s.brief}</p>
+        </div>
+      </section>
+    ))}
 
     <section class="about" aria-labelledby="about-title">
       <h2 id="about-title" class="about-title">关于本站</h2>
@@ -100,8 +157,8 @@ const desc = `六年级数学培优题库：六年级上册 ${total} 道精讲�
           <p>题目按「学段 → 单元 → 第几题」编排，页面上只显示“第 N 单元 第 M 题”，不用内部编号。</p>
         </div>
         <div class="about-item">
-          <h3>只做三块内容</h3>
-          <p>六年级上册、六年级下册、小升初；其他年级暂不收录，做透比做全重要。</p>
+          <h3>学科与范围</h3>
+          <p>只做数学和英语两个学科，每个学科只做六年级上册、六年级下册、小升初三块；其他年级暂不收录。</p>
         </div>
       </div>
     </section>
@@ -110,12 +167,20 @@ const desc = `六年级数学培优题库：六年级上册 ${total} 道精讲�
 
 <style>
 .home{padding-top:30px}
-.home-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px 28px;flex-wrap:wrap;margin-bottom:18px}
+.home-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px 28px;flex-wrap:wrap;margin-bottom:14px}
 .home-head h1{font-size:var(--fs-h1);font-weight:850;letter-spacing:-.02em;line-height:1.25}
 .home-sub{margin-top:6px;color:var(--muted);font-size:14px;line-height:1.6}
 .home-stats{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);font-weight:650;white-space:nowrap;padding-bottom:4px}
 .home-stats strong{font-size:20px;font-weight:850;color:var(--ink);letter-spacing:-.01em;margin-right:2px}
 .home-stats i{color:#cbd5e1;font-style:normal}
+
+.subject-tabs{display:inline-flex;gap:4px;padding:4px;background:#e8edf6;border-radius:12px;margin-bottom:14px}
+.subject-tab{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;border-radius:9px;padding:6px 16px;min-height:34px;font-size:14px;font-weight:750;color:var(--muted);transition:background .14s,color .14s}
+.subject-tab:hover{color:var(--ink)}
+.subject-tab[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-1)}
+.tab-note{font-size:11.5px;font-weight:650;color:var(--muted-2)}
+.subject-tab[aria-selected="true"] .tab-note{color:var(--muted)}
+.subject-panel[hidden]{display:none}
 
 .stage-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
 .stage-card{display:flex;flex-direction:column;border-radius:16px;overflow:hidden}
@@ -143,6 +208,11 @@ const desc = `六年级数学培优题库：六年级上册 ${total} 道精讲�
 .soon-body p{font-size:13.5px;line-height:1.8;color:var(--muted);max-width:290px;text-align:center}
 .stage-enter.is-disabled{background:#eef2f7;color:var(--muted);justify-content:center;cursor:default}
 
+.subject-soon{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:380px;padding:36px 24px;background:var(--surface-2);border:1px dashed #d5deec;border-radius:16px;text-align:center}
+.subject-soon-title{display:flex;align-items:center;gap:8px}
+.subject-soon-title h2{font-size:21px;font-weight:800;letter-spacing:-.01em;color:var(--ink-2)}
+.subject-soon p{font-size:13.5px;line-height:1.8;color:var(--muted);max-width:440px}
+
 .about{margin-top:16px;padding:15px 20px 17px;background:var(--surface);border:1px solid #d3ddec;border-radius:16px;box-shadow:var(--shadow-1)}
 .about-title{font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.08em;margin-bottom:8px}
 .about-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 26px}
@@ -161,3 +231,15 @@ const desc = `六年级数学培优题库：六年级上册 ${total} 道精讲�
   .stage-title-row h2{font-size:19px}
 }
 </style>
+
+<script is:inline>
+  const tabs = [...document.querySelectorAll('[data-subject-tab]')];
+  const panels = [...document.querySelectorAll('[data-subject-panel]')];
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const id = tab.dataset.subjectTab;
+      tabs.forEach((t) => t.setAttribute('aria-selected', t === tab ? 'true' : 'false'));
+      panels.forEach((p) => { p.hidden = p.dataset.subjectPanel !== id; });
+    });
+  });
+</script>
