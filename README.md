@@ -8,6 +8,7 @@
 
 - **学科**：数学（已上线）、英语（筹备中）。
 - **数学**：六年级上册已上线 —— 7 个单元、191 道题全部已精讲，其中 24 道题配分步动画；六年级下册、小升初筹备中。
+- **家庭作业打印**：按难点专题把 191 道题拆成 17 套（每套 8～13 题），`/g6a/homework/` 为索引；每套一张作业单，只含题干与题图，可打印或另存为 PDF。
 - **资料归档**：88 条（同题重复 / 同型归档 / 计算·概念·综合），旧站快照在 `/legacy/`。
 - 其他年级暂不收录。
 
@@ -36,6 +37,7 @@ src/
   data/subjects.ts        学科 → 学段 → 单元总目录（首页、页脚由它生成）
   data/units.ts           数学六上 7 个单元元数据
   data/questions.json     191 道在册题目（唯一数据源）
+  data/homework.ts        17 套家庭作业专题卷（套名、归属单元、题序）
   data/archive.json       88 条资料归档
   data/archive_content.json 归档题补录内容
   data/diagrams.ts        思路图数据
@@ -45,8 +47,10 @@ src/
   lib/render.ts           Markdown-lite + KaTeX 渲染
   pages/
     index.astro           首页（学科 tab + 学段、单元索引，不展示题量统计）
-    g6a/index.astro       六上全部题目（按难度筛选）
+    g6a/index.astro       六上全部题目（按难度筛选，含“作业打印”入口）
     g6a/unit-[unit].astro 单元页
+    g6a/homework/index.astro 作业打印索引（17 套，按单元分组）
+    g6a/homework/[set].astro 单套作业单（A4 可打印，带打印/导出 PDF 按钮）
     g6a/q/[id].astro      题目详情页
     search.astro          站内搜索（纯前端索引）
     archive/index.astro   资料归档（归档题目 + 旧站快照入口）
@@ -77,7 +81,8 @@ python scripts/audit_site.py       # 必须 PASS（允许保留历史 5 条 WARN
 
 ## 上线前检查
 
-- `npm run build` 生成 203 个静态页面
+- `npm run build` 生成 221 个静态页面
 - `python scripts/audit_site.py` PASS（仅保留历史 5 条归档 WARN）
 - 桌面 1440×900：首页一屏内看完、无横向溢出；学科 tab 切换正常
+- `src/data/homework.ts` 的 191 个题目 id 不重不漏；打印预览（A4）只留作业单，不含按钮、对照表与站点页头页脚
 - 动画、搜索、打印抽查正常

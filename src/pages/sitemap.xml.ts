@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { units } from '../data/units';
+import { homeworkSets } from '../data/homework';
 
 export const GET: APIRoute = async () => {
   const site = 'https://edu.654519996.xyz';
@@ -8,6 +9,8 @@ export const GET: APIRoute = async () => {
   const paths = [
     '/',
     '/g6a/',
+    '/g6a/homework/',
+    ...homeworkSets.map((s) => `/g6a/homework/${s.id}/`),
     '/search/',
     '/archive/',
     ...units.map((u) => `/g6a/unit-${u.id}/`),

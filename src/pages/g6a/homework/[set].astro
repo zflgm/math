@@ -1,0 +1,170 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { homeworkSets } from '../../../data/homework';
+import { unitMap, units } from '../../../data/units';
+import { renderRich } from '../../../lib/render';
+
+export async function getStaticPaths() {
+  return homeworkSets.map((s) => ({ params: { set: s.id } }));
+}
+
+const set = homeworkSets.find((s) => s.id === Astro.params.set)!;
+const all = await getCollection('questions');
+const byId = new Map(all.map((q) => [q.data.id, q.data]));
+const items = set.questionIds.map((id) => {
+  const q = byId.get(id);
+  if (!q) throw new Error(`作业第 ${set.id} 套缺少题目：${id}`);
+  return q;
+});
+const unit = unitMap[set.unit];
+const unitNumbers = new Map(
+  all
+    .filter((x) => x.data.unit === set.unit)
+    .sort((a, b) => a.data.order - b.data.order)
+    .map((x, i) => [x.data.id, i + 1]),
+);
+const setIndex = homeworkSets.findIndex((s) => s.id === set.id);
+const prevSet = setIndex > 0 ? homeworkSets[setIndex - 1] : null;
+const nextSet = setIndex < homeworkSets.length - 1 ? homeworkSets[setIndex + 1] : null;
+---
+<BaseLayout
+  title={`第 ${set.id} 套 · ${set.title}｜六年级上册作业`}
+  description={`六年级上册数学家庭作业 · 第 ${set.id} 套「${set.title}」，共 ${items.length} 题，只含题干与题图，可打印或另存为 PDF。`}
+>
+  <div class="container hw-page">
+    <div class="hw-toolbar no-print">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="/">首页</a><span class="sep">/</span>
+        <a href="/g6a/">六年级上册</a><span class="sep">/</span>
+        <a href="/g6a/homework/">作业打印</a><span class="sep">/</span>
+        <span class="current">第 {set.id} 套</span>
+      </nav>
+      <div class="hw-actions">
+        <a class="btn" href="/g6a/homework/">← 作业列表</a>
+        <button class="btn btn-primary" type="button" id="printBtn">打印 / 导出 PDF</button>
+      </div>
+      <p class="hw-hint">点右上角按钮后，在打印窗口里把“目标打印机”选成“另存为 PDF”即可保存到电脑；直接打印也可以。按钮和下方对照表不会被打印。</p>
+    </div>
+
+    <article class="sheet">
+      <header class="sheet-head">
+        <div class="sheet-kicker">六年级上册 · 数学 · 家庭作业</div>
+        <h1 class="sheet-title">第 {set.id} 套｜{set.title}</h1>
+        <div class="sheet-fields">
+          <span class="fld">姓名 <i></i></span>
+          <span class="fld">日期 <i></i></span>
+          <span class="fld">第 <b></b> 次做</span>
+          <span class="fld">用时 <i></i></span>
+          <span class="fld">对 <i class="short"></i> / {items.length}</span>
+        </div>
+        <p class="sheet-tip">独立完成，做完再对照解析；卡住的题号先圈出来。</p>
+      </header>
+
+      <ol class="hw-questions">
+        {items.map((q, i) => (
+          <li class="hw-q" id={`q${i + 1}`}>
+            <div class="hw-q-no">第 {i + 1} 题</div>
+            <div class="prose hw-stem" set:html={renderRich(q.stem || q.title)} />
+            {q.stemImage && (
+              <figure class="hw-fig">
+                <img src={q.stemImage} alt={`第 ${i + 1} 题配图`} loading="lazy" />
+              </figure>
+            )}
+            <div class="work-space"><span class="ws-hint no-print">作答区（约 4 cm，打印时保留为空白）</span></div>
+          </li>
+        ))}
+      </ol>
+    </article>
+
+    <div class="hw-pager no-print">
+      {prevSet ? <a class="btn" href={`/g6a/homework/${prevSet.id}/`}>← 第 {prevSet.id} 套：{prevSet.title}</a> : <span></span>}
+      {nextSet ? <a class="btn" href={`/g6a/homework/${nextSet.id}/`}>第 {nextSet.id} 套：{nextSet.title} →</a> : <span></span>}
+    </div>
+
+    <details class="hw-map card no-print">
+      <summary>本卷题目对照（仅屏幕显示，不打印）</summary>
+      <ol>
+        {items.map((q, i) => (
+          <li>
+            <span class="map-no">第 {i + 1} 题</span>
+            <a href={`/g6a/q/${q.id.toLowerCase()}/`}>{q.title}</a>
+            <span class="map-src">本单元第 {unitNumbers.get(q.id)} 题 · 第 {Number(set.unit)} 单元 {unit.title}</span>
+            <span class="map-level">{q.level}</span>
+          </li>
+        ))}
+      </ol>
+    </details>
+  </div>
+</BaseLayout>
+
+<style>
+.hw-page{max-width:920px;padding-bottom:8px}
+.hw-toolbar{padding-top:4px}
+.hw-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px}
+.hw-hint{margin-top:8px;font-size:12.5px;color:var(--muted);line-height:1.65}
+
+.sheet{margin-top:14px;padding:32px 40px 26px;background:#fff;border:1px solid #d3ddec;border-radius:16px;box-shadow:var(--shadow-1);color:#111}
+.sheet-head{padding-bottom:14px;border-bottom:2px solid #172033}
+.sheet-kicker{font-size:12px;font-weight:800;letter-spacing:.12em;color:#475569}
+.sheet-title{margin-top:6px;font-size:23px;font-weight:850;line-height:1.35;letter-spacing:-.01em;color:#111}
+.sheet-fields{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:13px;color:#334155;font-weight:600}
+.fld{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.fld i{display:inline-block;width:74px;height:15px;border-bottom:1px solid #94a3b8;font-style:normal}
+.fld i.short{width:34px}
+.fld b{display:inline-block;width:26px;height:15px;border-bottom:1px solid #94a3b8}
+.sheet-tip{margin-top:10px;font-size:12.5px;color:#64748b}
+
+.hw-questions{list-style:none;margin-top:4px}
+.hw-q{padding-top:18px}
+.hw-q + .hw-q{margin-top:18px;border-top:1px dashed #d5deec}
+.hw-q-no{display:inline-block;font-size:13.5px;font-weight:850;color:#1d46b3;letter-spacing:.02em}
+.hw-stem{margin-top:5px;font-size:16.5px;line-height:1.85;color:#111}
+.hw-stem :global(p){margin:0 0 .3em}
+.hw-stem :global(p:last-child){margin-bottom:0}
+.hw-stem :global(strong){color:#111;font-weight:800}
+.hw-stem :global(ul){margin:.2em 0 .3em;padding-left:1.3em}
+.hw-stem :global(.katex-display){margin:.45em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.hw-fig{margin:8px 0 0}
+.hw-fig img{max-width:100%;max-height:300px;width:auto;height:auto;margin:0 auto}
+.work-space{display:flex;justify-content:flex-end;align-items:flex-start;margin-top:8px;height:150px;padding:6px 10px;border:1px dashed #e2e8f0;border-radius:8px}
+.ws-hint{font-size:11px;color:#cbd5e1;line-height:1.4}
+
+.hw-pager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:16px}
+.hw-pager .btn{max-width:100%}
+.hw-map{margin-top:14px;padding:0;overflow:hidden}
+.hw-map summary{cursor:pointer;padding:12px 16px;font-size:13.5px;font-weight:750;color:var(--ink-2);background:var(--surface-2);list-style:none}
+.hw-map summary::-webkit-details-marker{display:none}
+.hw-map summary::before{content:"＋ ";color:var(--muted);font-weight:700}
+.hw-map[open] summary::before{content:"－ "}
+.hw-map ol{list-style:none;padding:8px 16px 12px;margin:0}
+.hw-map li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;padding:6px 0;border-top:1px solid var(--line-2);font-size:13.5px;line-height:1.6}
+.hw-map li:first-child{border-top:0}
+.map-no{font-weight:800;color:var(--primary-600);font-size:12.5px;min-width:52px}
+.map-src{color:var(--muted);font-size:12.5px}
+.map-level{margin-left:auto;font-size:12.5px}
+
+@media print{
+  @page{size:A4;margin:12mm 14mm 13mm}
+  .hw-page{max-width:none!important;padding:0!important;margin:0!important}
+  .sheet{margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important}
+  .sheet-kicker{font-size:9pt;color:#333!important}
+  .sheet-title{font-size:16pt}
+  .sheet-fields{font-size:9.5pt;gap:6px 16px}
+  .sheet-tip{font-size:9pt}
+  .sheet-head{padding-bottom:10px}
+  .hw-q{padding-top:10px;break-inside:avoid;page-break-inside:avoid}
+  .hw-q + .hw-q{margin-top:10px;padding-top:10px;border-top:1px dashed #bbb}
+  .hw-q-no{font-size:10.5pt;color:#000!important}
+  .hw-stem{font-size:12pt;line-height:1.7;margin-top:3px}
+  .hw-stem :global(.katex){font-size:1.02em}
+  .hw-stem :global(.katex-display){overflow:visible!important}
+  .hw-fig{margin-top:4px}
+  .hw-fig img{max-height:56mm}
+  .work-space{height:130px;margin-top:4px;padding:0;border:0!important}
+}
+</style>
+
+<script is:inline>
+  document.getElementById('printBtn')?.addEventListener('click', () => window.print());
+</script>
