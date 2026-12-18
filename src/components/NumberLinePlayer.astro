@@ -1,0 +1,347 @@
+---
+interface Props {
+  variant?: 'numline-two' | 'numline-four';
+}
+const { variant = 'numline-two' } = Astro.props;
+const isFour = variant === 'numline-four';
+
+const PAD = isFour ? 64 : 70;
+const U = isFour ? 42 : 76;
+const MIN = isFour ? -7 : -5;
+const MAX = isFour ? 6 : 1;
+const x = (v: number) => PAD + (v - MIN) * U;
+
+const ticks: number[] = [];
+for (let v = MIN; v <= MAX; v += 1) ticks.push(v);
+
+const jumps = isFour
+  ? [
+      { id: '1r', y: 110, from: 3, to: 5, h: 46, color: 'b', mark: '＋2', end: 'B', side: 'r' },
+      { id: '1l', y: 110, from: 3, to: -2, h: 66, color: 'o', mark: '−5', end: 'C', side: 'l' },
+      { id: '2r', y: 252, from: -3, to: 2, h: 66, color: 'b', mark: '＋5', end: 'E', side: 'r' },
+      { id: '2l', y: 252, from: -3, to: -6, h: 46, color: 'o', mark: '−3', end: 'F', side: 'l' },
+    ]
+  : [
+      { id: 'r', y: 150, from: -2, to: 0, h: 62, color: 'b', mark: '＋2', end: 'B＝0', side: 'r' },
+      { id: 'l', y: 150, from: -2, to: -4, h: 62, color: 'o', mark: '−2', end: 'B＝−4', side: 'l' },
+    ];
+
+const arcPath = (j: (typeof jumps)[number]) => {
+  const x1 = x(j.from), x2 = x(j.to);
+  const r = ((x2 - x1) * (x2 - x1)) / (8 * j.h) + j.h / 2;
+  return `M${x1} ${j.y} A${r.toFixed(1)} ${r.toFixed(1)} 0 0 ${x2 > x1 ? 1 : 0} ${x2} ${j.y}`;
+};
+
+const viewBox = isFour ? '30 18 620 304' : '30 52 590 144';
+const num = (v: number) => (v < 0 ? '−' + Math.abs(v) : String(v));
+---
+<div class="nl-player" data-nl-player data-variant={variant} tabindex="0"
+  aria-label={isFour ? '数轴上的加减法分步动画：向右移是加正数，向左移是加负数' : '数轴上相距两个单位的分步动画：左右两个方向都要算'}>
+  <div class="nl-head">
+    {isFour ? (
+      <>
+        <div class="nl-stat"><span>第（1）问起点</span><strong>A＝3</strong></div>
+        <div class="nl-stat"><span>第（2）问起点</span><strong>D＝−3</strong></div>
+        <div class="nl-stat"><span>规律</span><strong>右加正、左加负</strong></div>
+        <div class="nl-stat nl-stat-accent"><span>第（3）问答案</span><strong data-area>—</strong></div>
+      </>
+    ) : (
+      <>
+        <div class="nl-stat"><span>点 A 表示</span><strong>−2</strong></div>
+        <div class="nl-stat"><span>与 A 相距</span><strong>2 个单位</strong></div>
+        <div class="nl-stat"><span>情况</span><strong>右边 / 左边</strong></div>
+        <div class="nl-stat nl-stat-accent"><span>B 表示的数</span><strong data-area>—</strong></div>
+      </>
+    )}
+  </div>
+
+  <div class="nl-stage">
+    <svg viewBox={viewBox} role="img" aria-label="数轴示意图">
+      <defs>
+        <marker id="nlArB" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+          <path d="M1 1 L9 5 L1 9 z" fill="#2563eb"/>
+        </marker>
+        <marker id="nlArO" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+          <path d="M1 1 L9 5 L1 9 z" fill="#ea580c"/>
+        </marker>
+        <marker id="nlArEnd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M1 1 L9 5 L1 9 z" fill="#334155"/>
+        </marker>
+      </defs>
+
+      {(isFour ? [110, 252] : [150]).map((ay) => (
+        <g class="nl-axis">
+          <line class="nl-line" x1={x(MIN) - 22} y1={ay} x2={x(MAX) + 26} y2={ay} marker-end="url(#nlArEnd)"/>
+          {ticks.map((v) => (
+            <line class={v === 0 ? 'nl-tick nl-tick-zero' : 'nl-tick'} x1={x(v)} y1={ay - 7} x2={x(v)} y2={ay + 7}/>
+          ))}
+          {ticks.map((v) => (
+            <text class={v === 0 ? 'nl-num nl-num-zero' : 'nl-num'} x={x(v)} y={ay + 26}>{num(v)}</text>
+          ))}
+        </g>
+      ))}
+
+      {jumps.map((j) => (
+        <g class="nl-jump" data-jump={j.id}>
+          <path class={j.color === 'b' ? 'nl-arc nl-arc-b' : 'nl-arc nl-arc-o'} data-arc={j.id} d={arcPath(j)}
+            marker-end={j.color === 'b' ? 'url(#nlArB)' : 'url(#nlArO)'}/>
+          <circle class={j.color === 'b' ? 'nl-traveler nl-traveler-b' : 'nl-traveler nl-traveler-o'}
+            data-traveler={j.id} cx={x(j.from)} cy={j.y} r="6" opacity="0"/>
+          <text class={j.color === 'b' ? 'nl-end nl-end-b' : 'nl-end nl-end-o'} data-end={j.id}
+            x={x(j.to) + (j.side === 'r' ? 11 : -11)} y={j.y - 13}
+            text-anchor={j.side === 'r' ? 'start' : 'end'}>{j.end}</text>
+          <text class={j.color === 'b' ? 'nl-mark nl-mark-b' : 'nl-mark nl-mark-o'}
+            x={(x(j.from) + x(j.to)) / 2} y={j.y - j.h - 9}>{j.mark}</text>
+        </g>
+      ))}
+
+      {isFour ? (
+        <>
+          <circle class="nl-dot" cx={x(3)} cy="110" r="6.5"/>
+          <text class="nl-letter" x={x(3)} y="88">A</text>
+          <g data-dot-d>
+            <circle class="nl-dot" cx={x(-3)} cy="252" r="6.5"/>
+            <text class="nl-letter" x={x(-3)} y="230">D</text>
+          </g>
+        </>
+      ) : (
+        <>
+          <circle class="nl-dot" cx={x(-2)} cy="150" r="7"/>
+          <text class="nl-letter" x={x(-2)} y="126">A</text>
+        </>
+      )}
+    </svg>
+  </div>
+
+  <p class="nl-caption" data-caption aria-live="polite"></p>
+
+  <div class="player-controls">
+    <button class="btn btn-sm" type="button" data-prev disabled>← 上一步</button>
+    <button class="btn btn-sm btn-primary" type="button" data-play>▶ 播放</button>
+    <button class="btn btn-sm" type="button" data-next>下一步 →</button>
+    <button class="btn btn-sm btn-ghost" type="button" data-reset>重置</button>
+    <span class="player-progress" data-progress>第 1 步 / 共 4 步</span>
+    <span class="player-dots" data-dots></span>
+  </div>
+</div>
+
+<style>
+.nl-player{margin-top:6px;outline:none}
+.nl-player:focus-visible{outline:2px solid var(--primary);outline-offset:4px;border-radius:12px}
+.nl-head{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.nl-stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:1px;min-width:0}
+.nl-stat span{font-size:11px;color:var(--muted);font-weight:650}
+.nl-stat strong{font-size:15px;font-weight:800;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.nl-stat-accent{background:var(--primary-50);border-color:var(--primary-100)}
+.nl-stat-accent strong{color:var(--primary-600)}
+.nl-stage{background:linear-gradient(180deg,#fbfdff,#f8fbff);border:1px solid var(--line);border-radius:14px;padding:6px 10px;overflow:hidden}
+.nl-stage svg{display:block;width:100%;height:auto;max-height:340px;margin:0 auto}
+
+.nl-line{stroke:#334155;stroke-width:2.4;stroke-linecap:round}
+.nl-tick{stroke:#94a3b8;stroke-width:2}
+.nl-tick-zero{stroke:#334155;stroke-width:3.2}
+.nl-num{font-family:var(--font-sans);font-size:14px;font-weight:700;fill:#475569;text-anchor:middle}
+.nl-num-zero{font-weight:900;fill:#172033}
+.nl-letter{font-family:var(--font-sans);font-size:15px;font-weight:900;fill:#172033;text-anchor:middle}
+.nl-dot{fill:#172033}
+
+.nl-arc{fill:none;stroke-width:3.4;stroke-linecap:round}
+.nl-arc-b{stroke:#2563eb}
+.nl-arc-o{stroke:#ea580c}
+.nl-traveler{stroke:#fff;stroke-width:2}
+.nl-traveler-b{fill:#2563eb}
+.nl-traveler-o{fill:#ea580c}
+.nl-end{font-family:var(--font-sans);font-size:14px;font-weight:900;opacity:0;paint-order:stroke;stroke:#f8fbff;stroke-width:4px}
+.nl-end-b{fill:#1d4ed8}
+.nl-end-o{fill:#c2410c}
+.nl-mark{font-family:var(--font-sans);font-size:13.5px;font-weight:900;text-anchor:middle;opacity:0;paint-order:stroke;stroke:#f8fbff;stroke-width:4px}
+.nl-mark-b{fill:#1d4ed8}
+.nl-mark-o{fill:#c2410c}
+
+.nl-caption{font-size:14px;line-height:1.75;color:var(--ink-2);margin-top:10px;min-height:50px}
+.nl-caption strong{color:var(--primary-600)}
+@media (max-width:720px){.nl-head{grid-template-columns:repeat(2,1fr)}.player-dots{display:none}}
+</style>
+
+<script is:inline>
+  const root = document.querySelector('[data-nl-player]');
+  if (root) {
+    const $ = (sel) => root.querySelector(sel);
+    const variant = root.getAttribute('data-variant');
+    const ids = [...root.querySelectorAll('[data-arc]')].map((el) => el.getAttribute('data-arc'));
+    const arcs = {}, lens = {}, markers = {};
+    ids.forEach((id) => {
+      const p = root.querySelector(`[data-arc="${id}"]`);
+      arcs[id] = p;
+      markers[id] = p.getAttribute('marker-end');
+      lens[id] = p.getTotalLength();
+      p.style.strokeDasharray = `${lens[id]} ${lens[id]}`;
+      p.style.strokeDashoffset = String(lens[id]);
+      p.style.markerEnd = 'none';
+    });
+    const dots = $('[data-dots]');
+
+    const stepTwo = [
+      { p: { r: 0, l: 0 }, d: 0, area: '—',
+        html: '先在数轴上找到点 A：它表示 <b>−2</b>，在 0 的左边两格。' },
+      { p: { r: 1, l: 0 }, d: 0, area: '—',
+        html: '从 A 出发<b>向右</b>走 2 个单位：−2＋2＝<b>0</b>，这个点和 A 相距 2 个单位。' },
+      { p: { r: 1, l: 1 }, d: 0, area: '—',
+        html: '题目只说“相距 2 个单位”，没说在哪一边。再从 A <b>向左</b>走 2 个单位：−2−2＝<b>−4</b>，它和 A 也相距 2 个单位。' },
+      { p: { r: 1, l: 1 }, d: 0, area: '0 或 −4',
+        html: '所以点 B 有两个可能的位置：0 或 −4。<b>答：选 C（0 或 −4）。</b>只朝一个方向算，就会漏掉另一个答案。' },
+    ];
+
+    const stepFour = [
+      { p: { '1r': 0, '1l': 0, '2r': 0, '2l': 0 }, d: 0, area: '—',
+        html: '第（1）问的数轴：点 A 表示 <b>3</b>，先把它标出来。' },
+      { p: { '1r': 1, '1l': 0, '2r': 0, '2l': 0 }, d: 0, area: '—',
+        html: '向右移动 2 格：3＋2＝<b>5</b>，这就是点 B。加正数 → 向右，数值变大。' },
+      { p: { '1r': 1, '1l': 1, '2r': 0, '2l': 0 }, d: 0, area: '—',
+        html: '回到 A，向左移动 5 格：3＋(−5)＝3−5＝<b>−2</b>，这就是点 C。加负数 → 向左，数值变小。' },
+      { p: { '1r': 1, '1l': 1, '2r': 0, '2l': 0 }, d: 1, area: '—',
+        html: '第（2）问换一条数轴：点 D 表示 <b>−3</b>，在 0 的左边三格。' },
+      { p: { '1r': 1, '1l': 1, '2r': 1, '2l': 0 }, d: 1, area: '—',
+        html: 'D 向右移动 5 格：−3＋5＝<b>2</b>，得到点 E。' },
+      { p: { '1r': 1, '1l': 1, '2r': 1, '2l': 1 }, d: 1, area: '—',
+        html: 'D 向左移动 3 格：−3＋(−3)＝−3−3＝<b>−6</b>，得到点 F。' },
+      { p: { '1r': 1, '1l': 1, '2r': 1, '2l': 1 }, d: 1, area: '6，1，−6，8',
+        html: '规律就是：加正数向右、加负数向左。第（3）问直接用：−2＋8＝<b>6</b>，4＋(−3)＝<b>1</b>，−4＋(−2)＝<b>−6</b>，5＋3＝<b>8</b>。' },
+    ];
+
+    const steps = variant === 'numline-four' ? stepFour : stepTwo;
+    const totalSteps = steps.length;
+    const KEYS = ids;
+
+    let step = 0;
+    let cur = {};
+    ids.forEach((id) => { cur[id] = 0; });
+    let curD = 0;
+    let raf = null, playTimer = null, playing = false, lastAnimMs = 0;
+
+    steps.forEach((_, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'player-dot'; b.setAttribute('aria-label', `第 ${i + 1} 步`);
+      b.addEventListener('click', () => { stopPlay(); go(i); });
+      dots.appendChild(b);
+    });
+    const dotEls = [...dots.children];
+
+    function render(s) {
+      ids.forEach((id) => {
+        const p = Math.max(0, Math.min(1, s[id]));
+        arcs[id].style.strokeDashoffset = String(lens[id] * (1 - p));
+        arcs[id].style.markerEnd = p > 0.82 ? markers[id] : 'none';
+        const trav = root.querySelector(`[data-traveler="${id}"]`);
+        const pt = arcs[id].getPointAtLength(lens[id] * p);
+        trav.setAttribute('cx', pt.x.toFixed(2));
+        trav.setAttribute('cy', pt.y.toFixed(2));
+        trav.setAttribute('opacity', p > 0.003 ? '1' : '0');
+        const end = root.querySelector(`[data-end="${id}"]`);
+        end.style.opacity = p > 0.82 ? String(Math.min(1, (p - 0.82) / 0.14)) : '0';
+        const mark = arcs[id].parentElement.querySelector('.nl-mark');
+        mark.style.opacity = p > 0.25 ? String(Math.min(1, (p - 0.25) / 0.25)) : '0';
+      });
+      const dd = root.querySelector('[data-dot-d]');
+      if (dd) dd.style.opacity = String(s.__d === undefined ? 1 : s.__d);
+    }
+
+    function cancelAnim() { if (raf) { cancelAnimationFrame(raf); raf = null; } }
+
+    function animateTo(target, targetD, duration) {
+      cancelAnim();
+      const from = { ...cur };
+      const fromD = curD;
+      let same = Math.abs(targetD - fromD) < .001;
+      KEYS.forEach((k) => { if (Math.abs(target[k] - from[k]) > .001) same = false; });
+      if (duration <= 0 || same) {
+        cur = { ...target }; curD = targetD; render(cur); lastAnimMs = 0; return;
+      }
+      const start = performance.now();
+      lastAnimMs = duration;
+      function frame(now) {
+        const t = Math.min(1, (now - start) / duration);
+        const e = t * t * (3 - 2 * t);
+        const next = {};
+        KEYS.forEach((k) => { next[k] = from[k] + (target[k] - from[k]) * e; });
+        next.__d = fromD + (targetD - fromD) * e;
+        cur = next; curD = next.__d;
+        render(cur);
+        if (t < 1) raf = requestAnimationFrame(frame);
+        else { raf = null; cur = { ...target }; curD = targetD; render(cur); }
+      }
+      raf = requestAnimationFrame(frame);
+    }
+
+    function paintStep() {
+      const s = steps[step];
+      $('[data-caption]').innerHTML = s.html;
+      $('[data-area]').textContent = s.area;
+      $('[data-progress]').textContent = `第 ${step + 1} 步 / 共 ${totalSteps} 步`;
+      $('[data-prev]').disabled = step === 0;
+      $('[data-next]').disabled = step === totalSteps - 1;
+      $('[data-next]').textContent = step === totalSteps - 1 ? '已讲完' : '下一步 →';
+      dotEls.forEach((d, i) => d.setAttribute('aria-current', i === step ? 'true' : 'false'));
+    }
+
+    function go(n) {
+      const next = Math.max(0, Math.min(totalSteps - 1, n));
+      step = next; paintStep();
+      const s = steps[step];
+      let diff = 0;
+      KEYS.forEach((k) => { diff = Math.max(diff, Math.abs(s.p[k] - cur[k])); });
+      let dur = 0;
+      if (diff > .001) dur = 1500 + 120 * Math.min(4, Math.round(diff * 4)); // 移动格数越多，走得稍久一点
+      animateTo({ ...s.p }, s.d, dur);
+      if (playing && step === totalSteps - 1) {
+        setTimeout(() => { if (playing && step === totalSteps - 1) stopPlay(); }, lastAnimMs + 1100);
+      }
+    }
+
+    function stopPlay() {
+      playing = false;
+      if (playTimer) { clearTimeout(playTimer); playTimer = null; }
+      $('[data-play]').textContent = '▶ 播放';
+    }
+    function playNext() {
+      if (!playing) return;
+      if (step >= totalSteps - 1) { stopPlay(); return; }
+      go(step + 1);
+      playTimer = setTimeout(playNext, lastAnimMs + 1700);
+    }
+    function togglePlay() {
+      if (playing) { stopPlay(); return; }
+      if (step === totalSteps - 1) {
+        cancelAnim(); step = 0;
+        ids.forEach((id) => { cur[id] = 0; });
+        curD = 0; cur = { ...cur }; cur.__d = 0;
+        paintStep(); render(cur);
+      }
+      playing = true;
+      $('[data-play]').textContent = '❚❚ 暂停';
+      playNext();
+    }
+
+    $('[data-next]').addEventListener('click', () => { stopPlay(); go(step + 1); });
+    $('[data-prev]').addEventListener('click', () => { stopPlay(); go(step - 1); });
+    $('[data-play]').addEventListener('click', togglePlay);
+    $('[data-reset]').addEventListener('click', () => {
+      stopPlay(); cancelAnim(); step = 0;
+      ids.forEach((id) => { cur[id] = 0; });
+      curD = 0; cur = { ...cur }; cur.__d = 0;
+      paintStep(); render(cur);
+    });
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); stopPlay(); go(step + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); stopPlay(); go(step - 1); }
+      if (e.key === ' ') { e.preventDefault(); togglePlay(); }
+    });
+
+    // 初始状态：D 点先不显示（第（2）问才出现）
+    curD = 0;
+    cur = { ...cur };
+    cur.__d = 0;
+    paintStep();
+    render(cur);
+  }
+</script>

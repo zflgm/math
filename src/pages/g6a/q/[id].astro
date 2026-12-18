@@ -16,6 +16,8 @@ import TaijiPlayer from '../../../components/TaijiPlayer.astro';
 import LeafSquarePlayer from '../../../components/LeafSquarePlayer.astro';
 import SemicircleCutPlayer from '../../../components/SemicircleCutPlayer.astro';
 import TwoSemiPlayer from '../../../components/TwoSemiPlayer.astro';
+import TrackLanePlayer from '../../../components/TrackLanePlayer.astro';
+import NumberLinePlayer from '../../../components/NumberLinePlayer.astro';
 import TapeDiagram from '../../../components/TapeDiagram.astro';
 import { renderInline, renderRich, extractPitfall } from '../../../lib/render';
 import { unitMap } from '../../../data/units';
@@ -53,6 +55,11 @@ const animHints: Record<string, string> = {
   'leaf-square': '叶形：先看两个 1/4 圆怎么画出来，重叠处就是叶形；再用“1/4 圆 − 直角三角形”算出一片弓形。',
   'semicircle-cut': '图（1）直接相加；图（4）把两块不规则阴影拆成“三角形 ± 弓形”，两片弓形一加一减正好抵消。',
   'two-semicircle': '两个半圆叠在三角形上：先看两个半圆和弧的交点 D，再用“两个半圆和 − 三角形”求涂色。',
+  'track-lane-400': '两条直道先抵消，再把左右两个弯道拼成一个整圆：起跑线的差距，就是整圆的周长差。',
+  'track-lane-200': '200 m 只跑半圈：一条直道＋一个弯道，所以差距只有 400 m 的一半，别多乘 2。',
+  'track-lane-judge': '先算出相邻跑道整圆的周长差，再把它和题目给的 7.85 m 对一对。',
+  'numline-two': '点 B 可能在 A 的右边，也可能在左边：两个方向各走一遍，答案才完整。',
+  'numline-four': '向右移就是加正数、向左移就是加负数：一次走一步，看箭头落在哪个数上。',
 };
 const animHint = animHints[animModel] || '跟着步骤走：每点一次“下一步”，数量关系就多露出一点。也可以按 ← → 键切换。';
 // 第一单元的线段图都是“思路图”，属于解析辅助，不进题目卡，放进解析区并默认折叠。
@@ -147,6 +154,11 @@ const siblings = q.variantOf
       {animModel === 'leaf-square' && <LeafSquarePlayer />}
       {animModel === 'semicircle-cut' && <SemicircleCutPlayer />}
       {animModel === 'two-semicircle' && <TwoSemiPlayer />}
+      {animModel === 'track-lane-400' && <TrackLanePlayer variant="s04-13" />}
+      {animModel === 'track-lane-200' && <TrackLanePlayer variant="s13-12" />}
+      {animModel === 'track-lane-judge' && <TrackLanePlayer variant="s05-14" />}
+      {animModel === 'numline-two' && <NumberLinePlayer variant="numline-two" />}
+      {animModel === 'numline-four' && <NumberLinePlayer variant="numline-four" />}
                 {(animModel === 'pct-discount' || !animModel) && pctVariant && <PercentDiscountPlayer variant={pctVariant} />}
               </section>
             )}

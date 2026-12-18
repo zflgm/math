@@ -24,7 +24,7 @@ def sol(answer, why, calc, check, pitfall):
     )
 
 
-def patch(title, level, clue, stem, answer, solution, order, stem_image=""):
+def patch(title, level, clue, stem, answer, solution, order, stem_image="", anim=""):
     return {
         "title": title,
         "unit": "07",
@@ -34,6 +34,7 @@ def patch(title, level, clue, stem, answer, solution, order, stem_image=""):
         "answer": answer,
         "solution": solution,
         "stemImage": stem_image,
+        "animModel": anim,
         "status": "published",
         "order": order,
     }
@@ -215,6 +216,7 @@ ids["S02-12"] = patch(
         "看到“相距”先想方向：左、右都可能。",
     ),
     708,
+    anim="numline-two",
 )
 
 # 09 在数轴上标数
@@ -267,6 +269,7 @@ ids["S02-21"] = patch(
     ),
     710,
     stem_image="/images/questions/u7-numberline-add.svg",
+    anim="numline-four",
 )
 
 # 11 时差

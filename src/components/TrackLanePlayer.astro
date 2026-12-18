@@ -1,0 +1,395 @@
+---
+interface Props {
+  variant?: 's04-13' | 's13-12' | 's05-14';
+}
+const { variant = 's04-13' } = Astro.props;
+
+// 跑道示意：内场半径 R1 对应内弯道半径 37 m，直道 83.82 m（比例约为 1 m ≈ 2.7 px）
+// 道宽按“示意”放大到 16 px（同题干配图的处理方式），否则两条道线挤在一起看不出来。
+const CY = 230;
+const CL = 270;
+const R1 = 100;
+const W = 16;
+const R2 = R1 + W;
+const R3 = R2 + W;
+const STR = 226;
+const CR = CL + STR;
+const MID = (CL + CR) / 2;
+const DX = MID - CL;
+
+const is200 = variant === 's13-12';
+const laneTxt = is200 ? '1.4 m' : variant === 's05-14' ? '1.25 m' : '1.5 m';
+const laneNum = is200 ? '1.4' : variant === 's05-14' ? '1.25' : '1.5';
+
+const stadium = (r: number) =>
+  `M${CL} ${CY - r} H${CR} A${r} ${r} 0 0 1 ${CR} ${CY + r} H${CL} A${r} ${r} 0 0 1 ${CL} ${CY - r} Z`;
+
+const leftBand = `M${CL} ${CY - R2} A${R2} ${R2} 0 0 0 ${CL} ${CY + R2} L${CL} ${CY + R1} A${R1} ${R1} 0 0 1 ${CL} ${CY - R1} Z`;
+const rightBand = `M${CR} ${CY - R2} A${R2} ${R2} 0 0 1 ${CR} ${CY + R2} L${CR} ${CY + R1} A${R1} ${R1} 0 0 0 ${CR} ${CY - R1} Z`;
+const leftArcOuter = `M${CL} ${CY - R2} A${R2} ${R2} 0 0 0 ${CL} ${CY + R2}`;
+const leftArcInner = `M${CL} ${CY - R1} A${R1} ${R1} 0 0 0 ${CL} ${CY + R1}`;
+const rightArcOuter = `M${CR} ${CY - R2} A${R2} ${R2} 0 0 1 ${CR} ${CY + R2}`;
+const rightArcInner = `M${CR} ${CY - R1} A${R1} ${R1} 0 0 1 ${CR} ${CY + R1}`;
+const routePath = `M${CR} ${CY + R1} A${R1} ${R1} 0 0 0 ${CR} ${CY - R1} L${CL} ${CY - R1}`;
+---
+<div class="trk-player" data-trk-player data-variant={variant} data-dx={DX} data-lane={laneNum} tabindex="0"
+  aria-label={is200
+    ? '200 米赛跑起跑线分步动画：半圈只经过一个弯道和一条直道'
+    : '400 米跑道起跑线分步动画：两条直道抵消，两个弯道合成一个整圆'}>
+  <div class="trk-head">
+    {variant === 's04-13' && (
+      <>
+        <div class="trk-stat"><span>直道（每条）</span><strong>83.82 m</strong></div>
+        <div class="trk-stat"><span>内弯道直径</span><strong>74 m</strong></div>
+        <div class="trk-stat"><span>道宽</span><strong>1.5 m</strong></div>
+        <div class="trk-stat trk-stat-accent"><span>起跑线相差</span><strong data-area>—</strong></div>
+      </>
+    )}
+    {variant === 's13-12' && (
+      <>
+        <div class="trk-stat"><span>赛程</span><strong>200 m（半圈）</strong></div>
+        <div class="trk-stat"><span>道宽</span><strong>1.4 m</strong></div>
+        <div class="trk-stat"><span>半径差</span><strong>1.4 m</strong></div>
+        <div class="trk-stat trk-stat-accent"><span>起跑线相差</span><strong data-area>—</strong></div>
+      </>
+    )}
+    {variant === 's05-14' && (
+      <>
+        <div class="trk-stat"><span>一圈</span><strong>400 m</strong></div>
+        <div class="trk-stat"><span>道宽</span><strong>1.25 m</strong></div>
+        <div class="trk-stat"><span>半径差</span><strong>1.25 m</strong></div>
+        <div class="trk-stat trk-stat-accent"><span>相邻相差</span><strong data-area>—</strong></div>
+      </>
+    )}
+  </div>
+
+  <div class="trk-stage">
+    <svg viewBox="100 64 566 366" role="img"
+      aria-label={is200 ? '标准田径场示意：200 米路线由一个半圆弯道和一条直道组成' : '标准田径场示意：内向两道，直道相同、弯道差一个道宽'}>
+      <defs>
+        <marker id="trkAr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M1 1 L9 5 L1 9 z" fill="#475569"/>
+        </marker>
+      </defs>
+
+      <g data-base>
+        <path class="trk-lane2" d={stadium(R3)}/>
+        <path class="trk-lane1" d={stadium(R2)}/>
+        <path class="trk-field" d={stadium(R1)}/>
+        <path class="trk-line-out" d={stadium(R3)}/>
+        <path class="trk-divider" d={stadium(R2)}/>
+        <path class="trk-line-in" d={stadium(R1)}/>
+
+        <g data-labels>
+          <text class="trk-note" x={MID} y={CY - R1 + 32}>两条直道一样长 → 抵消</text>
+
+          {!is200 && (
+            <g>
+              <line class="trk-dim" x1={CL - R1} y1={CY} x2={CL + R1} y2={CY} marker-start="url(#trkAr)" marker-end="url(#trkAr)"/>
+              <text class="trk-dim-t" x={CL} y={CY - 10}>内弯道直径 74 m</text>
+              <text class="trk-dim-s" x={CL} y={CY + 20}>半径 37 m</text>
+            </g>
+          )}
+
+          <g>
+            <line class="trk-tick" x1="320" y1={CY - R2} x2="340" y2={CY - R2}/>
+            <line class="trk-tick" x1="320" y1={CY - R1} x2="340" y2={CY - R1}/>
+            <line class="trk-dim" x1="330" y1={CY - R2} x2="330" y2={CY - R1} marker-start="url(#trkAr)" marker-end="url(#trkAr)"/>
+            <text class="trk-dim-t" x="330" y={CY - R2 - 12}>道宽 {laneTxt}</text>
+          </g>
+
+          <line class="trk-dim" x1={CL} y1={CY + R3 + 20} x2={CR} y2={CY + R3 + 20} marker-start="url(#trkAr)" marker-end="url(#trkAr)"/>
+          <text class="trk-dim-t" x={MID} y={CY + R3 + 40}>直道 83.82 m</text>
+        </g>
+      </g>
+
+      {is200 && (
+        <>
+          <path class="trk-route" data-route d={routePath}/>
+          <g class="trk-start">
+            <circle cx={CR} cy={CY + R1} r="5.5"/>
+            <text x={CR - 14} y={CY + R1 - 12}>起跑线</text>
+          </g>
+        </>
+      )}
+
+      <g data-straights>
+        <line class="trk-straight" x1={CL} y1={CY - R1} x2={CR} y2={CY - R1}/>
+        {!is200 && <line class="trk-straight" x1={CL} y1={CY + R1} x2={CR} y2={CY + R1}/>}
+      </g>
+
+      <g class="trk-bend" data-bend-l transform="translate(0 0)">
+        <path class="trk-band-fill" d={leftBand}/>
+        <path class="trk-arc trk-arc-out" d={leftArcOuter}/>
+        <path class="trk-arc trk-arc-in" d={leftArcInner}/>
+      </g>
+      <g class="trk-bend" data-bend-r transform="translate(0 0)">
+        <path class="trk-band-fill" d={rightBand}/>
+        <path class="trk-arc trk-arc-out" d={rightArcOuter}/>
+        <path class="trk-arc trk-arc-in" d={rightArcInner}/>
+        {is200 && <text class="trk-bend-note" x={CR - 34} y={CY + 62}>这半个弧：πr 与 π(r＋1.4)</text>}
+      </g>
+
+      {!is200 && (
+        <g class="trk-ring" data-ring>
+          <text class="trk-ring-t" x={MID} y={CY - 4}>两个弯道拼成一个整圆</text>
+          <text class="trk-ring-s" data-ring-sub x={MID} y={CY + 24}>{laneNum} m 的道宽 = 半径差</text>
+        </g>
+      )}
+    </svg>
+  </div>
+
+  <p class="trk-caption" data-caption aria-live="polite"></p>
+
+  <div class="player-controls">
+    <button class="btn btn-sm" type="button" data-prev disabled>← 上一步</button>
+    <button class="btn btn-sm btn-primary" type="button" data-play>▶ 播放</button>
+    <button class="btn btn-sm" type="button" data-next>下一步 →</button>
+    <button class="btn btn-sm btn-ghost" type="button" data-reset>重置</button>
+    <span class="player-progress" data-progress>第 1 步 / 共 5 步</span>
+    <span class="player-dots" data-dots></span>
+  </div>
+</div>
+
+<style>
+.trk-player{margin-top:6px;outline:none}
+.trk-player:focus-visible{outline:2px solid var(--primary);outline-offset:4px;border-radius:12px}
+.trk-head{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.trk-stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:1px;min-width:0}
+.trk-stat span{font-size:11px;color:var(--muted);font-weight:650}
+.trk-stat strong{font-size:15px;font-weight:800;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.trk-stat-accent{background:var(--primary-50);border-color:var(--primary-100)}
+.trk-stat-accent strong{color:var(--primary-600)}
+.trk-stage{background:linear-gradient(180deg,#fbfdff,#f8fbff);border:1px solid var(--line);border-radius:14px;padding:4px 10px;overflow:hidden}
+.trk-stage svg{display:block;width:100%;height:auto;max-height:430px;margin:0 auto}
+
+.trk-lane2{fill:#f7d9c0;stroke:none}
+.trk-lane1{fill:#efc5a2;stroke:none}
+.trk-field{fill:#effdf4;stroke:none}
+.trk-line-out{fill:none;stroke:#c2410c;stroke-width:1.7}
+.trk-divider{fill:none;stroke:#fff;stroke-width:2.2}
+.trk-line-in{fill:none;stroke:#c2410c;stroke-width:1.7}
+
+.trk-dim{stroke:#64748b;stroke-width:1.6;stroke-dasharray:7 5}
+.trk-tick{stroke:#94a3b8;stroke-width:1.6}
+.trk-dim-t{font-family:var(--font-sans);font-size:12.5px;font-weight:750;fill:#475569;text-anchor:middle;paint-order:stroke;stroke:#f8fbff;stroke-width:4px}
+.trk-dim-s{font-family:var(--font-sans);font-size:11px;font-weight:700;fill:#64748b;text-anchor:middle;paint-order:stroke;stroke:#effdf4;stroke-width:4px}
+.trk-lane-t{font-family:var(--font-sans);font-size:10.5px;font-weight:800;fill:#7c2d12;text-anchor:middle}
+.trk-note{font-family:var(--font-sans);font-size:12px;font-weight:800;fill:#b91c1c;text-anchor:middle;opacity:0;transition:opacity .35s ease;paint-order:stroke;stroke:#f8fbff;stroke-width:4px}
+.trk-straight{stroke:#dc2626;stroke-width:3;stroke-dasharray:9 6;opacity:0;transition:opacity .35s ease}
+
+.trk-route{fill:none;stroke:#1d4ed8;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:0 9999}
+.trk-start circle{fill:#1d4ed8}
+.trk-start text{font-family:var(--font-sans);font-size:11.5px;font-weight:800;fill:#1d4ed8;text-anchor:end;paint-order:stroke;stroke:#f8fbff;stroke-width:4px}
+
+.trk-bend{opacity:0;transition:opacity .45s ease}
+.trk-band-fill{fill:#fb923c;fill-opacity:.45;stroke:none}
+.trk-arc{fill:none;stroke-width:4.6;stroke-linecap:round}
+.trk-arc-out{stroke:#ea580c}
+.trk-arc-in{stroke:#2563eb}
+.trk-ring{opacity:0;transition:opacity .4s ease}
+.trk-ring-t{font-family:var(--font-sans);font-size:13px;font-weight:800;fill:#15803d;text-anchor:middle}
+.trk-ring-s{font-family:var(--font-sans);font-size:12px;font-weight:750;fill:#475569;text-anchor:middle}
+.trk-ring.is-result .trk-ring-s{font-size:12.6px;font-weight:800;fill:#1d4ed8}
+.trk-ring-b{font-weight:900}
+.trk-bend-note{font-family:var(--font-sans);font-size:12.5px;font-weight:800;fill:#c2410c;text-anchor:middle;paint-order:stroke;stroke:#f8fbff;stroke-width:4px}
+
+.trk-caption{font-size:14px;line-height:1.75;color:var(--ink-2);margin-top:10px;min-height:50px}
+.trk-caption strong{color:var(--primary-600)}
+@media (max-width:720px){.trk-head{grid-template-columns:repeat(2,1fr)}.player-dots{display:none}}
+</style>
+
+<script is:inline>
+  const root = document.querySelector('[data-trk-player]');
+  if (root) {
+    const $ = (sel) => root.querySelector(sel);
+    const variant = root.getAttribute('data-variant');
+    const DX = Number(root.getAttribute('data-dx')) || 113;
+    const laneNum = root.getAttribute('data-lane') || '1.5';
+    const base = $('[data-base]'), bL = $('[data-bend-l]'), bR = $('[data-bend-r]');
+    const labels = $('[data-labels]');
+    const ring = $('[data-ring]'), areaEl = $('[data-area]');
+    const route = $('[data-route]');
+    const dots = $('[data-dots]');
+
+    let routeLen = 0;
+    if (route) {
+      routeLen = route.getTotalLength();
+      route.style.strokeDasharray = `${routeLen} ${routeLen}`;
+      route.style.strokeDashoffset = String(routeLen);
+    }
+
+    const step400 = [
+      { base: 1, bL: 0, bR: 0, merge: 0, route: 0, dimS: 0, area: '—', ring: 0,
+        html: '400 m 跑一整圈：上面一条直道、下面一条直道，再加上左右两个半圆弯道。两条直道各 83.82 m，内弯道直径 74 m。' },
+      { base: 1, bL: 0, bR: 0, merge: 0, route: 0, dimS: 1, area: '—', ring: 0,
+        html: '两条直道一样长（都是 83.82 m），所以比“相差多少”时，直道部分直接抵消，不用算。' },
+      { base: .2, bL: 1, bR: 1, merge: 1, route: 0, dimS: 1, area: '—', ring: 1,
+        html: '左右两个弯道各抽出来、拼在一起 —— 正好凑成<b>一个整圆</b>。相邻两条跑道，直径相差两个道宽，也就是半径相差 1 个道宽 1.5 m。' },
+      { base: .2, bL: 1, bR: 1, merge: 1, route: 0, dimS: 1, area: '9.42 m', ring: 1,
+        html: '整圆的周长差＝2×3.14×1.5＝<b>9.42 m</b>。也可以先算直径差：1.5×2＝3 m，3.14×3＝9.42 m。' },
+      { base: .2, bL: 1, bR: 1, merge: 1, route: 0, dimS: 1, area: '9.42 m', ring: 1,
+        html: '<b>答：相邻两条跑道的起跑线应该相差 9.42 m。</b>（每个弯道各差 4.71 m，两个弯道合起来正好 9.42 m。）' },
+    ];
+
+    const step200 = [
+      { base: 1, bL: 0, bR: 0, merge: 0, route: 1, dimS: 0, area: '—', ring: 0,
+        html: '200 m 正好是半圈：从弯道处起跑，跑完一个半圆弯道，再跑一条直道就到终点了（蓝色路线）。' },
+      { base: 1, bL: 0, bR: 0, merge: 0, route: 1, dimS: 1, area: '—', ring: 0,
+        html: '路线里的直道部分，每条跑道都一样长 —— 抵消。所以要比的只有那<b>一个</b>半圆弯道。' },
+      { base: 1, bL: 0, bR: 1, merge: 0, route: 1, dimS: 1, area: '—', ring: 0,
+        html: '内道这个半圆弧长是 πr，外道是 π(r＋1.4)。两者相差 π×1.4，也就是 <b>1.4π m</b>。' },
+      { base: 1, bL: 0, bR: 1, merge: 0, route: 1, dimS: 1, area: '1.4π m', ring: 0,
+        html: '和 400 m 比一比：400 m 要跑两个弯道，合起来是一个整圆，差 2π×道宽；200 m 只跑一个弯道，所以只差 <b>π×道宽</b> —— 这里不要多乘一个 2。' },
+      { base: 1, bL: 0, bR: 1, merge: 0, route: 1, dimS: 1, area: '1.4π m', ring: 0,
+        html: '取 π≈3.14：1.4×3.14＝4.396（m）。<b>答：选 D，相差 1.4π m。</b>' },
+    ];
+
+    const stepJudge = [
+      { base: 1, bL: 0, bR: 0, merge: 0, route: 0, dimS: 0, area: '—', ring: 0,
+        html: '400 m 比赛正好跑完一整圈：两条直道＋两个弯道。' },
+      { base: 1, bL: 0, bR: 0, merge: 0, route: 0, dimS: 1, area: '—', ring: 0,
+        html: '两条直道一样长，抵消；左右两个弯道合起来是一个整圆，所以只需要比较相邻两条跑道整圆的周长。' },
+      { base: .2, bL: 1, bR: 1, merge: 1, route: 0, dimS: 1, area: '—', ring: 1,
+        html: '把两个弯道拼起来看：它们正好是一个整圆，相邻跑道的半径相差 1 个道宽，也就是 1.25 m。' },
+      { base: .2, bL: 1, bR: 1, merge: 1, route: 0, dimS: 1, area: '7.85 m', ring: 1,
+        html: '半径多 1.25 m，整圆周长就多 2π×1.25＝2×3.14×1.25＝<b>7.85 m</b>。' },
+      { base: .2, bL: 1, bR: 1, merge: 1, route: 0, dimS: 1, area: '7.85 m', ring: 1,
+        html: '题目说的是“相邻两条跑道的起跑线应相差 7.85 m”，与计算结果完全一致。<b>答：√，这句话正确。</b>' },
+    ];
+
+    const steps = variant === 's13-12' ? step200 : variant === 's05-14' ? stepJudge : step400;
+    const totalSteps = steps.length;
+    const KEYS = ['base', 'bL', 'bR', 'merge', 'route', 'dimS'];
+
+    let step = 0;
+    let cur = { base: 1, bL: 0, bR: 0, merge: 0, route: 0, dimS: 0 };
+    let raf = null, playTimer = null, playing = false, lastAnimMs = 0;
+
+    steps.forEach((_, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'player-dot'; b.setAttribute('aria-label', `第 ${i + 1} 步`);
+      b.addEventListener('click', () => { stopPlay(); go(i); });
+      dots.appendChild(b);
+    });
+    const dotEls = [...dots.children];
+
+    function render(s) {
+      base.style.opacity = String(s.base);
+      bL.style.opacity = String(s.bL);
+      bR.style.opacity = String(s.bR);
+      bL.setAttribute('transform', `translate(${(DX * s.merge).toFixed(2)} 0)`);
+      bR.setAttribute('transform', `translate(${(-DX * s.merge).toFixed(2)} 0)`);
+      if (ring) ring.style.opacity = steps[step].ring ? '1' : '0';
+      labels.style.opacity = String(Math.max(0, Math.min(1, (s.base - 0.2) / 0.8)));
+      if (route) route.style.strokeDashoffset = String(routeLen * (1 - s.route));
+      const straightSel = root.querySelectorAll('.trk-straight');
+      straightSel.forEach((el) => { el.style.opacity = String(s.base > 0.5 ? s.dimS : 0); });
+      $('.trk-note').style.opacity = String(s.dimS);
+    }
+
+    function cancelAnim() { if (raf) { cancelAnimationFrame(raf); raf = null; } }
+
+    function animateTo(target, duration) {
+      cancelAnim();
+      const from = { ...cur };
+      let same = true;
+      KEYS.forEach((k) => { if (Math.abs(target[k] - from[k]) > .001) same = false; });
+      if (duration <= 0 || same) { cur = { ...target }; render(cur); lastAnimMs = 0; return; }
+      const start = performance.now();
+      lastAnimMs = duration;
+      function frame(now) {
+        const t = Math.min(1, (now - start) / duration);
+        const e = t * t * (3 - 2 * t);
+        const next = {};
+        KEYS.forEach((k) => { next[k] = from[k] + (target[k] - from[k]) * e; });
+        cur = next; render(cur);
+        if (t < 1) raf = requestAnimationFrame(frame);
+        else { raf = null; cur = { ...target }; render(cur); }
+      }
+      raf = requestAnimationFrame(frame);
+    }
+
+    function paintStep() {
+      const s = steps[step];
+      $('[data-caption]').innerHTML = s.html;
+      areaEl.textContent = s.area;
+      if (ring) {
+        const sub = $('[data-ring-sub]');
+        if (s.area === '—') {
+          sub.textContent = `${laneNum} m 的道宽 = 半径差`;
+          ring.classList.remove('is-result');
+        } else {
+          sub.innerHTML = `2×3.14×${laneNum}＝<tspan class="trk-ring-b">${s.area}</tspan>`;
+          ring.classList.add('is-result');
+        }
+        const ttl = $('.trk-ring-t');
+        if (ttl) ttl.textContent = s.area === '—' ? '两个弯道拼成一个整圆' : '整圆的周长差';
+      }
+      $('[data-progress]').textContent = `第 ${step + 1} 步 / 共 ${totalSteps} 步`;
+      $('[data-prev]').disabled = step === 0;
+      $('[data-next]').disabled = step === totalSteps - 1;
+      $('[data-next]').textContent = step === totalSteps - 1 ? '已讲完' : '下一步 →';
+      dotEls.forEach((d, i) => d.setAttribute('aria-current', i === step ? 'true' : 'false'));
+    }
+
+    function go(n) {
+      const next = Math.max(0, Math.min(totalSteps - 1, n));
+      step = next; paintStep();
+      const s = steps[step];
+      let diff = 0;
+      KEYS.forEach((k) => { diff = Math.max(diff, Math.abs(s[k] - cur[k])); });
+      let dur = 0;
+      if (diff > .001) {
+        if (s.route === 1 && cur.route < .5) dur = 2600;
+        else if (s.merge === 1 && cur.merge < .5) dur = 2200;
+        else dur = 1200;
+      }
+      const target = { base: s.base, bL: s.bL, bR: s.bR, merge: s.merge, route: s.route, dimS: s.dimS };
+      animateTo(target, dur);
+      if (playing && step === totalSteps - 1) {
+        setTimeout(() => { if (playing && step === totalSteps - 1) stopPlay(); }, lastAnimMs + 1100);
+      }
+    }
+
+    function stopPlay() {
+      playing = false;
+      if (playTimer) { clearTimeout(playTimer); playTimer = null; }
+      $('[data-play]').textContent = '▶ 播放';
+    }
+    function playNext() {
+      if (!playing) return;
+      if (step >= totalSteps - 1) { stopPlay(); return; }
+      go(step + 1);
+      playTimer = setTimeout(playNext, lastAnimMs + 1600);
+    }
+    function togglePlay() {
+      if (playing) { stopPlay(); return; }
+      if (step === totalSteps - 1) {
+        cancelAnim(); step = 0;
+        cur = { base: 1, bL: 0, bR: 0, merge: 0, route: 0, dimS: 0 };
+        paintStep(); render(cur);
+      }
+      playing = true;
+      $('[data-play]').textContent = '❚❚ 暂停';
+      playNext();
+    }
+
+    $('[data-next]').addEventListener('click', () => { stopPlay(); go(step + 1); });
+    $('[data-prev]').addEventListener('click', () => { stopPlay(); go(step - 1); });
+    $('[data-play]').addEventListener('click', togglePlay);
+    $('[data-reset]').addEventListener('click', () => {
+      stopPlay(); cancelAnim(); step = 0;
+      cur = { base: 1, bL: 0, bR: 0, merge: 0, route: 0, dimS: 0 };
+      paintStep(); render(cur);
+    });
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); stopPlay(); go(step + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); stopPlay(); go(step - 1); }
+      if (e.key === ' ') { e.preventDefault(); togglePlay(); }
+    });
+
+    paintStep();
+    render(cur);
+  }
+</script>
