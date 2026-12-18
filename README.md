@@ -84,5 +84,5 @@ python scripts/audit_site.py       # 必须 PASS（允许保留历史 5 条 WARN
 - `npm run build` 生成 221 个静态页面
 - `python scripts/audit_site.py` PASS（仅保留历史 5 条归档 WARN）
 - 桌面 1440×900：首页一屏内看完、无横向溢出；学科 tab 切换正常
-- `src/data/homework.ts` 的 191 个题目 id 不重不漏；打印预览（A4）只留作业单，不含按钮、对照表与站点页头页脚
+- `src/data/homework.ts` 的 191 个题目 id 不重不漏；打印预览（A4）只留作业单，不含按钮、对照表与站点页头页脚，页脚印“第 X 页 / 共 Y 页”
 - 动画、搜索、打印抽查正常

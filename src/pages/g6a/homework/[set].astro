@@ -44,7 +44,7 @@ const nextSet = setIndex < homeworkSets.length - 1 ? homeworkSets[setIndex + 1] 
         <a class="btn" href="/g6a/homework/">← 作业列表</a>
         <button class="btn btn-primary" type="button" id="printBtn">打印 / 导出 PDF</button>
       </div>
-      <p class="hw-hint">点右上角按钮后，在打印窗口里把“目标打印机”选成“另存为 PDF”即可保存到电脑；直接打印也可以。按钮和下方对照表不会被打印。</p>
+      <p class="hw-hint">点右上角按钮后，在打印窗口里把“目标打印机”选成“另存为 PDF”即可保存到电脑；直接打印也可以。A4 打印只在题目之间分页（一道题不会被拆到两页），页脚会自动印出页码；按钮和下方对照表不会被打印。</p>
     </div>
 
     <article class="sheet">
@@ -71,7 +71,7 @@ const nextSet = setIndex < homeworkSets.length - 1 ? homeworkSets[setIndex + 1] 
                 <img src={q.stemImage} alt={`第 ${i + 1} 题配图`} loading="lazy" />
               </figure>
             )}
-            <div class="work-space"><span class="ws-hint no-print">作答区（约 4 cm，打印时保留为空白）</span></div>
+            <div class="work-space"><span class="ws-hint no-print">作答区（约 4.8 cm，打印时保留为空白）</span></div>
           </li>
         ))}
       </ol>
@@ -127,7 +127,7 @@ const nextSet = setIndex < homeworkSets.length - 1 ? homeworkSets[setIndex + 1] 
 .hw-stem :global(.katex-display){margin:.45em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
 .hw-fig{margin:8px 0 0}
 .hw-fig img{max-width:100%;max-height:300px;width:auto;height:auto;margin:0 auto}
-.work-space{display:flex;justify-content:flex-end;align-items:flex-start;margin-top:8px;height:150px;padding:6px 10px;border:1px dashed #e2e8f0;border-radius:8px}
+.work-space{display:flex;justify-content:flex-end;align-items:flex-start;margin-top:8px;height:190px;padding:6px 10px;border:1px dashed #e2e8f0;border-radius:8px}
 .ws-hint{font-size:11px;color:#cbd5e1;line-height:1.4}
 
 .hw-pager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:16px}
@@ -145,7 +145,18 @@ const nextSet = setIndex < homeworkSets.length - 1 ? homeworkSets[setIndex + 1] 
 .map-level{margin-left:auto;font-size:12.5px}
 
 @media print{
-  @page{size:A4;margin:12mm 14mm 13mm}
+  @page{
+    size:A4;
+    margin:11mm 14mm 14mm;
+    @bottom-center{
+      content:"第 " counter(page) " 页 / 共 " counter(pages) " 页";
+      font-size:8.5pt;
+      color:#5b6577;
+      font-family:"Microsoft YaHei","PingFang SC",sans-serif;
+      vertical-align:top;
+      padding-top:4mm;
+    }
+  }
   .hw-page{max-width:none!important;padding:0!important;margin:0!important}
   .sheet{margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important}
   .sheet-kicker{font-size:9pt;color:#333!important}
@@ -153,15 +164,15 @@ const nextSet = setIndex < homeworkSets.length - 1 ? homeworkSets[setIndex + 1] 
   .sheet-fields{font-size:9.5pt;gap:6px 16px}
   .sheet-tip{font-size:9pt}
   .sheet-head{padding-bottom:10px}
-  .hw-q{padding-top:10px;break-inside:avoid;page-break-inside:avoid}
-  .hw-q + .hw-q{margin-top:10px;padding-top:10px;border-top:1px dashed #bbb}
+  .hw-q{padding-top:8px;break-inside:avoid;page-break-inside:avoid}
+  .hw-q + .hw-q{margin-top:8px;padding-top:8px;border-top:1px dashed #bbb}
   .hw-q-no{font-size:10.5pt;color:#000!important}
   .hw-stem{font-size:12pt;line-height:1.7;margin-top:3px}
   .hw-stem :global(.katex){font-size:1.02em}
   .hw-stem :global(.katex-display){overflow:visible!important}
   .hw-fig{margin-top:4px}
   .hw-fig img{max-height:56mm}
-  .work-space{height:130px;margin-top:4px;padding:0;border:0!important}
+  .work-space{height:180px;margin-top:4px;padding:0;border:0!important}
 }
 </style>
 
