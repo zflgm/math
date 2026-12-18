@@ -26,21 +26,22 @@
 
       <path class="wh-wall" d="M310 300 H478 V356"/>
       <path class="wh-wall" d="M310 300 V412 H478"/>
+
+      <path class="wh-route-base" data-route-base="1" d="M310 300 H590"/>
+      <path class="wh-route-base" data-route-base="2" d="M310 300 V412 H478"/>
+      <path class="wh-route-base" data-route-base="3" d="M310 300 H478 V412"/>
+      <path class="wh-route" data-route="1" d="M310 300 H590"/>
+      <path class="wh-route" data-route="2" d="M310 300 V412 H478"/>
+      <path class="wh-route" data-route="3" d="M310 300 H478 V412"/>
+
       <line class="wh-door-line" x1="478" y1="356" x2="478" y2="412"/>
       <line class="wh-door-tick" x1="466" y1="356" x2="490" y2="356"/>
       <line class="wh-door-tick" x1="466" y1="412" x2="490" y2="412"/>
       <text class="wh-door-label" x="588" y="392">门 4 m</text>
 
-      <path class="wh-route-base" data-route-base="1" d="M310 300 H478"/>
-      <path class="wh-route-base" data-route-base="2" d="M310 300 V412"/>
-      <path class="wh-route-base" data-route-base="3" d="M310 300 H478 V356"/>
-      <path class="wh-route" data-route="1" d="M310 300 H478"/>
-      <path class="wh-route" data-route="2" d="M310 300 V412"/>
-      <path class="wh-route" data-route="3" d="M310 300 H478 V356"/>
-
       <text class="wh-house-label" x="360" y="354">仓库</text>
       <text class="wh-house-size" x="360" y="376">12 m × 8 m</text>
-      <text class="wh-letter" x="293" y="292">A</text>
+      <text class="wh-letter" x="291" y="277">A</text>
       <circle cx="310" cy="300" r="5" fill="#172033"/>
       <text class="wh-letter wh-show-b1 wh-show-b3" x="452" y="288" text-anchor="end">T</text>
       <text class="wh-letter wh-show-b2" x="282" y="432">L</text>
@@ -49,19 +50,19 @@
 
       <text class="wh-info wh-label-main" data-block="0" data-min="1" x="310" y="88">半径 20 m，270°</text>
 
-      <text class="wh-info wh-label-main" data-block="1" data-min="0" x="536" y="286">剩 8 m</text>
+      <text class="wh-info wh-label-main" data-block="1" data-min="0" data-max="1" x="536" y="286">剩 8 m</text>
       <text class="wh-info wh-label-main" data-block="1" data-min="1" x="394" y="286">12 m</text>
       <text class="wh-info wh-label-area" data-block="1" data-min="2" x="545" y="372">半径 8 m</text>
 
       <text class="wh-info wh-label-main" data-block="2" data-min="1" x="298" y="360" text-anchor="end">8 m</text>
-      <text class="wh-info wh-label-main" data-block="2" data-min="0" x="394" y="434">剩 12 m</text>
+      <text class="wh-info wh-label-main" data-block="2" data-min="0" data-max="1" x="394" y="452">剩 12 m</text>
       <text class="wh-info wh-label-area" data-block="2" data-min="2" x="394" y="528">半径 12 m</text>
 
-      <text class="wh-info wh-label-main" data-block="3" data-min="1" data-max="2" x="394" y="286">12 m</text>
-      <text class="wh-info wh-label-main" data-block="3" data-min="1" data-max="2" x="500" y="342">4 m</text>
-      <text class="wh-info wh-label-main" data-block="3" data-min="0" data-max="2" x="514" y="388">剩 4 m</text>
-      <text class="wh-info wh-label-area" data-block="3" data-min="2" x="447" y="350">4 m</text>
-      <text class="wh-info wh-label-area" data-block="3" data-min="2" x="447" y="366">半圆</text>
+      <text class="wh-info wh-label-main" data-block="3" data-min="1" x="394" y="286">12 m</text>
+      <text class="wh-info wh-label-main" data-block="3" data-min="1" data-max="1" x="500" y="330">4 m</text>
+      <text class="wh-info wh-label-main" data-block="3" data-min="0" data-max="1" x="514" y="388">剩 4 m</text>
+      <text class="wh-info wh-label-area" data-block="3" data-min="2" x="455" y="338">4 m</text>
+      <text class="wh-info wh-label-area" data-block="3" data-min="2" x="455" y="354">半圆</text>
 
       <g class="wh-only-all">
         <text class="wh-sum-txt" x="220" y="212" style="fill:#1d4ed8">① 942 m²</text>
@@ -204,10 +205,10 @@
       {
         key: 'b1', mode: 'b1', theme: 'green', name: '第 2 块 · 右上角小扇形',
         routeDur: 1400, sweepDur: 1800, start: [590, 300], end: [478, 412],
-        startLabel: { dx: 18, dy: -12, anchor: 'start' }, endLabel: { dx: 0, dy: 24, anchor: 'middle' },
+        startLabel: { dx: 16, dy: -22, anchor: 'start' }, endLabel: { dx: 0, dy: 24, anchor: 'middle' },
         steps: [
-          { area: '0 m²', hint: '用 12 m，剩 8 m', caption: '第二块：牛要经过仓库右上角 <strong>T</strong>。它从 T 右侧 8 m 的<strong>起点</strong>出发，绳子先沿上边从 A 走到 T。' },
-          { area: '0 m²', hint: '沿上边用去 12 m', caption: '绳子从 A 沿仓库上边走到右上角 <strong>T</strong>，用去 12 m，还剩 20−12＝<strong>8 m</strong>。' },
+          { area: '0 m²', hint: '用 12 m，剩 8 m', caption: '第二块：牛要绕过仓库右上角 <strong>T</strong> 才能继续往右。牛现在拴在 A，先沿仓库上边走过去，走到 T 右边 8 m 的<strong>起点</strong>。' },
+          { area: '0 m²', hint: '沿上边用去 12 m', caption: '牛沿上边从 <strong>A</strong> 走到 <strong>T</strong>，绳子用去 12 m；再往右走 8 m 到<strong>起点</strong>。20 m 绳子刚好用完：前 12 m 贴在上边，剩下 8 m 就是绕 T 转的半径。' },
           { area: '50.24 m²', hint: '绕过 T，半径 8 m', caption: '牛绕过 T，从 T 的右侧走到仓库右侧的<strong>终点</strong>，扫出 1/4 个圆，半径 8 m。' },
           { area: '50.24 m²', hint: '半径 8 m · 1/4 圆', caption: '求这一块：3.14×8²÷4＝<strong>50.24 m²</strong>。' }
         ]
@@ -215,10 +216,10 @@
       {
         key: 'b2', mode: 'b2', theme: 'purple', name: '第 3 块 · 左下角小扇形',
         routeDur: 1400, sweepDur: 2000, start: [478, 412], end: [310, 580],
-        startLabel: { dx: 18, dy: 17, anchor: 'start' }, endLabel: { dx: 0, dy: -27, anchor: 'middle' },
+        startLabel: { dx: 20, dy: 26, anchor: 'start' }, endLabel: { dx: 0, dy: -27, anchor: 'middle' },
         steps: [
-          { area: '0 m²', hint: '用 8 m，剩 12 m', caption: '第三块：换一条独立路线，看仓库左下角 <strong>L</strong>。牛从仓库右下角（贴着下边）的<strong>起点</strong>出发。' },
-          { area: '0 m²', hint: '沿左边用去 8 m', caption: '绳子从 A 沿仓库左边向下走到左下角 <strong>L</strong>，用去 8 m，还剩 20−8＝<strong>12 m</strong>。注意：不是接着上一个角走。' },
+          { area: '0 m²', hint: '用 8 m，剩 12 m', caption: '第三块：换一条独立路线，看仓库左下角 <strong>L</strong>。牛从 A 出发，沿左边走到 L，再沿下边走到仓库右下角的<strong>起点</strong>。' },
+          { area: '0 m²', hint: '沿左边用去 8 m', caption: '牛沿左边向下 8 m 到 <strong>L</strong>，再沿下边向右 12 m 到<strong>起点</strong>。20 m 绳子刚好用完：前 8 m 贴着左边，剩下 12 m 就是绕 L 转的半径。注意：不是接着上一个角走。' },
           { area: '113.04 m²', hint: '绕过 L，半径 12 m', caption: '牛绕过 L，从仓库下边走到 L 正下方的<strong>终点</strong>，扫出 1/4 个圆，半径 12 m。' },
           { area: '113.04 m²', hint: '半径 12 m · 1/4 圆', caption: '求这一块：3.14×12²÷4＝<strong>113.04 m²</strong>。' }
         ]
@@ -226,10 +227,10 @@
       {
         key: 'b3', mode: 'b3', theme: 'orange', name: '第 4 块 · 仓库内半圆',
         routeDur: 1600, sweepDur: 1800, start: [478, 412], end: [478, 300],
-        startLabel: { dx: 18, dy: 17, anchor: 'start' }, endLabel: { dx: 0, dy: -27, anchor: 'middle' },
+        startLabel: { dx: 20, dy: 26, anchor: 'start' }, endLabel: { dx: 0, dy: -27, anchor: 'middle' },
         steps: [
-          { area: '0 m²', hint: '共 16 m，剩 4 m', caption: '第四块：牛要进仓库。先认清右上角 <strong>T</strong> 和门框上端 <strong>D</strong>；牛从门洞下端的<strong>起点</strong>出发。' },
-          { area: '0 m²', hint: '12 m＋4 m＝16 m', caption: '绳子从 A 沿上边到 <strong>T</strong> 用 12 m，再沿右侧墙向下到 <strong>D</strong> 用 4 m，共用 16 m，还剩 20−16＝<strong>4 m</strong>。' },
+          { area: '0 m²', hint: '共 16 m，剩 4 m', caption: '第四块：牛要进仓库。先认清右上角 <strong>T</strong> 和门框上端 <strong>D</strong>；牛从 A 出发，沿上边、再沿右墙往下走到门洞下端的<strong>起点</strong>。' },
+          { area: '0 m²', hint: '12 m＋4 m＝16 m', caption: '牛从 A 沿上边到 <strong>T</strong> 用 12 m，再沿右墙向下到 <strong>D</strong> 用 4 m，共 16 m；剩下 20−16＝<strong>4 m</strong>，正好从 D 到门洞下端，牛停在这里。' },
           { area: '25.12 m²', hint: '绕过 D，半径 4 m', caption: '牛从门洞下端绕过仓库内左侧，走到右上角内侧的<strong>终点</strong>，正好转过 180°，扫出半径 4 m 的半圆。' },
           { area: '25.12 m²', hint: '半径 4 m · 半圆', caption: '求这一块：3.14×4²÷2＝<strong>25.12 m²</strong>。' }
         ]
@@ -283,36 +284,48 @@
       const b = block;
       const cfg = BLOCKS[b];
       const sw = sweepVals[b];
+      const st = localSteps[b];
       let cx = cfg.start[0], cy = cfg.start[1];
-      let pivot = null, pivotR = 0, angle = 0;
+      let pivot = null;
 
       if (b === 0) {
-        angle = 90 + 270 * sw;
+        const angle = 90 + 270 * sw;
         [cx, cy] = pt(Ax, Ay, Rbig, angle);
         bigSector.style.opacity = sw > 0.002 ? '1' : '0';
         bigSector.setAttribute('d', sectorD(Ax, Ay, Rbig, 90, 90 + 270 * sw));
         tSector.style.opacity = '0'; lSector.style.opacity = '0'; inSector.style.opacity = '0';
       } else if (b === 1) {
-        angle = 90 * sw;
+        const angle = 90 * sw;
         [cx, cy] = pt(Tx, Ty, Rt, angle);
         tSector.style.opacity = sw > 0.002 ? '1' : '0';
         tSector.setAttribute('d', sectorD(Tx, Ty, Rt, 0, 90 * sw));
         bigSector.style.opacity = '0'; lSector.style.opacity = '0'; inSector.style.opacity = '0';
-        pivot = [Tx, Ty]; pivotR = Rt;
+        pivot = [Tx, Ty];
       } else if (b === 2) {
-        angle = 90 * sw;
+        const angle = 90 * sw;
         [cx, cy] = pt(Lx, Ly, Rl, angle);
         lSector.style.opacity = sw > 0.002 ? '1' : '0';
         lSector.setAttribute('d', sectorD(Lx, Ly, Rl, 0, 90 * sw));
         bigSector.style.opacity = '0'; tSector.style.opacity = '0'; inSector.style.opacity = '0';
-        pivot = [Lx, Ly]; pivotR = Rl;
+        pivot = [Lx, Ly];
       } else {
-        angle = 90 + 180 * sw;
+        const angle = 90 + 180 * sw;
         [cx, cy] = pt(Dx, Dy, Rin, angle);
         inSector.style.opacity = sw > 0.002 ? '1' : '0';
         inSector.setAttribute('d', sectorD(Dx, Dy, Rin, 90, 90 + 180 * sw));
         bigSector.style.opacity = '0'; tSector.style.opacity = '0'; lSector.style.opacity = '0';
-        pivot = [Dx, Dy]; pivotR = Rin;
+        pivot = [Dx, Dy];
+      }
+
+      // 走路线这一步：牛自己沿着路线从 A 走到起点，跟着路线一起拐弯
+      let walking = false;
+      if (b > 0) {
+        if (st === 0) {
+          cx = Ax; cy = Ay;
+        } else if (st === 1) {
+          const pos = routeEls[b].getPointAtLength(routeLens[b] * routeVals[b]);
+          cx = pos.x; cy = pos.y; walking = true;
+        }
       }
 
       cow.style.opacity = '1';
@@ -322,6 +335,9 @@
         bigRope.style.opacity = '1';
         bigRope.setAttribute('x1', Ax); bigRope.setAttribute('y1', Ay);
         bigRope.setAttribute('x2', cx.toFixed(2)); bigRope.setAttribute('y2', cy.toFixed(2));
+        pivotRope.style.opacity = '0';
+      } else if (walking) {
+        bigRope.style.opacity = '0';
         pivotRope.style.opacity = '0';
       } else {
         bigRope.style.opacity = '0';
@@ -336,14 +352,7 @@
         routeEls[k].style.opacity = active ? '1' : '0';
         if (active) routeEls[k].style.strokeDashoffset = `${routeLens[k] * (1 - routeVals[k])}`;
       });
-      if (b > 0) {
-        const rv = routeVals[b];
-        const pos = routeEls[b].getPointAtLength(routeLens[b] * rv);
-        routeDot.setAttribute('cx', pos.x.toFixed(2)); routeDot.setAttribute('cy', pos.y.toFixed(2));
-        routeDot.style.opacity = localSteps[b] === 1 ? '1' : '0';
-      } else {
-        routeDot.style.opacity = '0';
-      }
+      routeDot.style.opacity = '0';
 
       startRing.style.opacity = '1'; startRing.setAttribute('cx', cfg.start[0]); startRing.setAttribute('cy', cfg.start[1]);
       const sx = cfg.start[0] + cfg.startLabel.dx, sy = cfg.start[1] + cfg.startLabel.dy;
@@ -353,7 +362,6 @@
       const ex = cfg.end[0] + cfg.endLabel.dx, ey = cfg.end[1] + cfg.endLabel.dy;
       endLabel.style.opacity = endOn ? '1' : '0'; endLabel.setAttribute('x', ex); endLabel.setAttribute('y', ey); endLabel.setAttribute('text-anchor', cfg.endLabel.anchor);
 
-      const st = localSteps[b];
       $$('.wh-info').forEach((el) => {
         const eb = Number(el.dataset.block), min = Number(el.dataset.min || 0);
         const max = el.dataset.max === undefined ? Infinity : Number(el.dataset.max);
