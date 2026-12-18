@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" width="760" height="470" role="img" aria-label="以AB为直径的半圆，O为圆心，等腰直角三角形ABC中D、E分别在AC、BC上，涂色部分为半圆去掉三角形ABC后剩下的两块">
+  <style>
+    .fill{fill:#bfdbfe}
+    .ln{fill:none;stroke:#334155;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+    .thin{fill:none;stroke:#475569;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .t{font-family:"Microsoft YaHei","PingFang SC",sans-serif;fill:#172033;font-size:19px;font-weight:700}
+    .tc{text-anchor:middle}
+    .cap{font-family:"Microsoft YaHei","PingFang SC",sans-serif;fill:#172033;font-size:17px;font-weight:700;text-anchor:middle}
+  </style>
+
+  <!-- 涂色部分：半圆内、三角形外 -->
+  <path d="M200 360 A180 180 0 0 1 380 180 Z" class="fill"/>
+  <path d="M380 180 A180 180 0 0 1 560 360 Z" class="fill"/>
+
+  <!-- 半圆轮廓与直径 AB -->
+  <path d="M200 360 A180 180 0 0 1 560 360" class="ln"/>
+  <line x1="200" y1="360" x2="560" y2="360" class="ln"/>
+
+  <!-- 等腰直角三角形 ABC -->
+  <path d="M200 360 L380 180 L560 360" class="ln"/>
+
+  <!-- 四边形 CDOE 的边 DO、OE（CD、CE 已在三角形边上） -->
+  <path d="M260 300 L380 360 L500 300" class="thin"/>
+
+  <!-- 直角标记 -->
+  <path d="M369.4 190.6 L380 201.2 L390.6 190.6" class="thin"/>
+
+  <!-- O 点 -->
+  <circle cx="380" cy="360" r="4.5" fill="#172033"/>
+
+  <!-- 标注 -->
+  <text x="380" y="164" class="t tc">C</text>
+  <text x="180" y="368" class="t">A</text>
+  <text x="576" y="368" class="t">B</text>
+  <text x="380" y="390" class="t tc">O</text>
+  <text x="240" y="295" class="t">D</text>
+  <text x="512" y="295" class="t">E</text>
+
+  <text x="380" y="445" class="cap">AB 是直径，O 为圆心，D、E 分别在 AC、BC 上</text>
+</svg>

@@ -1922,6 +1922,81 @@ $OC=5$ cm 正好等于半径，说明点 $C$ 确实在半圆弧上，图形数�
     ],
 }
 
+DATA["S12-24"] = {
+    "title": "附加题：等腰直角三角形与半圆涂色面积",
+    "stem": "如图，三角形 ABC 是等腰直角三角形，在以 AB 边为直径的半圆中，O 为圆心，AD＝½CD，BC＝3BE，四边形 CDOE 的面积是 21 cm²。涂色部分的面积是（　）cm²。",
+    "stemImage": "/images/questions/u3-s12-24.svg",
+    "clue": "先连 OC，把四边形 CDOE 分成两个三角形，用等高模型由面积 21 反推出三角形 ABC 的面积（也就是 r²）；再用“半圆－三角形 ABC”求涂色面积。",
+    "answer": "17.955 cm²",
+    "steps": [
+        S("设半径为 r，找基本面积", r"""
+设半圆的半径 $OA=OB=OC=r$。
+
+因为 $AB$ 是半圆的直径，$AB=2r$，$O$ 是 $AB$ 的中点。三角形 $ABC$ 是等腰直角三角形，$O$ 是斜边 $AB$ 的中点，所以 $OC\perp AB$，且 $OC=r$。
+
+三角形 $ABC$ 的面积：
+
+$$AB\times OC\div2=2r\times r\div2=r^2$$
+
+半圆的面积：
+
+$$\pi r^2\div2$$
+
+涂色部分是半圆去掉三角形 $ABC$ 后剩下的两块，所以：
+
+$$S_{\text{涂色}}=\dfrac{\pi r^2}{2}-r^2$$
+"""),
+        S("连 OC，把四边形分成两个三角形", r"""
+连接 $OC$，四边形 $CDOE$ 被分成 $\triangle CDO$ 和 $\triangle CEO$。
+
+因为 $O$ 是 $AB$ 的中点，$AO=BO$，所以 $\triangle AOC$ 和 $\triangle BOC$ 等底同高，面积相等，都是 $\triangle ABC$ 面积的一半：
+
+$$S_{\triangle AOC}=S_{\triangle BOC}=\dfrac12 S_{\triangle ABC}$$
+
+由 $AD=\dfrac12 CD$，得 $AD:CD=1:2$，所以：
+
+$$CD:CA=2:3$$
+
+$\triangle CDO$ 与 $\triangle CAO$ 的高相同（都是点 $O$ 到直线 $AC$ 的距离），底的比是 $2:3$，所以：
+
+$$S_{\triangle CDO}=\dfrac23 S_{\triangle CAO}=\dfrac23\times\dfrac12 S_{\triangle ABC}=\dfrac13 S_{\triangle ABC}$$
+
+同理，由 $BC=3BE$ 得 $CE:CB=2:3$，可得：
+
+$$S_{\triangle CEO}=\dfrac13 S_{\triangle ABC}$$
+"""),
+        S("由四边形面积反求三角形面积", r"""
+四边形 $CDOE$ 的面积是两个三角形面积之和：
+
+$$S_{CDOE}=\dfrac13 S_{\triangle ABC}+\dfrac13 S_{\triangle ABC}=\dfrac23 S_{\triangle ABC}$$
+
+已知 $S_{CDOE}=21$ cm²，所以：
+
+$$\dfrac23 S_{\triangle ABC}=21$$
+
+$$S_{\triangle ABC}=21\div\dfrac23=21\times\dfrac32=31.5\ (\text{cm}^2)$$
+
+而 $S_{\triangle ABC}=r^2$，因此：
+
+$$r^2=31.5$$
+"""),
+        S("求半圆面积和涂色面积", r"""
+半圆面积（$\pi$ 取 3.14）：
+
+$$3.14\times31.5\div2=98.91\div2=49.455\ (\text{cm}^2)$$
+
+涂色面积＝半圆－三角形 $ABC$：
+
+$$49.455-31.5=17.955\ (\text{cm}^2)$$
+"""),
+        S("检验并作答", r"""
+检验：$17.955+31.5=49.455$ cm²，正好等于半圆面积；且半圆面积 $49.455\div31.5=1.57$，符合“半圆是 $\triangle ABC$ 的 $1.57$ 倍”。
+
+**答：涂色部分的面积是 17.955 cm²。**
+"""),
+    ],
+}
+
 DATA["S06-21"] = {
     "title": "已知面积差反求直角边",
     "stem": "如图，三角形 ABC 是直角三角形，∠B=90°。已知涂色部分①的面积比涂色部分②的面积少 28 cm²，AB=40 cm，则 BC 的长度是多少厘米？（π 取 3.14）",
@@ -2897,6 +2972,7 @@ ORDER = [
     "S10-15",
     "S12-14",
     "S13-11",
+    "S12-24",
 ]
 for i, qid in enumerate(ORDER, 1):
     DATA[qid]["order"] = 300 + i
@@ -2906,7 +2982,7 @@ for qid, item in DATA.items():
     item["solution"] = "\n\n".join(f"**{s['title']}**\n\n{s['body']}" for s in item["steps"])
     item["status"] = "published"
 
-assert len(DATA) == 61, len(DATA)
+assert len(DATA) == 62, len(DATA)
 
 out = {"ids": DATA, "new": [NEW_S04_09]}
 target = BASE / "src/data/unit03_overrides.json"

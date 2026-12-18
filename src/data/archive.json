@@ -1324,28 +1324,6 @@
   "archivedOn": "2026-12-17"
  },
  {
-  "id": "S12-24",
-  "title": "附加：等腰直角三角形与半圆",
-  "unit": "03",
-  "source": "新收录第12套·第24题",
-  "level": "🔴",
-  "tags": [],
-  "answer": "",
-  "clue": "",
-  "stem": "如图，三角形 ABC 是等腰直角三角形，在以 AB 边为直径的半圆中，O 为圆心，AD＝½CD，BC＝3BE，四边形 CDOE 的面积是 21 cm²。涂色部分的面积是（ ）cm²。",
-  "solution": "",
-  "status": "catalog",
-  "animModel": "",
-  "variantOf": "",
-  "order": 1155,
-  "archiveCategory": "same-model",
-  "archiveLabel": "同型归档",
-  "archiveNote": "附加题：等腰直角三角形＋半圆，条件多、步骤长，超出本单元主线；题干完整留档。",
-  "archiveCanonical": "",
-  "archivedFrom": "03",
-  "archivedOn": "2026-12-17"
- },
- {
   "id": "S12-02",
   "title": "48 的 3/4；48 增加它的 3/4；48 比（ ）少 25%",
   "unit": "01",

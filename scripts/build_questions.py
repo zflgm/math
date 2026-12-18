@@ -221,11 +221,10 @@ ARCHIVE_META = {
     "6A-03-16": ("duplicate", "同题重复", "与 6A-03-08「小圆绕大圆」同题重复；保留题干更完整、已精讲的一道。", "6a-03-08"),
     "6A-03-17": ("duplicate", "同题重复", "与 6A-03-09「花瓣门洞」同题重复；保留题干更完整、已精讲的一道。", "6a-03-09"),
     "6A-03-18": ("duplicate", "同题重复", "与 6A-03-10「阴影反推」同题重复；保留题干更完整、已精讲的一道。", "6a-03-10"),
-    # 第 03 单元同型归档（5 道）
+    # 第 03 单元同型归档（4 道）
     "S03-15": ("same-model", "同型归档", "直接使用圆面积公式，过于基础；保留为归档记录，不占本单元题位。", ""),
     "S03-20": ("same-model", "同型归档", "四圆重叠的涂色题；参考答案册给 25.12 cm²，但图形重叠关系与算式存疑，核清前不放进题表。", ""),
     "S06-07": ("same-model", "同型归档", "圆内方、方内圆的说法判断，与 6A-03-04/05/06 的图形关系重复。", ""),
-    "S12-24": ("same-model", "同型归档", "附加题：等腰直角三角形＋半圆，条件多、步骤长，超出本单元主线；题干完整留档。", ""),
     "S13-23": ("same-model", "同型归档", "附加题：等腰直角三角形＋半圆中点，条件复杂，超出本单元主线；题干完整留档。", ""),
     # 第 03 单元跨单元 / 概念过易 / 无原卷（10 道）
     "S05-05": ("calc-concept", "计算·概念·综合", "圆锥展开图（立体图形），属六年级下册内容，跨单元归档。", ""),
@@ -267,14 +266,14 @@ for x in out:
             x.update(MOVE_PATCH[qid])
         active.append(x)
 
-assert len(archived) == 61, len(archived)
-assert len(active) == 207, len(active)
+assert len(archived) == 60, len(archived)
+assert len(active) == 208, len(active)
 assert not (set(ARCHIVE_META) & set(MOVE_TO)), "同一题不能既归档又移动"
 
 (BASE / "src/data/questions.json").write_text(json.dumps(active, ensure_ascii=False, indent=1), encoding="utf-8")
 (BASE / "src/data/archive.json").write_text(json.dumps(archived, ensure_ascii=False, indent=1), encoding="utf-8")
 from collections import Counter
 print("active", len(active), Counter(x["unit"] for x in active), Counter(x["status"] for x in active), Counter(x["level"] for x in active))
-assert sum(1 for x in active if x["status"] == "published") == 129
+assert sum(1 for x in active if x["status"] == "published") == 130
 assert sum(1 for x in active if x["status"] == "catalog") == 78
 print("archive", len(archived), Counter(x["archiveCategory"] for x in archived))
