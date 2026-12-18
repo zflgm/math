@@ -24,6 +24,10 @@ import InvariantPartsPlayer from '../../../components/InvariantPartsPlayer.astro
 import TapeDiagram from '../../../components/TapeDiagram.astro';
 import { renderInline, renderRich, extractPitfall } from '../../../lib/render';
 import { unitMap } from '../../../data/units';
+import readGuidesData from '../../../data/read-guides.json';
+
+type ReadGuide = { ask: string; given: string; circle: string; mark: string; start: string; trap: string };
+const readGuides = readGuidesData as Record<string, ReadGuide>;
 
 export async function getStaticPaths() {
   const all = (await getCollection('questions')).sort((a, b) => a.data.order - b.data.order);
@@ -35,6 +39,17 @@ export async function getStaticPaths() {
 const { q, prev, next } = Astro.props;
 const unit = unitMap[q.unit];
 const published = q.status === 'published';
+const readGuide = readGuides[q.id];
+const guideItems = readGuide
+  ? [
+      ['题目在求什么', readGuide.ask],
+      ['已知什么', readGuide.given],
+      ['圈什么', readGuide.circle],
+      ['图上标什么 · 数量关系', readGuide.mark],
+      ['第一步从哪里突破', readGuide.start],
+      ['易错点', readGuide.trap],
+    ]
+  : [];
 const hasSteps = Boolean(q.steps && q.steps.length);
 const pitfall = extractPitfall(q.solution || '');
 const solutionLines = (q.solution || '').split('\n').filter((l) => !/易错/.test(l));
@@ -128,7 +143,31 @@ const siblings = q.variantOf
               )}
             </section>
 
-            {q.clue && (
+            {readGuide ? (
+              <section id="clue" class="card block clue-block read-guide-card">
+                <details class="read-guide">
+                  <summary class="read-guide-summary">
+                    <span class="read-guide-title">破题关键 · 读题定位</span>
+                    <span class="read-guide-hint">先读题圈画，再点开对照</span>
+                    <span class="read-guide-toggle" aria-hidden="true"></span>
+                  </summary>
+                  <div class="read-guide-body">
+                    <ol class="read-guide-list">
+                      {guideItems.map(([label, text], i) => (
+                        <li class="read-guide-item">
+                          <span class="read-guide-num" aria-hidden="true">{i + 1}</span>
+                          <div class="read-guide-content">
+                            <div class="read-guide-label">{label}</div>
+                            <p class="prose" set:html={renderInline(text)} />
+                          </div>
+                        </li>
+                      ))}
+                    </ol>
+                    <p class="read-guide-foot">第一轮先用嘴说、用笔圈，不急着列式；说完再展开对照。</p>
+                  </div>
+                </details>
+              </section>
+            ) : q.clue && (
               <section id="clue" class="card block clue-block">
                 <div class="block-label">破题关键</div>
                 <p class="prose" set:html={renderInline(q.clue)} />
@@ -248,6 +287,28 @@ const siblings = q.variantOf
 .diagram-hint{font-size:14px;color:var(--muted);line-height:1.7;margin:-4px 0 12px}
 .clue-block{background:linear-gradient(180deg,#f5f8ff,#fff);border-color:#d5e2fb}
 .clue-block .prose{font-size:17.5px;line-height:1.9;color:var(--ink);font-weight:500}
+.read-guide-card{padding:0;overflow:hidden}
+.read-guide{display:block}
+.read-guide-summary{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;padding:19px 26px;cursor:pointer;list-style:none;user-select:none}
+.read-guide-summary::-webkit-details-marker{display:none}
+.read-guide-summary:focus-visible{outline:2px solid var(--primary);outline-offset:-2px;border-radius:16px}
+.read-guide-title{display:inline-flex;align-items:center;gap:7px;font-size:15px;font-weight:850;letter-spacing:.04em;color:var(--primary-600)}
+.read-guide-title::before{content:"";width:4px;height:17px;border-radius:2px;background:var(--primary)}
+.read-guide-hint{font-size:13.5px;line-height:1.5;color:var(--muted);font-weight:500}
+.read-guide-toggle{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:var(--primary-600);white-space:nowrap}
+.read-guide-toggle::before{content:"展开"}
+.read-guide-toggle::after{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+.read-guide[open] .read-guide-toggle::before{content:"收起"}
+.read-guide[open] .read-guide-toggle::after{transform:rotate(225deg) translateY(-1px)}
+.read-guide-body{padding:2px 26px 21px;border-top:1px solid #dbe6fb}
+.read-guide-list{list-style:none;margin:0;padding:0}
+.read-guide-item{display:flex;gap:13px;align-items:flex-start;padding:13px 0;border-bottom:1px dashed #dbe6fb}
+.read-guide-item:last-child{border-bottom:0}
+.read-guide-num{flex:none;width:25px;height:25px;border-radius:7px;background:#e8f0ff;color:var(--primary-600);font-size:13px;font-weight:850;display:grid;place-items:center;margin-top:2px}
+.read-guide-content{min-width:0;flex:1}
+.read-guide-label{font-size:13px;line-height:1.5;font-weight:850;letter-spacing:.03em;color:var(--primary-600);margin-bottom:3px}
+.read-guide-content .prose{font-size:16.5px;line-height:1.8;color:var(--ink);font-weight:500;margin:0}
+.read-guide-foot{margin:14px 0 0;padding:10px 13px;border-radius:9px;background:#eef4ff;color:#35528f;font-size:13.5px;line-height:1.7;font-weight:600}
 .solution{font-size:17px;line-height:2;color:#1f2937}
 .solution :global(p){margin:0 0 12px}
 .solution :global(p:last-child){margin-bottom:0}
@@ -287,6 +348,9 @@ const siblings = q.variantOf
   .block{padding:18px 16px}
   .stem{font-size:18.5px}
   .clue-block .prose{font-size:16.5px}
+  .read-guide-summary{padding:16px 16px}
+  .read-guide-body{padding:2px 16px 17px}
+  .read-guide-content .prose{font-size:15.5px}
   .solution-steps{gap:14px}
   .sol-step{padding:15px 14px 14px}
   .sol-step-head{gap:9px;margin-bottom:10px}
