@@ -1615,6 +1615,28 @@
   "archivedOn": "2026-12-17"
  },
  {
+  "id": "S12-05",
+  "title": "成活率不低于 70% 不超 80%：700 棵最多活几棵；确保 700 棵活至少栽几棵",
+  "unit": "06",
+  "source": "新收录第12套·第5题",
+  "level": "🔴",
+  "tags": [],
+  "answer": "",
+  "clue": "",
+  "stem": "",
+  "solution": "",
+  "status": "catalog",
+  "animModel": "",
+  "variantOf": "",
+  "order": 1149,
+  "archiveCategory": "calc-concept",
+  "archiveLabel": "计算·概念·综合",
+  "archiveNote": "树苗成活率 70%～80% 的百分数最值题，不是鸽巢主线；且严格按整数棵数，栽 999 棵时成活率不低于 70% 也必活至少 700 棵，与参考答案 1000 棵存在边界歧义，归档留存。",
+  "archiveCanonical": "",
+  "archivedFrom": "06",
+  "archivedOn": "2026-12-18"
+ },
+ {
   "id": "S12-02",
   "title": "48 的 3/4；48 增加它的 3/4；48 比（ ）少 25%",
   "unit": "01",

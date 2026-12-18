@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 240" width="280" height="240" role="img" aria-label="大三角形被三条中位线分成四个小三角形">
+  <rect width="280" height="240" fill="#ffffff"/>
+  <g fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M140 22 L28 214 L252 214 Z"/>
+    <path d="M84 118 L196 118"/>
+    <path d="M84 118 L140 214"/>
+    <path d="M196 118 L140 214"/>
+  </g>
+</svg>

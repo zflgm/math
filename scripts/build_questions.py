@@ -121,7 +121,7 @@ assert len(out) == 267, len(out)
 assert len({x["id"] for x in out}) == 267
 
 # apply hand-polished overrides if present (e.g. unit01_overrides.json)
-for override_name in ("unit01_overrides.json", "unit02_overrides.json", "unit03_overrides.json", "unit04_overrides.json", "unit05_overrides.json"):
+for override_name in ("unit01_overrides.json", "unit02_overrides.json", "unit03_overrides.json", "unit04_overrides.json", "unit05_overrides.json", "unit06_overrides.json"):
     override_file = BASE / "src/data" / override_name
     if override_file.exists():
         raw_override = json.loads(override_file.read_text(encoding="utf-8"))
@@ -255,6 +255,8 @@ ARCHIVE_META = {
     # 第 05 单元目录卡跨套重复（2 道，2026-12-18）
     "S06-05": ("duplicate", "同题重复", "与 S13-04「古民宅平面图」同一幅图、同一组数据，只换了场所名称；保留情境更完整的古民宅版。", "s13-04"),
     "S13-18": ("duplicate", "同题重复", "与 S06-17「无人机航线」同一航线图、同一组数据，仅把 3 km 写成 3000 m；保留 S06-17。", "s06-17"),
+    # 第 06 单元：属百分数应用，且整数边界有歧义（2026-12-18）
+    "S12-05": ("calc-concept", "计算·概念·综合", "树苗成活率 70%～80% 的百分数最值题，不是鸽巢主线；且严格按整数棵数，栽 999 棵时成活率不低于 70% 也必活至少 700 棵，与参考答案 1000 棵存在边界歧义，归档留存。", ""),
 }
 
 # 新归档的重复题按保留副本补齐完整题干、答案和配图。
@@ -282,7 +284,7 @@ for x in out:
             "archiveNote": note,
             "archiveCanonical": canonical,
             "archivedFrom": x.get("unit", "01"),
-            "archivedOn": "2026-12-18" if qid in ("S06-05", "S13-18") else "2026-12-17",
+            "archivedOn": "2026-12-18" if qid in ("S06-05", "S13-18", "S12-05") else "2026-12-17",
         }
         if qid in ARCHIVE_COPY_FROM:
             src = BY_ID[ARCHIVE_COPY_FROM[qid]]
@@ -299,16 +301,17 @@ for x in out:
             x.update(MOVE_PATCH[qid])
         active.append(x)
 
-assert len(archived) == 73, len(archived)
-assert len(active) == 195, len(active)
+assert len(archived) == 74, len(archived)
+assert len(active) == 205, len(active)
 assert not (set(ARCHIVE_META) & set(MOVE_TO)), "同一题不能既归档又移动"
 
 (BASE / "src/data/questions.json").write_text(json.dumps(active, ensure_ascii=False, indent=1), encoding="utf-8")
 (BASE / "src/data/archive.json").write_text(json.dumps(archived, ensure_ascii=False, indent=1), encoding="utf-8")
 from collections import Counter
 print("active", len(active), Counter(x["unit"] for x in active), Counter(x["status"] for x in active), Counter(x["level"] for x in active))
-assert sum(1 for x in active if x["status"] == "published") == 163
-assert sum(1 for x in active if x["status"] == "catalog") == 32
+assert sum(1 for x in active if x["status"] == "published") == 181
+assert sum(1 for x in active if x["status"] == "catalog") == 24
 assert sum(1 for x in active if x["unit"] == "04" and x["status"] == "published") == 37
 assert sum(1 for x in active if x["unit"] == "05" and x["status"] == "published") == 24
+assert sum(1 for x in active if x["unit"] == "06" and x["status"] == "published") == 24
 print("archive", len(archived), Counter(x["archiveCategory"] for x in archived))
