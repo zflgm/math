@@ -17,36 +17,36 @@
   </style>
 
   <!-- 基线 甲→乙：8 cm + 6 cm = 14 cm -->
-  <line x1="110" y1="310" x2="650" y2="310" class="dash"/>
+  <line x1="100" y1="310" x2="660" y2="310" class="dash"/>
   <!-- 大半圆路线②：直径 14 -->
-  <path d="M110 310 A280 280 0 0 1 650 310" class="routeB"/>
+  <path d="M100 310 A280 280 0 0 1 660 310" class="routeB"/>
   <!-- 两个小半圆路线①：直径 8 与 6 -->
-  <path d="M110 310 A160 160 0 0 1 430 310" class="routeA"/>
-  <path d="M430 310 A120 120 0 0 1 650 310" class="routeA"/>
+  <path d="M100 310 A160 160 0 0 1 420 310" class="routeA"/>
+  <path d="M420 310 A120 120 0 0 1 660 310" class="routeA"/>
 
   <!-- 端点与中点 -->
-  <circle cx="110" cy="310" r="5" fill="#172033"/>
-  <circle cx="430" cy="310" r="5" fill="#172033"/>
-  <circle cx="650" cy="310" r="5" fill="#172033"/>
-  <text x="76" y="318" class="t tb">甲</text>
-  <text x="670" y="318" class="t tb">乙</text>
+  <circle cx="100" cy="310" r="5" fill="#172033"/>
+  <circle cx="420" cy="310" r="5" fill="#172033"/>
+  <circle cx="660" cy="310" r="5" fill="#172033"/>
+  <text x="66" y="318" class="t tb">甲</text>
+  <text x="680" y="318" class="t tb">乙</text>
 
   <!-- 路线标号 -->
-  <circle cx="212" cy="238" r="21" fill="#fff" stroke="#0f766e" stroke-width="2.2"/>
-  <text x="212" y="246" text-anchor="middle" class="t" style="fill:#0f766e">①</text>
-  <circle cx="568" cy="238" r="21" fill="#fff" stroke="#0f766e" stroke-width="2.2"/>
-  <text x="568" y="246" text-anchor="middle" class="t" style="fill:#0f766e">①</text>
-  <circle cx="380" cy="74" r="21" fill="#fff" stroke="#2457d6" stroke-width="2.2"/>
-  <text x="380" y="82" text-anchor="middle" class="t" style="fill:#2457d6">②</text>
+  <circle cx="230" cy="246" r="21" fill="#fff" stroke="#0f766e" stroke-width="2.2"/>
+  <text x="230" y="254" text-anchor="middle" class="t" style="fill:#0f766e">①</text>
+  <circle cx="560" cy="246" r="21" fill="#fff" stroke="#0f766e" stroke-width="2.2"/>
+  <text x="560" y="254" text-anchor="middle" class="t" style="fill:#0f766e">①</text>
+  <circle cx="380" cy="72" r="21" fill="#fff" stroke="#2457d6" stroke-width="2.2"/>
+  <text x="380" y="80" text-anchor="middle" class="t" style="fill:#2457d6">②</text>
 
   <!-- 下方尺寸标注 -->
-  <line x1="110" y1="352" x2="110" y2="372" class="ext"/>
-  <line x1="430" y1="352" x2="430" y2="372" class="ext"/>
-  <line x1="650" y1="352" x2="650" y2="372" class="ext"/>
-  <line x1="110" y1="362" x2="430" y2="362" class="dim"/>
-  <line x1="430" y1="362" x2="650" y2="362" class="dim"/>
-  <rect x="238" y="348" width="64" height="28" fill="#fff"/>
-  <text x="270" y="370" text-anchor="middle" class="t">8 cm</text>
+  <line x1="100" y1="352" x2="100" y2="372" class="ext"/>
+  <line x1="420" y1="352" x2="420" y2="372" class="ext"/>
+  <line x1="660" y1="352" x2="660" y2="372" class="ext"/>
+  <line x1="100" y1="362" x2="420" y2="362" class="dim"/>
+  <line x1="420" y1="362" x2="660" y2="362" class="dim"/>
+  <rect x="226" y="348" width="68" height="28" fill="#fff"/>
+  <text x="260" y="370" text-anchor="middle" class="t">8 cm</text>
   <rect x="502" y="348" width="76" height="28" fill="#fff"/>
   <text x="540" y="370" text-anchor="middle" class="t">6 cm</text>
 </svg>
