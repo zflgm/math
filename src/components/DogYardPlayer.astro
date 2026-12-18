@@ -1,0 +1,221 @@
+---
+const Ax = 380, Ay = 180, R = 140;
+const sectorD = (cx, cy, r, a0, a1) => {
+  const toRad = (d) => d * Math.PI / 180;
+  const x0 = cx + r * Math.cos(toRad(a0)), y0 = cy + r * Math.sin(toRad(a0));
+  const x1 = cx + r * Math.cos(toRad(a1)), y1 = cy + r * Math.sin(toRad(a1));
+  const delta = a1 - a0;
+  const large = Math.abs(delta) > 180 ? 1 : 0;
+  const sweep = delta >= 0 ? 1 : 0;
+  return `M${cx} ${cy} L${x0.toFixed(2)} ${y0.toFixed(2)} A${r} ${r} 0 ${large} ${sweep} ${x1.toFixed(2)} ${y1.toFixed(2)} Z`;
+};
+const ghostD = sectorD(Ax, Ay, R, 90, 360);
+const blockedD = sectorD(Ax, Ay, R, 0, 90);
+---
+<div class="dog-player" data-dog-player tabindex="0" aria-label="小狗拴在正方形房屋墙角的活动范围分步动画">
+  <div class="dog-head">
+    <div class="dog-stat"><span>绳长（半径）</span><strong>2 m</strong></div>
+    <div class="dog-stat"><span>房屋边长</span><strong>4 m</strong></div>
+    <div class="dog-stat"><span>扫过角度</span><strong data-angle>0°</strong></div>
+    <div class="dog-stat dog-stat-accent"><span>活动面积</span><strong data-area>0 m²</strong></div>
+  </div>
+
+  <div class="dog-stage">
+    <svg viewBox="0 0 760 540" role="img" aria-label="小狗拴在边长4米正方形房屋的墙角A，绳长2米，活动范围为四分之三个圆">
+      <path class="dog-ghost" d={ghostD}/>
+      <path class="dog-sector" data-sector/>
+      <rect class="dog-house" x="380" y="180" width="280" height="280"/>
+      <path class="dog-blocked" d={blockedD}/>
+      <text class="dog-blocked-label" x="452" y="252">挡住 1/4 圆</text>
+
+      <text class="dog-house-label" x="540" y="354">房屋（俯视）</text>
+      <line class="dog-dim" x1="380" y1="494" x2="660" y2="494"/>
+      <line class="dog-dim" x1="380" y1="487" x2="380" y2="501"/>
+      <line class="dog-dim" x1="660" y1="487" x2="660" y2="501"/>
+      <text class="dog-dim-text" x="520" y="520">边长 4 m</text>
+      <line class="dog-dim" x1="696" y1="180" x2="696" y2="460"/>
+      <line class="dog-dim" x1="689" y1="180" x2="703" y2="180"/>
+      <line class="dog-dim" x1="689" y1="460" x2="703" y2="460"/>
+      <text class="dog-dim-text" x="718" y="326">4 m</text>
+
+      <line class="dog-radius" x1="380" y1="180" x2="240" y2="180"/>
+      <text class="dog-radius-text" x="296" y="168">绳长 2 m</text>
+
+      <text class="dog-letter" x="360" y="169">A</text>
+      <circle cx="380" cy="180" r="5" fill="#172033"/>
+      <text class="dog-full-label" x="310" y="278">3/4 圆</text>
+
+      <line class="dog-rope" data-rope x1="380" y1="180" x2="380" y2="320"/>
+      <g class="dog-pet" data-pet transform="translate(380 320)">
+        <circle r="17" fill="#fde68a" stroke="#b45309" stroke-width="2.4"/>
+        <text x="0" y="6" text-anchor="middle">狗</text>
+      </g>
+    </svg>
+  </div>
+
+  <p class="dog-caption" data-caption aria-live="polite"></p>
+
+  <div class="player-controls">
+    <button class="btn btn-sm" type="button" data-prev disabled>← 上一步</button>
+    <button class="btn btn-sm btn-primary" type="button" data-play>▶ 播放</button>
+    <button class="btn btn-sm" type="button" data-next>下一步 →</button>
+    <button class="btn btn-sm btn-ghost" type="button" data-reset>重置</button>
+    <span class="player-progress" data-progress>第 1 步 / 共 6 步</span>
+    <span class="player-dots" data-dots></span>
+  </div>
+</div>
+
+<style>
+.dog-player{margin-top:6px;outline:none}
+.dog-player:focus-visible{outline:2px solid var(--primary);outline-offset:4px;border-radius:12px}
+.dog-head{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.dog-stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:1px;min-width:0}
+.dog-stat span{font-size:11px;color:var(--muted);font-weight:650}
+.dog-stat strong{font-size:15px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.dog-stat-accent{background:var(--primary-50);border-color:var(--primary-100)}
+.dog-stat-accent strong{color:var(--primary-600)}
+.dog-stage{background:linear-gradient(180deg,#fbfdff,#f8fbff);border:1px solid var(--line);border-radius:14px;padding:4px 10px;overflow:hidden}
+.dog-stage svg{display:block;width:100%;height:auto;max-height:450px;margin:0 auto}
+.dog-ghost{fill:none;stroke:#94a3b8;stroke-width:2;stroke-dasharray:7 6}
+.dog-sector{fill:#93c5fd;opacity:.72;stroke:#2563eb;stroke-width:2.4;stroke-linejoin:round}
+.dog-house{fill:#fff;stroke:#334155;stroke-width:2.8;stroke-linejoin:round}
+.dog-blocked{fill:#e2e8f0;stroke:#94a3b8;stroke-width:2;stroke-dasharray:7 6;opacity:0;transition:opacity .25s ease}
+.dog-blocked-label{font-family:var(--font-sans);font-size:14px;font-weight:750;fill:#475569;text-anchor:middle;opacity:0;transition:opacity .25s ease;paint-order:stroke;stroke:#f8fafc;stroke-width:4px}
+.dog-player.show-blocked .dog-blocked,.dog-player.show-blocked .dog-blocked-label{opacity:1}
+.dog-house-label{font-family:var(--font-sans);font-size:15px;font-weight:700;fill:#64748b;text-anchor:middle}
+.dog-dim{stroke:#64748b;stroke-width:1.8}
+.dog-dim-text{font-family:var(--font-sans);font-size:14px;font-weight:650;fill:#475569;text-anchor:middle}
+.dog-radius{stroke:#64748b;stroke-width:2;stroke-dasharray:6 5}
+.dog-radius-text{font-family:var(--font-sans);font-size:14px;font-weight:750;fill:#475569;text-anchor:middle;paint-order:stroke;stroke:#f8fbff;stroke-width:4px}
+.dog-letter{font-family:var(--font-sans);font-size:20px;font-weight:800;fill:#172033}
+.dog-full-label{font-family:var(--font-sans);font-size:19px;font-weight:850;fill:#1d4ed8;opacity:0;transition:opacity .25s ease;paint-order:stroke;stroke:#eff6ff;stroke-width:5px}
+.dog-player.show-full .dog-full-label{opacity:1}
+.dog-rope{stroke:#d97706;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:7 5}
+.dog-pet text{font-family:var(--font-sans);font-size:14px;font-weight:800;fill:#78350f}
+.dog-caption{font-size:14px;line-height:1.75;color:var(--ink-2);margin-top:12px;min-height:50px}
+.dog-caption strong{color:var(--primary-600)}
+@media (max-width:720px){.dog-head{grid-template-columns:repeat(2,1fr)}.player-dots{display:none}}
+</style>
+
+<script is:inline>
+  const root = document.querySelector('[data-dog-player]');
+  if (root) {
+    const $ = (sel) => root.querySelector(sel);
+    const Ax = 380, Ay = 180, R = 140;
+    const sector = $('[data-sector]'), rope = $('[data-rope]'), pet = $('[data-pet]');
+    const dots = $('[data-dots]');
+    function sectorD(cx, cy, r, a0, a1) {
+      const toRad = (d) => d * Math.PI / 180;
+      const x0 = cx + r * Math.cos(toRad(a0)), y0 = cy + r * Math.sin(toRad(a0));
+      const x1 = cx + r * Math.cos(toRad(a1)), y1 = cy + r * Math.sin(toRad(a1));
+      const delta = a1 - a0;
+      const large = Math.abs(delta) > 180 ? 1 : 0;
+      const sweep = delta >= 0 ? 1 : 0;
+      return `M${cx} ${cy} L${x0.toFixed(2)} ${y0.toFixed(2)} A${r} ${r} 0 ${large} ${sweep} ${x1.toFixed(2)} ${y1.toFixed(2)} Z`;
+    }
+    const steps = [
+      { sweep: 0, angle: '0°', area: '0 m²', html: '小狗拴在墙角 <strong>A</strong>，绳长 2 m，房屋边长 4 m。因为 2＜4，绳子够不到其他墙角，只能绕 A 点转动。' },
+      { sweep: 90, angle: '90°', area: '3.14 m²', html: '沿房屋外侧扫过 1/4 个圆：3.14×2²÷4＝<strong>3.14 m²</strong>。' },
+      { sweep: 180, angle: '180°', area: '6.28 m²', html: '再扫过 1/4 个圆，一共半圈：3.14×2²÷2＝<strong>6.28 m²</strong>。' },
+      { sweep: 270, angle: '270°', area: '9.42 m²', html: '扫完房屋外的一整圈：360°−90°＝270°，正好是 <strong>3/4 个圆</strong>，面积 3.14×2²×3/4＝<strong>9.42 m²</strong>。' },
+      { sweep: 270, angle: '270°', area: '9.42 m²', html: '先算整圆：3.14×2²＝12.56 m²；再取它的 3/4：12.56×3/4＝<strong>9.42 m²</strong>。' },
+      { sweep: 270, angle: '270°', area: '9.42 m²', html: '检验：被房屋挡住的 1/4 圆是 12.56÷4＝3.14 m²，12.56−3.14＝<strong>9.42 m²</strong>。答：小狗的活动范围是 9.42 m²。' },
+    ];
+    let step = 0, curSweep = 0, raf = null, playTimer = null, playing = false, lastAnimMs = 0;
+    const totalSteps = steps.length;
+
+    steps.forEach((_, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'player-dot'; b.setAttribute('aria-label', `第 ${i + 1} 步`);
+      b.addEventListener('click', () => { stopPlay(); go(i); });
+      dots.appendChild(b);
+    });
+    const dotEls = [...dots.children];
+
+    function render(sweep) {
+      const s = Math.max(0, Math.min(270, sweep));
+      const a1 = 90 + s;
+      if (s < .01) sector.style.opacity = '0';
+      else {
+        sector.style.opacity = '1';
+        sector.setAttribute('d', sectorD(Ax, Ay, R, 90, a1));
+      }
+      const rad = a1 * Math.PI / 180;
+      const ex = Ax + R * Math.cos(rad), ey = Ay + R * Math.sin(rad);
+      rope.setAttribute('x2', ex.toFixed(2)); rope.setAttribute('y2', ey.toFixed(2));
+      pet.setAttribute('transform', `translate(${ex.toFixed(2)} ${ey.toFixed(2)})`);
+    }
+    function cancelAnim() { if (raf) { cancelAnimationFrame(raf); raf = null; } }
+    function animateTo(target, duration) {
+      cancelAnim();
+      const from = curSweep;
+      if (duration <= 0 || Math.abs(target - from) < .1) {
+        curSweep = target; render(target); lastAnimMs = 0; return;
+      }
+      const start = performance.now();
+      lastAnimMs = duration;
+      function frame(now) {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = t * t * (3 - 2 * t);
+        curSweep = from + (target - from) * eased;
+        render(curSweep);
+        if (t < 1) raf = requestAnimationFrame(frame);
+        else { raf = null; curSweep = target; render(target); }
+      }
+      raf = requestAnimationFrame(frame);
+    }
+    function paintStep() {
+      const s = steps[step];
+      $('[data-caption]').innerHTML = s.html;
+      $('[data-angle]').textContent = s.angle;
+      $('[data-area]').textContent = s.area;
+      root.classList.toggle('show-full', step >= 3 && step <= 4);
+      root.classList.toggle('show-blocked', step === 5);
+      $('[data-progress]').textContent = `第 ${step + 1} 步 / 共 ${totalSteps} 步`;
+      $('[data-prev]').disabled = step === 0;
+      $('[data-next]').disabled = step === totalSteps - 1;
+      $('[data-next]').textContent = step === totalSteps - 1 ? '已讲完' : '下一步 →';
+      dotEls.forEach((d, i) => d.setAttribute('aria-current', i === step ? 'true' : 'false'));
+    }
+    function go(n) {
+      const next = Math.max(0, Math.min(totalSteps - 1, n));
+      step = next; paintStep();
+      const target = steps[step].sweep;
+      const diff = Math.abs(target - curSweep);
+      const dur = diff < .1 ? 0 : Math.max(1200, Math.min(2600, Math.round(diff / 270 * 2600)));
+      animateTo(target, dur);
+      if (playing && step === totalSteps - 1) {
+        setTimeout(() => { if (playing && step === totalSteps - 1) stopPlay(); }, lastAnimMs + 1100);
+      }
+    }
+    function stopPlay() {
+      playing = false;
+      if (playTimer) { clearTimeout(playTimer); playTimer = null; }
+      $('[data-play]').textContent = '▶ 播放';
+    }
+    function playNext() {
+      if (!playing) return;
+      if (step >= totalSteps - 1) { stopPlay(); return; }
+      go(step + 1);
+      playTimer = setTimeout(playNext, lastAnimMs + 1500);
+    }
+    function togglePlay() {
+      if (playing) { stopPlay(); return; }
+      if (step === totalSteps - 1) { cancelAnim(); step = 0; curSweep = 0; paintStep(); render(0); }
+      playing = true;
+      $('[data-play]').textContent = '❚❚ 暂停';
+      playNext();
+    }
+    $('[data-next]').addEventListener('click', () => { stopPlay(); go(step + 1); });
+    $('[data-prev]').addEventListener('click', () => { stopPlay(); go(step - 1); });
+    $('[data-play]').addEventListener('click', togglePlay);
+    $('[data-reset]').addEventListener('click', () => { stopPlay(); cancelAnim(); step = 0; curSweep = 0; paintStep(); render(0); });
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); stopPlay(); go(step + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); stopPlay(); go(step - 1); }
+      if (e.key === ' ') { e.preventDefault(); togglePlay(); }
+    });
+    paintStep();
+    render(0);
+  }
+</script>

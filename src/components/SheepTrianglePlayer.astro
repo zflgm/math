@@ -1,0 +1,270 @@
+---
+const Ax = 380, Ay = 300, Bx = 290, By = 455.88, Cx = 470, Cy = 455.88;
+const Rbig = 270, Rsmall = 90;
+const sectorD = (cx, cy, r, a0, a1) => {
+  const toRad = (d) => d * Math.PI / 180;
+  const x0 = cx + r * Math.cos(toRad(a0)), y0 = cy + r * Math.sin(toRad(a0));
+  const x1 = cx + r * Math.cos(toRad(a1)), y1 = cy + r * Math.sin(toRad(a1));
+  const delta = a1 - a0;
+  const large = Math.abs(delta) > 180 ? 1 : 0;
+  const sweep = delta >= 0 ? 1 : 0;
+  return `M${cx} ${cy} L${x0.toFixed(2)} ${y0.toFixed(2)} A${r} ${r} 0 ${large} ${sweep} ${x1.toFixed(2)} ${y1.toFixed(2)} Z`;
+};
+const triPath = `M${Ax} ${Ay} L${Bx} ${By} L${Cx} ${Cy} Z`;
+---
+<div class="sheep-player" data-sheep-player tabindex="0" aria-label="小羊拴在正三角形建筑顶点A的活动范围分步动画">
+  <div class="sheep-head">
+    <div class="sheep-stat"><span>大扇形</span><strong data-big>0 m²</strong></div>
+    <div class="sheep-stat"><span>两个小扇形</span><strong data-small>0 m²</strong></div>
+    <div class="sheep-stat sheep-stat-accent"><span>活动总面积</span><strong data-total>0 m²</strong></div>
+    <div class="sheep-stat"><span>绳长</span><strong>9 m</strong></div>
+  </div>
+
+  <div class="sheep-stage">
+    <svg viewBox="0 0 760 570" role="img" aria-label="正三角形建筑边长6米，内角60度，绳长9米拴在顶点A，活动范围为大扇形加两个小扇形">
+      <path class="sheep-big" data-big-sector/>
+      <path class="sheep-small" data-b-sector/>
+      <path class="sheep-small" data-c-sector/>
+
+      <path class="sheep-triangle" d={triPath}/>
+      <text class="sheep-tri-label" x="380" y="396">正三角形建筑</text>
+      <text class="sheep-tri-side" x="380" y="430">边长 6 m</text>
+      <circle cx={Ax} cy={Ay} r="5" fill="#172033"/>
+      <circle cx={Bx} cy={By} r="5" fill="#172033"/>
+      <circle cx={Cx} cy={Cy} r="5" fill="#172033"/>
+      <text class="sheep-letter" x="393" y="288">A</text>
+      <text class="sheep-letter" x="264" y="480">B</text>
+      <text class="sheep-letter" x="485" y="480">C</text>
+
+      <line class="sheep-radius" x1={Ax} y1={Ay} x2={Ax} y2="30"/>
+      <text class="sheep-radius-text" x="398" y="68">绳长 9 m</text>
+
+      <text class="sheep-label-big" x="205" y="208">半径 9 m，300°</text>
+      <text class="sheep-label-small sheep-label-b" x="258" y="528">剩 3 m</text>
+      <text class="sheep-label-small sheep-label-c" x="502" y="528">剩 3 m</text>
+
+      <line class="sheep-rope" data-big-rope x1={Ax} y1={Ay} x2={Ax} y2={Ay}/>
+      <line class="sheep-rope" data-b-rope x1={Bx} y1={By} x2={Bx} y2={By}/>
+      <line class="sheep-rope" data-c-rope x1={Cx} y1={Cy} x2={Cx} y2={Cy}/>
+      <circle class="sheep-dot" data-big-dot r="5" fill="#1d4ed8"/>
+      <circle class="sheep-dot" data-b-dot r="5" fill="#1d4ed8"/>
+      <circle class="sheep-dot" data-c-dot r="5" fill="#1d4ed8"/>
+
+      <g class="sheep-badge" transform="translate(548 250)">
+        <circle r="18" fill="#fde68a" stroke="#b45309" stroke-width="2.4"/>
+        <text x="0" y="6" text-anchor="middle">羊</text>
+      </g>
+    </svg>
+  </div>
+
+  <p class="sheep-caption" data-caption aria-live="polite"></p>
+
+  <div class="player-controls">
+    <button class="btn btn-sm" type="button" data-prev disabled>← 上一步</button>
+    <button class="btn btn-sm btn-primary" type="button" data-play>▶ 播放</button>
+    <button class="btn btn-sm" type="button" data-next>下一步 →</button>
+    <button class="btn btn-sm btn-ghost" type="button" data-reset>重置</button>
+    <span class="player-progress" data-progress>第 1 步 / 共 5 步</span>
+    <span class="player-dots" data-dots></span>
+  </div>
+</div>
+
+<style>
+.sheep-player{margin-top:6px;outline:none}
+.sheep-player:focus-visible{outline:2px solid var(--primary);outline-offset:4px;border-radius:12px}
+.sheep-head{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.sheep-stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:1px;min-width:0}
+.sheep-stat span{font-size:11px;color:var(--muted);font-weight:650}
+.sheep-stat strong{font-size:15px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.sheep-stat-accent{background:var(--primary-50);border-color:var(--primary-100)}
+.sheep-stat-accent strong{color:var(--primary-600)}
+.sheep-stage{background:linear-gradient(180deg,#fbfdff,#f8fbff);border:1px solid var(--line);border-radius:14px;padding:4px 10px;overflow:hidden}
+.sheep-stage svg{display:block;width:100%;height:auto;max-height:470px;margin:0 auto}
+.sheep-big{fill:#dbeafe;stroke:#3b82f6;stroke-width:2.2;stroke-linejoin:round;opacity:0}
+.sheep-small{fill:#93c5fd;stroke:#2563eb;stroke-width:2.2;stroke-linejoin:round;opacity:0}
+.sheep-triangle{fill:#fff;stroke:#334155;stroke-width:3;stroke-linejoin:round}
+.sheep-tri-label{font-family:var(--font-sans);font-size:14px;font-weight:700;fill:#475569;text-anchor:middle}
+.sheep-tri-side{font-family:var(--font-sans);font-size:13px;font-weight:650;fill:#64748b;text-anchor:middle}
+.sheep-letter{font-family:var(--font-sans);font-size:20px;font-weight:800;fill:#172033}
+.sheep-radius{stroke:#64748b;stroke-width:2;stroke-dasharray:6 5}
+.sheep-radius-text{font-family:var(--font-sans);font-size:14px;font-weight:750;fill:#475569;paint-order:stroke;stroke:#f8fbff;stroke-width:4px}
+.sheep-label-big{font-family:var(--font-sans);font-size:15px;font-weight:800;fill:#1d4ed8;text-anchor:middle;opacity:0;transition:opacity .25s ease;paint-order:stroke;stroke:#eff6ff;stroke-width:5px}
+.sheep-label-small{font-family:var(--font-sans);font-size:14px;font-weight:800;fill:#1d4ed8;text-anchor:middle;opacity:0;transition:opacity .25s ease;paint-order:stroke;stroke:#eff6ff;stroke-width:5px}
+.sheep-player.show-big .sheep-label-big{opacity:1}
+.sheep-player.show-b .sheep-label-b{opacity:1}
+.sheep-player.show-c .sheep-label-c{opacity:1}
+.sheep-rope{stroke:#d97706;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:7 5;opacity:0}
+.sheep-dot{opacity:0}
+.sheep-badge text{font-family:var(--font-sans);font-size:14px;font-weight:800;fill:#78350f}
+.sheep-caption{font-size:14px;line-height:1.75;color:var(--ink-2);margin-top:12px;min-height:50px}
+.sheep-caption strong{color:var(--primary-600)}
+@media (max-width:720px){.sheep-head{grid-template-columns:repeat(2,1fr)}.player-dots{display:none}}
+</style>
+
+<script is:inline>
+  const root = document.querySelector('[data-sheep-player]');
+  if (root) {
+    const $ = (sel) => root.querySelector(sel);
+    const Ax = 380, Ay = 300, Bx = 290, By = 455.88, Cx = 470, Cy = 455.88;
+    const Rbig = 270, Rsmall = 90;
+    const bigSector = $('[data-big-sector]'), bSector = $('[data-b-sector]'), cSector = $('[data-c-sector]');
+    const bigRope = $('[data-big-rope]'), bRope = $('[data-b-rope]'), cRope = $('[data-c-rope]');
+    const bigDot = $('[data-big-dot]'), bDot = $('[data-b-dot]'), cDot = $('[data-c-dot]');
+    const dots = $('[data-dots]');
+    function sectorD(cx, cy, r, a0, a1) {
+      const toRad = (d) => d * Math.PI / 180;
+      const x0 = cx + r * Math.cos(toRad(a0)), y0 = cy + r * Math.sin(toRad(a0));
+      const x1 = cx + r * Math.cos(toRad(a1)), y1 = cy + r * Math.sin(toRad(a1));
+      const delta = a1 - a0;
+      const large = Math.abs(delta) > 180 ? 1 : 0;
+      const sweep = delta >= 0 ? 1 : 0;
+      return `M${cx} ${cy} L${x0.toFixed(2)} ${y0.toFixed(2)} A${r} ${r} 0 ${large} ${sweep} ${x1.toFixed(2)} ${y1.toFixed(2)} Z`;
+    }
+    function pt(cx, cy, r, deg) {
+      const a = deg * Math.PI / 180;
+      return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+    }
+    const steps = [
+      { big: 0, sb: 0, sc: 0, bigVal: '0 m²', smallVal: '0 m²', total: '0 m²', html: '正三角形建筑边长 6 m，每个内角都是 60°；绳子长 9 m，拴在顶点 A 处。' },
+      { big: 1, sb: 0, sc: 0, bigVal: '211.95 m²', smallVal: '0 m²', total: '211.95 m²', html: '顶点 A 处的内角挡住 60°，小羊能绕 A 扫过 360°−60°＝300°，半径是 9 m：3.14×9²×300/360＝<strong>211.95 m²</strong>。' },
+      { big: 1, sb: 1, sc: 0, bigVal: '211.95 m²', smallVal: '9.42 m²', total: '221.37 m²', html: '绳子沿 AB 到 B 用去 6 m，还剩 9−6＝3 m；B 处外角可转 180°−60°＝120°，小扇形面积 3.14×3²×120/360＝<strong>9.42 m²</strong>。' },
+      { big: 1, sb: 1, sc: 1, bigVal: '211.95 m²', smallVal: '18.84 m²', total: '230.79 m²', html: '另一侧绳子绕过 C 同样剩 3 m、转角 120°，又扫出一个 9.42 m² 的小扇形；两个小扇形共 18.84 m²。' },
+      { big: 1, sb: 1, sc: 1, bigVal: '211.95 m²', smallVal: '18.84 m²', total: '230.79 m²', html: '合计：211.95＋18.84＝<strong>230.79 m²</strong>。答：这只小羊可活动区域的面积是 230.79 m²。' },
+    ];
+    let step = 0, cur = { big: 0, sb: 0, sc: 0 }, raf = null, playTimer = null, playing = false, lastAnimMs = 0;
+    const totalSteps = steps.length;
+
+    steps.forEach((_, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'player-dot'; b.setAttribute('aria-label', `第 ${i + 1} 步`);
+      b.addEventListener('click', () => { stopPlay(); go(i); });
+      dots.appendChild(b);
+    });
+    const dotEls = [...dots.children];
+
+    function render(state) {
+      const big = Math.max(0, Math.min(1, state.big));
+      const sb = Math.max(0, Math.min(1, state.sb));
+      const sc = Math.max(0, Math.min(1, state.sc));
+
+      if (big < .002) bigSector.style.opacity = '0';
+      else {
+        bigSector.style.opacity = '1';
+        bigSector.setAttribute('d', sectorD(Ax, Ay, Rbig, 120, 120 + 300 * big));
+      }
+      if (sb < .002) bSector.style.opacity = '0';
+      else {
+        bSector.style.opacity = '1';
+        bSector.setAttribute('d', sectorD(Bx, By, Rsmall, 120, 120 - 120 * sb));
+      }
+      if (sc < .002) cSector.style.opacity = '0';
+      else {
+        cSector.style.opacity = '1';
+        cSector.setAttribute('d', sectorD(Cx, Cy, Rsmall, 60, 60 + 120 * sc));
+      }
+
+      const [bgx, bgy] = pt(Ax, Ay, Rbig, 120 + 300 * big);
+      const bigOn = big > .002 && big < .998;
+      bigRope.setAttribute('x2', bgx.toFixed(2)); bigRope.setAttribute('y2', bgy.toFixed(2));
+      bigRope.style.opacity = bigOn ? '1' : '0';
+      bigDot.setAttribute('cx', bgx.toFixed(2)); bigDot.setAttribute('cy', bgy.toFixed(2));
+      bigDot.style.opacity = bigOn ? '1' : '0';
+
+      const [bx, by] = pt(Bx, By, Rsmall, 120 - 120 * sb);
+      const bOn = sb > .002 && sb < .998;
+      bRope.setAttribute('x2', bx.toFixed(2)); bRope.setAttribute('y2', by.toFixed(2));
+      bRope.style.opacity = bOn ? '1' : '0';
+      bDot.setAttribute('cx', bx.toFixed(2)); bDot.setAttribute('cy', by.toFixed(2));
+      bDot.style.opacity = bOn ? '1' : '0';
+
+      const [cx, cy] = pt(Cx, Cy, Rsmall, 60 + 120 * sc);
+      const cOn = sc > .002 && sc < .998;
+      cRope.setAttribute('x2', cx.toFixed(2)); cRope.setAttribute('y2', cy.toFixed(2));
+      cRope.style.opacity = cOn ? '1' : '0';
+      cDot.setAttribute('cx', cx.toFixed(2)); cDot.setAttribute('cy', cy.toFixed(2));
+      cDot.style.opacity = cOn ? '1' : '0';
+    }
+    function cancelAnim() { if (raf) { cancelAnimationFrame(raf); raf = null; } }
+    function animateTo(target, duration) {
+      cancelAnim();
+      const from = { ...cur };
+      if (duration <= 0 || (Math.abs(target.big - from.big) < .001 && Math.abs(target.sb - from.sb) < .001 && Math.abs(target.sc - from.sc) < .001)) {
+        cur = { ...target }; render(cur); lastAnimMs = 0; return;
+      }
+      const start = performance.now();
+      lastAnimMs = duration;
+      function frame(now) {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = t * t * (3 - 2 * t);
+        cur = {
+          big: from.big + (target.big - from.big) * eased,
+          sb: from.sb + (target.sb - from.sb) * eased,
+          sc: from.sc + (target.sc - from.sc) * eased,
+        };
+        render(cur);
+        if (t < 1) raf = requestAnimationFrame(frame);
+        else { raf = null; cur = { ...target }; render(cur); }
+      }
+      raf = requestAnimationFrame(frame);
+    }
+    function paintStep() {
+      const s = steps[step];
+      $('[data-caption]').innerHTML = s.html;
+      $('[data-big]').textContent = s.bigVal;
+      $('[data-small]').textContent = s.smallVal;
+      $('[data-total]').textContent = s.total;
+      root.classList.toggle('show-big', step >= 1);
+      root.classList.toggle('show-b', step >= 2);
+      root.classList.toggle('show-c', step >= 3);
+      $('[data-progress]').textContent = `第 ${step + 1} 步 / 共 ${totalSteps} 步`;
+      $('[data-prev]').disabled = step === 0;
+      $('[data-next]').disabled = step === totalSteps - 1;
+      $('[data-next]').textContent = step === totalSteps - 1 ? '已讲完' : '下一步 →';
+      dotEls.forEach((d, i) => d.setAttribute('aria-current', i === step ? 'true' : 'false'));
+    }
+    function go(n) {
+      const next = Math.max(0, Math.min(totalSteps - 1, n));
+      step = next; paintStep();
+      const target = { big: steps[step].big, sb: steps[step].sb, sc: steps[step].sc };
+      const diff = Math.max(Math.abs(target.big - cur.big), Math.abs(target.sb - cur.sb), Math.abs(target.sc - cur.sc));
+      let dur = 0;
+      if (diff >= .001) {
+        if (Math.abs(target.big - cur.big) > .5) dur = 3000;
+        else dur = Math.max(1600, Math.round(diff * 1800));
+      }
+      animateTo(target, dur);
+      if (playing && step === totalSteps - 1) {
+        setTimeout(() => { if (playing && step === totalSteps - 1) stopPlay(); }, lastAnimMs + 1100);
+      }
+    }
+    function stopPlay() {
+      playing = false;
+      if (playTimer) { clearTimeout(playTimer); playTimer = null; }
+      $('[data-play]').textContent = '▶ 播放';
+    }
+    function playNext() {
+      if (!playing) return;
+      if (step >= totalSteps - 1) { stopPlay(); return; }
+      go(step + 1);
+      playTimer = setTimeout(playNext, lastAnimMs + 1500);
+    }
+    function togglePlay() {
+      if (playing) { stopPlay(); return; }
+      if (step === totalSteps - 1) { cancelAnim(); step = 0; cur = { big: 0, sb: 0, sc: 0 }; paintStep(); render(cur); }
+      playing = true;
+      $('[data-play]').textContent = '❚❚ 暂停';
+      playNext();
+    }
+    $('[data-next]').addEventListener('click', () => { stopPlay(); go(step + 1); });
+    $('[data-prev]').addEventListener('click', () => { stopPlay(); go(step - 1); });
+    $('[data-play]').addEventListener('click', togglePlay);
+    $('[data-reset]').addEventListener('click', () => { stopPlay(); cancelAnim(); step = 0; cur = { big: 0, sb: 0, sc: 0 }; paintStep(); render(cur); });
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); stopPlay(); go(step + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); stopPlay(); go(step - 1); }
+      if (e.key === ' ') { e.preventDefault(); togglePlay(); }
+    });
+    paintStep();
+    render(cur);
+  }
+</script>

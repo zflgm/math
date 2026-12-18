@@ -1,0 +1,269 @@
+---
+const Ax = 310, Ay = 300;
+const Tx = 478, Ty = 300;
+const Lx = 310, Ly = 412;
+const Dx = 478, Dy = 356;
+const Rbig = 280, Rt = 112, Rl = 168, Rin = 56;
+---
+<div class="wh-player" data-wh-player tabindex="0" aria-label="长方形仓库外拴牛、绳子绕角并进入仓库的活动范围分步动画">
+  <div class="wh-head">
+    <div class="wh-stat"><span>仓库外大扇形</span><strong data-big>0 m²</strong></div>
+    <div class="wh-stat"><span>两个角小扇形</span><strong data-corners>0 m²</strong></div>
+    <div class="wh-stat"><span>仓库内半圆</span><strong data-inner>0 m²</strong></div>
+    <div class="wh-stat wh-stat-accent"><span>活动总面积</span><strong data-total>0 m²</strong></div>
+  </div>
+
+  <div class="wh-stage">
+    <svg viewBox="0 0 760 600" role="img" aria-label="仓库长12米宽8米，右侧下部门宽4米，牛拴在左上角A，绳长20米，求能活动的总面积">
+      <path class="wh-sector-big" data-big-sector/>
+      <path class="wh-sector-corner" data-t-sector/>
+      <path class="wh-sector-corner" data-l-sector/>
+
+      <rect class="wh-body" x="310" y="300" width="168" height="112"/>
+      <path class="wh-inner-sector" data-in-sector/>
+
+      <path class="wh-wall" d="M310 300 H478 V356"/>
+      <path class="wh-wall" d="M310 300 V412 H478"/>
+      <line class="wh-door-line" x1="478" y1="356" x2="478" y2="412"/>
+
+      <text class="wh-house-label" x="360" y="354">仓库</text>
+      <text class="wh-house-size" x="360" y="376">12 m × 8 m</text>
+      <text class="wh-letter" x="293" y="292">A</text>
+      <circle cx="310" cy="300" r="5" fill="#172033"/>
+
+      <line class="wh-door-tick" x1="466" y1="356" x2="490" y2="356"/>
+      <line class="wh-door-tick" x1="466" y1="412" x2="490" y2="412"/>
+      <text class="wh-door-label" x="588" y="392">门 4 m</text>
+
+      <text class="wh-label-big" x="310" y="88">半径 20 m，270°</text>
+      <text class="wh-label-corner wh-label-t" x="546" y="338">剩 8 m</text>
+      <text class="wh-label-corner wh-label-l" x="392" y="552">剩 12 m</text>
+      <text class="wh-label-inner wh-label-in1" x="447" y="350">4 m</text>
+      <text class="wh-label-inner wh-label-in2" x="447" y="366">半圆</text>
+
+      <line class="wh-rope" data-big-rope x1={Ax} y1={Ay} x2={Ax} y2={Ay}/>
+      <line class="wh-rope" data-t-rope x1={Tx} y1={Ty} x2={Tx} y2={Ty}/>
+      <line class="wh-rope" data-l-rope x1={Lx} y1={Ly} x2={Lx} y2={Ly}/>
+      <line class="wh-rope" data-in-rope x1={Dx} y1={Dy} x2={Dx} y2={Dy}/>
+      <circle class="wh-dot" data-big-dot r="5" fill="#1d4ed8"/>
+      <circle class="wh-dot" data-t-dot r="5" fill="#1d4ed8"/>
+      <circle class="wh-dot" data-l-dot r="5" fill="#1d4ed8"/>
+      <circle class="wh-dot" data-in-dot r="5" fill="#b45309"/>
+
+      <g class="wh-badge" transform="translate(232 262)">
+        <circle r="18" fill="#fef3c7" stroke="#b45309" stroke-width="2.4"/>
+        <text x="0" y="6" text-anchor="middle">牛</text>
+      </g>
+    </svg>
+  </div>
+
+  <p class="wh-caption" data-caption aria-live="polite"></p>
+
+  <div class="player-controls">
+    <button class="btn btn-sm" type="button" data-prev disabled>← 上一步</button>
+    <button class="btn btn-sm btn-primary" type="button" data-play>▶ 播放</button>
+    <button class="btn btn-sm" type="button" data-next>下一步 →</button>
+    <button class="btn btn-sm btn-ghost" type="button" data-reset>重置</button>
+    <span class="player-progress" data-progress>第 1 步 / 共 6 步</span>
+    <span class="player-dots" data-dots></span>
+  </div>
+</div>
+
+<style>
+.wh-player{margin-top:6px;outline:none}
+.wh-player:focus-visible{outline:2px solid var(--primary);outline-offset:4px;border-radius:12px}
+.wh-head{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.wh-stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:1px;min-width:0}
+.wh-stat span{font-size:11px;color:var(--muted);font-weight:650}
+.wh-stat strong{font-size:15px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.wh-stat-accent{background:var(--primary-50);border-color:var(--primary-100)}
+.wh-stat-accent strong{color:var(--primary-600)}
+.wh-stage{background:linear-gradient(180deg,#fbfdff,#f8fbff);border:1px solid var(--line);border-radius:14px;padding:4px 10px;overflow:hidden}
+.wh-stage svg{display:block;width:100%;height:auto;max-height:480px;margin:0 auto}
+.wh-sector-big{fill:#dbeafe;stroke:#3b82f6;stroke-width:2.2;stroke-linejoin:round;opacity:0}
+.wh-sector-corner{fill:#93c5fd;stroke:#2563eb;stroke-width:2;stroke-linejoin:round;opacity:0}
+.wh-body{fill:#f8fafc;stroke:none}
+.wh-inner-sector{fill:#fcd34d;opacity:.72;stroke:#d97706;stroke-width:2;stroke-linejoin:round}
+.wh-wall{fill:none;stroke:#334155;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.wh-door-line{stroke:#94a3b8;stroke-width:2.2;stroke-dasharray:7 6}
+.wh-door-tick{stroke:#64748b;stroke-width:1.8}
+.wh-house-label{font-family:var(--font-sans);font-size:15px;font-weight:800;fill:#475569;text-anchor:middle}
+.wh-house-size{font-family:var(--font-sans);font-size:12px;font-weight:650;fill:#64748b;text-anchor:middle}
+.wh-letter{font-family:var(--font-sans);font-size:20px;font-weight:800;fill:#172033}
+.wh-door-label{font-family:var(--font-sans);font-size:14px;font-weight:750;fill:#475569;paint-order:stroke;stroke:#f8fbff;stroke-width:4px}
+.wh-label-big{font-family:var(--font-sans);font-size:15px;font-weight:800;fill:#1d4ed8;text-anchor:middle;opacity:0;transition:opacity .25s ease;paint-order:stroke;stroke:#eff6ff;stroke-width:5px}
+.wh-label-corner{font-family:var(--font-sans);font-size:14px;font-weight:800;fill:#1d4ed8;text-anchor:middle;opacity:0;transition:opacity .25s ease;paint-order:stroke;stroke:#eff6ff;stroke-width:5px}
+.wh-label-inner{font-family:var(--font-sans);font-size:12.5px;font-weight:800;fill:#92400e;text-anchor:middle;opacity:0;transition:opacity .25s ease;paint-order:stroke;stroke:#fef3c7;stroke-width:4px}
+.wh-player.show-big .wh-label-big{opacity:1}
+.wh-player.show-t .wh-label-t{opacity:1}
+.wh-player.show-l .wh-label-l{opacity:1}
+.wh-player.show-in .wh-label-in1,.wh-player.show-in .wh-label-in2{opacity:1}
+.wh-rope{stroke:#d97706;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:7 5;opacity:0}
+.wh-dot{opacity:0}
+.wh-badge text{font-family:var(--font-sans);font-size:14px;font-weight:800;fill:#78350f}
+.wh-caption{font-size:14px;line-height:1.75;color:var(--ink-2);margin-top:12px;min-height:50px}
+.wh-caption strong{color:var(--primary-600)}
+@media (max-width:720px){.wh-head{grid-template-columns:repeat(2,1fr)}.player-dots{display:none}}
+</style>
+
+<script is:inline>
+  const root = document.querySelector('[data-wh-player]');
+  if (root) {
+    const $ = (sel) => root.querySelector(sel);
+    const Ax = 310, Ay = 300, Tx = 478, Ty = 300, Lx = 310, Ly = 412, Dx = 478, Dy = 356;
+    const Rbig = 280, Rt = 112, Rl = 168, Rin = 56;
+    const bigSector = $('[data-big-sector]'), tSector = $('[data-t-sector]'), lSector = $('[data-l-sector]'), inSector = $('[data-in-sector]');
+    const bigRope = $('[data-big-rope]'), tRope = $('[data-t-rope]'), lRope = $('[data-l-rope]'), inRope = $('[data-in-rope]');
+    const bigDot = $('[data-big-dot]'), tDot = $('[data-t-dot]'), lDot = $('[data-l-dot]'), inDot = $('[data-in-dot]');
+    const dots = $('[data-dots]');
+    function sectorD(cx, cy, r, a0, a1) {
+      const toRad = (d) => d * Math.PI / 180;
+      const x0 = cx + r * Math.cos(toRad(a0)), y0 = cy + r * Math.sin(toRad(a0));
+      const x1 = cx + r * Math.cos(toRad(a1)), y1 = cy + r * Math.sin(toRad(a1));
+      const delta = a1 - a0;
+      const large = Math.abs(delta) > 180 ? 1 : 0;
+      const sweep = delta >= 0 ? 1 : 0;
+      return `M${cx} ${cy} L${x0.toFixed(2)} ${y0.toFixed(2)} A${r} ${r} 0 ${large} ${sweep} ${x1.toFixed(2)} ${y1.toFixed(2)} Z`;
+    }
+    function pt(cx, cy, r, deg) {
+      const a = deg * Math.PI / 180;
+      return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+    }
+    const steps = [
+      { big: 0, t: 0, l: 0, inn: 0, bigVal: '0 m²', cornersVal: '0 m²', innerVal: '0 m²', total: '0 m²', html: '长方形仓库长 12 m、宽 8 m；右侧下半段开了一个 4 m 的门。牛拴在左上角 A 处，绳长 20 m。' },
+      { big: 1, t: 0, l: 0, inn: 0, bigVal: '942 m²', cornersVal: '0 m²', innerVal: '0 m²', total: '942 m²', html: '仓库的直角挡住 90°，仓库外能扫过 360°−90°＝270°（3/4 个圆），半径 20 m：3.14×20²×3/4＝<strong>942 m²</strong>。' },
+      { big: 1, t: 1, l: 0, inn: 0, bigVal: '942 m²', cornersVal: '50.24 m²', innerVal: '0 m²', total: '992.24 m²', html: '绳子沿上边到右上角用去 12 m，还剩 20−12＝8 m；绕右上角再扫 1/4 个圆：3.14×8²÷4＝<strong>50.24 m²</strong>。' },
+      { big: 1, t: 1, l: 1, inn: 0, bigVal: '942 m²', cornersVal: '163.28 m²', innerVal: '0 m²', total: '1105.28 m²', html: '绳子沿左边到左下角用去 8 m，还剩 20−8＝12 m；绕左下角扫 1/4 个圆：3.14×12²÷4＝<strong>113.04 m²</strong>，两个角共 163.28 m²。' },
+      { big: 1, t: 1, l: 1, inn: 1, bigVal: '942 m²', cornersVal: '163.28 m²', innerVal: '25.12 m²', total: '1130.4 m²', html: '沿上边 12 m，再沿右边向下 4 m 到门框上端，共用 16 m，还剩 4 m；在仓库内扫出半径 4 m 的半圆：3.14×4²÷2＝<strong>25.12 m²</strong>。' },
+      { big: 1, t: 1, l: 1, inn: 1, bigVal: '942 m²', cornersVal: '163.28 m²', innerVal: '25.12 m²', total: '1130.4 m²', html: '合计：942＋50.24＋113.04＋25.12＝<strong>1130.4 m²</strong>。用 π 检验：300π＋16π＋36π＋8π＝360π＝1130.4 m²。' },
+    ];
+    let step = 0, cur = { big: 0, t: 0, l: 0, inn: 0 }, raf = null, playTimer = null, playing = false, lastAnimMs = 0;
+    const totalSteps = steps.length;
+
+    steps.forEach((_, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'player-dot'; b.setAttribute('aria-label', `第 ${i + 1} 步`);
+      b.addEventListener('click', () => { stopPlay(); go(i); });
+      dots.appendChild(b);
+    });
+    const dotEls = [...dots.children];
+
+    function render(state) {
+      const big = Math.max(0, Math.min(1, state.big));
+      const tp = Math.max(0, Math.min(1, state.t));
+      const lp = Math.max(0, Math.min(1, state.l));
+      const inn = Math.max(0, Math.min(1, state.inn));
+
+      if (big < .002) bigSector.style.opacity = '0';
+      else { bigSector.style.opacity = '1'; bigSector.setAttribute('d', sectorD(Ax, Ay, Rbig, 90, 90 + 270 * big)); }
+      if (tp < .002) tSector.style.opacity = '0';
+      else { tSector.style.opacity = '1'; tSector.setAttribute('d', sectorD(Tx, Ty, Rt, 0, 90 * tp)); }
+      if (lp < .002) lSector.style.opacity = '0';
+      else { lSector.style.opacity = '1'; lSector.setAttribute('d', sectorD(Lx, Ly, Rl, 0, 90 * lp)); }
+      inSector.style.opacity = inn < .002 ? '0' : '1';
+      if (inn >= .002) inSector.setAttribute('d', sectorD(Dx, Dy, Rin, 270, 270 - 180 * inn));
+
+      const [bgx, bgy] = pt(Ax, Ay, Rbig, 90 + 270 * big);
+      const bigOn = big > .002 && big < .998;
+      bigRope.setAttribute('x2', bgx.toFixed(2)); bigRope.setAttribute('y2', bgy.toFixed(2)); bigRope.style.opacity = bigOn ? '1' : '0';
+      bigDot.setAttribute('cx', bgx.toFixed(2)); bigDot.setAttribute('cy', bgy.toFixed(2)); bigDot.style.opacity = bigOn ? '1' : '0';
+
+      const [tx, ty] = pt(Tx, Ty, Rt, 90 * tp);
+      const tOn = tp > .002 && tp < .998;
+      tRope.setAttribute('x2', tx.toFixed(2)); tRope.setAttribute('y2', ty.toFixed(2)); tRope.style.opacity = tOn ? '1' : '0';
+      tDot.setAttribute('cx', tx.toFixed(2)); tDot.setAttribute('cy', ty.toFixed(2)); tDot.style.opacity = tOn ? '1' : '0';
+
+      const [lx, ly] = pt(Lx, Ly, Rl, 90 * lp);
+      const lOn = lp > .002 && lp < .998;
+      lRope.setAttribute('x2', lx.toFixed(2)); lRope.setAttribute('y2', ly.toFixed(2)); lRope.style.opacity = lOn ? '1' : '0';
+      lDot.setAttribute('cx', lx.toFixed(2)); lDot.setAttribute('cy', ly.toFixed(2)); lDot.style.opacity = lOn ? '1' : '0';
+
+      const [ix, iy] = pt(Dx, Dy, Rin, 270 - 180 * inn);
+      const iOn = inn > .002 && inn < .998;
+      inRope.setAttribute('x2', ix.toFixed(2)); inRope.setAttribute('y2', iy.toFixed(2)); inRope.style.opacity = iOn ? '1' : '0';
+      inDot.setAttribute('cx', ix.toFixed(2)); inDot.setAttribute('cy', iy.toFixed(2)); inDot.style.opacity = iOn ? '1' : '0';
+    }
+    function cancelAnim() { if (raf) { cancelAnimationFrame(raf); raf = null; } }
+    function animateTo(target, duration) {
+      cancelAnim();
+      const from = { ...cur };
+      if (duration <= 0 || (Math.abs(target.big - from.big) < .001 && Math.abs(target.t - from.t) < .001 && Math.abs(target.l - from.l) < .001 && Math.abs(target.inn - from.inn) < .001)) {
+        cur = { ...target }; render(cur); lastAnimMs = 0; return;
+      }
+      const start = performance.now();
+      lastAnimMs = duration;
+      function frame(now) {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = t * t * (3 - 2 * t);
+        cur = {
+          big: from.big + (target.big - from.big) * eased,
+          t: from.t + (target.t - from.t) * eased,
+          l: from.l + (target.l - from.l) * eased,
+          inn: from.inn + (target.inn - from.inn) * eased,
+        };
+        render(cur);
+        if (t < 1) raf = requestAnimationFrame(frame);
+        else { raf = null; cur = { ...target }; render(cur); }
+      }
+      raf = requestAnimationFrame(frame);
+    }
+    function paintStep() {
+      const s = steps[step];
+      $('[data-caption]').innerHTML = s.html;
+      $('[data-big]').textContent = s.bigVal;
+      $('[data-corners]').textContent = s.cornersVal;
+      $('[data-inner]').textContent = s.innerVal;
+      $('[data-total]').textContent = s.total;
+      root.classList.toggle('show-big', step >= 1);
+      root.classList.toggle('show-t', step >= 2);
+      root.classList.toggle('show-l', step >= 3);
+      root.classList.toggle('show-in', step >= 4);
+      $('[data-progress]').textContent = `第 ${step + 1} 步 / 共 ${totalSteps} 步`;
+      $('[data-prev]').disabled = step === 0;
+      $('[data-next]').disabled = step === totalSteps - 1;
+      $('[data-next]').textContent = step === totalSteps - 1 ? '已讲完' : '下一步 →';
+      dotEls.forEach((d, i) => d.setAttribute('aria-current', i === step ? 'true' : 'false'));
+    }
+    function go(n) {
+      const next = Math.max(0, Math.min(totalSteps - 1, n));
+      step = next; paintStep();
+      const target = { big: steps[step].big, t: steps[step].t, l: steps[step].l, inn: steps[step].inn };
+      const changed = ['big', 't', 'l', 'inn'].find((k) => Math.abs(target[k] - cur[k]) > .001);
+      let dur = 0;
+      if (changed) dur = changed === 'big' ? 3000 : (changed === 'l' ? 2000 : 1800);
+      animateTo(target, dur);
+      if (playing && step === totalSteps - 1) {
+        setTimeout(() => { if (playing && step === totalSteps - 1) stopPlay(); }, lastAnimMs + 1100);
+      }
+    }
+    function stopPlay() {
+      playing = false;
+      if (playTimer) { clearTimeout(playTimer); playTimer = null; }
+      $('[data-play]').textContent = '▶ 播放';
+    }
+    function playNext() {
+      if (!playing) return;
+      if (step >= totalSteps - 1) { stopPlay(); return; }
+      go(step + 1);
+      playTimer = setTimeout(playNext, lastAnimMs + 1500);
+    }
+    function togglePlay() {
+      if (playing) { stopPlay(); return; }
+      if (step === totalSteps - 1) { cancelAnim(); step = 0; cur = { big: 0, t: 0, l: 0, inn: 0 }; paintStep(); render(cur); }
+      playing = true;
+      $('[data-play]').textContent = '❚❚ 暂停';
+      playNext();
+    }
+    $('[data-next]').addEventListener('click', () => { stopPlay(); go(step + 1); });
+    $('[data-prev]').addEventListener('click', () => { stopPlay(); go(step - 1); });
+    $('[data-play]').addEventListener('click', togglePlay);
+    $('[data-reset]').addEventListener('click', () => { stopPlay(); cancelAnim(); step = 0; cur = { big: 0, t: 0, l: 0, inn: 0 }; paintStep(); render(cur); });
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); stopPlay(); go(step + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); stopPlay(); go(step - 1); }
+      if (e.key === ' ') { e.preventDefault(); togglePlay(); }
+    });
+    paintStep();
+    render(cur);
+  }
+</script>

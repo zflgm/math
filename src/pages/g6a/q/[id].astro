@@ -8,6 +8,10 @@ import MinuteHandPlayer from '../../../components/MinuteHandPlayer.astro';
 import EqualCoinsPlayer from '../../../components/EqualCoinsPlayer.astro';
 import BigSmallCoinPlayer from '../../../components/BigSmallCoinPlayer.astro';
 import CoinCornerPlayer from '../../../components/CoinCornerPlayer.astro';
+import DogYardPlayer from '../../../components/DogYardPlayer.astro';
+import CowQuarterPlayer from '../../../components/CowQuarterPlayer.astro';
+import SheepTrianglePlayer from '../../../components/SheepTrianglePlayer.astro';
+import CowWarehousePlayer from '../../../components/CowWarehousePlayer.astro';
 import TapeDiagram from '../../../components/TapeDiagram.astro';
 import { renderInline, renderRich, extractPitfall } from '../../../lib/render';
 import { unitMap } from '../../../data/units';
@@ -37,6 +41,10 @@ const animHints: Record<string, string> = {
   'coins-equal': '先看沿直线滚 1 圈，再看绕另一枚硬币滚 1 周：对比圆心走的路程和自转圈数。',
   'coin-around': '跟着小圆绕大圆滚一周：每点一次“下一步”，看圆心路程和自转圈数怎样一起变。',
   'coin-corner': '跟着游戏币从 A 沿 A→B→C 滚到“现在位置”：注意 B 处要绕圆弧，C 处不绕。',
+  'dog-yard': '小狗拴在房屋墙角：每点一次“下一步”，看它扫过的 3/4 个圆怎样一块一块拼出来。',
+  'cow-quarter': '牛拴在草地一角：跟着绳子扫过 1/4 个圆，再看剩下的草地有多少。',
+  'sheep-triangle': '小羊拴在正三角形顶点：先扫大扇形，再看绳子绕过两个底角各补出一个小扇形。',
+  'cow-warehouse': '牛拴在仓库外：先扫仓库外的大扇形，再依次绕过两个墙角，最后看绳子怎样伸进仓库扫出半圆。',
 };
 const animHint = animHints[animModel] || '跟着步骤走：每点一次“下一步”，数量关系就多露出一点。也可以按 ← → 键切换。';
 // 第一单元的线段图都是“思路图”，属于解析辅助，不进题目卡，放进解析区并默认折叠。
@@ -123,6 +131,10 @@ const siblings = q.variantOf
                 {animModel === 'coins-equal' && <EqualCoinsPlayer />}
                 {animModel === 'coin-around' && <BigSmallCoinPlayer />}
                 {animModel === 'coin-corner' && <CoinCornerPlayer />}
+                {animModel === 'dog-yard' && <DogYardPlayer />}
+                {animModel === 'cow-quarter' && <CowQuarterPlayer />}
+                {animModel === 'sheep-triangle' && <SheepTrianglePlayer />}
+                {animModel === 'cow-warehouse' && <CowWarehousePlayer />}
                 {(animModel === 'pct-discount' || !animModel) && pctVariant && <PercentDiscountPlayer variant={pctVariant} />}
               </section>
             )}

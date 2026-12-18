@@ -1,0 +1,214 @@
+---
+const Ax = 160, Ay = 110, R = 176;
+const sectorD = (cx, cy, r, a0, a1) => {
+  const toRad = (d) => d * Math.PI / 180;
+  const x0 = cx + r * Math.cos(toRad(a0)), y0 = cy + r * Math.sin(toRad(a0));
+  const x1 = cx + r * Math.cos(toRad(a1)), y1 = cy + r * Math.sin(toRad(a1));
+  const delta = a1 - a0;
+  const large = Math.abs(delta) > 180 ? 1 : 0;
+  const sweep = delta >= 0 ? 1 : 0;
+  return `M${cx} ${cy} L${x0.toFixed(2)} ${y0.toFixed(2)} A${r} ${r} 0 ${large} ${sweep} ${x1.toFixed(2)} ${y1.toFixed(2)} Z`;
+};
+const ghostD = sectorD(Ax, Ay, R, 0, 90);
+---
+<div class="cow-player" data-cow-player tabindex="0" aria-label="长方形草地一角拴牛的活动范围分步动画">
+  <div class="cow-head">
+    <div class="cow-stat"><span>草地面积</span><strong>60 m²</strong></div>
+    <div class="cow-stat"><span>牛能吃到</span><strong data-eaten>0 m²</strong></div>
+    <div class="cow-stat cow-stat-accent"><span>吃不到</span><strong data-left>60 m²</strong></div>
+    <div class="cow-stat"><span>绳长（半径）</span><strong>4 m</strong></div>
+  </div>
+
+  <div class="cow-stage">
+    <svg viewBox="0 0 760 480" role="img" aria-label="长方形草地长10米宽6米，左上角拴牛，绳长4米，牛能吃到四分之一圆">
+      <rect class="cow-grass" x="160" y="110" width="440" height="264"/>
+      <path class="cow-ghost" d={ghostD}/>
+      <path class="cow-sector" data-sector/>
+
+      <rect class="cow-border" x="160" y="110" width="440" height="264"/>
+      <text class="cow-grass-label" x="548" y="196">长方形草地</text>
+
+      <line class="cow-dim" x1="160" y1="78" x2="600" y2="78"/>
+      <line class="cow-dim" x1="160" y1="70" x2="160" y2="86"/>
+      <line class="cow-dim" x1="600" y1="70" x2="600" y2="86"/>
+      <text class="cow-dim-text" x="380" y="66">长 10 m</text>
+
+      <line class="cow-dim" x1="128" y1="110" x2="128" y2="374"/>
+      <line class="cow-dim" x1="120" y1="110" x2="136" y2="110"/>
+      <line class="cow-dim" x1="120" y1="374" x2="136" y2="374"/>
+      <text class="cow-dim-text" x="98" y="248">宽 6 m</text>
+
+      <line class="cow-rope" data-rope x1="160" y1="110" x2="336" y2="110"/>
+      <g class="cow-pet" data-pet transform="translate(336 110)">
+        <circle r="17" fill="#fef3c7" stroke="#b45309" stroke-width="2.4"/>
+        <text x="0" y="6" text-anchor="middle">牛</text>
+      </g>
+
+      <text class="cow-eaten-label" data-eaten-label x="248" y="226">能吃到 12.56 m²</text>
+      <text class="cow-left-label" data-left-label x="470" y="310">吃不到 47.44 m²</text>
+      <text class="cow-letter" x="132" y="102">A</text>
+      <circle cx="160" cy="110" r="5" fill="#172033"/>
+    </svg>
+  </div>
+
+  <p class="cow-caption" data-caption aria-live="polite"></p>
+
+  <div class="player-controls">
+    <button class="btn btn-sm" type="button" data-prev disabled>← 上一步</button>
+    <button class="btn btn-sm btn-primary" type="button" data-play>▶ 播放</button>
+    <button class="btn btn-sm" type="button" data-next>下一步 →</button>
+    <button class="btn btn-sm btn-ghost" type="button" data-reset>重置</button>
+    <span class="player-progress" data-progress>第 1 步 / 共 4 步</span>
+    <span class="player-dots" data-dots></span>
+  </div>
+</div>
+
+<style>
+.cow-player{margin-top:6px;outline:none}
+.cow-player:focus-visible{outline:2px solid var(--primary);outline-offset:4px;border-radius:12px}
+.cow-head{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.cow-stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:1px;min-width:0}
+.cow-stat span{font-size:11px;color:var(--muted);font-weight:650}
+.cow-stat strong{font-size:15px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.cow-stat-accent{background:var(--primary-50);border-color:var(--primary-100)}
+.cow-stat-accent strong{color:var(--primary-600)}
+.cow-stage{background:linear-gradient(180deg,#fbfdff,#f8fbff);border:1px solid var(--line);border-radius:14px;padding:4px 10px;overflow:hidden}
+.cow-stage svg{display:block;width:100%;height:auto;max-height:430px;margin:0 auto}
+.cow-grass{fill:#ecfdf5}
+.cow-border{fill:none;stroke:#15803d;stroke-width:2.8;stroke-linejoin:round}
+.cow-ghost{fill:none;stroke:#94a3b8;stroke-width:2;stroke-dasharray:7 6}
+.cow-sector{fill:#93c5fd;opacity:.72;stroke:#2563eb;stroke-width:2.4;stroke-linejoin:round}
+.cow-grass-label{font-family:var(--font-sans);font-size:15px;font-weight:700;fill:#15803d;text-anchor:middle}
+.cow-dim{stroke:#64748b;stroke-width:1.8}
+.cow-dim-text{font-family:var(--font-sans);font-size:15px;font-weight:700;fill:#475569;text-anchor:middle}
+.cow-rope{stroke:#d97706;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:7 5}
+.cow-pet text{font-family:var(--font-sans);font-size:14px;font-weight:800;fill:#78350f}
+.cow-eaten-label{font-family:var(--font-sans);font-size:16px;font-weight:850;fill:#1d4ed8;text-anchor:middle;opacity:0;transition:opacity .25s ease;paint-order:stroke;stroke:#eff6ff;stroke-width:5px}
+.cow-left-label{font-family:var(--font-sans);font-size:16px;font-weight:850;fill:#166534;text-anchor:middle;opacity:0;transition:opacity .25s ease;paint-order:stroke;stroke:#ecfdf5;stroke-width:5px}
+.cow-player.show-eaten .cow-eaten-label{opacity:1}
+.cow-player.show-left .cow-left-label{opacity:1}
+.cow-letter{font-family:var(--font-sans);font-size:20px;font-weight:800;fill:#172033}
+.cow-caption{font-size:14px;line-height:1.75;color:var(--ink-2);margin-top:12px;min-height:50px}
+.cow-caption strong{color:var(--primary-600)}
+@media (max-width:720px){.cow-head{grid-template-columns:repeat(2,1fr)}.player-dots{display:none}}
+</style>
+
+<script is:inline>
+  const root = document.querySelector('[data-cow-player]');
+  if (root) {
+    const $ = (sel) => root.querySelector(sel);
+    const Ax = 160, Ay = 110, R = 176;
+    const sector = $('[data-sector]'), rope = $('[data-rope]'), pet = $('[data-pet]');
+    const dots = $('[data-dots]');
+    function sectorD(cx, cy, r, a0, a1) {
+      const toRad = (d) => d * Math.PI / 180;
+      const x0 = cx + r * Math.cos(toRad(a0)), y0 = cy + r * Math.sin(toRad(a0));
+      const x1 = cx + r * Math.cos(toRad(a1)), y1 = cy + r * Math.sin(toRad(a1));
+      const delta = a1 - a0;
+      const large = Math.abs(delta) > 180 ? 1 : 0;
+      const sweep = delta >= 0 ? 1 : 0;
+      return `M${cx} ${cy} L${x0.toFixed(2)} ${y0.toFixed(2)} A${r} ${r} 0 ${large} ${sweep} ${x1.toFixed(2)} ${y1.toFixed(2)} Z`;
+    }
+    const steps = [
+      { sweep: 0, eaten: '0 m²', left: '60 m²', html: '长方形草地长 10 m、宽 6 m：10×6＝<strong>60 m²</strong>。木桩拴在左上角 A 处，绳长 4 m。' },
+      { sweep: 90, eaten: '12.56 m²', left: '47.44 m²', html: '草地的两条边挡住 90°，且 4＜6、4＜10，绳子不会绕到其他角。牛能吃到的是半径 4 m 的 1/4 圆：3.14×4²÷4＝<strong>12.56 m²</strong>。' },
+      { sweep: 90, eaten: '12.56 m²', left: '47.44 m²', html: '吃不到的草地＝整块草地−能吃到：60−12.56＝<strong>47.44 m²</strong>。' },
+      { sweep: 90, eaten: '12.56 m²', left: '47.44 m²', html: '检验：12.56＋47.44＝60 m²，正好是整块草地。答：这头牛无法吃到草的草地面积是 47.44 m²。' },
+    ];
+    let step = 0, curSweep = 0, raf = null, playTimer = null, playing = false, lastAnimMs = 0;
+    const totalSteps = steps.length;
+
+    steps.forEach((_, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'player-dot'; b.setAttribute('aria-label', `第 ${i + 1} 步`);
+      b.addEventListener('click', () => { stopPlay(); go(i); });
+      dots.appendChild(b);
+    });
+    const dotEls = [...dots.children];
+
+    function render(sweep) {
+      const s = Math.max(0, Math.min(90, sweep));
+      if (s < .01) sector.style.opacity = '0';
+      else {
+        sector.style.opacity = '1';
+        sector.setAttribute('d', sectorD(Ax, Ay, R, 0, s));
+      }
+      const rad = s * Math.PI / 180;
+      const ex = Ax + R * Math.cos(rad), ey = Ay + R * Math.sin(rad);
+      rope.setAttribute('x2', ex.toFixed(2)); rope.setAttribute('y2', ey.toFixed(2));
+      pet.setAttribute('transform', `translate(${ex.toFixed(2)} ${ey.toFixed(2)})`);
+    }
+    function cancelAnim() { if (raf) { cancelAnimationFrame(raf); raf = null; } }
+    function animateTo(target, duration) {
+      cancelAnim();
+      const from = curSweep;
+      if (duration <= 0 || Math.abs(target - from) < .1) {
+        curSweep = target; render(target); lastAnimMs = 0; return;
+      }
+      const start = performance.now();
+      lastAnimMs = duration;
+      function frame(now) {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = t * t * (3 - 2 * t);
+        curSweep = from + (target - from) * eased;
+        render(curSweep);
+        if (t < 1) raf = requestAnimationFrame(frame);
+        else { raf = null; curSweep = target; render(target); }
+      }
+      raf = requestAnimationFrame(frame);
+    }
+    function paintStep() {
+      const s = steps[step];
+      $('[data-caption]').innerHTML = s.html;
+      $('[data-eaten]').textContent = s.eaten;
+      $('[data-left]').textContent = s.left;
+      root.classList.toggle('show-eaten', step >= 1);
+      root.classList.toggle('show-left', step >= 2);
+      $('[data-progress]').textContent = `第 ${step + 1} 步 / 共 ${totalSteps} 步`;
+      $('[data-prev]').disabled = step === 0;
+      $('[data-next]').disabled = step === totalSteps - 1;
+      $('[data-next]').textContent = step === totalSteps - 1 ? '已讲完' : '下一步 →';
+      dotEls.forEach((d, i) => d.setAttribute('aria-current', i === step ? 'true' : 'false'));
+    }
+    function go(n) {
+      const next = Math.max(0, Math.min(totalSteps - 1, n));
+      step = next; paintStep();
+      const target = steps[step].sweep;
+      const diff = Math.abs(target - curSweep);
+      const dur = diff < .1 ? 0 : Math.max(1400, Math.round(diff / 90 * 2400));
+      animateTo(target, dur);
+      if (playing && step === totalSteps - 1) {
+        setTimeout(() => { if (playing && step === totalSteps - 1) stopPlay(); }, lastAnimMs + 1100);
+      }
+    }
+    function stopPlay() {
+      playing = false;
+      if (playTimer) { clearTimeout(playTimer); playTimer = null; }
+      $('[data-play]').textContent = '▶ 播放';
+    }
+    function playNext() {
+      if (!playing) return;
+      if (step >= totalSteps - 1) { stopPlay(); return; }
+      go(step + 1);
+      playTimer = setTimeout(playNext, lastAnimMs + 1500);
+    }
+    function togglePlay() {
+      if (playing) { stopPlay(); return; }
+      if (step === totalSteps - 1) { cancelAnim(); step = 0; curSweep = 0; paintStep(); render(0); }
+      playing = true;
+      $('[data-play]').textContent = '❚❚ 暂停';
+      playNext();
+    }
+    $('[data-next]').addEventListener('click', () => { stopPlay(); go(step + 1); });
+    $('[data-prev]').addEventListener('click', () => { stopPlay(); go(step - 1); });
+    $('[data-play]').addEventListener('click', togglePlay);
+    $('[data-reset]').addEventListener('click', () => { stopPlay(); cancelAnim(); step = 0; curSweep = 0; paintStep(); render(0); });
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); stopPlay(); go(step + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); stopPlay(); go(step - 1); }
+      if (e.key === ' ') { e.preventDefault(); togglePlay(); }
+    });
+    paintStep();
+    render(0);
+  }
+</script>
