@@ -100,7 +100,6 @@ const ticks = Array.from({ length: 12 }, (_, i) => {
       { p: 1, html: '分针扫过的面积：$3.14\\times10^2\\div2=314\\div2=$<strong>157 cm²</strong>。' },
     ];
     const totalSteps = steps.length;
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     steps.forEach((_, i) => {
       const b = document.createElement('button');
@@ -150,14 +149,14 @@ const ticks = Array.from({ length: 12 }, (_, i) => {
     function animateTo(target, duration) {
       cancelAnim();
       const from = curP;
-      if (reduced || duration <= 0 || Math.abs(target - from) < .001) {
+      if (duration <= 0 || Math.abs(target - from) < .001) {
         curP = target; render(target); lastAnimMs = 0; return;
       }
       const start = performance.now();
       lastAnimMs = duration;
       function frame(now) {
         const t = Math.min(1, (now - start) / duration);
-        const eased = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        const eased = t * t * (3 - 2 * t);
         curP = from + (target - from) * eased;
         render(curP);
         if (t < 1) raf = requestAnimationFrame(frame);
@@ -183,7 +182,7 @@ const ticks = Array.from({ length: 12 }, (_, i) => {
       paintStep();
       const target = steps[step].p;
       const diff = Math.abs(target - curP);
-      const dur = reduced ? 0 : (diff < .01 ? 0 : Math.max(500, Math.min(1200, diff * 1500)));
+      const dur = diff < .01 ? 0 : Math.max(1400, Math.round(diff * 2600));
       animateTo(target, dur);
       if (playing && step === totalSteps - 1) {
         setTimeout(() => { if (playing && step === totalSteps - 1) stopPlay(); }, lastAnimMs + 900);
@@ -198,7 +197,7 @@ const ticks = Array.from({ length: 12 }, (_, i) => {
       if (!playing) return;
       if (step >= totalSteps - 1) { stopPlay(); return; }
       go(step + 1);
-      playTimer = setTimeout(playNext, lastAnimMs + (reduced ? 900 : 1500));
+      playTimer = setTimeout(playNext, lastAnimMs + 1500);
     }
     function togglePlay() {
       if (playing) { stopPlay(); return; }

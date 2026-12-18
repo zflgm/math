@@ -136,7 +136,6 @@
       { d: TOTAL, straight: '14 cm', arc: 'π cm', total: '14+π≈17.14 cm', html: '圆心总路程：AB 段 <strong>8</strong> ＋ B 处圆弧 <strong>π</strong> ＋ BC 段 <strong>6</strong> ＝ <strong>14＋π ≈ 17.14 cm</strong>。' },
     ];
     const totalSteps = steps.length;
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     steps.forEach((_, i) => {
       const b = document.createElement('button');
@@ -176,7 +175,7 @@
     function animateTo(target, duration) {
       cancelAnim();
       const from = curDist;
-      if (reduced || duration <= 0 || Math.abs(target - from) < .5) {
+      if (duration <= 0 || Math.abs(target - from) < .5) {
         curDist = target; render(target); lastAnimMs = 0; return;
       }
       const start = performance.now();
@@ -214,7 +213,7 @@
       paintStep();
       const target = steps[step].d;
       const diff = Math.abs(target - curDist);
-      const dur = reduced ? 0 : (diff < .5 ? 0 : Math.max(450, Math.min(1300, diff / .75)));
+      const dur = diff < .5 ? 0 : Math.max(1200, Math.min(2600, diff * 4.5));
       animateTo(target, dur);
       if (playing && step === totalSteps - 1) {
         setTimeout(() => { if (playing && step === totalSteps - 1) stopPlay(); }, lastAnimMs + 900);
@@ -229,7 +228,7 @@
       if (!playing) return;
       if (step >= totalSteps - 1) { stopPlay(); return; }
       go(step + 1);
-      playTimer = setTimeout(playNext, lastAnimMs + (reduced ? 950 : 1550));
+      playTimer = setTimeout(playNext, lastAnimMs + 1500);
     }
     function togglePlay() {
       if (playing) { stopPlay(); return; }
