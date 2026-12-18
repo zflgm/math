@@ -3,10 +3,10 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { units } from '../data/units';
 const all = await getCollection('questions');
-const published = all.filter((q) => q.data.status === 'published');
 const total = all.length;
 const hard = all.filter((q) => q.data.level === '🔴').length;
 const counts = Object.fromEntries(units.map((u) => [u.id, all.filter((q) => q.data.unit === u.id)]));
+const animCount = all.filter((q) => q.data.animModel).length;
 const sample = ['s07-16', 's12-22', 's13-22'].map((id) => all.find((q) => q.data.id.toLowerCase() === id)).filter(Boolean);
 ---
 <BaseLayout title="小学数学 · 培优｜六年级上册">
@@ -15,25 +15,25 @@ const sample = ['s07-16', 's12-22', 's13-22'].map((id) => all.find((q) => q.data
       <div class="hero-copy">
         <span class="eyebrow">2024 人教版 · 六年级上册</span>
         <h1>把一道题讲透，<br />再去做下一道。</h1>
-        <p class="lead">按年级、学期、单元整理的六年级上册数学培优题库。每道题按“题目 → 圈条件 → 思路拆解 → 规范解答 → 易错点 → 变式”六段呈现，重点模型配分步动画。</p>
+        <p class="lead">按年级、学期、单元整理的六年级上册数学培优题库。每题都有题目、破题关键和完整解答，重点模型还配有分步动画。</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="/g6a/">进入六年级上册 →</a>
           <a class="btn" href="#sample">看打样题</a>
         </div>
       </div>
       <div class="hero-panel card" aria-label="题库概况">
-        <div class="stat"><strong>{total}</strong><span>精选题目</span></div>
-        <div class="stat"><strong>{hard}</strong><span>🔴 思路难点</span></div>
-        <div class="stat"><strong>{published.length}</strong><span>已精讲</span></div>
-        <div class="stat"><strong>{units.length}</strong><span>学习单元</span></div>
+        <div class="stat"><strong>{total}</strong><span>道精讲</span></div>
+        <div class="stat"><strong>{units.length}</strong><span>个学习单元</span></div>
+        <div class="stat"><strong>{hard}</strong><span>道思路难点</span></div>
+        <div class="stat"><strong>{animCount}</strong><span>道分步动画</span></div>
         <div class="panel-note">先做精，再做大。当前版本先把六年级上册做扎实。</div>
       </div>
     </div>
   </section>
 
   <section class="features container" aria-label="页面特点">
-    <div class="feature card"><span class="f-ico">①</span><div><h2>六段讲解</h2><p>不是直接给答案，而是把“卡在哪一步”摆出来。</p></div></div>
-    <div class="feature card"><span class="f-ico">②</span><div><h2>分步动画</h2><p>一步一个动作，可暂停、可上一步、可重播。</p></div></div>
+    <div class="feature card"><span class="f-ico">①</span><div><h2>分层精讲</h2><p>破题关键、分步解答、易错提醒、同型变式，按题型需要分层呈现。</p></div></div>
+    <div class="feature card"><span class="f-ico">②</span><div><h2>分步动画</h2><p>重点模型一步一步演示数量变化，可暂停、可回放。</p></div></div>
     <div class="feature card"><span class="f-ico">③</span><div><h2>投影与打印</h2><p>大字号、少装饰，投屏清楚，打印也能直接当讲义。</p></div></div>
   </section>
 
@@ -48,14 +48,13 @@ const sample = ['s07-16', 's12-22', 's13-22'].map((id) => all.find((q) => q.data
     <div class="unit-grid">
       {units.map((u) => {
         const list = counts[u.id] ?? [];
-        const pub = list.filter((q) => q.data.status === 'published').length;
         const hardN = list.filter((q) => q.data.level === '🔴').length;
         return (
           <a class="unit-card card" href={`/g6a/unit-${u.id}/`}>
-            <div class="unit-top"><span class="unit-no">{u.id}</span><span class="unit-count">{list.length} 题</span></div>
+            <div class="unit-top"><span class="unit-no">第 {Number(u.id)} 单元</span><span class="unit-arrow" aria-hidden="true">→</span></div>
             <h3>{u.title}</h3>
             <p>{u.description}</p>
-            <div class="unit-meta"><span class="badge badge-red">🔴 {hardN}</span><span class="small muted">已精讲 {pub}</span></div>
+            <div class="unit-meta"><span class="unit-total">{list.length} 题</span><span class="badge badge-red">🔴 难点 {hardN}</span></div>
           </a>
         );
       })}
@@ -68,6 +67,7 @@ const sample = ['s07-16', 's12-22', 's13-22'].map((id) => all.find((q) => q.data
         <h2 class="section-title">打样题 · 百分数“先卖后打折”</h2>
         <p class="section-sub">三道同型压轴题放在一起讲：一个动画模型，服务三道题。</p>
       </div>
+      <span class="badge badge-blue sample-badge">1 个模型 · 3 道题</span>
     </div>
     <div class="sample-grid">
       {sample.map((q) => (
@@ -100,32 +100,42 @@ const sample = ['s07-16', 's12-22', 's13-22'].map((id) => all.find((q) => q.data
 .feature h2{font-size:15px;font-weight:800;line-height:1.4}
 .feature p{font-size:13px;color:var(--muted);line-height:1.6;margin-top:2px}
 .units-section,.sample-section{margin-top:48px}
+.sample-section{scroll-margin-top:84px}
 .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px}
-.unit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.unit-card:last-child:nth-child(3n+1){grid-column:1/-1}
-.unit-card{padding:18px;display:flex;flex-direction:column;gap:8px;color:inherit;transition:border-color .16s,box-shadow .16s,transform .16s}
+.unit-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.unit-card{padding:18px;display:flex;flex-direction:column;gap:8px;color:inherit;transition:border-color .16s,box-shadow .16s,transform .16s;grid-column:span 3}
+.unit-card:nth-child(n+5){grid-column:span 4}
 .unit-card:hover{text-decoration:none;border-color:#c7d7fb;box-shadow:var(--shadow-2);transform:translateY(-1px)}
-.unit-top{display:flex;align-items:center;justify-content:space-between}
-.unit-no{font-family:var(--font-mono);font-size:12px;font-weight:800;color:var(--primary-600);background:var(--primary-50);padding:2px 7px;border-radius:6px}
-.unit-count{font-size:12px;color:var(--muted);font-weight:650}
+.unit-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.unit-no{font-family:var(--font-mono);font-size:12px;font-weight:800;color:var(--primary-600);background:var(--primary-50);padding:2px 7px;border-radius:6px;white-space:nowrap}
+.unit-arrow{color:#b6c4dc;font-size:15px;font-weight:800;line-height:1;transition:color .16s,transform .16s}
+.unit-card:hover .unit-arrow{color:var(--primary-600);transform:translateX(2px)}
 .unit-card h3{font-size:18px;font-weight:800;line-height:1.35}
 .unit-card p{font-size:13px;color:var(--muted);line-height:1.65;flex:1}
 .unit-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px}
+.unit-total{font-size:12.5px;color:var(--muted);font-weight:700}
+.sample-badge{flex:none;align-self:flex-end}
 .sample-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .sample-card{padding:18px;display:flex;flex-direction:column;gap:10px;color:inherit;transition:border-color .16s,box-shadow .16s,transform .16s}
 .sample-card:hover{text-decoration:none;border-color:#c7d7fb;box-shadow:var(--shadow-2);transform:translateY(-1px)}
 .sample-top{display:flex;justify-content:flex-end;align-items:center}
 .sample-card h3{font-size:17px;font-weight:800;line-height:1.4}
 .sample-card p{font-size:13px;color:var(--muted);line-height:1.65;flex:1}
-.sample-link{font-size:13px;font-weight:800;color:var(--primary-600)}
-@media (max-width:960px){
+.sample-link{font-size:13px;font-weight:800;color:var(--primary-600);transition:transform .16s}
+.sample-card:hover .sample-link{transform:translateX(2px)}
+@media (max-width:1080px){
   .hero .container{grid-template-columns:1fr;gap:26px}
-  .unit-grid,.sample-grid{grid-template-columns:repeat(2,1fr)}
+  .unit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .unit-card,.unit-card:nth-child(n+5){grid-column:auto}
+  .unit-card:last-child:nth-child(odd){grid-column:1/-1}
+  .sample-grid{grid-template-columns:repeat(2,1fr)}
   .features{grid-template-columns:1fr}
 }
 @media (max-width:640px){
   .hero{padding-top:34px}
   .unit-grid,.sample-grid{grid-template-columns:1fr}
+  .unit-card:last-child:nth-child(odd){grid-column:auto}
   .sec-head{align-items:flex-start;flex-direction:column}
+  .sample-badge{align-self:flex-start}
 }
 </style>
