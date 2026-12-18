@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 200" width="760" height="200" role="img" aria-label="线段A有4小段，线段B有6小段">
+  <rect width="760" height="200" fill="#ffffff"/>
+  <g stroke="#1f2937" stroke-width="3" stroke-linecap="round" fill="none">
+    <!-- A: 4 equal segments -->
+    <text x="55" y="78" stroke="none" fill="#111827" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="28" font-weight="600">A：</text>
+    <path d="M110 70 H478"/>
+    <path d="M110 55 V85 M202 55 V85 M294 55 V85 M386 55 V85 M478 55 V85"/>
+    <!-- B: 6 equal segments -->
+    <text x="55" y="142" stroke="none" fill="#111827" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="28" font-weight="600">B：</text>
+    <path d="M110 130 H662"/>
+    <path d="M110 115 V145 M202 115 V145 M294 115 V145 M386 115 V145 M478 115 V145 M570 115 V145 M662 115 V145"/>
+  </g>
+</svg>

@@ -121,7 +121,7 @@ assert len(out) == 267, len(out)
 assert len({x["id"] for x in out}) == 267
 
 # apply hand-polished overrides if present (e.g. unit01_overrides.json)
-for override_name in ("unit01_overrides.json", "unit02_overrides.json", "unit03_overrides.json"):
+for override_name in ("unit01_overrides.json", "unit02_overrides.json", "unit03_overrides.json", "unit04_overrides.json"):
     override_file = BASE / "src/data" / override_name
     if override_file.exists():
         raw_override = json.loads(override_file.read_text(encoding="utf-8"))
@@ -165,21 +165,8 @@ MOVE_TO = {
     "S16-13": "07",
 }
 
-# 第 02 单元复盘时，随迁移一并补上题干/答案的目录卡（仍为 catalog，待第 04 单元复盘再定稿）。
-MOVE_PATCH = {
-    "S07-13": {
-        "title": "师徒零件合格率",
-        "stem": "师徒两人一起加工一批零件。师傅加工的零件中，合格的比不合格的多 54 个，合格率为 95%；徒弟比师傅少加工 20 个零件，其中不合格的有 8 个。这批零件的合格率为（　）。",
-        "answer": "89%",
-        "clue": "师傅：不合格 x 个，合格 x＋54 个，合格率 95%；徒弟比师傅少 20 个、不合格 8 个。先反推师傅总数，再算总合格率。",
-    },
-    "S08-23": {
-        "title": "效率提高百分之几",
-        "stem": "某工程队修一条路，原计划 15 天完成，实际用 12 天就修完了。工作效率比原计划提高了百分之多少？",
-        "answer": "25%",
-        "clue": "原效率 1/15，实际效率 1/12；用“提高的部分÷原效率”求百分之几。",
-    },
-}
+# 第 04 单元定稿后，这两道题的题干/精讲由 unit04_overrides.json 统一提供。
+MOVE_PATCH = {}
 
 # 33 道不进入当前题表，移入资料归档数据库（页面 /archive/）
 ARCHIVE_META = {
@@ -316,6 +303,7 @@ assert not (set(ARCHIVE_META) & set(MOVE_TO)), "同一题不能既归档又移�
 (BASE / "src/data/archive.json").write_text(json.dumps(archived, ensure_ascii=False, indent=1), encoding="utf-8")
 from collections import Counter
 print("active", len(active), Counter(x["unit"] for x in active), Counter(x["status"] for x in active), Counter(x["level"] for x in active))
-assert sum(1 for x in active if x["status"] == "published") == 119
-assert sum(1 for x in active if x["status"] == "catalog") == 78
+assert sum(1 for x in active if x["status"] == "published") == 145
+assert sum(1 for x in active if x["status"] == "catalog") == 52
+assert sum(1 for x in active if x["unit"] == "04" and x["status"] == "published") == 37
 print("archive", len(archived), Counter(x["archiveCategory"] for x in archived))
