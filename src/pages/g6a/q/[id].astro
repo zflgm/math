@@ -24,8 +24,21 @@ const solution = solutionLines.join('\n');
 const animVariants: Record<string, 'S07-16' | 'S12-22' | 'S13-22'> = { 'S07-16': 'S07-16', 'S12-22': 'S12-22', 'S13-22': 'S13-22' };
 const animVariant = animVariants[q.id];
 // 第一单元的线段图都是“思路图”，属于解析辅助，不进题目卡，放进解析区并默认折叠。
+const allQuestions = await getCollection('questions');
+const unitNumbers = new Map(
+  allQuestions
+    .filter((x) => x.data.unit === q.unit && x.data.status === 'published')
+    .sort((a, b) => a.data.order - b.data.order)
+    .map((x, i) => [x.data.id, i + 1]),
+);
 const siblings = q.variantOf
-  ? (await getCollection('questions')).filter((x) => x.data.variantOf === q.variantOf && x.data.id !== q.id && x.data.status === 'published').map((x) => x.data)
+  ? allQuestions
+      .filter((x) => x.data.variantOf === q.variantOf && x.data.id !== q.id && x.data.status === 'published')
+      .sort((a, b) => a.data.order - b.data.order)
+      .map((x) => ({
+        ...x.data,
+        indexLabel: unitNumbers.has(x.data.id) ? `本单元第${unitNumbers.get(x.data.id)}题` : x.data.title,
+      }))
   : [];
 ---
 <BaseLayout title={`${q.title}｜六年级上册`} description={q.clue || q.title}>
@@ -128,7 +141,7 @@ const siblings = q.variantOf
                 <div class="variant-list">
                   {siblings.map((s) => (
                     <a class="variant-item" href={`/g6a/q/${s.id.toLowerCase()}/`}>
-                      <span class="qid">{s.id}</span>
+                      <span class="qid">{s.indexLabel}</span>
                       <span class="variant-title">{s.title}</span>
                       <span class="variant-arrow">→</span>
                     </a>
@@ -191,6 +204,7 @@ const siblings = q.variantOf
 .variant-list{display:flex;flex-direction:column;gap:8px}
 .variant-item{display:flex;align-items:center;gap:10px;padding:11px 14px;border:1px solid var(--line);border-radius:10px;color:var(--ink);font-size:14px;font-weight:700;transition:border-color .16s,background .16s}
 .variant-item:hover{text-decoration:none;border-color:#c7d7fb;background:var(--primary-50)}
+.qid{flex:none;padding:3px 9px;border-radius:6px;background:#eef4ff;color:var(--primary-600);font-size:12.5px;font-weight:800;white-space:nowrap}
 .variant-title{flex:1}
 .variant-arrow{color:var(--primary-600);font-weight:800}
 .empty-card{padding:26px 24px;margin-bottom:18px}
