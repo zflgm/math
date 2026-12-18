@@ -244,6 +244,7 @@
    "level": "🔴",
    "unit": "04",
    "status": "published",
+   "animModel": "seg-billing",
    "order": 426
   },
   "S07-16": {
@@ -275,6 +276,7 @@
    "level": "🔴",
    "unit": "04",
    "status": "published",
+   "animModel": "invariant-parts",
    "order": 431
   },
   "S08-24": {

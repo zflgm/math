@@ -1,0 +1,334 @@
+---
+// 环形跑道同向追及：小明 8 分钟一圈（快），爷爷 10 分钟一圈（慢）。
+// 角度约定：0° 在正上方，顺时针为正。
+const CX = 300;
+const CY = 215;
+const R_OUT = 136;
+const R_IN = 104;
+const R_MID = 120;
+const R_MO = 130; // 小明跑在自己的“外半环”上
+const R_MI = 110; // 爷爷跑在“内半环”上
+const ARC_MO = 140; // 1 分钟弧：画在跑道外侧，避开圆点
+const ARC_MI = 100; // 1 分钟弧：画在跑道内侧
+
+const rad = (d: number) => (d * Math.PI) / 180;
+const px = (r: number, d: number) => CX + r * Math.sin(rad(d));
+const py = (r: number, d: number) => CY - r * Math.cos(rad(d));
+const pt = (r: number, d: number) => `${px(r, d).toFixed(2)} ${py(r, d).toFixed(2)}`;
+
+const arc = (r: number, a1: number, a2: number) =>
+  `M${pt(r, a1)} A${r} ${r} 0 ${a2 - a1 > 180 ? 1 : 0} 1 ${pt(r, a2)}`;
+
+const ticks = [90, 180, 270].map((d) => ({
+  x1: px(111, d).toFixed(2),
+  y1: py(111, d).toFixed(2),
+  x2: px(129, d).toFixed(2),
+  y2: py(129, d).toFixed(2),
+}));
+
+// 1 分钟：小明转 45°（1/8 圈）、爷爷转 36°（1/10 圈），相差 9°（1/40 圈）
+const arcMing = arc(ARC_MO, 0, 45);
+const arcGrandpa = arc(ARC_MI, 0, 36);
+const gapArc = arc(161, 36, 45);
+const dirArc = arc(R_MID, 32, 80);
+---
+
+<div class="chs-player" data-chs-player tabindex="0" aria-label="环形跑道同向追及分步动画：每分钟追近 1/40 圈，40 分钟多跑一整圈">
+  <div class="chs-head">
+    <div class="chs-stat"><span>一圈看作</span><strong>1</strong></div>
+    <div class="chs-stat"><span>小明（快）</span><strong>8 分钟 / 圈</strong></div>
+    <div class="chs-stat"><span>爷爷（慢）</span><strong>10 分钟 / 圈</strong></div>
+    <div class="chs-stat chs-stat-accent"><span>每分钟追近</span><strong>1/40 圈</strong></div>
+  </div>
+
+  <div class="chs-legend">
+    <span><i class="chs-dot chs-dot-m"></i>小明（外半环）</span>
+    <span><i class="chs-dot chs-dot-g"></i>爷爷（内半环）</span>
+    <span class="chs-legend-note">同时 · 同地 · 同方向</span>
+  </div>
+
+  <div class="chs-stage">
+    <svg viewBox="128 48 344 320" role="img" aria-label="环形跑道示意：两个点的位置与相差圈数">
+      <defs>
+        <marker id="chsAr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M1 1 L9 5 L1 9 z" fill="#94a3b8"/>
+        </marker>
+      </defs>
+
+      <circle class="chs-track" cx={CX} cy={CY} r={R_OUT} />
+      <circle class="chs-hole" cx={CX} cy={CY} r={R_IN} />
+      <circle class="chs-mid" cx={CX} cy={CY} r={R_MID} />
+
+      {ticks.map((t) => <line class="chs-tick" x1={t.x1} y1={t.y1} x2={t.x2} y2={t.y2} />)}
+
+      <line class="chs-start" x1={px(R_IN, 0).toFixed(2)} y1={py(R_IN, 0).toFixed(2)} x2={px(R_OUT, 0).toFixed(2)} y2={py(R_OUT, 0).toFixed(2)} />
+      <text class="chs-start-t" x={CX} y={CY - R_OUT - 13}>起点</text>
+
+      <path class="chs-dir" d={dirArc} marker-end="url(#chsAr)" />
+
+      <g data-arcs>
+        <path class="chs-arc chs-arc-m" d={arcMing} />
+        <path class="chs-arc chs-arc-g" d={arcGrandpa} />
+        <text class="chs-arc-l chs-arc-l-m" x={px(152, 50).toFixed(2)} y={py(152, 50).toFixed(2)}>1/8 圈</text>
+        <text class="chs-arc-l chs-arc-l-g" x={px(86, 30).toFixed(2)} y={py(86, 30).toFixed(2)}>1/10 圈</text>
+      </g>
+
+      <g data-gap>
+        <line class="chs-gap-tick" x1={px(145, 36).toFixed(2)} y1={py(145, 36).toFixed(2)} x2={px(161, 36).toFixed(2)} y2={py(161, 36).toFixed(2)} />
+        <line class="chs-gap-tick" x1={px(145, 45).toFixed(2)} y1={py(145, 45).toFixed(2)} x2={px(161, 45).toFixed(2)} y2={py(161, 45).toFixed(2)} />
+        <path class="chs-gap-arc" d={gapArc} />
+        <text class="chs-gap-lbl" x={px(174, 40.5).toFixed(2)} y={py(174, 40.5).toFixed(2)}>1/40 圈</text>
+      </g>
+
+      <text class="chs-time" data-time x={CX} y={CY - 16}>0 分钟</text>
+      <text class="chs-gap-t" data-gaptop x={CX} y={CY + 12}>两人都在起点</text>
+      <text class="chs-laps" data-laps x={CX} y={CY + 38}>同时、同地、同方向出发</text>
+      <text class="chs-verdict" data-verdict x={CX} y={CY + 64}>正好多跑 1 圈</text>
+
+      <g class="chs-dots chs-dots-g" data-dot-g transform={`translate(${px(R_MI, 0).toFixed(2)} ${py(R_MI, 0).toFixed(2)})`}>
+        <circle r="9" />
+        <text y="0.5" dy="0.36em">爷</text>
+      </g>
+      <g class="chs-dots chs-dots-m" data-dot-m transform={`translate(${px(R_MO, 0).toFixed(2)} ${py(R_MO, 0).toFixed(2)})`}>
+        <circle r="9" />
+        <text y="0.5" dy="0.36em">明</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="chs-gapbar">
+    <span class="chs-gapbar-l">相差</span>
+    <div class="chs-gapbar-track"><i data-gapfill></i><span class="chs-gapbar-mark"></span></div>
+    <b data-gapval>0.00 圈</b>
+  </div>
+
+  <p class="chs-caption" data-caption aria-live="polite"></p>
+
+  <div class="player-controls">
+    <button class="btn btn-sm" type="button" data-prev disabled>← 上一步</button>
+    <button class="btn btn-sm btn-primary" type="button" data-play>▶ 播放</button>
+    <button class="btn btn-sm" type="button" data-next>下一步 →</button>
+    <button class="btn btn-sm btn-ghost" type="button" data-reset>重置</button>
+    <span class="player-progress" data-progress>第 1 步 / 共 5 步</span>
+    <span class="player-dots" data-dots></span>
+  </div>
+</div>
+
+<style>
+.chs-player{margin-top:6px;outline:none}
+.chs-player:focus-visible{outline:2px solid var(--primary);outline-offset:4px;border-radius:12px}
+.chs-head{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px}
+.chs-stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:1px;min-width:0}
+.chs-stat span{font-size:11px;color:var(--muted);font-weight:650}
+.chs-stat strong{font-size:15px;font-weight:800;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.chs-stat-accent{background:var(--primary-50);border-color:var(--primary-100)}
+.chs-stat-accent strong{color:var(--primary-600)}
+.chs-legend{display:flex;gap:16px;align-items:center;font-size:12.5px;color:var(--muted);font-weight:650;margin:0 0 8px 2px;flex-wrap:wrap}
+.chs-legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:1px}
+.chs-dot-m{background:#2563eb}
+.chs-dot-g{background:#d97706}
+.chs-legend-note{color:#94a3b8}
+.chs-stage{background:linear-gradient(180deg,#fbfdff,#f8fbff);border:1px solid var(--line);border-radius:14px;padding:4px 10px;overflow:hidden}
+.chs-stage svg{display:block;width:100%;max-width:470px;height:auto;margin:0 auto}
+
+.chs-track{fill:#eef3f8;stroke:none}
+.chs-hole{fill:#fbfdff;stroke:none}
+.chs-mid{fill:none;stroke:#cbd5e1;stroke-width:1.4;stroke-dasharray:8 7}
+.chs-tick{stroke:#c3cedc;stroke-width:1.6}
+.chs-start{stroke:#0f172a;stroke-width:3;stroke-linecap:round}
+.chs-start-t{font-family:var(--font-sans);font-size:12px;font-weight:800;fill:#0f172a;text-anchor:middle}
+.chs-dir{fill:none;stroke:#94a3b8;stroke-width:2;opacity:.5}
+
+[data-arcs]{opacity:0;transition:opacity .45s ease}
+.chs-arc{fill:none;stroke-width:4.4;stroke-linecap:round}
+.chs-arc-m{stroke:#2563eb}
+.chs-arc-g{stroke:#d97706}
+.chs-arc-l{font-family:var(--font-sans);font-size:12px;font-weight:800;paint-order:stroke;stroke:#fbfdff;stroke-width:4px}
+.chs-arc-l-m{fill:#1d4ed8;text-anchor:start}
+.chs-arc-l-g{fill:#b45309;text-anchor:end}
+
+[data-gap]{opacity:0;transition:opacity .4s ease}
+.chs-gap-tick{stroke:#dc2626;stroke-width:1.8;stroke-linecap:round}
+.chs-gap-arc{fill:none;stroke:#dc2626;stroke-width:2.6;stroke-linecap:round}
+.chs-gap-lbl{font-family:var(--font-sans);font-size:12.5px;font-weight:850;fill:#b91c1c;text-anchor:start;paint-order:stroke;stroke:#fbfdff;stroke-width:4px}
+
+.chs-time{font-family:var(--font-sans);font-size:28px;font-weight:850;fill:#0f172a;text-anchor:middle;font-variant-numeric:tabular-nums}
+.chs-gap-t{font-family:var(--font-sans);font-size:13px;font-weight:750;fill:#475569;text-anchor:middle;font-variant-numeric:tabular-nums}
+.chs-laps{font-family:var(--font-sans);font-size:12px;font-weight:700;fill:#64748b;text-anchor:middle;font-variant-numeric:tabular-nums}
+.chs-verdict{font-family:var(--font-sans);font-size:13.5px;font-weight:850;fill:#15803d;text-anchor:middle;opacity:0;transition:opacity .45s ease}
+
+.chs-dots circle{stroke:#fff;stroke-width:2.2}
+.chs-dots text{font-family:var(--font-sans);font-size:10px;font-weight:850;fill:#fff;text-anchor:middle}
+.chs-dots-g circle{fill:#d97706}
+.chs-dots-m circle{fill:#2563eb}
+
+.chs-gapbar{display:flex;align-items:center;gap:10px;margin-top:10px;padding:0 2px}
+.chs-gapbar-l{font-size:12px;font-weight:750;color:var(--muted);white-space:nowrap}
+.chs-gapbar-track{position:relative;flex:1;height:12px;background:#eef2f7;border-radius:999px;overflow:hidden}
+.chs-gapbar-track i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#60a5fa,#f97316);border-radius:999px}
+.chs-gapbar-mark{position:absolute;right:0;top:0;bottom:0;width:2px;background:#cbd5e1}
+.chs-gapbar b{font-size:12.5px;font-weight:850;color:var(--ink);font-variant-numeric:tabular-nums;min-width:64px;text-align:right}
+
+.chs-caption{font-size:14px;line-height:1.75;color:var(--ink-2);margin-top:10px;min-height:50px}
+.chs-caption strong{color:var(--primary-600)}
+@media (max-width:720px){.chs-head{grid-template-columns:repeat(2,1fr)}.player-dots{display:none}}
+</style>
+
+<script is:inline>
+  const root = document.querySelector('[data-chs-player]');
+  if (root) {
+    const $ = (sel) => root.querySelector(sel);
+    const CX = 300, CY = 215, R_MO = 130, R_MI = 110;
+    const elArcs = $('[data-arcs]'), elGap = $('[data-gap]');
+    const dotM = $('[data-dot-m]'), dotG = $('[data-dot-g]');
+    const timeEl = $('[data-time]'), gapTop = $('[data-gaptop]'), lapsEl = $('[data-laps]');
+    const verdict = $('[data-verdict]');
+    const gapFill = $('[data-gapfill]'), gapVal = $('[data-gapval]');
+    const caption = $('[data-caption]');
+    const dots = $('[data-dots]');
+
+    // t 以“分钟”为单位；角度 = 360 × t ÷ 每圈分钟
+    const steps = [
+      { t: 0, arcs: 0, gap: 0, verdict: 0,
+        timeTxt: '0 分钟', gapTxt: '两人都在起点', lapsTxt: '同时、同地、同方向',
+        html: '两人同时、同地、同方向出发。把操场一圈看作“1”——小明 8 分钟走一圈，爷爷 10 分钟走一圈，<strong>小明更快</strong>。' },
+      { t: 1, arcs: 1, gap: 0, verdict: 0,
+        timeTxt: '1 分钟', gapTxt: '小明 1/8 圈 · 爷爷 1/10 圈', lapsTxt: '两条弧的长度不一样',
+        html: '先看 1 分钟：小明走 <strong>1/8 圈</strong>（外侧蓝色弧），爷爷走 <strong>1/10 圈</strong>（内侧橙色弧）。起点相同，走的弧长不一样。' },
+      { t: 1, arcs: 1, gap: 1, verdict: 0,
+        timeTxt: '1 分钟', gapTxt: '每分钟多走 1/40 圈', lapsTxt: '＝9°（360°÷40）',
+        html: '1 分钟里小明比爷爷多走 1/8−1/10＝<strong>1/40 圈</strong>——就是两条弧末端那 9° 的小缺口。这就是每分钟的“追近量”。' },
+      { t: 40, arcs: 0, gap: 0, verdict: 0,
+        html: '让两人真的走起来：相差从 0 一点点涨向 1 圈。要拉开整整一圈，需要 1÷1/40＝<strong>40 分钟</strong>。' },
+      { t: 40, arcs: 0, gap: 0, verdict: 1,
+        html: '40 分钟：小明走 5 圈、爷爷走 4 圈，小明正好<strong>多跑一整圈</strong>，两人又回到同一个点。<strong>答：40 分钟后小明超出爷爷一整圈。</strong>' },
+    ];
+
+    const total = steps.length;
+    let step = 0;
+    let state = { t: 0, arcs: 0, gap: 0, verdict: 0 };
+    let raf = null, playTimer = null, playing = false, lastAnimMs = 0;
+
+    steps.forEach((_, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'player-dot'; b.setAttribute('aria-label', `第 ${i + 1} 步`);
+      b.addEventListener('click', () => { stopPlay(); go(i); });
+      dots.appendChild(b);
+    });
+    const dotEls = [...dots.children];
+
+    const pAt = (r, deg) => {
+      const a = (deg * Math.PI) / 180;
+      return [CX + r * Math.sin(a), CY - r * Math.cos(a)];
+    };
+
+    function render() {
+      const t = state.t;
+      const am = 360 * (t / 8), ag = 360 * (t / 10);
+      const [mx, my] = pAt(R_MO, am);
+      const [gx, gy] = pAt(R_MI, ag);
+      dotM.setAttribute('transform', `translate(${mx.toFixed(2)} ${my.toFixed(2)})`);
+      dotG.setAttribute('transform', `translate(${gx.toFixed(2)} ${gy.toFixed(2)})`);
+
+      const lapsM = t / 8, lapsG = t / 10, gap = Math.max(0, lapsM - lapsG);
+      const s = steps[step];
+      timeEl.textContent = s.timeTxt || `${Number.isInteger(t) ? t : t.toFixed(1)} 分钟`;
+      gapTop.textContent = s.gapTxt || `相差 ${gap.toFixed(2)} 圈`;
+      lapsEl.textContent = s.lapsTxt || `小明 ${lapsM.toFixed(1)} 圈 · 爷爷 ${lapsG.toFixed(1)} 圈`;
+      gapFill.style.width = `${Math.min(100, gap * 100).toFixed(2)}%`;
+      gapVal.textContent = gap >= 0.999 ? '满 1 圈' : `${gap < 0.1 ? gap.toFixed(3) : gap.toFixed(2)} 圈`;
+
+      elArcs.style.opacity = String(state.arcs);
+      elGap.style.opacity = String(state.gap);
+      verdict.style.opacity = String(state.verdict);
+    }
+
+    function cancel() { if (raf) { cancelAnimationFrame(raf); raf = null; } }
+
+    function tweenT(from, to, dur, ease, onFrame) {
+      cancel();
+      if (dur <= 0 || Math.abs(to - from) < 0.0005) { onFrame(to); lastAnimMs = 0; return; }
+      const start = performance.now();
+      lastAnimMs = dur;
+      function frame(now) {
+        const p = Math.min(1, (now - start) / dur);
+        const e = ease === 'linear' ? p : p * p * (3 - 2 * p);
+        onFrame(from + (to - from) * e);
+        if (p < 1) raf = requestAnimationFrame(frame);
+        else { raf = null; onFrame(to); }
+      }
+      raf = requestAnimationFrame(frame);
+    }
+
+    function go(n) {
+      step = Math.max(0, Math.min(total - 1, n));
+      paintStep();
+      const s = steps[step];
+
+      const tChanged = Math.abs(s.t - state.t) > 0.001;
+      const dur = !tChanged ? 0 : (step === 3 ? 15000 : (s.t > state.t ? 1500 : 1300));
+      if (tChanged) {
+        const fromT = state.t;
+        tweenT(fromT, s.t, dur, step === 3 ? 'linear' : 'ease', (v) => { state.t = v; render(); });
+      } else {
+        lastAnimMs = 0;
+      }
+
+      ['arcs', 'gap', 'verdict'].forEach((k) => {
+        if (Math.abs(s[k] - state[k]) > 0.001) {
+          const from = state[k];
+          const t0 = performance.now();
+          const tick = (now) => {
+            const p = Math.min(1, (now - t0) / 520);
+            state[k] = from + (s[k] - from) * (p * p * (3 - 2 * p));
+            render();
+            if (p < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        }
+      });
+      if (playing && !tChanged && step === total - 1) setTimeout(() => { if (playing) stopPlay(); }, 1200);
+    }
+
+    function paintStep() {
+      caption.innerHTML = steps[step].html;
+      $('[data-progress]').textContent = `第 ${step + 1} 步 / 共 ${total} 步`;
+      $('[data-prev]').disabled = step === 0;
+      $('[data-next]').disabled = step === total - 1;
+      $('[data-next]').textContent = step === total - 1 ? '已讲完' : '下一步 →';
+      dotEls.forEach((d, i) => d.setAttribute('aria-current', i === step ? 'true' : 'false'));
+    }
+
+    function stopPlay() {
+      playing = false;
+      if (playTimer) { clearTimeout(playTimer); playTimer = null; }
+      $('[data-play]').textContent = '▶ 播放';
+    }
+    function playNext() {
+      if (!playing) return;
+      if (step >= total - 1) { stopPlay(); return; }
+      go(step + 1);
+      playTimer = setTimeout(playNext, lastAnimMs + 1700);
+    }
+    function togglePlay() {
+      if (playing) { stopPlay(); return; }
+      if (step === total - 1) { cancel(); step = 0; state = { t: 0, arcs: 0, gap: 0, verdict: 0 }; render(); paintStep(); }
+      playing = true;
+      $('[data-play]').textContent = '❚❚ 暂停';
+      playNext();
+    }
+
+    $('[data-next]').addEventListener('click', () => { stopPlay(); go(step + 1); });
+    $('[data-prev]').addEventListener('click', () => { stopPlay(); go(step - 1); });
+    $('[data-play]').addEventListener('click', togglePlay);
+    $('[data-reset]').addEventListener('click', () => { stopPlay(); cancel(); step = 0; state = { t: 0, arcs: 0, gap: 0, verdict: 0 }; render(); paintStep(); });
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); stopPlay(); go(step + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); stopPlay(); go(step - 1); }
+      if (e.key === ' ') { e.preventDefault(); togglePlay(); }
+    });
+
+    paintStep();
+    render();
+  }
+</script>

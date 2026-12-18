@@ -1,0 +1,242 @@
+---
+// 不变量·统一份数：男生占六成（3/5）→ 转来 8 名女生后占五成（3/6）。
+// 一条份数条：3 格男生 + 2 格女生；第 6 格是转来的 8 人 → 1 份 = 8 人 → 原来 5 份 = 40 人。
+const X0 = 170;
+const PITCH = 70;
+const CW = 62;
+const CELLS = [0, 1, 2, 3, 4, 5];
+const cxOf = (i: number) => X0 + i * PITCH + CW / 2;
+---
+
+<div class="inv-player" data-inv-player tabindex="0" aria-label="不变量份数分步动画：男生 3 份不变，全班从 5 份变 6 份">
+  <div class="inv-head">
+    <div class="inv-stat"><span>男生占原来全班</span><strong>3/5（六成）</strong></div>
+    <div class="inv-stat"><span>转来女生</span><strong>8 名</strong></div>
+    <div class="inv-stat"><span>每 1 份</span><strong data-per>—</strong></div>
+    <div class="inv-stat inv-stat-accent"><span>原来全班</span><strong data-total>—</strong></div>
+  </div>
+
+  <div class="inv-stage">
+    <svg viewBox="70 58 640 180" role="img" aria-label="份数条：3 份男生、2 份女生，后来多出 1 份">
+      <rect class="inv-band inv-band-b" x={X0} y="76" width={3 * PITCH - 8} height="20" rx="6" />
+      <text class="inv-band-t inv-band-t-b" x={X0 + (3 * PITCH - 8) / 2} y="90">男生 3 份（不变）</text>
+
+      {CELLS.map((i) => (
+        <g data-cell={i}>
+          <rect class={i < 3 ? 'inv-cell inv-cell-b' : (i === 5 ? 'inv-cell inv-cell-n' : 'inv-cell inv-cell-g')}
+            x={X0 + i * PITCH} y="110" width={CW} height="64" rx="8" />
+          <text class={i < 3 ? 'inv-num inv-num-b' : 'inv-num inv-num-g'} x={cxOf(i)} y="150" data-num>{i === 5 ? '8 人' : '8'}</text>
+        </g>
+      ))}
+
+      <g data-badge>
+        <text class="inv-badge" x={cxOf(5)} y="88">转来 8 名女生</text>
+      </g>
+
+      <g data-half>
+        <line class="inv-half" x1={X0 + 3 * PITCH - 4} y1="106" x2={X0 + 3 * PITCH - 4} y2="178" />
+        <text class="inv-half-t" x={X0 + 3 * PITCH + 4} y="104">正好一半</text>
+      </g>
+
+      <rect class="inv-band inv-band-g" data-gband x={X0 + 3 * PITCH} y="184" width={2 * PITCH - 8} height="20" rx="6" />
+      <text class="inv-band-t inv-band-t-g" data-gband-t x={X0 + 3 * PITCH + (2 * PITCH - 8) / 2} y="198">女生 2 份</text>
+
+      <text class="inv-frac" data-frac x="616" y="142">3/5</text>
+      <text class="inv-frac-s" data-frac-s x="616" y="166">＝六成</text>
+    </svg>
+  </div>
+
+  <div class="inv-result" data-result>
+    <span>原来全班 5 份</span><strong>5×8＝40 名</strong>
+  </div>
+
+  <p class="inv-caption" data-caption aria-live="polite"></p>
+
+  <div class="player-controls">
+    <button class="btn btn-sm" type="button" data-prev disabled>← 上一步</button>
+    <button class="btn btn-sm btn-primary" type="button" data-play>▶ 播放</button>
+    <button class="btn btn-sm" type="button" data-next>下一步 →</button>
+    <button class="btn btn-sm btn-ghost" type="button" data-reset>重置</button>
+    <span class="player-progress" data-progress>第 1 步 / 共 5 步</span>
+    <span class="player-dots" data-dots></span>
+  </div>
+</div>
+
+<style>
+.inv-player{margin-top:6px;outline:none}
+.inv-player:focus-visible{outline:2px solid var(--primary);outline-offset:4px;border-radius:12px}
+.inv-head{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px}
+.inv-stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:1px;min-width:0}
+.inv-stat span{font-size:11px;color:var(--muted);font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inv-stat strong{font-size:15px;font-weight:800;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.inv-stat-accent{background:var(--primary-50);border-color:var(--primary-100)}
+.inv-stat-accent strong{color:var(--primary-600)}
+.inv-stage{background:linear-gradient(180deg,#fbfdff,#f8fbff);border:1px solid var(--line);border-radius:14px;padding:4px 10px;overflow:hidden}
+.inv-stage svg{display:block;width:100%;height:auto;max-height:300px;margin:0 auto}
+
+.inv-cell{stroke-width:2}
+.inv-cell-b{fill:#dcfce7;stroke:#4ade80}
+.inv-cell-g{fill:#fce7f3;stroke:#f9a8d4}
+.inv-cell-n{fill:#fef3c7;stroke:#fbbf24}
+.inv-num{font-family:var(--font-sans);font-size:16px;font-weight:850;text-anchor:middle;opacity:0;transition:opacity .4s ease}
+.inv-num-b{fill:#15803d}
+.inv-num-g{fill:#9d174d}
+
+.inv-band{stroke-width:1.4}
+.inv-band-b{fill:#ecfdf5;stroke:#86efac}
+.inv-band-g{fill:#fdf2f8;stroke:#f9a8d4;transition:width .45s ease}
+.inv-band-t{font-family:var(--font-sans);font-size:11.5px;font-weight:750;text-anchor:middle}
+.inv-band-t-b{fill:#15803d}
+.inv-band-t-g{fill:#9d174d}
+
+[data-badge]{opacity:0;transition:opacity .4s ease}
+.inv-badge{font-family:var(--font-sans);font-size:12px;font-weight:800;fill:#b45309;text-anchor:middle;paint-order:stroke;stroke:#fbfdff;stroke-width:4px}
+
+[data-half]{opacity:0;transition:opacity .4s ease}
+.inv-half{stroke:#0f172a;stroke-width:1.8;stroke-dasharray:6 5}
+.inv-half-t{font-family:var(--font-sans);font-size:11.5px;font-weight:800;fill:#0f172a;text-anchor:start;paint-order:stroke;stroke:#fbfdff;stroke-width:4px}
+
+.inv-frac{font-family:var(--font-sans);font-size:27px;font-weight:850;fill:#0f172a;text-anchor:start;font-variant-numeric:tabular-nums}
+.inv-frac-s{font-family:var(--font-sans);font-size:12.5px;font-weight:750;fill:#64748b;text-anchor:start}
+
+.inv-result{display:none;align-items:baseline;gap:10px;margin-top:10px;background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:8px 12px}
+.inv-result.is-on{display:flex}
+.inv-result span{font-size:12px;font-weight:700;color:#9a3412}
+.inv-result strong{font-size:17px;font-weight:850;color:#c2410c;font-variant-numeric:tabular-nums}
+
+.inv-caption{font-size:14px;line-height:1.75;color:var(--ink-2);margin-top:10px;min-height:50px}
+.inv-caption strong{color:var(--primary-600)}
+@media (max-width:720px){.inv-head{grid-template-columns:repeat(2,1fr)}.player-dots{display:none}}
+</style>
+
+<script is:inline>
+  const root = document.querySelector('[data-inv-player]');
+  if (root) {
+    const $ = (sel) => root.querySelector(sel);
+    const cells = [...root.querySelectorAll('[data-cell]')];
+    const nums = [...root.querySelectorAll('[data-num]')];
+    const badge = $('[data-badge]'), half = $('[data-half]');
+    const gband = $('[data-gband]'), gbandT = $('[data-gband-t]');
+    const frac = $('[data-frac]'), fracS = $('[data-frac-s]');
+    const per = $('[data-per]'), totalEl = $('[data-total]');
+    const result = $('[data-result]'), caption = $('[data-caption]'), dots = $('[data-dots]');
+
+    const steps = [
+      { six: 0, badge: 0, half: 0, each: 0, res: 0, per: '—', total: '—',
+        html: '原来把全班平均分成 <strong>5 份</strong>，男生占其中的 <strong>3 份</strong>：3/5＝60%＝六成。' },
+      { six: 1, badge: 1, half: 0, each: 0, res: 0, per: '—', total: '—',
+        html: '转来 8 名女生：全班多出 <strong>1 份</strong>，变成 6 份；男生人数没变，还是那 <strong>3 份</strong>（3 格没动）。' },
+      { six: 1, badge: 1, half: 1, each: 0, res: 0, per: '—', total: '—',
+        html: '现在男生占五成，也就是<strong>一半</strong>。3 份正好是 6 份的一半 —— 说明“全班 6 份”对得上，男生仍然是这 3 份。' },
+      { six: 1, badge: 1, half: 1, each: 1, res: 0, per: '8 人', total: '40 名',
+        html: '多出来的这 1 份，就是转来的 8 名女生 → <strong>每 1 份就是 8 人</strong>。' },
+      { six: 1, badge: 1, half: 1, each: 1, res: 1, per: '8 人', total: '40 名',
+        html: '原来全班 5 份：5×8＝<strong>40 名</strong>。验算：男生 24 名，24÷40＝60%；转来 8 名后 24÷48＝50%，正好一半。<strong>答：原来有 40 名学生。</strong>' },
+    ];
+
+    const total = steps.length;
+    let step = 0;
+    let st = { six: 0, badge: 0, half: 0, each: 0 };
+    let raf = null, playTimer = null, playing = false, lastAnimMs = 0;
+
+    steps.forEach((_, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'player-dot'; b.setAttribute('aria-label', `第 ${i + 1} 步`);
+      b.addEventListener('click', () => { stopPlay(); go(i); });
+      dots.appendChild(b);
+    });
+    const dotEls = [...dots.children];
+
+    function render() {
+      // 第 6 格从右侧滑入并淡入
+      const six = st.six;
+      const cell6 = cells[5];
+      cell6.style.opacity = String(six);
+      cell6.setAttribute('transform', `translate(${((1 - six) * 40).toFixed(2)} 0)`);
+      nums.forEach((n, i) => { n.style.opacity = String(st.each); });
+      badge.style.opacity = String(st.badge);
+      half.style.opacity = String(st.half);
+      gband.setAttribute('width', String((2 + Math.round(six)) * 70 - 8));
+      gbandT.textContent = six > 0.5 ? '女生 3 份' : '女生 2 份';
+      gbandT.setAttribute('x', String(170 + 3 * 70 + ((2 + Math.round(six)) * 70 - 8) / 2));
+    }
+
+    function cancel() { if (raf) { cancelAnimationFrame(raf); raf = null; } }
+
+    function animateTo(target, dur) {
+      cancel();
+      const from = { ...st };
+      let diff = 0;
+      ['six', 'badge', 'half', 'each'].forEach((k) => { diff = Math.max(diff, Math.abs(target[k] - from[k])); });
+      if (dur <= 0 || diff < 0.001) { st = { ...target }; render(); lastAnimMs = 0; return; }
+      const t0 = performance.now();
+      lastAnimMs = dur;
+      const frame = (now) => {
+        const p = Math.min(1, (now - t0) / dur);
+        const e = p * p * (3 - 2 * p);
+        ['six', 'badge', 'half', 'each'].forEach((k) => { st[k] = from[k] + (target[k] - from[k]) * e; });
+        render();
+        if (p < 1) raf = requestAnimationFrame(frame);
+        else { raf = null; st = { ...target }; render(); }
+      };
+      raf = requestAnimationFrame(frame);
+    }
+
+    function paintStep() {
+      const s = steps[step];
+      caption.innerHTML = s.html;
+      frac.textContent = s.six > 0.5 ? '3/6' : '3/5';
+      fracS.textContent = s.six > 0.5 ? '＝五成' : '＝六成';
+      per.textContent = s.per;
+      totalEl.textContent = s.total;
+      result.classList.toggle('is-on', Boolean(s.res));
+      $('[data-progress]').textContent = `第 ${step + 1} 步 / 共 ${total} 步`;
+      $('[data-prev]').disabled = step === 0;
+      $('[data-next]').disabled = step === total - 1;
+      $('[data-next]').textContent = step === total - 1 ? '已讲完' : '下一步 →';
+      dotEls.forEach((d, i) => d.setAttribute('aria-current', i === step ? 'true' : 'false'));
+    }
+
+    function go(n) {
+      step = Math.max(0, Math.min(total - 1, n));
+      paintStep();
+      const s = steps[step];
+      let diff = 0;
+      ['six', 'badge', 'half', 'each'].forEach((k) => { diff = Math.max(diff, Math.abs(s[k] - st[k])); });
+      animateTo({ six: s.six, badge: s.badge, half: s.half, each: s.each }, diff > 0.001 ? 850 : 0);
+      if (playing && step === total - 1) setTimeout(() => { if (playing && step === total - 1) stopPlay(); }, lastAnimMs + 1100);
+    }
+
+    function stopPlay() {
+      playing = false;
+      if (playTimer) { clearTimeout(playTimer); playTimer = null; }
+      $('[data-play]').textContent = '▶ 播放';
+    }
+    function playNext() {
+      if (!playing) return;
+      if (step >= total - 1) { stopPlay(); return; }
+      go(step + 1);
+      playTimer = setTimeout(playNext, lastAnimMs + 1600);
+    }
+    function togglePlay() {
+      if (playing) { stopPlay(); return; }
+      if (step === total - 1) { cancel(); step = 0; st = { six: 0, badge: 0, half: 0, each: 0 }; render(); paintStep(); }
+      playing = true;
+      $('[data-play]').textContent = '❚❚ 暂停';
+      playNext();
+    }
+
+    $('[data-next]').addEventListener('click', () => { stopPlay(); go(step + 1); });
+    $('[data-prev]').addEventListener('click', () => { stopPlay(); go(step - 1); });
+    $('[data-play]').addEventListener('click', togglePlay);
+    $('[data-reset]').addEventListener('click', () => { stopPlay(); cancel(); step = 0; st = { six: 0, badge: 0, half: 0, each: 0 }; render(); paintStep(); });
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); stopPlay(); go(step + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); stopPlay(); go(step - 1); }
+      if (e.key === ' ') { e.preventDefault(); togglePlay(); }
+    });
+
+    paintStep();
+    render();
+  }
+</script>

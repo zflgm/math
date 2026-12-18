@@ -1,0 +1,279 @@
+---
+// 分段计费：不超过 200 不打折；200～500 九折；超过 500 时前 500 九折、超出部分八折。
+// 三次购物：480（全额九折 432）、170（原价 170）、合并 650（450＋120＝570）。
+const X0 = 170;
+const K = 0.6; // 1 元 = 0.6 px
+const xOf = (v: number) => X0 + v * K;
+const AXIS = 62;
+const R1 = 86;
+const R2 = 142;
+const R3 = 198;
+const H = 28;
+const COL = 580;
+const W1 = 480 * K;
+const W2 = 170 * K;
+const W3A = 500 * K;
+const W3B = 150 * K;
+---
+
+<div class="seg-player" data-seg-player tabindex="0" aria-label="分段计费分步动画：分开买与一次合买的实付金额对比">
+  <div class="seg-head">
+    <div class="seg-stat"><span>第 1 次（标价 480）</span><strong data-s1>—</strong></div>
+    <div class="seg-stat"><span>第 2 次（标价 170）</span><strong data-s2>—</strong></div>
+    <div class="seg-stat"><span>合起来（标价 650）</span><strong data-s3>—</strong></div>
+    <div class="seg-stat seg-stat-accent"><span>能省</span><strong data-s4>—</strong></div>
+  </div>
+
+  <div class="seg-legend">
+    <span><i class="seg-sw seg-sw-0"></i>原价（不打折）</span>
+    <span><i class="seg-sw seg-sw-9"></i>九折</span>
+    <span><i class="seg-sw seg-sw-8"></i>八折</span>
+  </div>
+
+  <div class="seg-stage">
+    <svg viewBox="20 24 660 232" role="img" aria-label="价格尺：三次购物各段按几折计算">
+      <line class="seg-axis" x1={X0} y1={AXIS} x2={xOf(650)} y2={AXIS} />
+      {[0, 200, 500].map((v) => (
+        <g>
+          <line class="seg-tick" x1={xOf(v)} y1={AXIS - 5} x2={xOf(v)} y2={AXIS + 5} />
+          <text class="seg-tick-t" x={xOf(v)} y={AXIS - 12}>{v === 0 ? '0' : `${v} 元`}</text>
+        </g>
+      ))}
+      <line class="seg-guide" x1={xOf(200)} y1={AXIS + 6} x2={xOf(200)} y2={R3 + H + 10} />
+      <line class="seg-guide" x1={xOf(500)} y1={AXIS + 6} x2={xOf(500)} y2={R3 + H + 10} />
+
+      <line class="seg-sep" x1="566" y1={AXIS - 24} x2="566" y2={R3 + H + 8} />
+      <text class="seg-col" x={COL} y={AXIS - 24}>实付</text>
+
+      <!-- 第 1 次 480：落在 200～500，整笔九折 -->
+      <g data-row1>
+        <text class="seg-lbl" x={X0 - 10} y={R1 + 19}>第 1 次 480 元</text>
+        <rect class="seg-ghost" x={X0} y={R1} width={W1} height={H} rx="5" />
+        <rect class="seg-bar seg-b9" data-bar1 x={X0} y={R1} width="0" height={H} rx="5" />
+        <text class="seg-in" data-bar1t x={X0 + 10} y={R1 + 19}>480 元</text>
+        <text class="seg-out" data-out1 x={COL} y={R1 + 17}>432 元</text>
+        <text class="seg-out-s" data-out1s x={COL} y={R1 + 31}>省 48</text>
+      </g>
+
+      <!-- 第 2 次 170：不到 200，原价 -->
+      <g data-row2>
+        <text class="seg-lbl" x={X0 - 10} y={R2 + 19}>第 2 次 170 元</text>
+        <rect class="seg-ghost" x={X0} y={R2} width={W2} height={H} rx="5" />
+        <rect class="seg-bar seg-b0" data-bar2 x={X0} y={R2} width="0" height={H} rx="5" />
+        <text class="seg-in seg-in-d" data-bar2t x={X0 + 10} y={R2 + 19}>170</text>
+        <text class="seg-out" data-out2 x={COL} y={R2 + 17}>170 元</text>
+        <text class="seg-out-s" data-out2s x={COL} y={R2 + 31}>不打折</text>
+      </g>
+
+      <!-- 合并 650：前 500 九折，超出的 150 八折 -->
+      <g data-row3>
+        <text class="seg-lbl" x={X0 - 10} y={R3 + 19}>一次买 650 元</text>
+        <rect class="seg-ghost" x={X0} y={R3} width={W3A + W3B} height={H} rx="5" />
+        <rect class="seg-bar seg-b9" data-bar3a x={X0} y={R3} width="0" height={H} rx="5" />
+        <rect class="seg-bar seg-b8" data-bar3b x={xOf(500)} y={R3} width="0" height={H} rx="5" />
+        <text class="seg-in" data-bar3at x={X0 + 10} y={R3 + 19}>前 500 元 · 九折</text>
+        <text class="seg-in" data-bar3bt x={xOf(500) + 8} y={R3 + 19}>150 元</text>
+        <text class="seg-out" data-out3 x={COL} y={R3 + 17}>570 元</text>
+        <text class="seg-out-s" data-out3s x={COL} y={R3 + 31}>450＋120</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="seg-result" data-result>
+    <div class="seg-res"><span>分开买</span><strong>432＋170＝602 元</strong></div>
+    <div class="seg-res"><span>一次买</span><strong>570 元</strong></div>
+    <div class="seg-res seg-res-hi"><span>省</span><strong>602−570＝32 元</strong></div>
+  </div>
+
+  <p class="seg-caption" data-caption aria-live="polite"></p>
+
+  <div class="player-controls">
+    <button class="btn btn-sm" type="button" data-prev disabled>← 上一步</button>
+    <button class="btn btn-sm btn-primary" type="button" data-play>▶ 播放</button>
+    <button class="btn btn-sm" type="button" data-next>下一步 →</button>
+    <button class="btn btn-sm btn-ghost" type="button" data-reset>重置</button>
+    <span class="player-progress" data-progress>第 1 步 / 共 5 步</span>
+    <span class="player-dots" data-dots></span>
+  </div>
+</div>
+
+<style>
+.seg-player{margin-top:6px;outline:none}
+.seg-player:focus-visible{outline:2px solid var(--primary);outline-offset:4px;border-radius:12px}
+.seg-head{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px}
+.seg-stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:1px;min-width:0}
+.seg-stat span{font-size:11px;color:var(--muted);font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seg-stat strong{font-size:15px;font-weight:800;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.seg-stat-accent{background:var(--primary-50);border-color:var(--primary-100)}
+.seg-stat-accent strong{color:var(--primary-600)}
+.seg-legend{display:flex;gap:16px;font-size:12.5px;color:var(--muted);font-weight:650;margin:0 0 8px 2px;flex-wrap:wrap}
+.seg-sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.seg-sw-0{background:#cbd5e1}
+.seg-sw-9{background:#60a5fa}
+.seg-sw-8{background:#fb923c}
+.seg-stage{background:linear-gradient(180deg,#fbfdff,#f8fbff);border:1px solid var(--line);border-radius:14px;padding:2px 10px;overflow:hidden}
+.seg-stage svg{display:block;width:100%;height:auto;max-height:330px;margin:0 auto}
+
+.seg-axis{stroke:#94a3b8;stroke-width:1.6}
+.seg-tick{stroke:#94a3b8;stroke-width:1.6}
+.seg-tick-t{font-family:var(--font-sans);font-size:11.5px;font-weight:750;fill:#64748b;text-anchor:middle}
+.seg-guide{stroke:#cbd5e1;stroke-width:1.4;stroke-dasharray:5 5}
+.seg-sep{stroke:#e2e8f0;stroke-width:1.2}
+.seg-col{font-family:var(--font-sans);font-size:11.5px;font-weight:750;fill:#94a3b8;text-anchor:start}
+
+.seg-lbl{font-family:var(--font-sans);font-size:12.5px;font-weight:750;fill:#334155;text-anchor:end}
+.seg-bar{stroke:none}
+.seg-ghost{fill:#f8fafc;stroke:#cbd5e1;stroke-width:1.4;stroke-dasharray:6 5}
+.seg-b0{fill:#cbd5e1}
+.seg-b9{fill:#60a5fa}
+.seg-b8{fill:#fb923c}
+.seg-in{font-family:var(--font-sans);font-size:12px;font-weight:800;fill:#fff;text-anchor:start;opacity:0;transition:opacity .3s ease}
+.seg-in-d{fill:#334155;font-size:11px}
+.seg-out{font-family:var(--font-sans);font-size:15px;font-weight:850;fill:#0f172a;text-anchor:start;opacity:0;transition:opacity .3s ease;font-variant-numeric:tabular-nums}
+.seg-out-s{font-family:var(--font-sans);font-size:11.5px;font-weight:700;fill:#94a3b8;text-anchor:start;opacity:0;transition:opacity .3s ease}
+
+.seg-result{display:none;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.seg-result.is-on{display:grid}
+.seg-res{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.seg-res span{font-size:11px;color:var(--muted);font-weight:700}
+.seg-res strong{font-size:14px;font-weight:850;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.seg-res-hi{background:#fff7ed;border-color:#fed7aa}
+.seg-res-hi strong{color:#c2410c}
+
+.seg-caption{font-size:14px;line-height:1.75;color:var(--ink-2);margin-top:10px;min-height:50px}
+.seg-caption strong{color:var(--primary-600)}
+@media (max-width:720px){.seg-head{grid-template-columns:repeat(2,1fr)}.seg-result{grid-template-columns:1fr}.player-dots{display:none}}
+</style>
+
+<script is:inline>
+  const root = document.querySelector('[data-seg-player]');
+  if (root) {
+    const $ = (sel) => root.querySelector(sel);
+    const bar1 = $('[data-bar1]'), bar1t = $('[data-bar1t]'), out1 = $('[data-out1]'), out1s = $('[data-out1s]');
+    const bar2 = $('[data-bar2]'), bar2t = $('[data-bar2t]'), out2 = $('[data-out2]'), out2s = $('[data-out2s]');
+    const bar3a = $('[data-bar3a]'), bar3b = $('[data-bar3b]'), bar3at = $('[data-bar3at]'), bar3bt = $('[data-bar3bt]');
+    const out3 = $('[data-out3]'), out3s = $('[data-out3s]');
+    const s1 = $('[data-s1]'), s2 = $('[data-s2]'), s3 = $('[data-s3]'), s4 = $('[data-s4]');
+    const result = $('[data-result]'), caption = $('[data-caption]'), dots = $('[data-dots]');
+
+    const W1 = 480 * 0.6, W2 = 170 * 0.6, W3A = 500 * 0.6, W3B = 150 * 0.6;
+
+    const steps = [
+      { p1: 0, p2: 0, p3: 0, res: 0, s1: '—', s2: '—', s3: '—', s4: '—',
+        html: '先看规则：不超过 200 元不打折；200～500 元打九折；超过 500 元时，<strong>前 500 元按九折、超出的部分按八折</strong>。这条“前 500 全九折”容易看错，先记住。' },
+      { p1: 1, p2: 0, p3: 0, res: 0, s1: '432 元', s2: '—', s3: '—', s4: '—',
+        html: '第 1 次 480 元：落在 200～500 之间，<strong>整笔打九折</strong>。480×0.9＝432，省了 48 元。' },
+      { p1: 1, p2: 1, p3: 0, res: 0, s1: '432 元', s2: '170 元', s3: '—', s4: '—',
+        html: '第 2 次 170 元：<strong>不到 200 元，不打折</strong>，实付还是 170 元。分开买一共 432＋170＝602 元。' },
+      { p1: 1, p2: 1, p3: 1, res: 0, s1: '432 元', s2: '170 元', s3: '570 元', s4: '—',
+        html: '两次合起来 650 元：超过 500 元，就要分两段算 —— 前 500 元九折（450 元），剩下的 150 元八折（120 元），实付 <strong>570 元</strong>。' },
+      { p1: 1, p2: 1, p3: 1, res: 1, s1: '432 元', s2: '170 元', s3: '570 元', s4: '32 元',
+        html: '分开买 602 元，一次买 570 元：602−570＝<strong>32 元</strong>，合起来买更便宜。<strong>答：可省 32 元。</strong>' },
+    ];
+
+    const total = steps.length;
+    let step = 0;
+    let st = { p1: 0, p2: 0, p3: 0 };
+    let raf = null, playTimer = null, playing = false, lastAnimMs = 0;
+
+    steps.forEach((_, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'player-dot'; b.setAttribute('aria-label', `第 ${i + 1} 步`);
+      b.addEventListener('click', () => { stopPlay(); go(i); });
+      dots.appendChild(b);
+    });
+    const dotEls = [...dots.children];
+
+    function render() {
+      bar1.setAttribute('width', (W1 * st.p1).toFixed(2));
+      bar2.setAttribute('width', (W2 * st.p2).toFixed(2));
+      bar3a.setAttribute('width', (W3A * st.p3).toFixed(2));
+      bar3b.setAttribute('width', (W3B * st.p3).toFixed(2));
+      bar1t.style.opacity = st.p1 > 0.55 ? '1' : '0';
+      bar2t.style.opacity = st.p2 > 0.55 ? '1' : '0';
+      bar3at.style.opacity = st.p3 > 0.55 ? '1' : '0';
+      bar3bt.style.opacity = st.p3 > 0.9 ? '1' : '0';
+    }
+
+    function cancel() { if (raf) { cancelAnimationFrame(raf); raf = null; } }
+
+    function animateTo(target, dur) {
+      cancel();
+      const from = { ...st };
+      let diff = 0;
+      ['p1', 'p2', 'p3'].forEach((k) => { diff = Math.max(diff, Math.abs(target[k] - from[k])); });
+      if (dur <= 0 || diff < 0.001) { st = { ...target }; render(); lastAnimMs = 0; return; }
+      const t0 = performance.now();
+      lastAnimMs = dur;
+      const frame = (now) => {
+        const p = Math.min(1, (now - t0) / dur);
+        const e = p * p * (3 - 2 * p);
+        ['p1', 'p2', 'p3'].forEach((k) => { st[k] = from[k] + (target[k] - from[k]) * e; });
+        render();
+        if (p < 1) raf = requestAnimationFrame(frame);
+        else { raf = null; st = { ...target }; render(); }
+      };
+      raf = requestAnimationFrame(frame);
+    }
+
+    function paintStep() {
+      const s = steps[step];
+      caption.innerHTML = s.html;
+      s1.textContent = s.s1; s2.textContent = s.s2; s3.textContent = s.s3; s4.textContent = s.s4;
+      result.classList.toggle('is-on', Boolean(s.res));
+      out1.style.opacity = s.p1 ? '1' : '0';
+      out1s.style.opacity = s.p1 ? '1' : '0';
+      out2.style.opacity = s.p2 ? '1' : '0';
+      out2s.style.opacity = s.p2 ? '1' : '0';
+      out3.style.opacity = s.p3 ? '1' : '0';
+      out3s.style.opacity = s.p3 ? '1' : '0';
+      $('[data-progress]').textContent = `第 ${step + 1} 步 / 共 ${total} 步`;
+      $('[data-prev]').disabled = step === 0;
+      $('[data-next]').disabled = step === total - 1;
+      $('[data-next]').textContent = step === total - 1 ? '已讲完' : '下一步 →';
+      dotEls.forEach((d, i) => d.setAttribute('aria-current', i === step ? 'true' : 'false'));
+    }
+
+    function go(n) {
+      step = Math.max(0, Math.min(total - 1, n));
+      paintStep();
+      const s = steps[step];
+      let diff = 0;
+      ['p1', 'p2', 'p3'].forEach((k) => { diff = Math.max(diff, Math.abs(s[k] - st[k])); });
+      animateTo({ p1: s.p1, p2: s.p2, p3: s.p3 }, diff > 0.001 ? 900 : 0);
+      if (playing && step === total - 1) setTimeout(() => { if (playing && step === total - 1) stopPlay(); }, lastAnimMs + 1100);
+    }
+
+    function stopPlay() {
+      playing = false;
+      if (playTimer) { clearTimeout(playTimer); playTimer = null; }
+      $('[data-play]').textContent = '▶ 播放';
+    }
+    function playNext() {
+      if (!playing) return;
+      if (step >= total - 1) { stopPlay(); return; }
+      go(step + 1);
+      playTimer = setTimeout(playNext, lastAnimMs + 1600);
+    }
+    function togglePlay() {
+      if (playing) { stopPlay(); return; }
+      if (step === total - 1) { cancel(); step = 0; st = { p1: 0, p2: 0, p3: 0 }; render(); paintStep(); }
+      playing = true;
+      $('[data-play]').textContent = '❚❚ 暂停';
+      playNext();
+    }
+
+    $('[data-next]').addEventListener('click', () => { stopPlay(); go(step + 1); });
+    $('[data-prev]').addEventListener('click', () => { stopPlay(); go(step - 1); });
+    $('[data-play]').addEventListener('click', togglePlay);
+    $('[data-reset]').addEventListener('click', () => { stopPlay(); cancel(); step = 0; st = { p1: 0, p2: 0, p3: 0 }; render(); paintStep(); });
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); stopPlay(); go(step + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); stopPlay(); go(step - 1); }
+      if (e.key === ' ') { e.preventDefault(); togglePlay(); }
+    });
+
+    paintStep();
+    render();
+  }
+</script>

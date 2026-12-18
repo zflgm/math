@@ -18,6 +18,9 @@ import SemicircleCutPlayer from '../../../components/SemicircleCutPlayer.astro';
 import TwoSemiPlayer from '../../../components/TwoSemiPlayer.astro';
 import TrackLanePlayer from '../../../components/TrackLanePlayer.astro';
 import NumberLinePlayer from '../../../components/NumberLinePlayer.astro';
+import CircularChasePlayer from '../../../components/CircularChasePlayer.astro';
+import SegmentBillingPlayer from '../../../components/SegmentBillingPlayer.astro';
+import InvariantPartsPlayer from '../../../components/InvariantPartsPlayer.astro';
 import TapeDiagram from '../../../components/TapeDiagram.astro';
 import { renderInline, renderRich, extractPitfall } from '../../../lib/render';
 import { unitMap } from '../../../data/units';
@@ -60,6 +63,9 @@ const animHints: Record<string, string> = {
   'track-lane-judge': '先算出相邻跑道整圆的周长差，再把它和题目给的 7.85 m 对一对。',
   'numline-two': '点 B 可能在 A 的右边，也可能在左边：两个方向各走一遍，答案才完整。',
   'numline-four': '向右移就是加正数、向左移就是加负数：一次走一步，看箭头落在哪个数上。',
+  'circle-chase': '让两个人真的走起来：看相差怎样从 0 涨到 1 圈，就知道为什么要用“路程差÷速度差”。',
+  'seg-billing': '一把价格尺上看三笔钱：每一笔落在哪一段，就按那一段的折扣算。',
+  'invariant-parts': '男生那 3 格从头到尾没动：变的只是全班的总份数，抓住不变量，1 份就好求了。',
 };
 const animHint = animHints[animModel] || '跟着步骤走：每点一次“下一步”，数量关系就多露出一点。也可以按 ← → 键切换。';
 // 第一单元的线段图都是“思路图”，属于解析辅助，不进题目卡，放进解析区并默认折叠。
@@ -159,6 +165,9 @@ const siblings = q.variantOf
       {animModel === 'track-lane-judge' && <TrackLanePlayer variant="s05-14" />}
       {animModel === 'numline-two' && <NumberLinePlayer variant="numline-two" />}
       {animModel === 'numline-four' && <NumberLinePlayer variant="numline-four" />}
+        {animModel === 'circle-chase' && <CircularChasePlayer />}
+        {animModel === 'seg-billing' && <SegmentBillingPlayer />}
+        {animModel === 'invariant-parts' && <InvariantPartsPlayer />}
                 {(animModel === 'pct-discount' || !animModel) && pctVariant && <PercentDiscountPlayer variant={pctVariant} />}
               </section>
             )}
