@@ -1,0 +1,224 @@
+---
+const cx = 330, cy = 210, numR = 132;
+const nums = Array.from({ length: 12 }, (_, i) => {
+  const k = i + 1;
+  const a = (k * 30 * Math.PI) / 180;
+  return { k, x: +(cx + numR * Math.sin(a)).toFixed(1), y: +(cy - numR * Math.cos(a) + 4.5).toFixed(1) };
+});
+const ticks = Array.from({ length: 12 }, (_, i) => {
+  const a = (i * 30 * Math.PI) / 180;
+  const s = Math.sin(a), c = Math.cos(a);
+  return { x1: +(cx + 144 * s).toFixed(1), y1: +(cy - 144 * c).toFixed(1), x2: +(cx + 154 * s).toFixed(1), y2: +(cy - 154 * c).toFixed(1) };
+});
+---
+<div class="minute-player" data-minute-player tabindex="0" aria-label="钟面上分针从 7:30 走到 8:00 的分步动画">
+  <div class="minute-head">
+    <div class="minute-stat"><span>当前时刻</span><strong data-time>7:30</strong></div>
+    <div class="minute-stat"><span>分针走过</span><strong data-mins>0 分钟</strong></div>
+    <div class="minute-stat"><span>扫过的圆</span><strong data-shape>还没开始</strong></div>
+    <div class="minute-stat minute-stat-accent"><span>扫过面积</span><strong data-area>0 cm²</strong></div>
+  </div>
+
+  <div class="minute-stage">
+    <svg viewBox="0 0 680 430" role="img" aria-label="钟面动画：分针从 6 点位置顺时针经过 9 点走到 12 点，扫过半径为 10 厘米的半圆">
+      <defs>
+        <radialGradient id="mh-face" cx="42%" cy="36%" r="75%">
+          <stop offset="0" stop-color="#ffffff"/>
+          <stop offset="1" stop-color="#f5f9ff"/>
+        </radialGradient>
+      </defs>
+      <circle cx={cx} cy={cy} r="158" fill="url(#mh-face)" stroke="#334155" stroke-width="3"/>
+      <circle cx={cx} cy={cy} r="125" fill="none" stroke="#cbdcf7" stroke-width="1.5" stroke-dasharray="5 6"/>
+      <circle class="minute-full-ring" data-full-ring cx={cx} cy={cy} r="125"/>
+      {ticks.map((t) => <line x1={t.x1} y1={t.y1} x2={t.x2} y2={t.y2} stroke="#64748b" stroke-width={t.x1 % 1 === 0 ? 2 : 1.8} stroke-linecap="round"/>)}
+      {nums.map((n) => <text class="minute-num" x={n.x} y={n.y}>{n.k}</text>)}
+
+      <path class="minute-sector" data-sector d=""/>
+      <line class="minute-start-radius" x1={cx} y1={cy} x2={cx} y2={cy + 125}/>
+
+      <line class="minute-hour-hand" data-hour-hand x1={cx} y1={cy} x2={cx} y2={cy - 87.5} transform={`rotate(225 ${cx} ${cy})`}/>
+      <line class="minute-hand" data-minute-hand x1={cx} y1={cy} x2={cx} y2={cy - 125} transform={`rotate(180 ${cx} ${cy})`}/>
+      <circle cx={cx} cy={cy} r="7" fill="#172033"/>
+      <circle cx={cx} cy={cy} r="2.8" fill="#fff"/>
+
+      <text class="minute-full-label" data-full-label x={cx} y="408">整圆面积：3.14 × 10² ＝ 314 cm²</text>
+      <text class="minute-hand-tag" x={cx + 10} y={cy - 64}>分针 10 cm</text>
+    </svg>
+  </div>
+
+  <p class="minute-caption" data-caption aria-live="polite"></p>
+
+  <div class="player-controls">
+    <button class="btn btn-sm" type="button" data-prev disabled>← 上一步</button>
+    <button class="btn btn-sm btn-primary" type="button" data-play>▶ 播放</button>
+    <button class="btn btn-sm" type="button" data-next>下一步 →</button>
+    <button class="btn btn-sm btn-ghost" type="button" data-reset>重置</button>
+    <span class="player-progress" data-progress>第 1 步 / 共 5 步</span>
+    <span class="player-dots" data-dots></span>
+  </div>
+</div>
+
+<style>
+.minute-player{margin-top:6px;outline:none}
+.minute-player:focus-visible{outline:2px solid var(--primary);outline-offset:4px;border-radius:12px}
+.minute-head{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.minute-stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:1px;min-width:0}
+.minute-stat span{font-size:11px;color:var(--muted);font-weight:650}
+.minute-stat strong{font-size:15px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.minute-stat-accent{background:var(--primary-50);border-color:var(--primary-100)}
+.minute-stat-accent strong{color:var(--primary-600)}
+.minute-stage{background:linear-gradient(180deg,#fbfdff,#f8fbff);border:1px solid var(--line);border-radius:14px;padding:4px 10px;overflow:hidden}
+.minute-stage svg{display:block;width:100%;height:auto;max-height:430px;margin:0 auto}
+.minute-num{font-family:var(--font-sans);font-size:15px;font-weight:750;fill:#475569;text-anchor:middle}
+.minute-sector{fill:#93c5fd;fill-opacity:.72;stroke:#3b82f6;stroke-width:1.8;stroke-linejoin:round;opacity:0}
+.minute-start-radius{stroke:#64748b;stroke-width:2;stroke-dasharray:7 5;stroke-linecap:round}
+.minute-hand{stroke:#2563eb;stroke-width:5;stroke-linecap:round}
+.minute-hour-hand{stroke:#475569;stroke-width:6.5;stroke-linecap:round}
+.minute-full-ring{fill:rgba(191,219,254,.2);stroke:#60a5fa;stroke-width:2.2;stroke-dasharray:7 6;opacity:0;transition:opacity .25s ease}
+.minute-full-label{font-family:var(--font-sans);font-size:15px;font-weight:750;fill:#1d4ed8;text-anchor:middle;opacity:0;transition:opacity .25s ease}
+.minute-player.show-full .minute-full-ring,.minute-player.show-full .minute-full-label{opacity:1}
+.minute-hand-tag{font-family:var(--font-sans);font-size:13px;font-weight:700;fill:#2563eb;paint-order:stroke;stroke:#fff;stroke-width:4px}
+.minute-caption{font-size:14px;line-height:1.75;color:var(--ink-2);margin-top:12px;min-height:50px}
+.minute-caption strong{color:var(--primary-600)}
+@media (max-width:720px){.minute-head{grid-template-columns:repeat(2,1fr)}.player-dots{display:none}}
+</style>
+
+<script is:inline>
+  const root = document.querySelector('[data-minute-player]');
+  if (root) {
+    const $ = (sel) => root.querySelector(sel);
+    const cx = 330, cy = 210, R = 125;
+    const sector = $('[data-sector]');
+    const minuteHand = $('[data-minute-hand]');
+    const hourHand = $('[data-hour-hand]');
+    const dots = $('[data-dots]');
+    const steps = [
+      { p: 0, html: '小雅从 <strong>7:30</strong> 开始吃早饭。分针指向 6，分针长 <strong>10 cm</strong>；时针长 7 cm 是干扰条件，不用算。' },
+      { p: .5, html: '到 7:45，分针走了 15 分钟，从 6 顺时针走到 9，正好扫过 <strong>1/4 个圆</strong>，面积 3.14×10²÷4＝<strong>78.5 cm²</strong>。' },
+      { p: 1, html: '到 <strong>8:00</strong>，分针一共走了 <strong>30 分钟</strong>（30÷60＝1/2 圈），从 6 经 9 走到 12，扫过的区域是一个<strong>半径 10 cm 的半圆</strong>。' },
+      { p: 1, full: true, html: '把整圆想出来：r＝10 cm，整圆面积 3.14×10²＝<strong>314 cm²</strong>；分针只扫了半个圆，所以是 314÷2＝<strong>157 cm²</strong>。' },
+      { p: 1, html: '分针扫过的面积：$3.14\\times10^2\\div2=314\\div2=$<strong>157 cm²</strong>。' },
+    ];
+    const totalSteps = steps.length;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    steps.forEach((_, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'player-dot'; b.setAttribute('aria-label', `第 ${i + 1} 步`);
+      b.addEventListener('click', () => { stopPlay(); go(i); });
+      dots.appendChild(b);
+    });
+    const dotEls = [...dots.children];
+
+    function fmtTime(mins) {
+      const total = 7 * 60 + 30 + Math.round(mins);
+      const h = Math.floor(total / 60), m = total % 60;
+      return `${h}:${String(m).padStart(2, '0')}`;
+    }
+    function fmtArea(p) {
+      const v = 157 * p;
+      if (v < .05) return '0 cm²';
+      return `${String(Math.round(v * 10) / 10)} cm²`;
+    }
+
+    function render(p) {
+      const q = Math.max(0, Math.min(1, p));
+      const minuteDeg = 180 + 180 * q;
+      const hourDeg = 225 + 15 * q;
+      minuteHand.setAttribute('transform', `rotate(${minuteDeg.toFixed(2)} ${cx} ${cy})`);
+      hourHand.setAttribute('transform', `rotate(${hourDeg.toFixed(2)} ${cx} ${cy})`);
+      if (q < .002) {
+        sector.style.opacity = '0';
+      } else {
+        sector.style.opacity = '1';
+        const end = (180 + 180 * q) * Math.PI / 180;
+        const ex = cx + R * Math.sin(end), ey = cy - R * Math.cos(end);
+        const large = 180 * q > 180 ? 1 : 0;
+        sector.setAttribute('d', `M${cx} ${cy} L${cx} ${cy + R} A${R} ${R} 0 ${large} 1 ${ex.toFixed(2)} ${ey.toFixed(2)} Z`);
+      }
+      const mins = 30 * q;
+      $('[data-time]').textContent = fmtTime(mins);
+      $('[data-mins]').textContent = `${Math.round(mins)} 分钟`;
+      $('[data-shape]').textContent = q < .02 ? '还没开始' : q >= .995 ? '半圆（1/2 圆）' : Math.abs(q - .5) < .03 ? '1/4 圆' : '正在扫…';
+      $('[data-area]').textContent = fmtArea(q);
+    }
+
+    let step = 0, curP = 0, raf = null, playTimer = null, playing = false, lastAnimMs = 0;
+
+    function cancelAnim() { if (raf) { cancelAnimationFrame(raf); raf = null; } }
+
+    function animateTo(target, duration) {
+      cancelAnim();
+      const from = curP;
+      if (reduced || duration <= 0 || Math.abs(target - from) < .001) {
+        curP = target; render(target); lastAnimMs = 0; return;
+      }
+      const start = performance.now();
+      lastAnimMs = duration;
+      function frame(now) {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        curP = from + (target - from) * eased;
+        render(curP);
+        if (t < 1) raf = requestAnimationFrame(frame);
+        else { raf = null; curP = target; render(target); }
+      }
+      raf = requestAnimationFrame(frame);
+    }
+
+    function paintStep() {
+      const s = steps[step];
+      $('[data-caption]').innerHTML = s.html;
+      root.classList.toggle('show-full', Boolean(s.full));
+      $('[data-progress]').textContent = `第 ${step + 1} 步 / 共 ${totalSteps} 步`;
+      $('[data-prev]').disabled = step === 0;
+      $('[data-next]').disabled = step === totalSteps - 1;
+      $('[data-next]').textContent = step === totalSteps - 1 ? '已讲完' : '下一步 →';
+      dotEls.forEach((d, i) => d.setAttribute('aria-current', i === step ? 'true' : 'false'));
+    }
+
+    function go(n) {
+      const next = Math.max(0, Math.min(totalSteps - 1, n));
+      step = next;
+      paintStep();
+      const target = steps[step].p;
+      const diff = Math.abs(target - curP);
+      const dur = reduced ? 0 : (diff < .01 ? 0 : Math.max(500, Math.min(1200, diff * 1500)));
+      animateTo(target, dur);
+      if (playing && step === totalSteps - 1) {
+        setTimeout(() => { if (playing && step === totalSteps - 1) stopPlay(); }, lastAnimMs + 900);
+      }
+    }
+    function stopPlay() {
+      playing = false;
+      if (playTimer) { clearTimeout(playTimer); playTimer = null; }
+      $('[data-play]').textContent = '▶ 播放';
+    }
+    function playNext() {
+      if (!playing) return;
+      if (step >= totalSteps - 1) { stopPlay(); return; }
+      go(step + 1);
+      playTimer = setTimeout(playNext, lastAnimMs + (reduced ? 900 : 1500));
+    }
+    function togglePlay() {
+      if (playing) { stopPlay(); return; }
+      if (step === totalSteps - 1) { cancelAnim(); step = 0; curP = 0; paintStep(); render(0); }
+      playing = true;
+      $('[data-play]').textContent = '❚❚ 暂停';
+      playNext();
+    }
+
+    $('[data-next]').addEventListener('click', () => { stopPlay(); go(step + 1); });
+    $('[data-prev]').addEventListener('click', () => { stopPlay(); go(step - 1); });
+    $('[data-play]').addEventListener('click', togglePlay);
+    $('[data-reset]').addEventListener('click', () => { stopPlay(); cancelAnim(); step = 0; curP = 0; paintStep(); render(0); });
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); stopPlay(); go(step + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); stopPlay(); go(step - 1); }
+      if (e.key === ' ') { e.preventDefault(); togglePlay(); }
+    });
+
+    paintStep();
+    render(0);
+  }
+</script>

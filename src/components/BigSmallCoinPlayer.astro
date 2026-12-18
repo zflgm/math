@@ -1,0 +1,221 @@
+---
+const cx = 300, cy = 225, bigR = 80, smallR = 40, pathR = 120;
+const marks = [
+  { deg: 120, label: '1 圈', x: cx + pathR * Math.cos(120 * Math.PI / 180), y: cy + pathR * Math.sin(120 * Math.PI / 180) },
+  { deg: 240, label: '2 圈', x: cx + pathR * Math.cos(240 * Math.PI / 180), y: cy + pathR * Math.sin(240 * Math.PI / 180) },
+];
+---
+<div class="bs-player" data-bs-player tabindex="0" aria-label="小圆沿大圆外侧滚动一周的分步动画">
+  <div class="bs-head">
+    <div class="bs-stat"><span>大圆半径 R</span><strong>4 cm</strong></div>
+    <div class="bs-stat"><span>小圆半径 r</span><strong>2 cm</strong></div>
+    <div class="bs-stat"><span>圆心走过路程</span><strong data-dist>0</strong></div>
+    <div class="bs-stat bs-stat-accent"><span>小圆自转</span><strong data-spin>0 圈</strong></div>
+  </div>
+
+  <div class="bs-stage">
+    <svg viewBox="0 0 720 460" role="img" aria-label="小圆沿大圆外侧滚一周，圆心走半径为6厘米的大圆，小圆自转3圈">
+      <circle cx={cx} cy={cy} r={bigR} fill="#fff" stroke="#334155" stroke-width="2.8"/>
+      <circle cx={cx} cy={cy} r="4" fill="#172033"/>
+      <text class="bs-letter" x={cx - 18} y={cy + 20}>O</text>
+
+      <circle class="bs-ghost-path" data-path-circle cx={cx} cy={cy} r={pathR}/>
+      <path class="bs-trail-path" data-trail pathLength="1"
+        d={`M${cx + pathR} ${cy} A${pathR} ${pathR} 0 1 1 ${cx - pathR} ${cy} A${pathR} ${pathR} 0 1 1 ${cx + pathR} ${cy}`}/>
+
+      <g class="bs-marks" data-marks>
+        {marks.map((m) => (
+          <>
+            <circle cx={m.x} cy={m.y} r="4.5" fill="#fff" stroke="#2563eb" stroke-width="2"/>
+            <text class="bs-mark-label" x={m.x + (m.deg === 120 ? -30 : -30)} y={m.y + (m.deg === 120 ? 25 : -12)}>{m.label}</text>
+          </>
+        ))}
+      </g>
+
+      <line class="bs-radius" data-radius-line x1={cx} y1={cy} x2={cx + pathR} y2={cy}/>
+      <text class="bs-radius-label" data-radius-label x={cx + 60} y={cy - 9}>6 cm</text>
+
+      <g class="bs-small" data-small transform={`translate(${cx + pathR} ${cy})`}>
+        <circle r={smallR} fill="#bfdbfe" stroke="#334155" stroke-width="2.6"/>
+        <circle r="31" fill="none" stroke="#eff6ff" stroke-width="1.8" stroke-dasharray="3 3.5" opacity=".9"/>
+        <circle cx="0" cy={-smallR + 9} r="5.8" fill="#dc2626" stroke="#fff" stroke-width="1.6"/>
+        <circle cx="0" cy="0" r="3.2" fill="#1e3a8a"/>
+      </g>
+
+      <g class="bs-side">
+        <text x="480" y="168">大圆：直径 8 cm，R = 4 cm</text>
+        <text x="480" y="200">小圆：直径 4 cm，r = 2 cm</text>
+        <text x="480" y="232">小圆周长：2π×2 = 4π cm</text>
+        <text x="480" y="264">圆心轨迹半径：4+2 = 6 cm</text>
+        <text x="480" y="296">圆心轨迹周长：2π×6 = 12π cm</text>
+        <line x1="480" y1="318" x2="516" y2="318" stroke="#3b82f6" stroke-width="2.2" stroke-dasharray="6 5"/>
+        <text x="524" y="323" class="bs-side-sub">虚线：小圆圆心的轨迹</text>
+      </g>
+      <text class="bs-note" x={cx} y="424">小圆沿大圆外侧滚动一周</text>
+    </svg>
+  </div>
+
+  <p class="bs-caption" data-caption aria-live="polite"></p>
+
+  <div class="player-controls">
+    <button class="btn btn-sm" type="button" data-prev disabled>← 上一步</button>
+    <button class="btn btn-sm btn-primary" type="button" data-play>▶ 播放</button>
+    <button class="btn btn-sm" type="button" data-next>下一步 →</button>
+    <button class="btn btn-sm btn-ghost" type="button" data-reset>重置</button>
+    <span class="player-progress" data-progress>第 1 步 / 共 6 步</span>
+    <span class="player-dots" data-dots></span>
+  </div>
+</div>
+
+<style>
+.bs-player{margin-top:6px;outline:none}
+.bs-player:focus-visible{outline:2px solid var(--primary);outline-offset:4px;border-radius:12px}
+.bs-head{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.bs-stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:1px;min-width:0}
+.bs-stat span{font-size:11px;color:var(--muted);font-weight:650}
+.bs-stat strong{font-size:15px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.bs-stat-accent{background:var(--primary-50);border-color:var(--primary-100)}
+.bs-stat-accent strong{color:var(--primary-600)}
+.bs-stage{background:linear-gradient(180deg,#fbfdff,#f8fbff);border:1px solid var(--line);border-radius:14px;padding:4px 10px;overflow:hidden}
+.bs-stage svg{display:block;width:100%;height:auto;max-height:430px;margin:0 auto}
+.bs-letter{font-family:var(--font-sans);font-size:17px;font-weight:800;fill:#334155}
+.bs-ghost-path{fill:none;stroke:#94a3b8;stroke-width:2;stroke-dasharray:7 6;transition:stroke .25s ease,stroke-width .25s ease}
+.bs-player.show-path .bs-ghost-path{stroke:#3b82f6;stroke-width:2.6}
+.bs-trail-path{fill:none;stroke:#93c5fd;stroke-width:10;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:.9}
+.bs-marks{opacity:0;transition:opacity .25s ease}
+.bs-player.is-summary .bs-marks{opacity:1}
+.bs-mark-label{font-family:var(--font-sans);font-size:13px;font-weight:800;fill:#1d4ed8;text-anchor:middle;paint-order:stroke;stroke:#f8fbff;stroke-width:4px}
+.bs-radius{stroke:#2563eb;stroke-width:2;stroke-dasharray:6 5;opacity:.25;transition:opacity .25s ease}
+.bs-radius-label{font-family:var(--font-sans);font-size:14px;font-weight:750;fill:#1d4ed8;opacity:.25;transition:opacity .25s ease;paint-order:stroke;stroke:#f8fbff;stroke-width:4px;text-anchor:middle}
+.bs-player.show-path .bs-radius,.bs-player.show-path .bs-radius-label{opacity:1}
+.bs-side text{font-family:var(--font-sans);font-size:14px;font-weight:650;fill:#334155}
+.bs-side text.bs-side-sub{font-size:13px;fill:#64748b}
+.bs-note{font-family:var(--font-sans);font-size:15px;font-weight:700;fill:#64748b;text-anchor:middle}
+.bs-caption{font-size:14px;line-height:1.75;color:var(--ink-2);margin-top:12px;min-height:50px}
+.bs-caption strong{color:var(--primary-600)}
+@media (max-width:720px){.bs-head{grid-template-columns:repeat(2,1fr)}.player-dots{display:none}}
+</style>
+
+<script is:inline>
+  const root = document.querySelector('[data-bs-player]');
+  if (root) {
+    const $ = (sel) => root.querySelector(sel);
+    const cx = 300, cy = 225, pathR = 120;
+    const small = $('[data-small]');
+    const trail = $('[data-trail]');
+    const radiusLine = $('[data-radius-line]');
+    const radiusLabel = $('[data-radius-label]');
+    const dots = $('[data-dots]');
+    const steps = [
+      { p: 0, showPath: false, summary: false, dist: '0', spin: '0 圈', html: '大圆直径 8 cm，半径 <strong>4 cm</strong>；小圆直径 4 cm，半径 <strong>2 cm</strong>。小圆自己的周长是 2π×2＝<strong>4π cm</strong>。' },
+      { p: 0, showPath: true, summary: false, dist: '0', spin: '0 圈', html: '小圆紧贴大圆外侧滚动时，圆心到大圆圆心的距离始终是 4＋2＝<strong>6 cm</strong>，所以圆心的轨迹是一个半径 6 cm 的圆（图中虚线）。' },
+      { p: 1 / 3, showPath: true, summary: false, dist: '4π cm', spin: '1 圈', html: '绕行 1/3 圈（120°）：圆心走了 2π×6÷3＝<strong>4π cm</strong>，正好是小圆自己的周长，所以小圆自转 <strong>1 圈</strong>。' },
+      { p: 2 / 3, showPath: true, summary: false, dist: '8π cm', spin: '2 圈', html: '绕行 2/3 圈（240°）：圆心走了 <strong>8π cm</strong>，小圆自转 <strong>2 圈</strong>。' },
+      { p: 1, showPath: true, summary: false, dist: '12π cm', spin: '3 圈', html: '绕完一周：圆心轨迹周长 2π×6＝<strong>12π cm</strong>。12π÷4π＝<strong>3</strong>，小圆自转 3 圈。' },
+      { p: 1, showPath: true, summary: true, dist: '12π cm', spin: '3 圈', html: '自转圈数＝圆心走过的路程÷小圆周长：12π÷4π＝<strong>3（圈）</strong>。图中每绕 1/3 圈，小圆正好自转 1 圈。' },
+    ];
+    const totalSteps = steps.length;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    steps.forEach((_, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'player-dot'; b.setAttribute('aria-label', `第 ${i + 1} 步`);
+      b.addEventListener('click', () => { stopPlay(); go(i); });
+      dots.appendChild(b);
+    });
+    const dotEls = [...dots.children];
+
+    function render(p) {
+      const q = Math.max(0, Math.min(1, p));
+      const theta = q * 2 * Math.PI;
+      const ax = cx + pathR * Math.cos(theta), ay = cy + pathR * Math.sin(theta);
+      small.setAttribute('transform', `translate(${ax.toFixed(2)} ${ay.toFixed(2)}) rotate(${(q * 1080).toFixed(2)})`);
+      trail.style.strokeDashoffset = String(1 - q);
+      radiusLine.setAttribute('x2', ax.toFixed(2));
+      radiusLine.setAttribute('y2', ay.toFixed(2));
+      radiusLabel.setAttribute('x', ((cx + ax) / 2).toFixed(2));
+      radiusLabel.setAttribute('y', ((cy + ay) / 2 - 9).toFixed(2));
+    }
+
+    let step = 0, curP = 0, raf = null, playTimer = null, playing = false, lastAnimMs = 0;
+
+    function cancelAnim() { if (raf) { cancelAnimationFrame(raf); raf = null; } }
+
+    function animateTo(target, duration) {
+      cancelAnim();
+      const from = curP;
+      if (reduced || duration <= 0 || Math.abs(target - from) < .001) {
+        curP = target; render(target); lastAnimMs = 0; return;
+      }
+      const start = performance.now();
+      lastAnimMs = duration;
+      function frame(now) {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        curP = from + (target - from) * eased;
+        render(curP);
+        if (t < 1) raf = requestAnimationFrame(frame);
+        else { raf = null; curP = target; render(target); }
+      }
+      raf = requestAnimationFrame(frame);
+    }
+
+    function paintStep() {
+      const s = steps[step];
+      $('[data-caption]').innerHTML = s.html;
+      $('[data-dist]').textContent = s.dist;
+      $('[data-spin]').textContent = s.spin;
+      root.classList.toggle('show-path', Boolean(s.showPath));
+      root.classList.toggle('is-summary', Boolean(s.summary));
+      $('[data-progress]').textContent = `第 ${step + 1} 步 / 共 ${totalSteps} 步`;
+      $('[data-prev]').disabled = step === 0;
+      $('[data-next]').disabled = step === totalSteps - 1;
+      $('[data-next]').textContent = step === totalSteps - 1 ? '已讲完' : '下一步 →';
+      dotEls.forEach((d, i) => d.setAttribute('aria-current', i === step ? 'true' : 'false'));
+    }
+
+    function go(n) {
+      const next = Math.max(0, Math.min(totalSteps - 1, n));
+      step = next;
+      paintStep();
+      const target = steps[step].p;
+      const diff = Math.abs(target - curP);
+      const dur = reduced ? 0 : (diff < .01 ? 0 : Math.max(520, Math.min(1400, diff * 1350)));
+      animateTo(target, dur);
+      if (playing && step === totalSteps - 1) {
+        setTimeout(() => { if (playing && step === totalSteps - 1) stopPlay(); }, lastAnimMs + 900);
+      }
+    }
+    function stopPlay() {
+      playing = false;
+      if (playTimer) { clearTimeout(playTimer); playTimer = null; }
+      $('[data-play]').textContent = '▶ 播放';
+    }
+    function playNext() {
+      if (!playing) return;
+      if (step >= totalSteps - 1) { stopPlay(); return; }
+      go(step + 1);
+      playTimer = setTimeout(playNext, lastAnimMs + (reduced ? 900 : 1600));
+    }
+    function togglePlay() {
+      if (playing) { stopPlay(); return; }
+      if (step === totalSteps - 1) { cancelAnim(); step = 0; curP = 0; paintStep(); render(0); }
+      playing = true;
+      $('[data-play]').textContent = '❚❚ 暂停';
+      playNext();
+    }
+
+    $('[data-next]').addEventListener('click', () => { stopPlay(); go(step + 1); });
+    $('[data-prev]').addEventListener('click', () => { stopPlay(); go(step - 1); });
+    $('[data-play]').addEventListener('click', togglePlay);
+    $('[data-reset]').addEventListener('click', () => { stopPlay(); cancelAnim(); step = 0; curP = 0; paintStep(); render(0); });
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); stopPlay(); go(step + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); stopPlay(); go(step - 1); }
+      if (e.key === ' ') { e.preventDefault(); togglePlay(); }
+    });
+
+    paintStep();
+    render(0);
+  }
+</script>

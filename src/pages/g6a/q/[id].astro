@@ -4,6 +4,10 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import LevelBadge from '../../../components/LevelBadge.astro';
 import PercentDiscountPlayer from '../../../components/PercentDiscountPlayer.astro';
 import CoinRollPlayer from '../../../components/CoinRollPlayer.astro';
+import MinuteHandPlayer from '../../../components/MinuteHandPlayer.astro';
+import EqualCoinsPlayer from '../../../components/EqualCoinsPlayer.astro';
+import BigSmallCoinPlayer from '../../../components/BigSmallCoinPlayer.astro';
+import CoinCornerPlayer from '../../../components/CoinCornerPlayer.astro';
 import TapeDiagram from '../../../components/TapeDiagram.astro';
 import { renderInline, renderRich, extractPitfall } from '../../../lib/render';
 import { unitMap } from '../../../data/units';
@@ -24,8 +28,17 @@ const solutionLines = (q.solution || '').split('\n').filter((l) => !/易错/.tes
 const solution = solutionLines.join('\n');
 const pctVariants: Record<string, 'S07-16' | 'S12-22' | 'S13-22'> = { 'S07-16': 'S07-16', 'S12-22': 'S12-22', 'S13-22': 'S13-22' };
 const pctVariant = pctVariants[q.id];
-const isCoinRoll = q.animModel === 'coin-roll';
-const hasAnim = Boolean(pctVariant || isCoinRoll);
+const animModel = q.animModel || '';
+const hasAnim = Boolean(animModel || pctVariant);
+const animHints: Record<string, string> = {
+  'pct-discount': '跟着步骤走：每点一次“下一步”，数量关系就多露出一点。也可以按 ← → 键切换。',
+  'coin-roll': '跟着游戏币滚一圈：每点一次“下一步”，扫过的区域就多露出一块。也可以按 ← → 键切换。',
+  'minute-sweep': '从 7:30 到 8:00：每点一次“下一步”，看分针扫过的区域怎样变成半个圆。也可以按 ← → 键切换。',
+  'coins-equal': '先看沿直线滚 1 圈，再看绕另一枚硬币滚 1 周：对比圆心走的路程和自转圈数。',
+  'coin-around': '跟着小圆绕大圆滚一周：每点一次“下一步”，看圆心路程和自转圈数怎样一起变。',
+  'coin-corner': '跟着游戏币从 A 沿 A→B→C 滚到“现在位置”：注意 B 处要绕圆弧，C 处不绕。',
+};
+const animHint = animHints[animModel] || '跟着步骤走：每点一次“下一步”，数量关系就多露出一点。也可以按 ← → 键切换。';
 // 第一单元的线段图都是“思路图”，属于解析辅助，不进题目卡，放进解析区并默认折叠。
 const allQuestions = await getCollection('questions');
 const unitNumbers = new Map(
@@ -104,8 +117,13 @@ const siblings = q.variantOf
             {hasAnim && (
               <section id="anim" class="card block">
                 <div class="block-label">分步动画</div>
-                <p class="anim-hint">{isCoinRoll ? '跟着游戏币滚一圈：每点一次“下一步”，扫过的区域就多露出一块。也可以按 ← → 键切换。' : '跟着步骤走：每点一次“下一步”，数量关系就多露出一点。也可以按 ← → 键切换。'}</p>
-                {isCoinRoll ? <CoinRollPlayer /> : pctVariant && <PercentDiscountPlayer variant={pctVariant} />}
+                <p class="anim-hint">{animHint}</p>
+                {animModel === 'coin-roll' && <CoinRollPlayer />}
+                {animModel === 'minute-sweep' && <MinuteHandPlayer />}
+                {animModel === 'coins-equal' && <EqualCoinsPlayer />}
+                {animModel === 'coin-around' && <BigSmallCoinPlayer />}
+                {animModel === 'coin-corner' && <CoinCornerPlayer />}
+                {(animModel === 'pct-discount' || !animModel) && pctVariant && <PercentDiscountPlayer variant={pctVariant} />}
               </section>
             )}
 

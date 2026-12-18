@@ -1,0 +1,244 @@
+---
+const leftStart = 84, leftY = 258, r = 34, pathR = 84;
+const leftEnd = +(leftStart + 2 * Math.PI * r).toFixed(2);
+const bcx = 571, bcy = 202;
+---
+<div class="equal-player" data-equal-player tabindex="0" aria-label="两枚同样大的硬币：沿直线滚一圈与绕另一枚硬币滚一周的对比动画">
+  <div class="equal-head">
+    <div class="equal-stat" data-card="l-dist"><span>活动一 · 圆心路程</span><strong data-l-dist>0</strong></div>
+    <div class="equal-stat" data-card="l-spin"><span>活动一 · 自转</span><strong data-l-spin>0 圈</strong></div>
+    <div class="equal-stat" data-card="r-dist"><span>活动二 · 圆心路程</span><strong data-r-dist>0</strong></div>
+    <div class="equal-stat equal-stat-accent" data-card="r-spin"><span>活动二 · 自转</span><strong data-r-spin>0 圈</strong></div>
+  </div>
+
+  <div class="equal-stage">
+    <svg viewBox="0 0 760 420" role="img" aria-label="左：圆A沿直线滚一圈自转1圈；右：同样大的圆A绕圆B滚一周自转2圈">
+      <line x1="380" y1="26" x2="380" y2="390" stroke="#e2e8f0" stroke-width="2"/>
+      <text class="equal-title" x="190" y="36">活动一：沿直线滚 1 圈</text>
+      <text class="equal-title" x="571" y="36">活动二：绕同样大的圆 B 滚一周</text>
+
+      <!-- 左：直线滚动 -->
+      <line x1="40" y1="292" x2="350" y2="292" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+      <line class="equal-ghost" x1={leftStart} y1={leftY} x2={leftEnd} y2={leftY}/>
+      <line class="equal-trail" data-left-trail pathLength="1" x1={leftStart} y1={leftY} x2={leftEnd} y2={leftY}/>
+      <line x1={leftStart} y1="274" x2={leftStart} y2="304" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 4"/>
+      <line x1={leftEnd} y1="274" x2={leftEnd} y2="304" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 4"/>
+      <text class="equal-note" x="190" y="330">圆心走过 1 个周长：2π × 1 ＝ 2π cm</text>
+      <text class="equal-note" x="190" y="358">所以 A 自转 1 圈</text>
+      <g class="coin-paper left-a" data-left-a transform={`translate(${leftStart} ${leftY})`}>
+        <circle r={r} class="paper-fill"/>
+        <circle r={r} class="paper-line"/>
+        <circle r="26" class="paper-inner"/>
+        <circle cx="0" cy={-r + 8} r="5.5" class="coin-mark"/>
+        <text class="coin-letter" x="0" y="8">A</text>
+      </g>
+
+      <!-- 右：绕圆 B 滚动 -->
+      <circle cx={bcx} cy={bcy} r={pathR} class="equal-ghost-path" data-path-circle/>
+      <circle cx={bcx} cy={bcy} r="42" fill="#fff" stroke="#475569" stroke-width="2.8"/>
+      <circle cx={bcx} cy={bcy} r="3.5" fill="#475569"/>
+      <text class="coin-letter fixed" x={bcx} y={bcy + 29}>B</text>
+      <path class="equal-trail-path" data-right-trail pathLength="1"
+        d={`M${bcx + pathR} ${bcy} A${pathR} ${pathR} 0 1 1 ${bcx - pathR} ${bcy} A${pathR} ${pathR} 0 1 1 ${bcx + pathR} ${bcy}`}/>
+      <line class="equal-radius" data-radius-line x1={bcx} y1={bcy} x2={bcx + pathR} y2={bcy}/>
+      <g class="coin-paper right-a" data-right-a transform={`translate(${bcx + pathR} ${bcy})`}>
+        <circle r="42" class="paper-fill"/>
+        <circle r="42" class="paper-line"/>
+        <circle r="32" class="paper-inner"/>
+        <circle cx="0" cy={-42 + 9} r="6" class="coin-mark"/>
+        <text class="coin-letter" x="0" y="9" style="font-size:21px">A</text>
+      </g>
+      <text class="equal-note equal-radius-note" x="571" y="382">圆心轨迹半径 ＝ 1＋1 ＝ 2 cm</text>
+    </svg>
+  </div>
+
+  <p class="equal-caption" data-caption aria-live="polite"></p>
+
+  <div class="player-controls">
+    <button class="btn btn-sm" type="button" data-prev disabled>← 上一步</button>
+    <button class="btn btn-sm btn-primary" type="button" data-play>▶ 播放</button>
+    <button class="btn btn-sm" type="button" data-next>下一步 →</button>
+    <button class="btn btn-sm btn-ghost" type="button" data-reset>重置</button>
+    <span class="player-progress" data-progress>第 1 步 / 共 6 步</span>
+    <span class="player-dots" data-dots></span>
+  </div>
+</div>
+
+<style>
+.equal-player{margin-top:6px;outline:none}
+.equal-player:focus-visible{outline:2px solid var(--primary);outline-offset:4px;border-radius:12px}
+.equal-head{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.equal-stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:1px;min-width:0;opacity:.45;transition:opacity .25s ease,border-color .25s ease,background .25s ease}
+.equal-stat.is-on{opacity:1}
+.equal-stat span{font-size:11px;color:var(--muted);font-weight:650}
+.equal-stat strong{font-size:15px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.equal-stat-accent.is-on{background:var(--primary-50);border-color:var(--primary-100)}
+.equal-stat-accent.is-on strong{color:var(--primary-600)}
+.equal-stage{background:linear-gradient(180deg,#fbfdff,#f8fbff);border:1px solid var(--line);border-radius:14px;padding:4px 10px;overflow:hidden}
+.equal-stage svg{display:block;width:100%;height:auto;max-height:430px;margin:0 auto}
+.equal-title{font-family:var(--font-sans);font-size:17px;font-weight:800;fill:#172033;text-anchor:middle}
+.equal-note{font-family:var(--font-sans);font-size:14px;font-weight:650;fill:#475569;text-anchor:middle}
+.equal-ghost{stroke:#94a3b8;stroke-width:2;stroke-dasharray:6 5}
+.equal-trail{stroke:#3b82f6;stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.equal-ghost-path{fill:none;stroke:#94a3b8;stroke-width:2;stroke-dasharray:7 6;transition:stroke .25s ease,stroke-width .25s ease}
+.equal-player.show-path .equal-ghost-path{stroke:#3b82f6;stroke-width:2.6}
+.equal-trail-path{fill:none;stroke:#93c5fd;stroke-width:9;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:.9}
+.paper-fill{fill:#bfdbfe}
+.paper-line{fill:none;stroke:#334155;stroke-width:2.6}
+.paper-inner{fill:none;stroke:#eff6ff;stroke-width:1.8;stroke-dasharray:3 3.5;opacity:.9}
+.coin-mark{fill:#dc2626;stroke:#fff;stroke-width:1.6}
+.coin-letter{font-family:var(--font-sans);font-size:22px;font-weight:850;fill:#172033;text-anchor:middle}
+.coin-letter.fixed{fill:#475569;font-size:20px}
+.equal-radius{stroke:#2563eb;stroke-width:2;stroke-dasharray:6 5;opacity:.35;transition:opacity .25s ease}
+.equal-player.show-path .equal-radius{opacity:1}
+.equal-player.show-path .equal-radius-note{fill:#1d4ed8}
+.equal-caption{font-size:14px;line-height:1.75;color:var(--ink-2);margin-top:12px;min-height:50px}
+.equal-caption strong{color:var(--primary-600)}
+@media (max-width:720px){.equal-head{grid-template-columns:repeat(2,1fr)}.player-dots{display:none}}
+</style>
+
+<script is:inline>
+  const root = document.querySelector('[data-equal-player]');
+  if (root) {
+    const $ = (sel) => root.querySelector(sel);
+    const leftStart = 84, leftY = 258, r = 34, pathR = 84, bcx = 571, bcy = 202;
+    const leftEnd = leftStart + 2 * Math.PI * r;
+    const leftA = $('[data-left-a]');
+    const rightA = $('[data-right-a]');
+    const leftTrail = $('[data-left-trail]');
+    const rightTrail = $('[data-right-trail]');
+    const radiusLine = $('[data-radius-line]');
+    const dots = $('[data-dots]');
+    const steps = [
+      { lp: 0, rp: 0, showPath: false, html: '两个圆形纸片 A、B 同样大：直径 2 cm，半径 1 cm，周长 <strong>2π×1＝2π cm</strong>。先看活动一。' },
+      { lp: 1, rp: 0, showPath: false, html: '活动一：A 沿直线滚 1 圈，圆心走过 <strong>1 个周长 2π cm</strong>，所以 A 自转 <strong>1 圈</strong>。' },
+      { lp: 1, rp: 0, showPath: true, html: '活动二：把 A 紧贴 B 的边。A 的圆心绕 B 的圆心转，轨迹半径＝1＋1＝<strong>2 cm</strong>，不是 B 的半径 1 cm。' },
+      { lp: 1, rp: .5, showPath: true, html: 'A 绕 B 滚半圈（180°）：圆心走了半径 2 cm 的圆周长的一半＝<strong>2π cm</strong>，A 已经自转 <strong>1 圈</strong>。' },
+      { lp: 1, rp: 1, showPath: true, html: 'A 绕 B 滚完一周：圆心走过 2π×2＝<strong>4π cm</strong>，是 A 自己周长的 2 倍，所以 A 自转 <strong>2 圈</strong>。' },
+      { lp: 1, rp: 1, showPath: true, html: '对比：沿直线自转 1 圈，绕圆一周自转 2 圈。决定自转圈数的是<strong>圆心走过的路程</strong>，不是只看“围着转了一周”。' },
+    ];
+    const statVals = [
+      { ld: '0', ls: '0 圈', rd: '0', rs: '0 圈' },
+      { ld: '2π cm', ls: '1 圈', rd: '0', rs: '0 圈' },
+      { ld: '2π cm', ls: '1 圈', rd: '0', rs: '0 圈' },
+      { ld: '2π cm', ls: '1 圈', rd: '2π cm', rs: '1 圈' },
+      { ld: '2π cm', ls: '1 圈', rd: '4π cm', rs: '2 圈' },
+      { ld: '2π cm', ls: '1 圈', rd: '4π cm', rs: '2 圈' },
+    ];
+    const totalSteps = steps.length;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    steps.forEach((_, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'player-dot'; b.setAttribute('aria-label', `第 ${i + 1} 步`);
+      b.addEventListener('click', () => { stopPlay(); go(i); });
+      dots.appendChild(b);
+    });
+    const dotEls = [...dots.children];
+
+    function render(state) {
+      const lp = Math.max(0, Math.min(1, state.lp));
+      const rp = Math.max(0, Math.min(1, state.rp));
+      const lx = leftStart + lp * (leftEnd - leftStart);
+      leftA.setAttribute('transform', `translate(${lx.toFixed(2)} ${leftY}) rotate(${(lp * 360).toFixed(2)})`);
+      leftTrail.style.strokeDashoffset = String(1 - lp);
+
+      const theta = rp * 2 * Math.PI;
+      const ax = bcx + pathR * Math.cos(theta), ay = bcy + pathR * Math.sin(theta);
+      rightA.setAttribute('transform', `translate(${ax.toFixed(2)} ${ay.toFixed(2)}) rotate(${(rp * 720).toFixed(2)})`);
+      rightTrail.style.strokeDashoffset = String(1 - rp);
+      radiusLine.setAttribute('x2', ax.toFixed(2));
+      radiusLine.setAttribute('y2', ay.toFixed(2));
+    }
+
+    let step = 0, cur = { lp: 0, rp: 0 }, raf = null, playTimer = null, playing = false, lastAnimMs = 0;
+
+    function cancelAnim() { if (raf) { cancelAnimationFrame(raf); raf = null; } }
+
+    function animateTo(target, duration) {
+      cancelAnim();
+      const from = { ...cur };
+      if (reduced || duration <= 0 || (Math.abs(target.lp - from.lp) < .001 && Math.abs(target.rp - from.rp) < .001)) {
+        cur = { ...target }; render(cur); lastAnimMs = 0; return;
+      }
+      const start = performance.now();
+      lastAnimMs = duration;
+      function frame(now) {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        cur = {
+          lp: from.lp + (target.lp - from.lp) * eased,
+          rp: from.rp + (target.rp - from.rp) * eased,
+        };
+        render(cur);
+        if (t < 1) raf = requestAnimationFrame(frame);
+        else { raf = null; cur = { ...target }; render(cur); }
+      }
+      raf = requestAnimationFrame(frame);
+    }
+
+    function paintStep() {
+      const s = steps[step], v = statVals[step];
+      $('[data-caption]').innerHTML = s.html;
+      root.classList.toggle('show-path', Boolean(s.showPath));
+      $('[data-l-dist]').textContent = v.ld;
+      $('[data-l-spin]').textContent = v.ls;
+      $('[data-r-dist]').textContent = v.rd;
+      $('[data-r-spin]').textContent = v.rs;
+      const on = {
+        'l-dist': step >= 1, 'l-spin': step >= 1,
+        'r-dist': step >= 3, 'r-spin': step >= 3,
+      };
+      root.querySelectorAll('[data-card]').forEach((el) => el.classList.toggle('is-on', Boolean(on[el.dataset.card])));
+      $('[data-progress]').textContent = `第 ${step + 1} 步 / 共 ${totalSteps} 步`;
+      $('[data-prev]').disabled = step === 0;
+      $('[data-next]').disabled = step === totalSteps - 1;
+      $('[data-next]').textContent = step === totalSteps - 1 ? '已讲完' : '下一步 →';
+      dotEls.forEach((d, i) => d.setAttribute('aria-current', i === step ? 'true' : 'false'));
+    }
+
+    function go(n) {
+      const next = Math.max(0, Math.min(totalSteps - 1, n));
+      step = next;
+      paintStep();
+      const target = steps[step];
+      const diff = Math.max(Math.abs(target.lp - cur.lp), Math.abs(target.rp - cur.rp));
+      const dur = reduced ? 0 : (diff < .01 ? 0 : Math.max(500, Math.min(1300, diff * 1500)));
+      animateTo({ lp: target.lp, rp: target.rp }, dur);
+      if (playing && step === totalSteps - 1) {
+        setTimeout(() => { if (playing && step === totalSteps - 1) stopPlay(); }, lastAnimMs + 900);
+      }
+    }
+    function stopPlay() {
+      playing = false;
+      if (playTimer) { clearTimeout(playTimer); playTimer = null; }
+      $('[data-play]').textContent = '▶ 播放';
+    }
+    function playNext() {
+      if (!playing) return;
+      if (step >= totalSteps - 1) { stopPlay(); return; }
+      go(step + 1);
+      playTimer = setTimeout(playNext, lastAnimMs + (reduced ? 900 : 1550));
+    }
+    function togglePlay() {
+      if (playing) { stopPlay(); return; }
+      if (step === totalSteps - 1) { cancelAnim(); step = 0; cur = { lp: 0, rp: 0 }; paintStep(); render(cur); }
+      playing = true;
+      $('[data-play]').textContent = '❚❚ 暂停';
+      playNext();
+    }
+
+    $('[data-next]').addEventListener('click', () => { stopPlay(); go(step + 1); });
+    $('[data-prev]').addEventListener('click', () => { stopPlay(); go(step - 1); });
+    $('[data-play]').addEventListener('click', togglePlay);
+    $('[data-reset]').addEventListener('click', () => { stopPlay(); cancelAnim(); step = 0; cur = { lp: 0, rp: 0 }; paintStep(); render(cur); });
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); stopPlay(); go(step + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); stopPlay(); go(step - 1); }
+      if (e.key === ' ') { e.preventDefault(); togglePlay(); }
+    });
+
+    paintStep();
+    render(cur);
+  }
+</script>
