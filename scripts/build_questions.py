@@ -121,7 +121,7 @@ assert len(out) == 267, len(out)
 assert len({x["id"] for x in out}) == 267
 
 # apply hand-polished overrides if present (e.g. unit01_overrides.json)
-for override_name in ("unit01_overrides.json", "unit02_overrides.json", "unit03_overrides.json", "unit04_overrides.json", "unit05_overrides.json", "unit06_overrides.json"):
+for override_name in ("unit01_overrides.json", "unit02_overrides.json", "unit03_overrides.json", "unit04_overrides.json", "unit05_overrides.json", "unit06_overrides.json", "unit07_overrides.json"):
     override_file = BASE / "src/data" / override_name
     if override_file.exists():
         raw_override = json.loads(override_file.read_text(encoding="utf-8"))
@@ -257,6 +257,20 @@ ARCHIVE_META = {
     "S13-18": ("duplicate", "同题重复", "与 S06-17「无人机航线」同一航线图、同一组数据，仅把 3 km 写成 3000 m；保留 S06-17。", "s06-17"),
     # 第 06 单元：属百分数应用，且整数边界有歧义（2026-12-18）
     "S12-05": ("calc-concept", "计算·概念·综合", "树苗成活率 70%～80% 的百分数最值题，不是鸽巢主线；且严格按整数棵数，栽 999 棵时成活率不低于 70% 也必活至少 700 棵，与参考答案 1000 棵存在边界歧义，归档留存。", ""),
+    # 第 04 单元遗留目录题归档（13 道，2026-12-18）
+    "S02-10": ("same-model", "同型归档", "实为分数除法基础题（对折三次得 2³＝8 段），“对折”的“折”字使其被关键词误分到第 04 单元；第 01 单元已有分数乘除基本题代表，无需再占第 04 单元题位。", ""),
+    "S07-06": ("same-model", "同型归档", "连续涨降、单位“1”两次变化；与 S08-20「空调销量先涨 20% 再降 10%」同型，第 04 单元已有代表。", "s08-20"),
+    "S07-10": ("same-model", "同型归档", "先减 10% 再增 10%，是前年产量的 99%；与 S08-20 同型，第 04 单元已有代表。", "s08-20"),
+    "S07-11": ("same-model", "同型归档", "连续两周各涨 8%，累计 1.08²−1＝16.64%；与 S08-20 同型，第 04 单元已有代表。", "s08-20"),
+    "S08-14": ("same-model", "同型归档", "基础折扣逆推：20÷(1−60%)＝50 元，一步即可；第 04 单元已有 S08-10、S12-09 等折扣盈亏代表，本题偏基础。", ""),
+    "S08-09": ("same-model", "同型归档", "两商场折后比价，与 6A-04-07「哪个商场更省」同型；保留题干更完整的 6A-04-07。", "6a-04-07"),
+    "S08-11": ("same-model", "同型归档", "三种存款方案比较，与 6A-04-08「国债还是存银行」同型；保留 6A-04-08。", "6a-04-08"),
+    "S08-13": ("same-model", "同型归档", "打八折与“买四送一”的等价关系，与 S08-08「奶茶买三送一」同型；已有 S08-08 作代表。", "s08-08"),
+    "S08-02": ("same-model", "同型归档", "折扣、成数、税率概念辨析，与 S08-01「折扣与成数的概念辨析」同型；且原卷参考答案标 D 与“打三折＝原价 30%”的通常表述冲突，答案存疑，归档备查。", "s08-01"),
+    "S08-19": ("same-model", "同型归档", "先由路程÷时间求速度，再求“快百分之几”，属基础百分数变式；第 04 单元已有 S08-23（工效提高百分之几）等同类代表。", ""),
+    "S09-16": ("same-model", "同型归档", "“按 30% 利润率定价、打九折出售”的设数模型，与 S08-16 完全同型，只是把问题从“求成本”换成“求实际利润率”；保留 S08-16。", "s08-16"),
+    "S13-09": ("same-model", "同型归档", "九折出售仍获 20% 利润，反求标价；是 S08-16「先按 30% 利润率定价再打九折」的逆向基础变式，保留代表即可。", "s08-16"),
+    "S15-06": ("same-model", "同型归档", "增长率 20% 与“增长两成”的百分数基本应用，一步计算即可；第 04 单元已有更综合的增长率、百分数应用题代表。", ""),
 }
 
 # 新归档的重复题按保留副本补齐完整题干、答案和配图。
@@ -272,6 +286,8 @@ BY_ID = {x["id"]: x for x in out}
 archive_content_file = BASE / "src/data/archive_content.json"
 archive_content = json.loads(archive_content_file.read_text(encoding="utf-8")) if archive_content_file.exists() else {}
 
+ACTIVE_ARCHIVE_20261218 = {"S06-05", "S13-18", "S12-05", "S02-10", "S07-06", "S07-10", "S07-11", "S08-14", "S08-09", "S08-11", "S08-13", "S08-02", "S08-19", "S09-16", "S13-09", "S15-06"}
+
 active, archived = [], []
 for x in out:
     qid = x["id"]
@@ -283,8 +299,8 @@ for x in out:
             "archiveLabel": label,
             "archiveNote": note,
             "archiveCanonical": canonical,
-            "archivedFrom": x.get("unit", "01"),
-            "archivedOn": "2026-12-18" if qid in ("S06-05", "S13-18", "S12-05") else "2026-12-17",
+            "archivedFrom": MOVE_TO.get(qid, x.get("unit", "01")),
+            "archivedOn": "2026-12-18" if qid in ACTIVE_ARCHIVE_20261218 else "2026-12-17",
         }
         if qid in ARCHIVE_COPY_FROM:
             src = BY_ID[ARCHIVE_COPY_FROM[qid]]
@@ -301,17 +317,18 @@ for x in out:
             x.update(MOVE_PATCH[qid])
         active.append(x)
 
-assert len(archived) == 74, len(archived)
-assert len(active) == 205, len(active)
-assert not (set(ARCHIVE_META) & set(MOVE_TO)), "同一题不能既归档又移动"
+assert len(archived) == 87, len(archived)
+assert len(active) == 192, len(active)
+assert not ((set(ARCHIVE_META) & set(MOVE_TO)) - ACTIVE_ARCHIVE_20261218), "同一题不能既归档又移动"
 
 (BASE / "src/data/questions.json").write_text(json.dumps(active, ensure_ascii=False, indent=1), encoding="utf-8")
 (BASE / "src/data/archive.json").write_text(json.dumps(archived, ensure_ascii=False, indent=1), encoding="utf-8")
 from collections import Counter
 print("active", len(active), Counter(x["unit"] for x in active), Counter(x["status"] for x in active), Counter(x["level"] for x in active))
-assert sum(1 for x in active if x["status"] == "published") == 181
-assert sum(1 for x in active if x["status"] == "catalog") == 24
+assert sum(1 for x in active if x["status"] == "published") == 192
+assert sum(1 for x in active if x["status"] == "catalog") == 0
 assert sum(1 for x in active if x["unit"] == "04" and x["status"] == "published") == 37
 assert sum(1 for x in active if x["unit"] == "05" and x["status"] == "published") == 24
 assert sum(1 for x in active if x["unit"] == "06" and x["status"] == "published") == 24
+assert sum(1 for x in active if x["unit"] == "07" and x["status"] == "published") == 11
 print("archive", len(archived), Counter(x["archiveCategory"] for x in archived))

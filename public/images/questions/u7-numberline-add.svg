@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 150" width="660" height="150" role="img" aria-label="u7-numberline-add.svg">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <g stroke="#1f2937" stroke-width="2.6" stroke-linecap="round">
+    <line x1="28" y1="92" x2="634" y2="92"/>
+    <line x1="50" y1="83" x2="50" y2="101"/>
+    <line x1="90" y1="83" x2="90" y2="101"/>
+    <line x1="130" y1="83" x2="130" y2="101"/>
+    <line x1="170" y1="83" x2="170" y2="101"/>
+    <line x1="210" y1="83" x2="210" y2="101"/>
+    <line x1="250" y1="83" x2="250" y2="101"/>
+    <line x1="290" y1="83" x2="290" y2="101"/>
+    <line x1="330" y1="83" x2="330" y2="101"/>
+    <line x1="370" y1="83" x2="370" y2="101"/>
+    <line x1="410" y1="83" x2="410" y2="101"/>
+    <line x1="450" y1="83" x2="450" y2="101"/>
+    <line x1="490" y1="83" x2="490" y2="101"/>
+    <line x1="530" y1="83" x2="530" y2="101"/>
+    <line x1="570" y1="83" x2="570" y2="101"/>
+    <line x1="610" y1="83" x2="610" y2="101"/>
+  </g>
+  <polygon points="646,92 632,85 632,99" fill="#1f2937"/>
+  <text x="50" y="128" text-anchor="middle" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="16" fill="#111827">−7</text>
+  <text x="90" y="128" text-anchor="middle" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="16" fill="#111827">−6</text>
+  <text x="130" y="128" text-anchor="middle" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="16" fill="#111827">−5</text>
+  <text x="170" y="128" text-anchor="middle" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="16" fill="#111827">−4</text>
+  <text x="210" y="128" text-anchor="middle" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="16" fill="#111827">−3</text>
+  <text x="250" y="128" text-anchor="middle" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="16" fill="#111827">−2</text>
+  <text x="290" y="128" text-anchor="middle" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="16" fill="#111827">−1</text>
+  <text x="330" y="128" text-anchor="middle" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="16" fill="#111827">0</text>
+  <text x="370" y="128" text-anchor="middle" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="16" fill="#111827">1</text>
+  <text x="410" y="128" text-anchor="middle" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="16" fill="#111827">2</text>
+  <text x="450" y="128" text-anchor="middle" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="16" fill="#111827">3</text>
+  <text x="490" y="128" text-anchor="middle" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="16" fill="#111827">4</text>
+  <text x="530" y="128" text-anchor="middle" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="16" fill="#111827">5</text>
+  <text x="570" y="128" text-anchor="middle" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="16" fill="#111827">6</text>
+  <text x="610" y="128" text-anchor="middle" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="16" fill="#111827">7</text>
+  <text x="210" y="72" text-anchor="middle" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="20" font-style="italic" fill="#111827">D</text>
+  <text x="450" y="72" text-anchor="middle" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="20" font-style="italic" fill="#111827">A</text>
+</svg>
