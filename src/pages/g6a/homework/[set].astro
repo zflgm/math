@@ -27,6 +27,16 @@ const unitNumbers = new Map(
 const setIndex = homeworkSets.findIndex((s) => s.id === set.id);
 const prevSet = setIndex > 0 ? homeworkSets[setIndex - 1] : null;
 const nextSet = setIndex < homeworkSets.length - 1 ? homeworkSets[setIndex + 1] : null;
+
+// 按题型给作答区留白：选择/填空（短答案）少留，需要作图的留足。
+const DRAW_RE = /作图|画出|标出|补全|补线路|涂一涂|请在[^。\n]{0,20}(?:画|标)|在图上(?:画|标)|在图中(?:画|标)|在数轴上(?:标|表示)/;
+const SHORT_RE = /(?:^|\n)\s*[A-D][.．、]|[（(]\s*[）)]|_{3,}|＿{2,}/;
+const spaceOf = (q: (typeof items)[number]) => {
+  const text = `${q.title ?? ''}\n${q.stem ?? ''}`;
+  if (DRAW_RE.test(text)) return 'draw';
+  if (SHORT_RE.test(q.stem ?? '')) return 'short';
+  return 'long';
+};
 ---
 <BaseLayout
   title={`第 ${set.id} 套 · ${set.title}｜六年级上册作业`}
@@ -63,7 +73,7 @@ const nextSet = setIndex < homeworkSets.length - 1 ? homeworkSets[setIndex + 1] 
 
       <ol class="hw-questions">
         {items.map((q, i) => (
-          <li class="hw-q" id={`q${i + 1}`}>
+          <li class={`hw-q hw-space-${spaceOf(q)}`} id={`q${i + 1}`}>
             <div class="hw-q-no">第 {i + 1} 题</div>
             <div class="prose hw-stem" set:html={renderRich(q.stem || q.title)} />
             {q.stemImage && (
@@ -71,7 +81,7 @@ const nextSet = setIndex < homeworkSets.length - 1 ? homeworkSets[setIndex + 1] 
                 <img src={q.stemImage} alt={`第 ${i + 1} 题配图`} loading="lazy" />
               </figure>
             )}
-            <div class="work-space"><span class="ws-hint no-print">作答区（约 4.8 cm，打印时保留为空白）</span></div>
+            <div class="work-space"><span class="ws-hint no-print">作答区（打印时保留为空白）</span></div>
           </li>
         ))}
       </ol>
@@ -127,7 +137,9 @@ const nextSet = setIndex < homeworkSets.length - 1 ? homeworkSets[setIndex + 1] 
 .hw-stem :global(.katex-display){margin:.45em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
 .hw-fig{margin:8px 0 0}
 .hw-fig img{max-width:100%;max-height:300px;width:auto;height:auto;margin:0 auto}
-.work-space{display:flex;justify-content:flex-end;align-items:flex-start;margin-top:8px;height:190px;padding:6px 10px;border:1px dashed #e2e8f0;border-radius:8px}
+.work-space{display:flex;justify-content:flex-end;align-items:flex-start;margin-top:8px;height:150px;padding:6px 10px;border:1px dashed #e2e8f0;border-radius:8px}
+.hw-space-short .work-space{height:120px}
+.hw-space-draw .work-space{height:170px}
 .ws-hint{font-size:11px;color:#cbd5e1;line-height:1.4}
 
 .hw-pager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:16px}
@@ -171,8 +183,10 @@ const nextSet = setIndex < homeworkSets.length - 1 ? homeworkSets[setIndex + 1] 
   .hw-stem :global(.katex){font-size:1.02em}
   .hw-stem :global(.katex-display){overflow:visible!important}
   .hw-fig{margin-top:4px}
-  .hw-fig img{max-height:56mm}
-  .work-space{height:180px;margin-top:4px;padding:0;border:0!important}
+  .hw-fig img{max-height:42mm}
+  .work-space{height:150px;margin-top:4px;padding:0;border:0!important}
+  .hw-space-short .work-space{height:120px}
+  .hw-space-draw .work-space{height:160px}
 }
 </style>
 
