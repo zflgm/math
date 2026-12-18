@@ -14,9 +14,8 @@ const idx = units.findIndex((u) => u.id === unitId);
 const prevUnit = idx > 0 ? units[idx - 1] : null;
 const nextUnit = idx < units.length - 1 ? units[idx + 1] : null;
 const hard = list.filter((q) => q.data.level === '🔴').length;
-const pub = list.filter((q) => q.data.status === 'published').length;
 ---
-<BaseLayout title={`${unit.title}｜六年级上册 · 小学数学培优`} description={unit.description}>
+<BaseLayout title={`${unit.title}｜六年级上册｜培优题库`} description={unit.description}>
   <div class="container">
     <nav class="breadcrumb" aria-label="面包屑">
       <a href="/">首页</a><span class="sep">/</span>
@@ -30,10 +29,9 @@ const pub = list.filter((q) => q.data.status === 'published').length;
         <h1>{unit.title}</h1>
         <p>{unit.description}</p>
       </div>
-      <div class="unit-stats card">
-        <div><strong>{list.length}</strong><span>收录</span></div>
+      <div class="unit-stats card" aria-label="本单元概况">
+        <div><strong>{list.length}</strong><span>道题</span></div>
         <div><strong>{hard}</strong><span>🔴 难点</span></div>
-        <div><strong>{pub}</strong><span>已精讲</span></div>
       </div>
     </header>
 

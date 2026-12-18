@@ -21,7 +21,7 @@ const index = all.map((q) => ({
   href: `/g6a/q/${q.data.id.toLowerCase()}/`,
 }));
 ---
-<BaseLayout title="搜索题目｜小学数学培优" description="按知识点、标题关键词搜索六年级上册培优题目。">
+<BaseLayout title="搜索题目｜培优题库" description="按知识点、标题关键词搜索题目。">
   <div class="container search-page">
     <nav class="breadcrumb"><a href="/">首页</a><span class="sep">/</span><span class="current">搜索</span></nav>
     <h1>搜索题目</h1>
@@ -29,7 +29,7 @@ const index = all.map((q) => ({
 
     <div class="search-box card">
       <span class="search-ico" aria-hidden="true">⌕</span>
-      <input id="q" type="search" placeholder="搜索本册题目…" autocomplete="off" aria-label="搜索题目" />
+      <input id="q" type="search" placeholder="搜索题目…" autocomplete="off" aria-label="搜索题目" />
       <button class="btn btn-sm btn-ghost" type="button" id="clear">清空</button>
     </div>
 

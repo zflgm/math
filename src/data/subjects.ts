@@ -9,7 +9,6 @@ export interface StageUnit {
 export interface StageMeta {
   id: string;
   name: string;
-  tag: string;
   /** live = 已上线，可进入；soon = 筹备中，仅占位展示 */
   status: 'live' | 'soon';
   brief: string;
@@ -40,27 +39,24 @@ export const subjects: SubjectMeta[] = [
       {
         id: 'g6a',
         name: '六年级上册',
-        tag: '2024 人教版',
         status: 'live',
-        brief: '按教学顺序分成 7 个单元。',
+        brief: '',
         href: '/g6a/',
         units: g6aUnits.map((u) => ({ id: u.id, title: u.title, short: u.short })),
       },
       {
         id: 'g6b',
         name: '六年级下册',
-        tag: '2024 人教版',
         status: 'soon',
-        brief: '教材同步，按单元收录。上线后这里直接列出各单元和题数，点一行就能进。',
+        brief: '教材同步，按单元收录。上线后这里直接列出各单元，点一行就能进。',
         href: '',
         units: [],
       },
       {
         id: 'xsc',
         name: '小升初',
-        tag: '专题复习',
         status: 'soon',
-        brief: '按专题整理小升初复习内容。上线后这里直接列出各专题和题数，点一行就能进。',
+        brief: '按专题整理小升初复习内容。上线后这里直接列出各专题，点一行就能进。',
         href: '',
         units: [],
       },
@@ -70,13 +66,8 @@ export const subjects: SubjectMeta[] = [
     id: 'en',
     name: '英语',
     status: 'soon',
-    brief: '英语题库筹备中：计划同样按「六年级上册 / 六年级下册 / 小升初」三块整理，上线后这里会直接列出各单元和题数。',
+    brief: '英语题库筹备中：计划同样按「六年级上册 / 六年级下册 / 小升初」三块整理，上线后这里会直接列出各单元。',
     href: '',
     stages: [],
   },
 ];
-
-export const liveSubjects = subjects.filter((s) => s.status === 'live');
-
-/** 所有已上线学段（用于顶栏、页脚等快捷链接） */
-export const liveStages = liveSubjects.flatMap((s) => s.stages.filter((st) => st.status === 'live'));
