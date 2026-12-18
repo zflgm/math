@@ -46,7 +46,8 @@ const siblings = q.variantOf
     <nav class="breadcrumb detail-breadcrumb" aria-label="面包屑">
       <a href="/">首页</a><span class="sep">/</span>
       <a href="/g6a/">六年级上册</a><span class="sep">/</span>
-      <span class="current">{unit.title}</span>
+      <a href={`/g6a/unit-${q.unit}/`}>{unit.title}</a><span class="sep">/</span>
+      <span class="current">本单元第 {unitNumbers.get(q.id)} 题</span>
     </nav>
 
     <div class="detail-layout">
