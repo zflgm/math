@@ -17,8 +17,8 @@
   <line x1="110.0" y1="282.0" x2="154.0" y2="282.0" stroke="#1f2937" stroke-width="2.0" stroke-linecap="round"/>
   <polygon points="162.0 282.0 154.0 285.6 154.0 278.4" fill="#1f2937"/>
   <path d="M 110.0 238.0 A 44.0 44.0 0 0 1 132.0 243.9" fill="none" stroke="#1f2937" stroke-width="2.0"/>
-  <text x="102.0" y="220.0" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="18" font-weight="600" fill="#111827">30°</text>
-  <text x="32.0" y="268.0" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="20" font-weight="700" fill="#111827">货船</text>
+  <text x="52.0" y="224.0" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="18" font-weight="600" fill="#111827">30°</text>
+  <text x="242.0" y="66.2" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="20" font-weight="700" fill="#111827">货船</text>
   <text x="40.0" y="310.0" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="20" font-weight="700" fill="#111827">起点</text>
   <line x1="390.0" y1="76.0" x2="390.0" y2="34.0" stroke="#1f2937" stroke-width="2.4" stroke-linecap="round"/>
   <polygon points="390.0 24.0 394.5 34.0 385.5 34.0" fill="#1f2937"/>

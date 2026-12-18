@@ -48,9 +48,9 @@
   <line x1="520.0" y1="155.0" x2="580.6" y2="120.0" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round"/>
   <circle cx="580.6" cy="120.0" r="4.5" fill="#2563eb"/>
   <text x="586.6" y="112.0" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="21" font-weight="700" fill="#111827">乙</text>
-  <text x="492.0" y="177.0" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="21" font-weight="700" fill="#111827">甲</text>
+  <text x="492.0" y="179.0" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="21" font-weight="700" fill="#111827">甲</text>
   <path d="M 546.0 140.0 A 30.0 30.0 0 0 1 550.0 155.0" fill="none" stroke="#1f2937" stroke-width="2.0"/>
-  <text x="544.0" y="147.0" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="17" font-weight="600" fill="#111827">30°</text>
+  <text x="544.0" y="179.0" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="17" font-weight="600" fill="#111827">30°</text>
   <line x1="620.0" y1="125.0" x2="620.0" y2="110.0" stroke="#1f2937" stroke-width="2.0" stroke-linecap="round"/>
   <polygon points="620.0 103.0 623.1 110.0 616.9 110.0" fill="#1f2937"/>
   <text x="611.0" y="97.0" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="17" font-weight="700" fill="#111827">北</text>
