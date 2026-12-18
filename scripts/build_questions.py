@@ -257,6 +257,7 @@ ARCHIVE_META = {
     "S13-18": ("duplicate", "同题重复", "与 S06-17「无人机航线」同一航线图、同一组数据，仅把 3 km 写成 3000 m；保留 S06-17。", "s06-17"),
     # 第 06 单元：属百分数应用，且整数边界有歧义（2026-12-18）
     "S12-05": ("calc-concept", "计算·概念·综合", "树苗成活率 70%～80% 的百分数最值题，不是鸽巢主线；且严格按整数棵数，栽 999 棵时成活率不低于 70% 也必活至少 700 棵，与参考答案 1000 棵存在边界歧义，归档留存。", ""),
+    "S15-01": ("calc-concept", "计算·概念·综合", "百分数成活率应用题（140÷80%＝175 株），不是鸽巢模型；第15套《应用提升·鸽巢问题》是混合卷，第1题被误选入第06单元，转入归档留存。", ""),
     # 第 04 单元遗留目录题归档（13 道，2026-12-18）
     "S02-10": ("same-model", "同型归档", "实为分数除法基础题（对折三次得 2³＝8 段），“对折”的“折”字使其被关键词误分到第 04 单元；第 01 单元已有分数乘除基本题代表，无需再占第 04 单元题位。", ""),
     "S07-06": ("same-model", "同型归档", "连续涨降、单位“1”两次变化；与 S08-20「空调销量先涨 20% 再降 10%」同型，第 04 单元已有代表。", "s08-20"),
@@ -286,7 +287,7 @@ BY_ID = {x["id"]: x for x in out}
 archive_content_file = BASE / "src/data/archive_content.json"
 archive_content = json.loads(archive_content_file.read_text(encoding="utf-8")) if archive_content_file.exists() else {}
 
-ACTIVE_ARCHIVE_20261218 = {"S06-05", "S13-18", "S12-05", "S02-10", "S07-06", "S07-10", "S07-11", "S08-14", "S08-09", "S08-11", "S08-13", "S08-02", "S08-19", "S09-16", "S13-09", "S15-06"}
+ACTIVE_ARCHIVE_20261218 = {"S06-05", "S13-18", "S12-05", "S15-01", "S02-10", "S07-06", "S07-10", "S07-11", "S08-14", "S08-09", "S08-11", "S08-13", "S08-02", "S08-19", "S09-16", "S13-09", "S15-06"}
 
 active, archived = [], []
 for x in out:
@@ -317,18 +318,18 @@ for x in out:
             x.update(MOVE_PATCH[qid])
         active.append(x)
 
-assert len(archived) == 87, len(archived)
-assert len(active) == 192, len(active)
+assert len(archived) == 88, len(archived)
+assert len(active) == 191, len(active)
 assert not ((set(ARCHIVE_META) & set(MOVE_TO)) - ACTIVE_ARCHIVE_20261218), "同一题不能既归档又移动"
 
 (BASE / "src/data/questions.json").write_text(json.dumps(active, ensure_ascii=False, indent=1), encoding="utf-8")
 (BASE / "src/data/archive.json").write_text(json.dumps(archived, ensure_ascii=False, indent=1), encoding="utf-8")
 from collections import Counter
 print("active", len(active), Counter(x["unit"] for x in active), Counter(x["status"] for x in active), Counter(x["level"] for x in active))
-assert sum(1 for x in active if x["status"] == "published") == 192
+assert sum(1 for x in active if x["status"] == "published") == 191
 assert sum(1 for x in active if x["status"] == "catalog") == 0
 assert sum(1 for x in active if x["unit"] == "04" and x["status"] == "published") == 37
 assert sum(1 for x in active if x["unit"] == "05" and x["status"] == "published") == 24
-assert sum(1 for x in active if x["unit"] == "06" and x["status"] == "published") == 24
+assert sum(1 for x in active if x["unit"] == "06" and x["status"] == "published") == 23
 assert sum(1 for x in active if x["unit"] == "07" and x["status"] == "published") == 11
 print("archive", len(archived), Counter(x["archiveCategory"] for x in archived))
