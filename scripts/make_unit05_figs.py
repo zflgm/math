@@ -150,7 +150,7 @@ def fig_options_cave():
 
     panel(110, "A", -60, (-90, -60), (28, -8), (8, 22))
     panel(310, "B", -120, (-120, -90), (-62, -12), (8, 22))
-    panel(520, "C", -30, (-30, 0), (24, -8), (-28, 22))
+    panel(520, "C", -30, (-30, 0), (24, 24), (-28, 24))
     panel(740, "D", 30, (0, 30), (28, 30), (-10, -14))
     save("u5-options-cave.svg", svg(W, H, "\n".join(b), "四个方位示意图选项A到D"))
 
@@ -358,8 +358,8 @@ def fig_cargo_start():
         b.append(arrow(ox, oy, ox + dx, oy + dy, 2.0, 8))
     ang = math.degrees(math.atan2(ey - oy, ex - ox))  # -60
     b.append(arc(ox, oy, 44, -90, ang, 2.0))
-    b.append(txt(ox - 8, oy - 62, "30°", 18))
-    b.append(txt(ox - 78, oy - 14, "货船", 20, weight=700))
+    b.append(txt(ox - 58, oy - 58, "30°", 18))
+    b.append(txt(ex + 12, ey - 8, "货船", 20, weight=700))
     b.append(txt(ox - 70, oy + 28, "起点", 20, weight=700))
     b.append(north_arrow(390, 76, 52))
     sx, sy = 340, 300
@@ -524,7 +524,24 @@ def fig_house_grid():
     save("u5-house-grid.svg", svg(620, 450, "\n".join(b), "古代民宅平面图：7列6行方格，每格10m，标有正门、偏厅、前厅"))
 
 
+# 15. 6A-05-02 空白方格图（不预画答案）
+def fig_diagonal_grid():
+    x0, y0, cell, n = 58, 48, 44, 10
+    b = []
+    for i in range(n + 1):
+        color = "#9ca3af" if i in (0, n) else "#d1d5db"
+        sw = 1.8 if i in (0, n) else 1.2
+        b.append(line(x0 + i * cell, y0, x0 + i * cell, y0 + n * cell, sw, color=color))
+        b.append(line(x0, y0 + i * cell, x0 + n * cell, y0 + i * cell, sw, color=color))
+        b.append(txt(x0 + i * cell, y0 + n * cell + 22, str(i), 14, "middle", 500, "#374151"))
+        b.append(txt(x0 - 12, y0 + n * cell - i * cell + 5, str(i), 14, "end", 500, "#374151"))
+    b.append(txt(x0 - 8, y0 - 16, "行", 17,  "start", 700))
+    b.append(txt(x0 + n * cell + 10, y0 + n * cell + 42, "列", 17, "start", 700))
+    b.append(txt(x0, y0 + n * cell + 62, "每小格的对角线长 10 m", 18, "start", 600))
+    save("u5-diagonal-grid.svg", svg(600, 590, "\n".join(b), "空白方格图：横轴为列、纵轴为行，标有0到10，每小格的对角线长10米"))
+
+
 for f in (fig_coord_xyz, fig_options_cave, fig_big_dipper, fig_route_meet, fig_route_blank,
           fig_drone_route, fig_radar, fig_cargo_start, fig_direction_triangle, fig_taxi_route,
-          fig_drone_345, fig_letter_grid, fig_isosceles, fig_house_grid):
+          fig_drone_345, fig_letter_grid, fig_isosceles, fig_house_grid, fig_diagonal_grid):
     f()

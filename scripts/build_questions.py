@@ -140,7 +140,7 @@ for override_name in ("unit01_overrides.json", "unit02_overrides.json", "unit03_
 # 这里改为 public 下的正式图片字段，并把题干里的本地图片占位符去掉。
 UNIT05_IMAGE = {
     "6A-05-01": "/images/questions/u5-grid-robot.png",
-    "6A-05-02": "/images/questions/u5-grid-diagonal.png",
+    "6A-05-02": "/images/questions/u5-diagonal-grid.svg",
     "6A-05-04": "/images/questions/u5-route-map.png",
     "6A-05-05": "/images/questions/u5-venue-map.png",
     "6A-05-06": "/images/questions/u5-school-xiaoming.png",
