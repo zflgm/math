@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 450" width="620" height="450" role="img" aria-label="古代民宅平面图：7列6行方格，每格10m，标有正门、偏厅、前厅">
+  <rect width="620" height="450" fill="#ffffff"/>
+  <line x1="72.0" y1="372.0" x2="72.0" y2="60.0" stroke="#1f2937" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="124.0" y1="372.0" x2="124.0" y2="60.0" stroke="#1f2937" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="176.0" y1="372.0" x2="176.0" y2="60.0" stroke="#1f2937" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="228.0" y1="372.0" x2="228.0" y2="60.0" stroke="#1f2937" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="280.0" y1="372.0" x2="280.0" y2="60.0" stroke="#1f2937" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="332.0" y1="372.0" x2="332.0" y2="60.0" stroke="#1f2937" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="384.0" y1="372.0" x2="384.0" y2="60.0" stroke="#1f2937" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="436.0" y1="372.0" x2="436.0" y2="60.0" stroke="#1f2937" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="72.0" y1="372.0" x2="436.0" y2="372.0" stroke="#1f2937" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="72.0" y1="320.0" x2="436.0" y2="320.0" stroke="#1f2937" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="72.0" y1="268.0" x2="436.0" y2="268.0" stroke="#1f2937" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="72.0" y1="216.0" x2="436.0" y2="216.0" stroke="#1f2937" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="72.0" y1="164.0" x2="436.0" y2="164.0" stroke="#1f2937" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="72.0" y1="112.0" x2="436.0" y2="112.0" stroke="#1f2937" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="72.0" y1="60.0" x2="436.0" y2="60.0" stroke="#1f2937" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="72.0" y="396.0" text-anchor="middle" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="17" font-weight="600" fill="#111827">0</text>
+  <text x="124.0" y="396.0" text-anchor="middle" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="17" font-weight="600" fill="#111827">1</text>
+  <text x="176.0" y="396.0" text-anchor="middle" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="17" font-weight="600" fill="#111827">2</text>
+  <text x="228.0" y="396.0" text-anchor="middle" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="17" font-weight="600" fill="#111827">3</text>
+  <text x="280.0" y="396.0" text-anchor="middle" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="17" font-weight="600" fill="#111827">4</text>
+  <text x="332.0" y="396.0" text-anchor="middle" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="17" font-weight="600" fill="#111827">5</text>
+  <text x="384.0" y="396.0" text-anchor="middle" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="17" font-weight="600" fill="#111827">6</text>
+  <text x="436.0" y="396.0" text-anchor="middle" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="17" font-weight="600" fill="#111827">7</text>
+  <text x="56.0" y="378.0" text-anchor="end" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="17" font-weight="600" fill="#111827">0</text>
+  <text x="56.0" y="326.0" text-anchor="end" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="17" font-weight="600" fill="#111827">1</text>
+  <text x="56.0" y="274.0" text-anchor="end" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="17" font-weight="600" fill="#111827">2</text>
+  <text x="56.0" y="222.0" text-anchor="end" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="17" font-weight="600" fill="#111827">3</text>
+  <text x="56.0" y="170.0" text-anchor="end" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="17" font-weight="600" fill="#111827">4</text>
+  <text x="56.0" y="118.0" text-anchor="end" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="17" font-weight="600" fill="#111827">5</text>
+  <text x="56.0" y="66.0" text-anchor="end" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="17" font-weight="600" fill="#111827">6</text>
+  <circle cx="228.0" cy="372.0" r="5" fill="#1f2937"/>
+  <text x="208.0" y="360.0" text-anchor="middle" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="19" font-weight="700" fill="#111827">正门</text>
+  <circle cx="124.0" cy="164.0" r="5" fill="#1f2937"/>
+  <text x="134.0" y="170.0" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="19" font-weight="700" fill="#111827">偏厅</text>
+  <circle cx="436.0" cy="268.0" r="5" fill="#1f2937"/>
+  <text x="428.0" y="274.0" text-anchor="end" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="19" font-weight="700" fill="#111827">前厅</text>
+  <line x1="72.0" y1="30.0" x2="124.0" y2="30.0" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="72.0" y1="25.0" x2="72.0" y2="35.0" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="124.0" y1="25.0" x2="124.0" y2="35.0" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="76.0" y="22.0" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="17" font-weight="600" fill="#111827">10 m</text>
+  <line x1="520.0" y1="110.0" x2="520.0" y2="66.0" stroke="#1f2937" stroke-width="2.4" stroke-linecap="round"/>
+  <polygon points="520.0 56.0 524.5 66.0 515.5 66.0" fill="#1f2937"/>
+  <text x="510.0" y="46.0" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="19" font-weight="700" fill="#111827">北</text>
+</svg>

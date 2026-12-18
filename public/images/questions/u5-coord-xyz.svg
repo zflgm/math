@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" width="560" height="420" role="img" aria-label="座位格点图：点X在(4,5)，点Z在(5,4)，求点Y的数对">
+  <rect width="560" height="420" fill="#ffffff"/>
+  <line x1="140.0" y1="70.0" x2="140.0" y2="358.0" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="140.0" y1="70.0" x2="428.0" y2="70.0" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="212.0" y1="70.0" x2="212.0" y2="358.0" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="140.0" y1="142.0" x2="428.0" y2="142.0" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="284.0" y1="70.0" x2="284.0" y2="358.0" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="140.0" y1="214.0" x2="428.0" y2="214.0" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="356.0" y1="70.0" x2="356.0" y2="358.0" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="140.0" y1="286.0" x2="428.0" y2="286.0" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="428.0" y1="70.0" x2="428.0" y2="358.0" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="140.0" y1="358.0" x2="428.0" y2="358.0" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="212.0" cy="214.0" r="5.0" fill="#1f2937"/>
+  <circle cx="284.0" cy="286.0" r="5.0" fill="#1f2937"/>
+  <circle cx="428.0" cy="142.0" r="5.0" fill="#1f2937"/>
+  <text x="190.0" y="244.0" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="24" font-weight="700" fill="#111827">X</text>
+  <text x="288.0" y="320.0" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="24" font-weight="700" fill="#111827">Z</text>
+  <text x="404.0" y="176.0" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="24" font-weight="700" fill="#111827">Y</text>
+</svg>

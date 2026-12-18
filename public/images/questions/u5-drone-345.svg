@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 305" width="520" height="305" role="img" aria-label="无人机从O向正南到A再向正东到B，图上每段200m，OB长5段">
+  <rect width="520" height="305" fill="#ffffff"/>
+  <polygon points="90.0 52.0 90.0 172.0 250.0 172.0" fill="none" stroke="#1f2937" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="90.0 160.0 102.0 160.0 102.0 172.0" fill="none" stroke="#1f2937" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="96.0" y1="92.0" x2="84.0" y2="92.0" stroke="#1f2937" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="96.0" y1="132.0" x2="84.0" y2="132.0" stroke="#1f2937" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="210.0" y1="178.0" x2="210.0" y2="166.0" stroke="#1f2937" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="170.0" y1="178.0" x2="170.0" y2="166.0" stroke="#1f2937" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="130.0" y1="178.0" x2="130.0" y2="166.0" stroke="#1f2937" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="125.6" y1="71.2" x2="118.4" y2="80.8" stroke="#1f2937" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="157.6" y1="95.2" x2="150.4" y2="104.8" stroke="#1f2937" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="189.6" y1="119.2" x2="182.4" y2="128.8" stroke="#1f2937" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="221.6" y1="143.2" x2="214.4" y2="152.8" stroke="#1f2937" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="250.0" y1="172.0" x2="250.0" y2="90.0" stroke="#1f2937" stroke-width="1.6" stroke-dasharray="6 5" stroke-linecap="round"/>
+  <path d="M 216.4 146.8 A 42.0 42.0 0 0 1 250.0 130.0" fill="none" stroke="#1f2937" stroke-width="2.0"/>
+  <text x="192.0" y="112.0" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="18" font-weight="600" fill="#111827">53°</text>
+  <circle cx="90.0" cy="52.0" r="4.5" fill="#1f2937"/>
+  <circle cx="90.0" cy="172.0" r="4.5" fill="#1f2937"/>
+  <circle cx="250.0" cy="172.0" r="4.5" fill="#1f2937"/>
+  <text x="66.0" y="58.0" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="20" font-weight="700" fill="#111827">O</text>
+  <text x="66.0" y="180.0" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="20" font-weight="700" fill="#111827">A</text>
+  <text x="244.0" y="202.0" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="20" font-weight="700" fill="#111827">B</text>
+  <line x1="440.0" y1="76.0" x2="440.0" y2="34.0" stroke="#1f2937" stroke-width="2.4" stroke-linecap="round"/>
+  <polygon points="440.0 24.0 444.5 34.0 435.5 34.0" fill="#1f2937"/>
+  <text x="430.0" y="14.0" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="19" font-weight="700" fill="#111827">北</text>
+  <line x1="330.0" y1="258.0" x2="370.0" y2="258.0" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="330.0" y1="252.0" x2="330.0" y2="264.0" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="370.0" y1="252.0" x2="370.0" y2="264.0" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="332.0" y="248.0" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="17" font-weight="600" fill="#111827">200 m</text>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 390" width="660" height="390" role="img" aria-label="出租车路线图：园园家—商场—邮局—少年宫，每段500m">
+  <rect width="660" height="390" fill="#ffffff"/>
+  <polyline points="70.0 286.0 230.0 286.0 321.9 208.9 460.5 288.9" fill="none" stroke="#1f2937" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="110.0" y1="280.0" x2="110.0" y2="292.0" stroke="#1f2937" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="150.0" y1="280.0" x2="150.0" y2="292.0" stroke="#1f2937" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="190.0" y1="280.0" x2="190.0" y2="292.0" stroke="#1f2937" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="256.8" y1="255.7" x2="264.5" y2="264.9" stroke="#1f2937" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="287.4" y1="230.0" x2="295.1" y2="239.2" stroke="#1f2937" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="359.6" y1="223.7" x2="353.6" y2="234.1" stroke="#1f2937" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="394.2" y1="243.7" x2="388.2" y2="254.1" stroke="#1f2937" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="428.8" y1="263.7" x2="422.8" y2="274.1" stroke="#1f2937" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="230.0" y1="286.0" x2="230.0" y2="186.0" stroke="#1f2937" stroke-width="1.6" stroke-dasharray="6 5" stroke-linecap="round"/>
+  <path d="M 230.0 244.0 A 42.0 42.0 0 0 1 262.2 259.0" fill="none" stroke="#1f2937" stroke-width="2.0"/>
+  <text x="250.0" y="230.0" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="18" font-weight="600" fill="#111827">50°</text>
+  <line x1="321.9" y1="208.9" x2="321.9" y2="280.9" stroke="#1f2937" stroke-width="1.6" stroke-dasharray="6 5" stroke-linecap="round"/>
+  <path d="M 354.8 227.9 A 38.0 38.0 0 0 1 321.9 246.9" fill="none" stroke="#1f2937" stroke-width="2.0"/>
+  <text x="345.9" y="254.9" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="18" font-weight="600" fill="#111827">60°</text>
+  <circle cx="70.0" cy="286.0" r="4.5" fill="#1f2937"/>
+  <circle cx="230.0" cy="286.0" r="4.5" fill="#1f2937"/>
+  <circle cx="321.9" cy="208.9" r="4.5" fill="#1f2937"/>
+  <circle cx="460.5" cy="288.9" r="4.5" fill="#1f2937"/>
+  <text x="58.0" y="316.0" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="20" font-weight="700" fill="#111827">园园家</text>
+  <text x="206.0" y="316.0" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="20" font-weight="700" fill="#111827">商场</text>
+  <text x="325.9" y="194.9" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="20" font-weight="700" fill="#111827">邮局</text>
+  <text x="446.5" y="318.9" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="20" font-weight="700" fill="#111827">少年宫</text>
+  <line x1="590.0" y1="80.0" x2="590.0" y2="38.0" stroke="#1f2937" stroke-width="2.4" stroke-linecap="round"/>
+  <polygon points="590.0 28.0 594.5 38.0 585.5 38.0" fill="#1f2937"/>
+  <text x="580.0" y="18.0" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="19" font-weight="700" fill="#111827">北</text>
+  <line x1="84.0" y1="344.0" x2="124.0" y2="344.0" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="84.0" y1="338.0" x2="84.0" y2="350.0" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="124.0" y1="338.0" x2="124.0" y2="350.0" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="134.0" y="346.0" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="17" font-weight="600" fill="#111827">每段 500 m</text>
+</svg>

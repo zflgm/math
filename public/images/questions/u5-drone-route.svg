@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="760" height="420" role="img" aria-label="无人机航线图：笋岗站、老街站、锦星站、靖轩站，每段1km">
+  <rect width="760" height="420" fill="#ffffff"/>
+  <polyline points="130.0 170.1 220.0 326.0 400.0 326.0" fill="none" stroke="#1f2937" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="400.0" y1="326.0" x2="484.3" y2="255.3" stroke="#1f2937" stroke-width="2.8" stroke-linecap="round"/>
+  <polygon points="491.9 248.9 487.2 258.7 481.4 251.8" fill="#1f2937"/>
+  <line x1="165.2" y1="219.1" x2="154.8" y2="225.1" stroke="#1f2937" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="195.2" y1="271.0" x2="184.8" y2="277.0" stroke="#1f2937" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="280.0" y1="320.0" x2="280.0" y2="332.0" stroke="#1f2937" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="340.0" y1="320.0" x2="340.0" y2="332.0" stroke="#1f2937" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="442.1" y1="282.8" x2="449.8" y2="292.0" stroke="#1f2937" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="130.0" y1="170.1" x2="222.0" y2="170.1" stroke="#1f2937" stroke-width="1.6" stroke-dasharray="6 5" stroke-linecap="round"/>
+  <path d="M 176.0 170.1 A 46.0 46.0 0 0 1 153.0 210.0" fill="none" stroke="#1f2937" stroke-width="2.0"/>
+  <text x="166.0" y="208.1" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="18" font-weight="600" fill="#111827">60°</text>
+  <line x1="400.0" y1="326.0" x2="400.0" y2="238.0" stroke="#1f2937" stroke-width="1.6" stroke-dasharray="6 5" stroke-linecap="round"/>
+  <path d="M 400.0 286.0 A 40.0 40.0 0 0 1 430.6 300.3" fill="none" stroke="#1f2937" stroke-width="2.0"/>
+  <text x="416.0" y="272.0" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="18" font-weight="600" fill="#111827">50°</text>
+  <circle cx="130.0" cy="170.1" r="4.5" fill="#1f2937"/>
+  <circle cx="220.0" cy="326.0" r="4.5" fill="#1f2937"/>
+  <circle cx="400.0" cy="326.0" r="4.5" fill="#1f2937"/>
+  <circle cx="491.9" cy="248.9" r="4.5" fill="#1f2937"/>
+  <text x="96.0" y="154.1" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="20" font-weight="700" fill="#111827">笋岗站</text>
+  <text x="188.0" y="358.0" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="20" font-weight="700" fill="#111827">老街站</text>
+  <text x="374.0" y="358.0" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="20" font-weight="700" fill="#111827">锦星站</text>
+  <text x="495.9" y="234.9" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="20" font-weight="700" fill="#111827">靖轩站</text>
+  <line x1="90.0" y1="374.0" x2="150.0" y2="374.0" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="90.0" y1="368.0" x2="90.0" y2="380.0" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="150.0" y1="368.0" x2="150.0" y2="380.0" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="106.0" y="364.0" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="17" font-weight="600" fill="#111827">1 km</text>
+  <line x1="640.0" y1="100.0" x2="640.0" y2="60.0" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round"/>
+  <polygon points="640.0 52.0 643.6 60.0 636.4 60.0" fill="#1f2937"/>
+  <line x1="640.0" y1="100.0" x2="678.0" y2="100.0" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round"/>
+  <polygon points="686.0 100.0 678.0 103.6 678.0 96.4" fill="#1f2937"/>
+  <line x1="640.0" y1="52.0" x2="640.0" y2="114.0" stroke="#1f2937" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="628.0" y1="100.0" x2="686.0" y2="100.0" stroke="#1f2937" stroke-width="2.0" stroke-linecap="round"/>
+  <text x="630.0" y="44.0" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="18" font-weight="700" fill="#111827">北</text>
+  <text x="692.0" y="105.0" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="18" font-weight="700" fill="#111827">东</text>
+</svg>

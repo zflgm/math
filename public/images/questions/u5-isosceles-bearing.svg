@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 360" width="560" height="360" role="img" aria-label="等腰三角形ABC，AC=BC，∠2=40°，在C点标出正北方向">
+  <rect width="560" height="360" fill="#ffffff"/>
+  <polygon points="391.3 104.7 180.0 282.0 360.0 282.0" fill="none" stroke="#1f2937" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="381.5" y1="194.4" x2="369.7" y2="192.3" stroke="#1f2937" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="270.0" y1="276.0" x2="270.0" y2="288.0" stroke="#1f2937" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="360.0" y1="282.0" x2="360.0" y2="86.0" stroke="#1f2937" stroke-width="1.8" stroke-dasharray="7 5" stroke-linecap="round"/>
+  <polygon points="360.0 77.0 364.1 86.0 355.9 86.0" fill="#1f2937"/>
+  <line x1="360.0" y1="282.0" x2="360.0" y2="316.0" stroke="#1f2937" stroke-width="1.8" stroke-linecap="round"/>
+  <polygon points="360.0 324.0 356.4 316.0 363.6 316.0" fill="#1f2937"/>
+  <line x1="360.0" y1="282.0" x2="164.0" y2="282.0" stroke="#1f2937" stroke-width="1.8" stroke-linecap="round"/>
+  <polygon points="155.0 282.0 164.0 277.9 164.0 286.1" fill="#1f2937"/>
+  <line x1="360.0" y1="282.0" x2="429.0" y2="282.0" stroke="#1f2937" stroke-width="1.8" stroke-linecap="round"/>
+  <polygon points="438.0 282.0 429.0 286.1 429.0 277.9" fill="#1f2937"/>
+  <text x="350.0" y="70.0" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="19" font-weight="700" fill="#111827">北</text>
+  <path d="M 213.7 253.7 A 44.0 44.0 0 0 1 224.0 282.0" fill="none" stroke="#1f2937" stroke-width="2.0"/>
+  <text x="228.0" y="264.0" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="18" font-weight="700" fill="#111827">∠2=40°</text>
+  <circle cx="391.3" cy="104.7" r="4.5" fill="#1f2937"/>
+  <circle cx="180.0" cy="282.0" r="4.5" fill="#1f2937"/>
+  <circle cx="360.0" cy="282.0" r="4.5" fill="#1f2937"/>
+  <text x="399.3" y="100.7" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="21" font-weight="700" fill="#111827">A</text>
+  <text x="158.0" y="292.0" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="21" font-weight="700" fill="#111827">B</text>
+  <text x="370.0" y="308.0" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="21" font-weight="700" fill="#111827">C</text>
+</svg>

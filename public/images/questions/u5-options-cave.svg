@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 250" width="900" height="250" role="img" aria-label="四个方位示意图选项A到D">
+  <rect width="900" height="250" fill="#ffffff"/>
+  <text x="35.0" y="160.0" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="24" font-weight="700" fill="#111827">A</text>
+  <line x1="110.0" y1="155.0" x2="110.0" y2="93.0" stroke="#1f2937" stroke-width="2.0" stroke-linecap="round"/>
+  <polygon points="110.0 85.0 113.6 93.0 106.4 93.0" fill="#1f2937"/>
+  <line x1="110.0" y1="155.0" x2="110.0" y2="217.0" stroke="#1f2937" stroke-width="2.0" stroke-linecap="round"/>
+  <polygon points="110.0 225.0 106.4 217.0 113.6 217.0" fill="#1f2937"/>
+  <line x1="110.0" y1="155.0" x2="48.0" y2="155.0" stroke="#1f2937" stroke-width="2.0" stroke-linecap="round"/>
+  <polygon points="40.0 155.0 48.0 151.4 48.0 158.6" fill="#1f2937"/>
+  <line x1="110.0" y1="155.0" x2="172.0" y2="155.0" stroke="#1f2937" stroke-width="2.0" stroke-linecap="round"/>
+  <polygon points="180.0 155.0 172.0 158.6 172.0 151.4" fill="#1f2937"/>
+  <line x1="110.0" y1="155.0" x2="145.0" y2="94.4" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="145.0" cy="94.4" r="4.5" fill="#2563eb"/>
+  <text x="151.0" y="86.4" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="21" font-weight="700" fill="#111827">乙</text>
+  <text x="118.0" y="177.0" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="21" font-weight="700" fill="#111827">甲</text>
+  <path d="M 110.0 125.0 A 30.0 30.0 0 0 1 125.0 129.0" fill="none" stroke="#1f2937" stroke-width="2.0"/>
+  <text x="138.0" y="147.0" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="17" font-weight="600" fill="#111827">30°</text>
+  <line x1="210.0" y1="125.0" x2="210.0" y2="110.0" stroke="#1f2937" stroke-width="2.0" stroke-linecap="round"/>
+  <polygon points="210.0 103.0 213.2 110.0 206.8 110.0" fill="#1f2937"/>
+  <text x="201.0" y="97.0" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="17" font-weight="700" fill="#111827">北</text>
+  <text x="235.0" y="160.0" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="24" font-weight="700" fill="#111827">B</text>
+  <line x1="310.0" y1="155.0" x2="310.0" y2="93.0" stroke="#1f2937" stroke-width="2.0" stroke-linecap="round"/>
+  <polygon points="310.0 85.0 313.6 93.0 306.4 93.0" fill="#1f2937"/>
+  <line x1="310.0" y1="155.0" x2="310.0" y2="217.0" stroke="#1f2937" stroke-width="2.0" stroke-linecap="round"/>
+  <polygon points="310.0 225.0 306.4 217.0 313.6 217.0" fill="#1f2937"/>
+  <line x1="310.0" y1="155.0" x2="248.0" y2="155.0" stroke="#1f2937" stroke-width="2.0" stroke-linecap="round"/>
+  <polygon points="240.0 155.0 248.0 151.4 248.0 158.6" fill="#1f2937"/>
+  <line x1="310.0" y1="155.0" x2="372.0" y2="155.0" stroke="#1f2937" stroke-width="2.0" stroke-linecap="round"/>
+  <polygon points="380.0 155.0 372.0 158.6 372.0 151.4" fill="#1f2937"/>
+  <line x1="310.0" y1="155.0" x2="275.0" y2="94.4" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="275.0" cy="94.4" r="4.5" fill="#2563eb"/>
+  <text x="245.0" y="86.4" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="21" font-weight="700" fill="#111827">乙</text>
+  <text x="318.0" y="177.0" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="21" font-weight="700" fill="#111827">甲</text>
+  <path d="M 295.0 129.0 A 30.0 30.0 0 0 1 310.0 125.0" fill="none" stroke="#1f2937" stroke-width="2.0"/>
+  <text x="248.0" y="143.0" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="17" font-weight="600" fill="#111827">30°</text>
+  <line x1="410.0" y1="125.0" x2="410.0" y2="110.0" stroke="#1f2937" stroke-width="2.0" stroke-linecap="round"/>
+  <polygon points="410.0 103.0 413.1 110.0 406.9 110.0" fill="#1f2937"/>
+  <text x="401.0" y="97.0" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="17" font-weight="700" fill="#111827">北</text>
+  <text x="445.0" y="160.0" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="24" font-weight="700" fill="#111827">C</text>
+  <line x1="520.0" y1="155.0" x2="520.0" y2="93.0" stroke="#1f2937" stroke-width="2.0" stroke-linecap="round"/>
+  <polygon points="520.0 85.0 523.6 93.0 516.4 93.0" fill="#1f2937"/>
+  <line x1="520.0" y1="155.0" x2="520.0" y2="217.0" stroke="#1f2937" stroke-width="2.0" stroke-linecap="round"/>
+  <polygon points="520.0 225.0 516.4 217.0 523.6 217.0" fill="#1f2937"/>
+  <line x1="520.0" y1="155.0" x2="458.0" y2="155.0" stroke="#1f2937" stroke-width="2.0" stroke-linecap="round"/>
+  <polygon points="450.0 155.0 458.0 151.4 458.0 158.6" fill="#1f2937"/>
+  <line x1="520.0" y1="155.0" x2="582.0" y2="155.0" stroke="#1f2937" stroke-width="2.0" stroke-linecap="round"/>
+  <polygon points="590.0 155.0 582.0 158.6 582.0 151.4" fill="#1f2937"/>
+  <line x1="520.0" y1="155.0" x2="580.6" y2="120.0" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="580.6" cy="120.0" r="4.5" fill="#2563eb"/>
+  <text x="586.6" y="112.0" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="21" font-weight="700" fill="#111827">乙</text>
+  <text x="492.0" y="177.0" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="21" font-weight="700" fill="#111827">甲</text>
+  <path d="M 546.0 140.0 A 30.0 30.0 0 0 1 550.0 155.0" fill="none" stroke="#1f2937" stroke-width="2.0"/>
+  <text x="544.0" y="147.0" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="17" font-weight="600" fill="#111827">30°</text>
+  <line x1="620.0" y1="125.0" x2="620.0" y2="110.0" stroke="#1f2937" stroke-width="2.0" stroke-linecap="round"/>
+  <polygon points="620.0 103.0 623.1 110.0 616.9 110.0" fill="#1f2937"/>
+  <text x="611.0" y="97.0" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="17" font-weight="700" fill="#111827">北</text>
+  <text x="665.0" y="160.0" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="24" font-weight="700" fill="#111827">D</text>
+  <line x1="740.0" y1="155.0" x2="740.0" y2="93.0" stroke="#1f2937" stroke-width="2.0" stroke-linecap="round"/>
+  <polygon points="740.0 85.0 743.6 93.0 736.4 93.0" fill="#1f2937"/>
+  <line x1="740.0" y1="155.0" x2="740.0" y2="217.0" stroke="#1f2937" stroke-width="2.0" stroke-linecap="round"/>
+  <polygon points="740.0 225.0 736.4 217.0 743.6 217.0" fill="#1f2937"/>
+  <line x1="740.0" y1="155.0" x2="678.0" y2="155.0" stroke="#1f2937" stroke-width="2.0" stroke-linecap="round"/>
+  <polygon points="670.0 155.0 678.0 151.4 678.0 158.6" fill="#1f2937"/>
+  <line x1="740.0" y1="155.0" x2="802.0" y2="155.0" stroke="#1f2937" stroke-width="2.0" stroke-linecap="round"/>
+  <polygon points="810.0 155.0 802.0 158.6 802.0 151.4" fill="#1f2937"/>
+  <line x1="740.0" y1="155.0" x2="800.6" y2="190.0" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="800.6" cy="190.0" r="4.5" fill="#2563eb"/>
+  <text x="806.6" y="182.0" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="21" font-weight="700" fill="#111827">乙</text>
+  <text x="730.0" y="141.0" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="21" font-weight="700" fill="#111827">甲</text>
+  <path d="M 770.0 155.0 A 30.0 30.0 0 0 1 766.0 170.0" fill="none" stroke="#1f2937" stroke-width="2.0"/>
+  <text x="768.0" y="185.0" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="17" font-weight="600" fill="#111827">30°</text>
+  <line x1="840.0" y1="125.0" x2="840.0" y2="110.0" stroke="#1f2937" stroke-width="2.0" stroke-linecap="round"/>
+  <polygon points="840.0 103.0 843.1 110.0 836.9 110.0" fill="#1f2937"/>
+  <text x="831.0" y="97.0" text-anchor="start" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="17" font-weight="700" fill="#111827">北</text>
+</svg>
