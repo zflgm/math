@@ -1,75 +1,94 @@
 ---
 import EnUnitShell from '../../../../components/EnUnitShell.astro';
 import { unit01 as u } from '../../../../data/en/unit01';
+
+const groups = [
+  { id: 'talk', title: "Let's talk 对话", count: '2 篇', desc: 'p.4 / p.6 · 教材原文，全部背。', list: u.passages.filter((p) => p.group === 'talk') },
+  { id: 'read', title: 'Read and write 旅游点评', count: '2 篇', desc: 'p.8 · 教材原文，全部背；Colin 那篇也是语法页的示范文。', list: u.passages.filter((p) => p.group === 'read') },
+  { id: 'time', title: 'Reading time 短文', count: '4 篇', desc: 'p.12–13 · 教材原文，全部背。', list: u.passages.filter((p) => p.group === 'time') },
+];
 ---
 <EnUnitShell
-  title="必背篇目｜Unit 1 Amazing places｜六年级上册英语"
-  description="人教版 PEP 六年级上册英语 Unit 1 必背篇目：Let's talk ①（p.4）与 Colin 的 review（p.8），附默认折叠的参考译文与背诵抓手。"
+  title="课文｜Unit 1 Amazing places｜六年级上册英语"
+  description="人教版 PEP 六年级上册英语 Unit 1 课文：本单元 8 篇教材原文全部整理（Let's talk 2 篇、Read and write 2 篇、Reading time 4 篇），全部要求背诵，中文译文可折叠。"
   active="passages"
 >
   <section class="page-card card">
     <header class="page-intro">
       <div>
-        <h2>必背篇目</h2>
-        <p>每单元两篇：一篇 Let's talk 打问答底子，一篇 Read and write 直接供写作仿用。译文默认收起，先自己读，再点开对照。</p>
+        <h2>课文 · 本单元 8 篇（全背）</h2>
+        <p>全部按 2024 人教版 PEP 教材原文整理，不分必背和熟读，8 篇都要背；中文译文默认收起，先读英文，再点开对照。课上想抽查哪几篇都可以。</p>
       </div>
       <div class="page-actions">
         <button class="btn btn-sm print-page-btn no-print" type="button" data-print>打印本页</button>
       </div>
     </header>
 
-    <article class="passage-card">
-      <header class="passage-head">
-        <div class="passage-title-row">
-          <span class="badge badge-blue">{u.passageTalk.label}</span>
-          <span class="src">{u.passageTalk.source}</span>
-        </div>
-        <h3 lang="en">{u.passageTalk.title}</h3>
-      </header>
-      <div class="dialogue">
-        {u.passageTalk.lines.map((line) => (
-          <div class="dlg-line">
-            <span class="dlg-speaker">{line.speaker}</span>
-            <p class="dlg-en" lang="en">{line.en}</p>
-          </div>
-        ))}
-      </div>
-      <details class="recite-details">
-        <summary>参考译文与背诵抓手</summary>
-        <div class="recite-body">
-          <ol class="translation-list">
-            {u.passageTalk.lines.map((line) => (
-              <li><span class="tr-speaker">{line.speaker}：</span>{line.cn}</li>
-            ))}
-          </ol>
-          <p class="recite-tip">{u.passageTalk.recitationTips}</p>
-        </div>
-      </details>
-    </article>
+    <nav class="passage-nav no-print" aria-label="课文篇目速查">
+      {u.passages.map((p) => (
+        <a href={`#${p.id}`}>
+          <span class="pn-no">{p.no}</span>
+          <span>{p.title}</span>
+          <span class="pn-page">{p.page}</span>
+        </a>
+      ))}
+    </nav>
 
-    <article class="passage-card">
-      <header class="passage-head">
-        <div class="passage-title-row">
-          <span class="badge badge-blue">{u.passageReview.label}</span>
-          <span class="src">{u.passageReview.source}</span>
+    {groups.map((g) => (
+      <section class="passage-group" id={`group-${g.id}`}>
+        <div class="en-subhead">
+          <h3>{g.title} <span class="en-count">{g.count}</span></h3>
+          <p>{g.desc}</p>
         </div>
-        <h3 lang="en">{u.passageReview.title}</h3>
-        <p class="passage-byline" lang="en">{u.passageReview.author}</p>
-      </header>
-      <ol class="review-lines">
-        {u.passageReview.sentences.map((s) => (
-          <li lang="en">{s}</li>
-        ))}
-      </ol>
-      <details class="recite-details">
-        <summary>参考译文与背诵抓手</summary>
-        <div class="recite-body">
-          <p class="translation-para">{u.passageReview.translation}</p>
-          <p class="recite-tip">{u.passageReview.recitationTips}</p>
-        </div>
-      </details>
-    </article>
 
-    <p class="en-note">熟读即可，不必逐句背：Let's talk ②（p.6）、Sun Lin 的 review（p.8）、Reading time 四篇短文（p.12–13）。</p>
+        {g.list.map((p) => (
+          <article class="passage-card" id={p.id}>
+            <header class="passage-head">
+              <div class="passage-title-row">
+                <span class="passage-no">{p.no}</span>
+                <span class="badge badge-blue">{p.source}</span>
+                <span class="src">{p.page}</span>
+              </div>
+              <h3 lang="en">{p.title}</h3>
+              {p.byline && <p class="passage-byline" lang="en">{p.byline}</p>}
+            </header>
+
+            {p.kind === 'dialogue' && p.lines ? (
+              <div class="dialogue">
+                {p.lines.map((line) => (
+                  <div class="dlg-line">
+                    <span class="dlg-speaker">{line.speaker}</span>
+                    <p class="dlg-en" lang="en">{line.en}</p>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div class="passage-text">
+                {p.paragraphs?.map((para) => (
+                  <p lang="en">{para}</p>
+                ))}
+              </div>
+            )}
+
+            <details class="recite-details">
+              <summary>参考译文</summary>
+              <div class="recite-body">
+                {p.kind === 'dialogue' && p.lines ? (
+                  <ol class="translation-list">
+                    {p.lines.map((line) => (
+                      <li><span class="tr-speaker">{line.speaker}：</span>{line.cn}</li>
+                    ))}
+                  </ol>
+                ) : (
+                  <p class="translation-para">{p.translation}</p>
+                )}
+              </div>
+            </details>
+          </article>
+        ))}
+      </section>
+    ))}
+
+    <p class="en-note">p.10–11 的 Project 是“制作假期剪贴簿”的任务，不是课文，不在背诵清单里。</p>
   </section>
 </EnUnitShell>

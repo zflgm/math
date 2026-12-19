@@ -1,81 +1,107 @@
 ---
 import EnUnitShell from '../../../../components/EnUnitShell.astro';
 import { unit01 as u } from '../../../../data/en/unit01';
-const mustA = u.vocabMust.slice(0, 9);
-const mustB = u.vocabMust.slice(9);
+
+const groups = [
+  {
+    id: 'must',
+    title: '必默写',
+    count: '18 个',
+    desc: '会读、会认、会拼、会中文；动词顺带记住括号里的过去式。',
+    list: u.vocabMust,
+  },
+  {
+    id: 'read',
+    title: '认读',
+    count: '8 个',
+    desc: '教材词表里的白体词和专有名词，在语境中认识即可。',
+    list: u.vocabRead,
+  },
+  {
+    id: 'places',
+    title: '课文地名',
+    count: '6 个',
+    desc: '课文里反复出现的地名，认读、会说。',
+    list: u.extraPlaces,
+  },
+];
 ---
 <EnUnitShell
   title="核心词汇｜Unit 1 Amazing places｜六年级上册英语"
-  description="人教版 PEP 六年级上册英语 Unit 1 核心词汇：必默写 18 个、认读 8 个、课文地名 6 个，按教材词表顺序整理，不注音标。"
+  description="人教版 PEP 六年级上册英语 Unit 1 核心词汇：必默写 18 个、认读 8 个、课文地名 6 个；一行一个词，配教材例句，可一键遮住中文考单词。"
   active="words"
 >
   <section class="page-card card">
     <header class="page-intro">
       <div>
         <h2>核心词汇</h2>
-        <p>教材 Unit 1 词表全收：必默写 18 个，认读 8 个；另列课文里出现的地名，认读即可。</p>
+        <p>教材 Unit 1 词表全收，一行一个词，不省空间；每个词配一句例句。点“遮中文”只隐藏中文，英文词和英文例句留着，课上直接考。</p>
       </div>
       <div class="page-actions">
         <button class="btn btn-sm print-page-btn no-print" type="button" data-print>打印本页</button>
       </div>
     </header>
 
-    <div class="en-subhead">
-      <h3>必默写 <span class="en-count">18 个</span></h3>
-      <p>会读、会认、会拼、会中文；动词顺带记住括号里的过去式。</p>
+    <div class="vocab-toolbar no-print">
+      <p>考单词时点右边按钮：可以先遮一个，也可以全部遮住逐个考。</p>
+      <button class="btn btn-sm btn-primary" type="button" data-mask-all aria-pressed="false">全部遮住中文</button>
     </div>
-    <div class="two-col-tables">
-      {[mustA, mustB].map((list) => (
-        <div class="en-table-wrap">
-          <table class="en-table word-table">
-            <thead><tr><th>单词 / 短语</th><th>中文</th><th>页码</th></tr></thead>
-            <tbody>
-              {list.map((v) => (
-                <tr>
-                  <td class="w-en" lang="en">{v.en}</td>
-                  <td>
-                    {v.cn}
-                    {v.note && <span class="w-note">{v.note}</span>}
-                  </td>
-                  <td class="page-ref">{v.page}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+
+    {groups.map((g) => (
+      <div class="vocab-group">
+        <div class="en-subhead">
+          <h3>{g.title} <span class="en-count">{g.count}</span></h3>
+          <p>{g.desc}</p>
         </div>
-      ))}
-    </div>
-
-    <div class="en-subhead">
-      <h3>认读 <span class="en-count">8 个</span></h3>
-      <p>教材词表里的白体词和专有名词，在语境中认识即可。</p>
-    </div>
-    <div class="en-table-wrap">
-      <table class="en-table word-table">
-        <thead><tr><th>单词 / 短语</th><th>中文</th><th>页码</th></tr></thead>
-        <tbody>
-          {u.vocabRead.map((v) => (
-            <tr>
-              <td class="w-en" lang="en">{v.en}</td>
-              <td>{v.cn}</td>
-              <td class="page-ref">{v.page}</td>
-            </tr>
+        <ul class="vocab-list">
+          {g.list.map((v) => (
+            <li class="vocab-row" data-vocab>
+              <div class="vw-main">
+                <div class="vw-head">
+                  <span class="vw-en" lang="en">{v.en}</span>
+                  <span class="vw-page">{v.page}</span>
+                </div>
+                <p class="vw-meaning">
+                  <span class="vw-cn" data-meaning>{v.cn}</span>
+                  {v.note && <span class="vw-note" data-meaning>{v.note}</span>}
+                </p>
+                <p class="vw-ex" lang="en" set:html={v.ex}></p>
+                <p class="vw-ex-cn"><span data-meaning>{v.exCn}</span></p>
+              </div>
+              <button class="vw-toggle no-print" type="button" data-mask-toggle aria-pressed="false">遮中文</button>
+            </li>
           ))}
-        </tbody>
-      </table>
-    </div>
-
-    <div class="extra-places">
-      <h3>课文里出现的地名 <span class="en-count">认读</span></h3>
-      <ul class="place-list">
-        {u.extraPlaces.map((p) => (
-          <li>
-            <span class="p-en" lang="en">{p.en}</span>
-            <span class="p-cn">{p.cn}</span>
-            <span class="p-page">{p.page}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
+        </ul>
+      </div>
+    ))}
   </section>
 </EnUnitShell>
+
+<script is:inline>
+  const rows = [...document.querySelectorAll('[data-vocab]')];
+  const allBtn = document.querySelector('[data-mask-all]');
+  const setRow = (row, masked) => {
+    row.classList.toggle('is-masked', masked);
+    const btn = row.querySelector('[data-mask-toggle]');
+    btn.textContent = masked ? '显示中文' : '遮中文';
+    btn.setAttribute('aria-pressed', masked ? 'true' : 'false');
+  };
+  const syncAll = () => {
+    const allMasked = rows.length > 0 && rows.every((r) => r.classList.contains('is-masked'));
+    allBtn.textContent = allMasked ? '全部显示中文' : '全部遮住中文';
+    allBtn.setAttribute('aria-pressed', allMasked ? 'true' : 'false');
+  };
+  rows.forEach((row) => {
+    row.querySelector('[data-mask-toggle]').addEventListener('click', () => {
+      setRow(row, !row.classList.contains('is-masked'));
+      syncAll();
+    });
+  });
+  if (allBtn) {
+    allBtn.addEventListener('click', () => {
+      const allMasked = rows.every((r) => r.classList.contains('is-masked'));
+      rows.forEach((r) => setRow(r, !allMasked));
+      syncAll();
+    });
+  }
+</script>

@@ -1,29 +1,30 @@
 ---
 import EnUnitShell from '../../../../components/EnUnitShell.astro';
 import { unit01 as u } from '../../../../data/en/unit01';
+const g = u.grammar;
 ---
 <EnUnitShell
-  title="语法速览｜Unit 1 Amazing places｜六年级上册英语"
-  description="人教版 PEP 六年级上册英语 Unit 1 一般过去时速览：was / were、规则动词四类拼写、12 个不规则动词、5 个教材句型。"
+  title="语法｜Unit 1 Amazing places｜六年级上册英语"
+  description="人教版 PEP 六年级上册英语 Unit 1 语法够用版：was / were、规则动词 -ed 四类、12 个不规则动词、3 个问句，并用 Colin 的 5 句旅游评论做单篇示范。"
   active="grammar"
 >
   <section class="page-card card">
     <header class="page-intro">
       <div>
-        <h2>语法速览 · 一般过去时</h2>
-        <p>只做本单元的规则速览；更细的规则和语篇拆句放在专题 01 一般过去时。</p>
+        <h2>语法 · 一般过去时（够用版）</h2>
+        <p>只记这一页：会变过去式、会答三个问句，再拿 Colin 的 5 句评论当示范。其余的靠背课文和刷题去巩固，这里不展开长解析。</p>
       </div>
       <div class="page-actions">
         <button class="btn btn-sm print-page-btn no-print" type="button" data-print>打印本页</button>
       </div>
     </header>
 
-    <h3 class="en-subtitle">be 动词的过去式</h3>
+    <h3 class="en-subtitle">一、be 动词：am / is → was，are → were</h3>
     <div class="en-table-wrap">
       <table class="en-table">
-        <thead><tr><th>现在</th><th>过去</th><th>本单元原句</th></tr></thead>
+        <thead><tr><th>现在</th><th>过去</th><th>教材原句</th></tr></thead>
         <tbody>
-          {u.grammar.bePast.map((b) => (
+          {g.bePast.map((b) => (
             <tr>
               <td class="nowrap strong" lang="en">{b.now}</td>
               <td class="nowrap"><span class="past-pill" lang="en">{b.past}</span></td>
@@ -38,12 +39,12 @@ import { unit01 as u } from '../../../../data/en/unit01';
     </div>
     <p class="rule-note">I / he / she / it / 单数名词 → was；you / we / they / 复数名词 → were。</p>
 
-    <h3 class="en-subtitle">规则动词的过去式：拼写四类</h3>
+    <h3 class="en-subtitle">二、规则动词：加 -ed 的四种情况</h3>
     <div class="en-table-wrap">
       <table class="en-table">
-        <thead><tr><th>#</th><th>情况</th><th>变化</th><th>本单元例词（及常用例词）</th></tr></thead>
+        <thead><tr><th>#</th><th>情况</th><th>变化</th><th>例词</th></tr></thead>
         <tbody>
-          {u.grammar.regularRules.map((r) => (
+          {g.regularRules.map((r) => (
             <tr>
               <td class="no-cell">{r.no}</td>
               <td>{r.rule}</td>
@@ -55,9 +56,9 @@ import { unit01 as u } from '../../../../data/en/unit01';
       </table>
     </div>
 
-    <h3 class="en-subtitle">本单元常见不规则动词 <span class="en-count">12 个</span></h3>
+    <h3 class="en-subtitle">三、不规则动词：U1 高频 12 个 <span class="en-count">直接背</span></h3>
     <ul class="irregular-grid">
-      {u.grammar.irregular.map((v) => (
+      {g.irregular.map((v) => (
         <li>
           <span class="ir-base" lang="en">{v.base}</span>
           <span class="ir-arrow" aria-hidden="true">→</span>
@@ -67,9 +68,16 @@ import { unit01 as u } from '../../../../data/en/unit01';
       ))}
     </ul>
 
-    <h3 class="en-subtitle">本单元句型</h3>
+    <h3 class="en-subtitle">四、时间标志词：看到就把动词变过去式</h3>
+    <ul class="time-grid">
+      {g.timeWords.map((t) => (
+        <li><span class="tg-en" lang="en">{t.en}</span><span class="tg-cn">{t.cn}</span></li>
+      ))}
+    </ul>
+
+    <h3 class="en-subtitle">五、三个高频问句 <span class="en-count">会问会答</span></h3>
     <div class="pattern-list">
-      {u.grammar.patterns.map((p) => (
+      {g.patterns.map((p) => (
         <div class="pattern-item">
           <span class="pattern-label">{p.label}</span>
           <div>
@@ -79,6 +87,33 @@ import { unit01 as u } from '../../../../data/en/unit01';
         </div>
       ))}
     </div>
-    <p class="en-note">{u.grammar.note}</p>
+    <p class="rule-note">{g.note}</p>
+
+    <div class="model-head">
+      <h3 class="en-subtitle">六、示范一篇：Colin 的旅游评论 <span class="en-count">p.8 · 5 句</span></h3>
+      <p class="model-intro">{g.model.intro}</p>
+    </div>
+    <article class="model-card">
+      <header class="model-card-head">
+        <div>
+          <p class="model-source">{g.model.source}</p>
+          <h4 lang="en">{g.model.title}</h4>
+        </div>
+        <p class="model-byline" lang="en">{g.model.author}</p>
+      </header>
+      <ol class="model-list">
+        {g.model.sentences.map((s, i) => (
+          <li>
+            <span class="model-no">{i + 1}</span>
+            <div class="model-body">
+              <p class="model-en" lang="en" set:html={s.enHtml}></p>
+              <p class="model-cn">{s.cn}</p>
+              <p class="model-point"><span>语法点</span>{s.point}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </article>
+    <p class="en-note">其余 7 篇课文不在这里逐句拆语法，直接去<a href="/en/g6a/unit-01/passages/">课文页</a>背诵；刷题遇到错题，再回来看对应的规则。</p>
   </section>
 </EnUnitShell>

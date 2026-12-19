@@ -6,18 +6,16 @@ import { unit01 as u } from '../data/en/unit01';
 interface Props {
   title: string;
   description?: string;
-  active: 'home' | 'words' | 'phrases' | 'grammar' | 'passages' | 'writing' | 'checklist';
+  active: 'home' | 'words' | 'grammar' | 'passages' | 'writing';
 }
 const { title, description = '人教版 PEP 六年级上册英语 Unit 1 Amazing places 单元基础包。', active } = Astro.props;
 
 const tabs = [
   { id: 'home', label: '单元首页', href: '/en/g6a/unit-01/' },
   { id: 'words', label: '核心词汇', href: '/en/g6a/unit-01/words/' },
-  { id: 'phrases', label: '短语与句型', href: '/en/g6a/unit-01/phrases/' },
-  { id: 'grammar', label: '语法速览', href: '/en/g6a/unit-01/grammar/' },
-  { id: 'passages', label: '必背篇目', href: '/en/g6a/unit-01/passages/' },
-  { id: 'writing', label: '写作抓手', href: '/en/g6a/unit-01/writing/' },
-  { id: 'checklist', label: '过关清单', href: '/en/g6a/unit-01/checklist/' },
+  { id: 'grammar', label: '语法', href: '/en/g6a/unit-01/grammar/' },
+  { id: 'passages', label: '课文', href: '/en/g6a/unit-01/passages/' },
+  { id: 'writing', label: '写作', href: '/en/g6a/unit-01/writing/' },
 ] as const;
 
 const idx = tabs.findIndex((t) => t.id === active);
@@ -83,21 +81,6 @@ const next = idx < tabs.length - 1
 </BaseLayout>
 
 <script is:inline>
-  // 过关清单：按单元保存在当前浏览器
-  const KEY = 'en-u01-checklist';
-  const boxes = [...document.querySelectorAll('[data-check]')];
-  if (boxes.length) {
-    try {
-      const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
-      boxes.forEach((b) => { if (saved[b.dataset.check]) b.checked = true; });
-    } catch (e) {}
-    boxes.forEach((b) => b.addEventListener('change', () => {
-      const state = {};
-      boxes.forEach((x) => { if (x.checked) state[x.dataset.check] = 1; });
-      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
-    }));
-  }
-
   // 打印按钮：打印时自动展开折叠的译文，打印后恢复
   document.querySelectorAll('[data-print]').forEach((btn) => {
     btn.addEventListener('click', () => window.print());

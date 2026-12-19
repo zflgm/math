@@ -8,7 +8,7 @@
 
 - **学科**：数学（已上线）、英语（六年级上册第 1 单元已上线；六下、小升初筹备中）。
 - **数学**：六年级上册已上线 —— 7 个单元、191 道题全部已精讲，其中 24 道题配分步动画；六年级下册、小升初筹备中。
-- **英语**：六年级上册按教材六单元推进，**第 1 单元 Amazing places 已上线**（`/en/g6a/unit-01/`）；其余五单元在首页与学段页标为“筹备中”。Unit 1 拆成**单元首页 + 六个模块子页**：单元首页只放导语与六块入口；核心词汇（必默写 18 / 认读 8 + 课文地名 6）、短语与句型（6 组问答 + 8 条教材原句）、语法速览（was/were、四类拼写、12 个不规则动词、5 个句型）、必背篇目（Let's talk ① + Colin review，折叠译文）、写作抓手（W1 七句骨架）、过关清单（6 项可勾选）各自独立成页。不收录音标，不设单独“易错提醒”板块，套卷只作纸质作业，不在网站重复出题。
+- **英语**：六年级上册按教材六单元推进，**第 1 单元 Amazing places 已上线**（`/en/g6a/unit-01/`）；其余五单元在首页与学段页标为“筹备中”。Unit 1 拆成**单元首页 + 四个模块子页**：单元首页只放导语、四块入口与页码速查；核心词汇（必默写 18 / 认读 8 + 课文地名 6，一行一个词、每词配教材例句，支持单个/全部“遮中文”课堂听写）、语法（够用版：was/were、-ed 四类、12 个不规则动词、时间标志词、3 个问句，只用 Colin p8 五句评论做单篇示范，不搬长课件）、课文（本单元 8 篇教材原文全部整理：Let's talk 2 + Read and write 2 + Reading time 4，全部要求背诵，译文折叠）、写作（直接复用 W1《我的旅行》完整讲义，四道题、七句骨架、逐句易错折叠、连句成篇、必背词句与作业）。不收录音标，不设单独“易错提醒”板块，不做“短语与句型”“过关清单”独立页，套卷只作纸质作业，不在网站重复出题。
 - **首页**：数学 / 英语 / 学习方法论 三个 tab；英语 tab 已从占位切换为学段与六单元索引（U1 可进，U2–U6 筹备中）；学习方法论目前收录「数学 · 大题与难题 · 四轮学习法」。
 - **读题定位**：`src/data/read-guides.json` 为 72 道重点题（坑题、需整理思路的难题）提供六项结构化读题提示，在题目页「破题关键 · 读题定位」卡片中默认折叠展示；其余题保留原一句话破题关键。
 - **家庭作业打印**：按难点专题把 191 道题拆成 17 套（每套 8～13 题），`/g6a/homework/` 为索引；每套一张作业单，只含题干与题图，可打印或另存为 PDF。
@@ -40,7 +40,8 @@ src/
   data/subjects.ts        学科 → 学段 → 单元总目录（首页、页脚由它生成）
   data/units.ts           数学六上 7 个单元元数据
   data/en/units.ts        英语六上 6 个单元元数据（标题、页码、大问题、已核对语法与写作对应）
-  data/en/unit01.ts       英语六上 Unit 1 页面内容（词表、问答、语法、必背、写作、清单）
+  data/en/unit01.ts       英语六上 Unit 1 页面内容（词表+例句、语法够用版与 Colin 示范、8 篇课文原文与译文）
+  data/en/writing01.ts    W1 写作讲义自动转换出的 HTML（由 scripts/convert_obsidian_writing.py 生成）
   data/questions.json     191 道在册题目（唯一数据源）
   data/read-guides.json   72 道重点题的“读题定位”六项提示（独立文件，不被 build_questions.py 覆盖）
   data/homework.ts        17 套家庭作业专题卷（套名、归属单元、题序）
@@ -50,7 +51,7 @@ src/
   content.config.ts       题库 schema（Zod）
   layouts/BaseLayout.astro
   components/             顶栏 / 页脚 / 题目卡 / 分步动画组件
-  components/EnUnitShell.astro 英语单元页壳：单元顶栏 + 七块导航 + 上一块/下一块
+  components/EnUnitShell.astro 英语单元页壳：单元顶栏 + 五块导航 + 上一块/下一块
   styles/en.css           英语单元页 / 模块页专用样式
   lib/render.ts           Markdown-lite + KaTeX 渲染
   pages/
@@ -63,13 +64,11 @@ src/
     search.astro          站内搜索（纯前端索引）
     en/index.astro        英语学段索引（六上 / 六下 / 小升初）
     en/g6a/index.astro    英语六上六单元总览（已上线 / 筹备中）
-    en/g6a/unit-01/index.astro     英语 Unit 1 单元首页（只做导语 + 六块入口）
-    en/g6a/unit-01/words.astro     核心词汇（独立页）
-    en/g6a/unit-01/phrases.astro   短语与句型（独立页）
-    en/g6a/unit-01/grammar.astro   语法速览（独立页）
-    en/g6a/unit-01/passages.astro  必背篇目（独立页）
-    en/g6a/unit-01/writing.astro   写作抓手（独立页）
-    en/g6a/unit-01/checklist.astro 过关清单（独立页）
+    en/g6a/unit-01/index.astro     英语 Unit 1 单元首页（只做导语 + 四块入口）
+    en/g6a/unit-01/words.astro     核心词汇（一行一词 + 例句 + 遮中文）
+    en/g6a/unit-01/grammar.astro   语法够用版（规则速览 + Colin 单篇示范）
+    en/g6a/unit-01/passages.astro  课文（8 篇教材原文全背，译文折叠）
+    en/g6a/unit-01/writing.astro   写作（复用 W1 完整讲义）
     archive/index.astro   资料归档（归档题目 + 旧站快照入口）
     sitemap.xml.ts        站点地图
 public/
@@ -98,10 +97,10 @@ python scripts/audit_site.py       # 必须 PASS（允许保留历史 5 条 WARN
 
 ## 上线前检查
 
-- `npm run build` 生成 230 个静态页面
-- `python scripts/audit_site.py` PASS（254 个 HTML，仅保留历史 5 条归档 WARN）
+- `npm run build` 生成 228 个静态页面
+- `python scripts/audit_site.py` PASS（252 个 HTML，仅保留历史 5 条归档 WARN）
 - 桌面 1440×900：首页一屏内看完、无横向溢出；学科 tab 切换正常
 - `src/data/homework.ts` 的 191 个题目 id 不重不漏；打印预览（A4）只留作业单，不含按钮、对照表与站点页头页脚，页脚印“第 X 页 / 共 Y 页”
 - 重点题详情页「破题关键 · 读题定位」默认收起，点开后六项齐全、无答案泄露；普通题仍显示原一句话破题关键
-- 英语 Unit 1：单元首页只做导语与六块入口（约 1.3 屏）；六个模块各自独立成页，每页只放一块内容；桌面 1440×900 与手机 390 宽无横向溢出、手机端七块 tab 换行后全部可见；折叠译文、打印按钮（打印时自动展开 details）、过关清单本地勾选正常；全页无音标
+- 英语 Unit 1：单元首页只做导语与四块入口；词汇 / 语法 / 课文 / 写作各自独立成页；桌面 1440×900 与手机 390 宽无横向溢出、手机端五块 tab 换行后全部可见；词汇 32 条单个“遮中文”与“全部遮住中文”切换正常、打印自动恢复中文；课文 8 篇译文折叠、写作 8 个易错折叠块正常；打印按钮（打印时自动展开 details、打印后恢复）；全页无音标
 - 动画、搜索、打印抽查正常
