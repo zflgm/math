@@ -96,13 +96,27 @@ const searchable = (s: string) =>
       .replace(/[$^{}_]/g, ' '),
   );
 
+const usedExampleKeys = new Set<string>();
 const groupViews = conclusionGroups.map((g) => {
   const items = conclusions
     .filter((c) => c.group === g.id)
     .map((c: Conclusion) => {
-      const examples = c.examples.map(resolveExample).filter((x): x is ResolvedExample => Boolean(x));
+      const examples = c.examples.map((ex) => {
+        const resolved = resolveExample(ex);
+        if (!resolved) throw new Error(`二级结论 ${c.id} 的例题无法解析：${ex.source}:${ex.id}`);
+        if (ex.source !== 'custom') {
+          const key = `${ex.source}:${ex.id}`;
+          if (usedExampleKeys.has(key)) throw new Error(`例题被多条结论重复使用：${key}`);
+          usedExampleKeys.add(key);
+        }
+        return resolved;
+      });
+      if (examples.length < 3 || examples.length > 4) {
+        throw new Error(`二级结论 ${c.id} 的例题数应为 3–4 道，当前为 ${examples.length} 道`);
+      }
       const host = qMap.get(c.hostId);
-      const hostTitle = cleanTitle(host?.title || c.hostId);
+      if (!host) throw new Error(`二级结论 ${c.id} 的挂载题不存在：${c.hostId}`);
+      const hostTitle = cleanTitle(host.title || c.hostId);
       const searchText = searchable(
         [
           c.id,
@@ -144,6 +158,7 @@ const totalExamples = groupViews.reduce((n, g) => n + g.items.reduce((m, c) => m
       <span class="eyebrow">六年级上册 · 数学</span>
       <h1>二级结论速查</h1>
       <p class="lead">先把适用条件看全，再用结论。每条结论都配有推导来源和 3–4 道例题；例题先自己试，答案与思路默认折叠。</p>
+      <p class="print-note">打印版略去配套例题，仅保留结论速查主体。</p>
       <div class="hero-meta" aria-label="内容概况">
         <span><b>{totalConclusions}</b> 条结论</span>
         <span><b>{totalExamples}</b> 道例题</span>
@@ -255,6 +270,7 @@ const totalExamples = groupViews.reduce((n, g) => n + g.items.reduce((m, c) => m
 .eyebrow{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--primary-600);background:var(--primary-50);padding:4px 10px;border-radius:999px;margin-bottom:10px}
 .concl-hero h1{font-size:clamp(28px,4vw,40px);line-height:1.2;letter-spacing:-.02em;font-weight:850;color:var(--ink)}
 .lead{margin-top:12px;color:var(--ink-2);font-size:16px;line-height:1.85;max-width:700px}
+.print-note{display:none}
 .hero-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .hero-meta span{display:inline-flex;align-items:baseline;gap:5px;font-size:12.5px;font-weight:700;color:var(--ink-2);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 11px}
 .hero-meta b{font-size:15px;font-weight:850;color:var(--primary-600);font-variant-numeric:tabular-nums}
@@ -371,6 +387,7 @@ const totalExamples = groupViews.reduce((n, g) => n + g.items.reduce((m, c) => m
   .site-header,.site-footer,.concl-toolbar,.concl-empty,.examples-head,.example-list{display:none !important}
   .concl-hero{padding:4px 0 8px}
   .concl-hero .lead{font-size:10.5pt;line-height:1.6;margin-top:5px}
+  .print-note{display:block;font-size:9.5pt;line-height:1.5;color:var(--muted);margin-top:3px}
   .hero-meta{margin-top:6px}
   .concl-list{gap:10px;padding-bottom:0}
   .concl-group{margin-bottom:10px}
