@@ -1,0 +1,111 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { enUnits } from '../../data/en/units';
+const liveCount = enUnits.filter((u) => u.status === 'live').length;
+---
+<BaseLayout title="英语｜分类索引" description="英语学科索引：六年级上册、六年级下册、小升初。当前六年级上册 Unit 1 Amazing places 已上线。">
+  <div class="container en-home">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="/">首页</a><span class="sep">/</span>
+      <span class="current">英语</span>
+    </nav>
+
+    <header class="en-home-head">
+      <p class="eyebrow">英语</p>
+      <h1>英语 · 学段索引</h1>
+      <p class="sub">当前只做六年级上册、六年级下册和小升初。六年级上册按教材六个单元推进，先上线 Unit 1 作为样板。</p>
+    </header>
+
+    <section class="stage-card card" aria-labelledby="stage-g6a">
+      <div class="sc-head">
+        <div>
+          <h2 id="stage-g6a">六年级上册</h2>
+          <p>2024 人教版 PEP · 六个单元基础包</p>
+        </div>
+        <span class="badge badge-green">已上线 {liveCount} / 6 单元</span>
+      </div>
+      <ul class="unit-list">
+        {enUnits.map((u) => (
+          <li>
+            {u.status === 'live' && u.href ? (
+              <a class="unit-row" href={u.href}>
+                <span class="u-no">第 {u.no} 单元</span>
+                <span class="u-title" lang="en">{u.title}</span>
+                <span class="u-sub">{u.titleCn}</span>
+                <span class="u-arrow" aria-hidden="true">→</span>
+              </a>
+            ) : (
+              <div class="unit-row is-soon" aria-disabled="true">
+                <span class="u-no">第 {u.no} 单元</span>
+                <span class="u-title" lang="en">{u.title}</span>
+                <span class="u-sub">{u.titleCn}</span>
+                <span class="u-soon">筹备中</span>
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
+      <div class="sc-foot">
+        <a class="btn btn-primary btn-sm" href="/en/g6a/">进入六年级上册 <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <div class="soon-grid">
+      <article class="stage-card card is-soon">
+        <div class="sc-head">
+          <div>
+            <h2>六年级下册</h2>
+            <p>寒假约 20 天 · 每天 2 小时</p>
+          </div>
+          <span class="badge badge-gray">筹备中</span>
+        </div>
+        <p class="soon-text">等六年级上册收口后，再按同样结构做六下：单词、短语与句型、语法、必背篇目、写作抓手。</p>
+      </article>
+      <article class="stage-card card is-soon">
+        <div class="sc-head">
+          <div>
+            <h2>小升初</h2>
+            <p>综合复习与衔接</p>
+          </div>
+          <span class="badge badge-gray">筹备中</span>
+        </div>
+        <p class="soon-text">后续再按专题整理小升初复习内容；目前先把六年级两册做扎实。</p>
+      </article>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+.en-home{padding-top:0}
+.en-home-head{margin:12px 0 16px}
+.eyebrow{font-family:var(--font-mono);font-size:12px;font-weight:800;color:var(--primary-600);letter-spacing:.03em}
+.en-home-head h1{margin-top:4px;font-size:30px;font-weight:850;line-height:1.25;letter-spacing:-.02em}
+.sub{margin-top:6px;max-width:780px;font-size:14.5px;line-height:1.7;color:var(--muted)}
+.stage-card{padding:18px 20px}
+.sc-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sc-head h2{font-size:20px;font-weight:850;line-height:1.3}
+.sc-head p{margin-top:2px;font-size:13px;color:var(--muted)}
+.unit-list{list-style:none;margin-top:12px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.unit-list li+li{border-top:1px solid var(--line-2)}
+.unit-row{display:grid;grid-template-columns:64px minmax(0,1.25fr) minmax(0,1fr) 16px;align-items:center;gap:10px;padding:10px 12px;color:var(--ink);transition:background .14s ease}
+a.unit-row:hover{text-decoration:none;background:var(--primary-50)}
+.u-no{font-size:12.5px;font-weight:800;color:var(--primary-600);white-space:nowrap}
+.u-title{font-size:14.5px;font-weight:750;line-height:1.4}
+.u-sub{font-size:12.5px;color:var(--muted);line-height:1.4}
+.u-arrow{color:var(--muted-2);font-weight:800;text-align:right}
+.unit-row.is-soon{background:var(--surface-2);color:var(--muted);cursor:default}
+.unit-row.is-soon .u-no{color:var(--muted-2)}
+.unit-row.is-soon .u-title{color:var(--muted);font-weight:650}
+.u-soon{justify-self:end;padding:1px 7px;border:1px solid var(--line);border-radius:6px;font-size:11px;font-weight:750;color:var(--muted-2);white-space:nowrap}
+.sc-foot{display:flex;justify-content:flex-end;margin-top:11px}
+.soon-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:13px}
+.stage-card.is-soon{background:var(--surface-2);border-style:dashed}
+.stage-card.is-soon h2{color:var(--muted)}
+.soon-text{margin-top:10px;font-size:13px;line-height:1.7;color:var(--muted)}
+@media (max-width:720px){
+  .soon-grid{grid-template-columns:1fr}
+  .unit-row{grid-template-columns:58px minmax(0,1fr) auto}
+  .u-sub{display:none}
+  .en-home-head h1{font-size:26px}
+}
+</style>

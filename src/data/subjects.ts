@@ -1,9 +1,12 @@
 import { units as g6aUnits } from './units';
+import { enUnits } from './en/units';
 
 export interface StageUnit {
   id: string;
   title: string;
   short: string;
+  /** 缺省为 live；soon 表示该单元尚在筹备，首页只展示不跳转 */
+  status?: 'live' | 'soon';
 }
 
 export interface StageMeta {
@@ -65,9 +68,39 @@ export const subjects: SubjectMeta[] = [
   {
     id: 'en',
     name: '英语',
-    status: 'soon',
-    brief: '英语题库筹备中：计划同样按「六年级上册 / 六年级下册 / 小升初」三块整理，上线后这里会直接列出各单元。',
-    href: '',
-    stages: [],
+    status: 'live',
+    brief: '',
+    href: '/en/',
+    stages: [
+      {
+        id: 'g6a',
+        name: '六年级上册',
+        status: 'live',
+        brief: '',
+        href: '/en/g6a/',
+        units: enUnits.map((u) => ({
+          id: u.id,
+          title: u.title,
+          short: u.titleCn,
+          status: u.status,
+        })),
+      },
+      {
+        id: 'g6b',
+        name: '六年级下册',
+        status: 'soon',
+        brief: '寒假按教材六单元推进：单词、短语与句型、语法、必背篇目、写作抓手。上线后这里直接列出各单元。',
+        href: '',
+        units: [],
+      },
+      {
+        id: 'xsc',
+        name: '小升初',
+        status: 'soon',
+        brief: '按专题整理小升初复习内容。上线后这里直接列出各专题，点一行就能进。',
+        href: '',
+        units: [],
+      },
+    ],
   },
 ];

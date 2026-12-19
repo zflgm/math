@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { units } from '../data/units';
 import { homeworkSets } from '../data/homework';
+import { enUnits } from '../data/en/units';
 
 export const GET: APIRoute = async () => {
   const site = 'https://edu.654519996.xyz';
@@ -15,6 +16,9 @@ export const GET: APIRoute = async () => {
     '/archive/',
     ...units.map((u) => `/g6a/unit-${u.id}/`),
     ...all.map((q) => `/g6a/q/${q.data.id.toLowerCase()}/`),
+    '/en/',
+    '/en/g6a/',
+    ...enUnits.filter((u) => u.status === 'live' && u.href).map((u) => u.href as string),
   ];
   const body = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths
     .map((p) => `  <url><loc>${site}${p}</loc></url>`)
