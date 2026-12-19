@@ -26,6 +26,11 @@ export const unit03Content: EnUnitContent = {
           exCn: '我觉得不舒服。',
         },
         {
+          en: 'head', cn: '头；头部',
+          ex: "What's the matter? I have a bad cold. My <strong>head</strong> hurts.",
+          exCn: '怎么了？我得了重感冒，我头疼。',
+        },
+        {
           en: 'runny nose', cn: '流鼻涕', note: 'have a runny nose 流鼻涕',
           ex: 'My head hurts and I have a <strong>runny nose</strong>.',
           exCn: '我头疼，还流鼻涕。',
@@ -50,38 +55,10 @@ export const unit03Content: EnUnitContent = {
           ex: "Don't <strong>stay up</strong> late.",
           exCn: '不要熬夜。',
         },
-      ],
-    },
-    {
-      id: 'read',
-      title: '认读',
-      desc: '教材白体词，认识、听懂、能在语境里理解，不要求默写。',
-      primary: false,
-      list: [
-        {
-          en: 'head', cn: '头；头部',
-          ex: "What's the matter? I have a bad cold. My <strong>head</strong> hurts.",
-          exCn: '怎么了？我得了重感冒，我头疼。',
-        },
-        {
-          en: 'soon', cn: '很快；马上', note: 'get well soon 早日康复',
-          ex: 'Take care and get well <strong>soon</strong>!',
-          exCn: '保重，祝你早日康复！',
-        },
-        {
-          en: 'discuss', cn: '讨论；商量',
-          ex: "Class, now we're going to <strong>discuss</strong> health.",
-          exCn: '同学们，现在我们来讨论健康。',
-        },
         {
           en: 'cry', cn: '哭；哭泣', note: '过去式 cried；was crying 正在哭',
           ex: 'Liu Jia was <strong>crying</strong>.',
           exCn: '刘佳正在哭。',
-        },
-        {
-          en: 'another', cn: '另一；不同的（人或事物）',
-          ex: 'My good friend Lucy moved to <strong>another</strong> city.',
-          exCn: '我的好朋友露西搬到了另一座城市。',
         },
         {
           en: 'call', cn: '（给……）打电话',
@@ -94,11 +71,6 @@ export const unit03Content: EnUnitContent = {
           exCn: '给朋友打个电话，或者给她发几封电子邮件。',
         },
         {
-          en: 'unhappy', cn: '不快乐的；难过的',
-          ex: 'I tried that, but I still feel <strong>unhappy</strong>.',
-          exCn: '我试过了，但我还是觉得不开心。',
-        },
-        {
           en: 'glass', cn: '一杯（的量）；玻璃', note: 'a glass of water 一杯水',
           ex: 'Miss White gave her a <strong>glass</strong> of water.',
           exCn: '怀特老师给了她一杯水。',
@@ -107,6 +79,34 @@ export const unit03Content: EnUnitContent = {
           en: 'may', cn: '也许；可能',
           ex: 'Exercise <strong>may</strong> cheer you up!',
           exCn: '运动可能会让你振作起来！',
+        },
+      ],
+    },
+    {
+      id: 'read',
+      title: '认读',
+      desc: '教材白体词，认识、听懂、能在语境里理解，不要求默写。',
+      primary: false,
+      list: [
+        {
+          en: 'soon', cn: '很快；马上', note: 'get well soon 早日康复',
+          ex: 'Take care and get well <strong>soon</strong>!',
+          exCn: '保重，祝你早日康复！',
+        },
+        {
+          en: 'discuss', cn: '讨论；商量',
+          ex: "Class, now we're going to <strong>discuss</strong> health.",
+          exCn: '同学们，现在我们来讨论健康。',
+        },
+        {
+          en: 'another', cn: '另一；不同的（人或事物）',
+          ex: 'My good friend Lucy moved to <strong>another</strong> city.',
+          exCn: '我的好朋友露西搬到了另一座城市。',
+        },
+        {
+          en: 'unhappy', cn: '不快乐的；难过的',
+          ex: 'I tried that, but I still feel <strong>unhappy</strong>.',
+          exCn: '我试过了，但我还是觉得不开心。',
         },
         {
           en: 'add', cn: '补充说；增加', note: '作“补充说”时，常放在引语后面',
