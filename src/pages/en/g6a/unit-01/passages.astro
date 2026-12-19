@@ -1,35 +1,75 @@
 ---
 import EnUnitShell from '../../../../components/EnUnitShell.astro';
+import SentenceItem from '../../../../components/SentenceItem.astro';
 import { unit01 as u } from '../../../../data/en/unit01';
+import type { Passage, SentenceNote } from '../../../../data/en/unit01';
+
+type NumberedSent = SentenceNote & { no: number };
+type NumberedTurn = { speaker: string; sents: NumberedSent[] };
+type NumberedPassage = Omit<Passage, 'turns' | 'paras'> & {
+  turns?: NumberedTurn[];
+  paras?: NumberedSent[][];
+  total: number;
+  fullCn: { speaker?: string; text: string }[];
+};
+
+const numbered: NumberedPassage[] = u.passages.map((p) => {
+  let n = 0;
+  if (p.kind === 'dialogue' && p.turns) {
+    const turns: NumberedTurn[] = p.turns.map((t) => ({
+      speaker: t.speaker,
+      sents: t.sents.map((s) => ({ ...s, no: ++n })),
+    }));
+    const fullCn = turns.map((t) => ({ speaker: t.speaker, text: t.sents.map((s) => s.cn).join('') }));
+    return { ...p, turns, paras: undefined, total: n, fullCn };
+  }
+  const paras: NumberedSent[][] = (p.paras ?? []).map((para) => para.map((s) => ({ ...s, no: ++n })));
+  const fullCn = paras.map((para) => ({ text: para.map((s) => s.cn).join('') }));
+  return { ...p, turns: undefined, paras, total: n, fullCn };
+});
+
+const totalSents = numbered.reduce((sum, p) => sum + p.total, 0);
 
 const groups = [
-  { id: 'talk', title: "Let's talk 对话", count: '2 篇', desc: 'p.4 / p.6 · 教材原文，全部背。', list: u.passages.filter((p) => p.group === 'talk') },
-  { id: 'read', title: 'Read and write 旅游点评', count: '2 篇', desc: 'p.8 · 教材原文，全部背；Colin 那篇也是语法页的示范文。', list: u.passages.filter((p) => p.group === 'read') },
-  { id: 'time', title: 'Reading time 短文', count: '4 篇', desc: 'p.12–13 · 教材原文，全部背。', list: u.passages.filter((p) => p.group === 'time') },
+  { id: 'talk', title: "Let's talk 对话", count: '2 篇', desc: 'p.4 / p.6 · 教材原文，全部背。', list: numbered.filter((p) => p.group === 'talk') },
+  { id: 'read', title: 'Read and write 旅游点评', count: '2 篇', desc: 'p.8 · 教材原文，全部背；Colin 那篇也是语法页的示范文。', list: numbered.filter((p) => p.group === 'read') },
+  { id: 'time', title: 'Reading time 短文', count: '4 篇', desc: 'p.12–13 · 教材原文，全部背。', list: numbered.filter((p) => p.group === 'time') },
 ];
 ---
 <EnUnitShell
   title="课文｜Unit 1 Amazing places｜六年级上册英语"
-  description="人教版 PEP 六年级上册英语 Unit 1 课文：本单元 8 篇教材原文全部整理（Let's talk 2 篇、Read and write 2 篇、Reading time 4 篇），全部要求背诵，中文译文可折叠。"
+  description="人教版 PEP 六年级上册英语 Unit 1 课文：本单元 8 篇教材原文全部整理并要求背诵，每句都配翻译与逐句解析（词汇、语法、句型、易错），默认折叠，点哪句展开哪句。"
   active="passages"
 >
-  <section class="page-card card">
+  <section class="page-card card passages-page">
     <header class="page-intro">
       <div>
-        <h2>课文 · 本单元 8 篇（全背）</h2>
-        <p>全部按 2024 人教版 PEP 教材原文整理，不分必背和熟读，8 篇都要背；中文译文默认收起，先读英文，再点开对照。课上想抽查哪几篇都可以。</p>
+        <h2>课文 · 8 篇全背 · 逐句解析</h2>
+        <p>8 篇教材原文全部整理，不分必背和熟读，全部要背。全文共 {totalSents} 句，每句都配了翻译和考点解析，默认折叠：先自己读、自己译，再点开那一句对照。</p>
       </div>
       <div class="page-actions">
         <button class="btn btn-sm print-page-btn no-print" type="button" data-print>打印本页</button>
       </div>
     </header>
 
+    <div class="analysis-toolbar no-print">
+      <p><strong>用法：</strong>点任意一句即可展开该句解析。打印默认只印原文和译文；要连解析一起打印，先点“展开全部解析”再打印。</p>
+      <div class="at-actions">
+        <span class="at-status" data-analysis-status aria-live="polite">已展开 0 / {totalSents} 句</span>
+        <button class="btn btn-sm" type="button" data-expand-all>展开全部解析</button>
+        <button class="btn btn-sm" type="button" data-collapse-all>收起全部解析</button>
+      </div>
+    </div>
+
     <nav class="passage-nav no-print" aria-label="课文篇目速查">
-      {u.passages.map((p) => (
+      {numbered.map((p) => (
         <a href={`#${p.id}`}>
           <span class="pn-no">{p.no}</span>
-          <span>{p.title}</span>
-          <span class="pn-page">{p.page}</span>
+          <span class="pn-title">
+            <span class="pn-source">{p.source} · {p.page}</span>
+            <span class="pn-name" lang="en">{p.title}</span>
+          </span>
+          <span class="pn-count">{p.total} 句</span>
         </a>
       ))}
     </nav>
@@ -42,45 +82,51 @@ const groups = [
         </div>
 
         {g.list.map((p) => (
-          <article class="passage-card" id={p.id}>
+          <article class="passage-card" id={p.id} data-passage>
             <header class="passage-head">
-              <div class="passage-title-row">
-                <span class="passage-no">{p.no}</span>
-                <span class="badge badge-blue">{p.source}</span>
-                <span class="src">{p.page}</span>
+              <div class="ph-main">
+                <div class="passage-title-row">
+                  <span class="passage-no">{p.no}</span>
+                  <span class="badge badge-blue">{p.source}</span>
+                  <span class="src">{p.page}</span>
+                  <span class="passage-meta">共 {p.total} 句</span>
+                </div>
+                <h3 lang="en">{p.title}</h3>
+                {p.byline && <p class="passage-byline" lang="en">{p.byline}</p>}
               </div>
-              <h3 lang="en">{p.title}</h3>
-              {p.byline && <p class="passage-byline" lang="en">{p.byline}</p>}
+              <button class="btn btn-sm passage-toggle no-print" type="button" data-passage-toggle aria-pressed="false">展开本篇解析</button>
             </header>
 
-            {p.kind === 'dialogue' && p.lines ? (
+            {p.kind === 'dialogue' && p.turns ? (
               <div class="dialogue">
-                {p.lines.map((line) => (
-                  <div class="dlg-line">
-                    <span class="dlg-speaker">{line.speaker}</span>
-                    <p class="dlg-en" lang="en">{line.en}</p>
+                {p.turns.map((turn) => (
+                  <div class="dlg-turn">
+                    <div class="dlg-speaker">{turn.speaker}</div>
+                    <div class="dlg-sents">
+                      {turn.sents.map((s) => <SentenceItem sent={s} />)}
+                    </div>
                   </div>
                 ))}
               </div>
             ) : (
               <div class="passage-text">
-                {p.paragraphs?.map((para) => (
-                  <p lang="en">{para}</p>
+                {p.paras?.map((para) => (
+                  <div class="para-block">
+                    {para.map((s) => <SentenceItem sent={s} />)}
+                  </div>
                 ))}
               </div>
             )}
 
             <details class="recite-details">
-              <summary>参考译文</summary>
+              <summary>整篇参考译文</summary>
               <div class="recite-body">
-                {p.kind === 'dialogue' && p.lines ? (
+                {p.kind === 'dialogue' ? (
                   <ol class="translation-list">
-                    {p.lines.map((line) => (
-                      <li><span class="tr-speaker">{line.speaker}：</span>{line.cn}</li>
-                    ))}
+                    {p.fullCn.map((item) => <li><span class="tr-speaker">{item.speaker}：</span>{item.text}</li>)}
                   </ol>
                 ) : (
-                  <p class="translation-para">{p.translation}</p>
+                  p.fullCn.map((item) => <p class="translation-para">{item.text}</p>)
                 )}
               </div>
             </details>
@@ -91,4 +137,51 @@ const groups = [
 
     <p class="en-note">p.10–11 的 Project 是“制作假期剪贴簿”的任务，不是课文，不在背诵清单里。</p>
   </section>
+
+  <script is:inline>
+    (() => {
+      const sentNotes = [...document.querySelectorAll('details.sent-note')];
+      const passages = [...document.querySelectorAll('[data-passage]')];
+      const status = document.querySelector('[data-analysis-status]');
+      const total = sentNotes.length;
+
+      const sync = () => {
+        const openCount = sentNotes.filter((d) => d.open).length;
+        if (status) status.textContent = `已展开 ${openCount} / ${total} 句`;
+        passages.forEach((card) => {
+          const notes = [...card.querySelectorAll('details.sent-note')];
+          const btn = card.querySelector('[data-passage-toggle]');
+          if (!btn) return;
+          const allOpen = notes.length > 0 && notes.every((d) => d.open);
+          btn.setAttribute('aria-pressed', String(allOpen));
+          btn.textContent = allOpen ? '收起本篇解析' : '展开本篇解析';
+          card.classList.toggle('is-open', notes.some((d) => d.open));
+        });
+      };
+
+      document.querySelectorAll('[data-expand-all]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          sentNotes.forEach((d) => { d.open = true; });
+          sync();
+        });
+      });
+      document.querySelectorAll('[data-collapse-all]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          sentNotes.forEach((d) => { d.open = false; });
+          sync();
+        });
+      });
+      passages.forEach((card) => {
+        const btn = card.querySelector('[data-passage-toggle]');
+        const notes = [...card.querySelectorAll('details.sent-note')];
+        btn?.addEventListener('click', () => {
+          const allOpen = notes.length > 0 && notes.every((d) => d.open);
+          notes.forEach((d) => { d.open = !allOpen; });
+          sync();
+        });
+      });
+      document.addEventListener('toggle', sync, true);
+      sync();
+    })();
+  </script>
 </EnUnitShell>

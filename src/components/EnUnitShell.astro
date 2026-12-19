@@ -85,9 +85,12 @@ const next = idx < tabs.length - 1
   document.querySelectorAll('[data-print]').forEach((btn) => {
     btn.addEventListener('click', () => window.print());
   });
+  // 打印时自动展开译文与写作易错块；逐句解析默认不自动展开（想连解析一起打印，先手动展开再打印）
   let openedForPrint = [];
   window.addEventListener('beforeprint', () => {
-    openedForPrint = [...document.querySelectorAll('details')].filter((d) => !d.open);
+    openedForPrint = [...document.querySelectorAll('details')].filter(
+      (d) => !d.open && !d.classList.contains('sent-note')
+    );
     openedForPrint.forEach((d) => { d.open = true; });
   });
   window.addEventListener('afterprint', () => {

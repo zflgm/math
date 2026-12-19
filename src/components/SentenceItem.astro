@@ -1,0 +1,32 @@
+---
+import type { SentenceNote } from '../data/en/unit01';
+
+interface Props {
+  sent: SentenceNote & { no: number };
+}
+
+const { sent } = Astro.props;
+---
+
+<details class="sent-note">
+  <summary>
+    <span class="sn-no">{sent.no}</span>
+    <span class="sn-en" lang="en">{sent.en}</span>
+    <span class="sn-cue" aria-hidden="true">
+      <span class="cue-open">解析</span>
+      <span class="cue-close">收起</span>
+      <span class="sn-chev"></span>
+    </span>
+  </summary>
+  <div class="sn-body">
+    <p class="sn-cn"><span class="sn-label">翻译</span><span>{sent.cn}</span></p>
+    <ul class="sn-points">
+      {sent.points.map((pt) => (
+        <li>
+          <span class="sp-tag" data-t={pt.tag}>{pt.tag}</span>
+          <span class="sp-text">{pt.text}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</details>
