@@ -1,0 +1,18 @@
+---
+import EnVocabPage from '../../../../components/en/EnVocabPage.astro';
+import { unitPageContents } from '../../../../data/en/unitPages';
+import type { EnUnitContent } from '../../../../data/en/unitTypes';
+
+export function getStaticPaths() {
+  return unitPageContents.map((content) => ({
+    params: { unit: content.slug },
+    props: { content },
+  }));
+}
+
+interface Props {
+  content: EnUnitContent;
+}
+const { content } = Astro.props;
+---
+<EnVocabPage content={content} />

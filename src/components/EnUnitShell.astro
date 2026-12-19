@@ -1,21 +1,29 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import '../styles/en.css';
-import { unit01 as u } from '../data/en/unit01';
+import { enUnits } from '../data/en/units';
 
 interface Props {
+  unitNo?: number;
   title: string;
   description?: string;
   active: 'words' | 'writing' | 'homework' | 'grammar' | 'passages';
 }
-const { title, description = '人教版 PEP 六年级上册英语 Unit 1 Amazing places 单元基础包。', active } = Astro.props;
+const { unitNo = 1, title, description, active } = Astro.props;
+const meta = enUnits.find((u) => u.no === unitNo) ?? enUnits[0];
+const base = `/en/g6a/unit-0${meta.id.replace(/^0/, '')}/`;
+const desc = description ?? `人教版 PEP 六年级上册英语 Unit ${meta.no} ${meta.title}（${meta.titleCn}）单元学习页。`;
 
 const tabs = [
-  { id: 'words', label: '核心词汇', href: '/en/g6a/unit-01/', optional: false },
-  { id: 'writing', label: '写作', href: '/en/g6a/unit-01/writing/', optional: false },
-  { id: 'homework', label: '作业', href: '/en/g6a/unit-01/homework/', optional: false },
-  { id: 'grammar', label: '语法', href: '/en/g6a/unit-01/grammar/', optional: true },
-  { id: 'passages', label: '课文', href: '/en/g6a/unit-01/passages/', optional: true },
+  { id: 'words', label: '核心词汇', href: base, optional: false },
+  { id: 'writing', label: '写作', href: `${base}writing/`, optional: false },
+  { id: 'homework', label: '作业', href: `${base}homework/`, optional: false },
+  ...(meta.no === 1
+    ? [
+        { id: 'grammar', label: '语法', href: `${base}grammar/`, optional: true },
+        { id: 'passages', label: '课文', href: `${base}passages/`, optional: true },
+      ]
+    : []),
 ] as const;
 
 const idx = tabs.findIndex((t) => t.id === active);
@@ -23,30 +31,30 @@ const activeTab = tabs[idx] ?? tabs[0];
 const prev = idx > 0
   ? { label: tabs[idx - 1].label, href: tabs[idx - 1].href }
   : { label: '返回英语六年级上册', href: '/en/g6a/' };
-const next = idx < tabs.length - 1
+const next = idx > -1 && idx < tabs.length - 1
   ? { label: tabs[idx + 1].label, href: tabs[idx + 1].href }
-  : { label: '回到核心词汇', href: '/en/g6a/unit-01/' };
+  : { label: '回到核心词汇', href: base };
 ---
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={desc}>
   <div class="container en-page">
     <nav class="breadcrumb" aria-label="面包屑">
       <a href="/">首页</a><span class="sep">/</span>
       <a href="/en/">英语</a><span class="sep">/</span>
       <a href="/en/g6a/">六年级上册</a><span class="sep">/</span>
-      <a href="/en/g6a/unit-01/">第 1 单元</a><span class="sep">/</span>
+      <a href={base}>第 {meta.no} 单元</a><span class="sep">/</span>
       <span class="current">{activeTab.label}</span>
     </nav>
 
     <header class="unit-top">
       <div class="ut-main">
         <h1 class="ut-title">
-          <a href="/en/g6a/unit-01/">
-            <span class="ut-en" lang="en">{u.title}</span>
-            <span class="ut-cn">{u.titleCn}</span>
+          <a href={base}>
+            <span class="ut-en" lang="en">{meta.title}</span>
+            <span class="ut-cn">{meta.titleCn}</span>
           </a>
         </h1>
       </div>
-      <nav class="ut-tabs no-print" aria-label="Unit 1 模块导航">
+      <nav class="ut-tabs no-print" aria-label={`Unit ${meta.no} 模块导航`}>
         {tabs.map((t) => (
           <a
             class:list={['ut-tab', { 'is-active': t.id === active, 'is-optional': t.optional }]}

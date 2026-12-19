@@ -6,9 +6,12 @@ import { enUnits } from '../data/en/units';
 
 export const GET: APIRoute = async () => {
   const site = 'https://edu.654519996.xyz';
-  const enUnit01Pages = [
-    '/en/g6a/unit-01/writing/',
-    '/en/g6a/unit-01/homework/',
+  const enLiveUnits = enUnits.filter((u) => u.status === 'live' && u.href);
+  const enMainPages = enLiveUnits.flatMap((u) => [
+    `${u.href as string}writing/`,
+    `${u.href as string}homework/`,
+  ]);
+  const enOptionalPages = [
     '/en/g6a/unit-01/grammar/',
     '/en/g6a/unit-01/passages/',
   ];
@@ -24,8 +27,9 @@ export const GET: APIRoute = async () => {
     ...all.map((q) => `/g6a/q/${q.data.id.toLowerCase()}/`),
     '/en/',
     '/en/g6a/',
-    ...enUnits.filter((u) => u.status === 'live' && u.href).map((u) => u.href as string),
-    ...enUnit01Pages,
+    ...enLiveUnits.map((u) => u.href as string),
+    ...enMainPages,
+    ...enOptionalPages,
   ];
   const body = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths
     .map((p) => `  <url><loc>${site}${p}</loc></url>`)

@@ -133,7 +133,12 @@ def main():
     src = Path(sys.argv[1])
     dst = Path(sys.argv[2])
     html = convert(src.read_text(encoding="utf-8"))
-    dst.write_text("// 由 scripts/convert_obsidian_writing.py 从 W1 写作讲义自动生成，请改来源 md 后重新生成。\nexport const writing01Html = " + json.dumps(html, ensure_ascii=False) + ";\n", encoding="utf-8")
+    export_name = f"{dst.stem}Html"
+    dst.write_text(
+        f"// 由 scripts/convert_obsidian_writing.py 从 {src.parent.name} 写作讲义自动生成，请改来源 md 后重新生成。\n"
+        + f"export const {export_name} = " + json.dumps(html, ensure_ascii=False) + ";\n",
+        encoding="utf-8",
+    )
     print(f"generated {dst} ({len(html)} chars, {html.count('<details')} notes, {html.count('<table')} tables)")
 
 

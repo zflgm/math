@@ -1,0 +1,129 @@
+---
+import EnUnitShell from '../EnUnitShell.astro';
+import type { EnUnitContent } from '../../data/en/unitTypes';
+
+interface Props {
+  content: EnUnitContent;
+}
+const { content } = Astro.props;
+const groups = content.vocabGroups.map((g) => ({
+  ...g,
+  anchor: `vocab-${g.id}`,
+  count: `${g.list.length} 个`,
+}));
+const mustCount = content.vocabGroups.find((g) => g.primary)?.list.length ?? 0;
+---
+<EnUnitShell
+  unitNo={content.no}
+  title={`核心词汇｜Unit ${content.no} ${content.title}｜六年级上册英语`}
+  description={`人教版 PEP 六年级上册英语 Unit ${content.no} 核心词汇：必默写 ${mustCount} 个为主，认读与课文专名混脸熟；一行一个词，配教材例句，可一键遮中文或遮英文，也能每行单独遮挡。`}
+  active="words"
+>
+  <section class="page-card card vocab-page">
+    <div class="vocab-bar no-print">
+      <div class="vb-controls">
+        <div class="vt-seg" role="group" aria-label="全部词汇遮挡方式">
+          <button class="vt-btn is-active" type="button" data-vocab-all="none" aria-pressed="true">全部显示</button>
+          <button class="vt-btn" type="button" data-vocab-all="cn" aria-pressed="false">遮中文</button>
+          <button class="vt-btn" type="button" data-vocab-all="en" aria-pressed="false">遮英文</button>
+        </div>
+        <span class="vt-hint">右侧「中 / 英」单独遮一行</span>
+      </div>
+      <span class="vb-live" data-vocab-status aria-live="polite">全部显示</span>
+      <button class="btn btn-sm print-page-btn vb-print" type="button" data-print>打印</button>
+    </div>
+
+    {groups.map((g) => (
+      <section class:list={['vocab-group', { 'is-primary': g.primary }]} id={g.anchor}>
+        <header class="vg-head">
+          <h2>{g.title}<span class="vg-count">{g.count}</span></h2>
+          <p>{g.desc}</p>
+        </header>
+        <ul class="vocab-list">
+          {g.list.map((v, i) => (
+            <li class="vocab-row" data-vocab data-mask="none">
+              <span class="vw-no">{i + 1}</span>
+              <div class="vw-left">
+                <span class="vw-en" lang="en">{v.en}</span>
+              </div>
+              <div class="vw-main">
+                <p class="vw-meaning">
+                  <span class="vw-cn">{v.cn}</span>
+                  {v.note && <span class="vw-note">{v.note}</span>}
+                </p>
+                <div class="vw-ex">
+                  <p class="vw-ex-en"><span class="vw-ex-text" lang="en" set:html={v.ex}></span></p>
+                  <p class="vw-ex-cn"><span class="vw-ex-cn-text">{v.exCn}</span></p>
+                </div>
+              </div>
+              <div class="vw-btns no-print" role="group" aria-label={`${v.en} 遮挡控制`}>
+                <button class="vw-mini" type="button" data-toggle-side="cn" title="遮住本行中文" aria-label={`遮住 ${v.en} 的中文`} aria-pressed="false">中</button>
+                <button class="vw-mini" type="button" data-toggle-side="en" title="遮住本行英文" aria-label={`遮住 ${v.en} 的英文`} aria-pressed="false">英</button>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </section>
+</EnUnitShell>
+
+<script is:inline>
+  (() => {
+    const rows = [...document.querySelectorAll('[data-vocab]')];
+    const topBtns = [...document.querySelectorAll('[data-vocab-all]')];
+    const status = document.querySelector('[data-vocab-status]');
+    const total = rows.length;
+
+    const sync = () => {
+      let cn = 0;
+      let en = 0;
+      rows.forEach((row) => {
+        const mask = row.dataset.mask || 'none';
+        if (mask === 'cn') cn += 1;
+        else if (mask === 'en') en += 1;
+        row.querySelectorAll('[data-toggle-side]').forEach((btn) => {
+          const on = mask === btn.dataset.toggleSide;
+          btn.classList.toggle('is-on', on);
+          btn.setAttribute('aria-pressed', String(on));
+        });
+      });
+      topBtns.forEach((btn) => {
+        const mode = btn.dataset.vocabAll;
+        const active = mode === 'none'
+          ? cn === 0 && en === 0
+          : mode === 'cn'
+            ? cn === total
+            : en === total;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+      if (status) {
+        if (cn === 0 && en === 0) status.textContent = '全部显示';
+        else if (cn === total) status.textContent = `遮中文 · ${cn} / ${total} 个`;
+        else if (en === total) status.textContent = `遮英文 · ${en} / ${total} 个`;
+        else status.textContent = `已遮 · ${cn + en} / ${total} 个`;
+      }
+    };
+
+    rows.forEach((row) => {
+      row.querySelectorAll('[data-toggle-side]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const side = btn.dataset.toggleSide;
+          row.dataset.mask = row.dataset.mask === side ? 'none' : side;
+          sync();
+        });
+      });
+    });
+
+    topBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.vocabAll;
+        rows.forEach((row) => { row.dataset.mask = mode; });
+        sync();
+      });
+    });
+
+    sync();
+  })();
+</script>

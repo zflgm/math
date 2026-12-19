@@ -1,0 +1,29 @@
+---
+import EnUnitShell from '../EnUnitShell.astro';
+import type { EnUnitContent } from '../../data/en/unitTypes';
+
+interface Props {
+  content: EnUnitContent;
+}
+const { content } = Astro.props;
+---
+<EnUnitShell
+  unitNo={content.no}
+  title={`写作｜Unit ${content.no} ${content.title}｜六年级上册英语`}
+  description={`人教版 PEP 六年级上册英语 Unit ${content.no} 写作讲义：直接复用 ${content.writing.lecture}——${content.writing.heading.replace('写作讲义 · ', '《') + '》'}，按句骨架逐句仿写，含易错折叠和必背词句。`}
+  active="writing"
+>
+  <section class="page-card card">
+    <header class="page-intro">
+      <div>
+        <h2>{content.writing.heading}</h2>
+        <p>{content.writing.intro}</p>
+      </div>
+      <div class="page-actions">
+        <button class="btn btn-sm print-page-btn no-print" type="button" data-print>打印本页</button>
+      </div>
+    </header>
+
+    <article class="w-article" set:html={content.writing.html}></article>
+  </section>
+</EnUnitShell>
