@@ -2,92 +2,176 @@
 import EnUnitShell from '../../../../components/EnUnitShell.astro';
 import { unit01 as u } from '../../../../data/en/unit01';
 
-const cards = [
+const groups = [
   {
-    no: '01',
-    title: '核心词汇',
-    href: '/en/g6a/unit-01/words/',
-    desc: '教材词表全收，一行一个词，配例句；点按钮就能遮住中文，课上直接考。',
-    meta: '必默写 18 · 认读 8 · 课文地名 6',
+    id: 'must',
+    anchor: 'vocab-must',
+    flag: '主攻',
+    title: '必默写',
+    count: '18 个',
+    desc: '会读、会认、会拼、会写中文；动词顺带记住括号里的过去式。',
+    list: u.vocabMust,
+    primary: true,
   },
   {
-    no: '02',
-    title: '语法',
-    href: '/en/g6a/unit-01/grammar/',
-    desc: '一页够用版：was / were、-ed 四类、12 个不规则动词、3 个问句，再拿 Colin 的 5 句评论做示范。',
-    meta: '1 页规则 · 1 篇示范 · 不展开长解析',
+    id: 'read',
+    anchor: 'vocab-read',
+    flag: '认读',
+    title: '认读',
+    count: '8 个',
+    desc: '教材词表里的白体词和专有名词，在语境中认识即可，不要求默写。',
+    list: u.vocabRead,
+    primary: false,
   },
   {
-    no: '03',
-    title: '课文',
-    href: '/en/g6a/unit-01/passages/',
-    desc: '本单元 8 篇教材原文全部整理：对话 2、旅游点评 2、Reading time 4；译文可折叠，全都要背。',
-    meta: '8 篇原文 · 全背 · 课上抽查',
-  },
-  {
-    no: '04',
-    title: '写作',
-    href: '/en/g6a/unit-01/writing/',
-    desc: '直接复用 W1 写作讲义：四道题、七句骨架、每句三个可选句、易错折叠和必背词句。',
-    meta: '七句骨架 · 54 词成篇 · 四道题',
+    id: 'places',
+    anchor: 'vocab-places',
+    flag: '认读',
+    title: '课文地名',
+    count: '6 个',
+    desc: '课文里反复出现的地名，认读、会说，不要求默写。',
+    list: u.extraPlaces,
+    primary: false,
   },
 ];
 ---
 <EnUnitShell
-  title="Unit 1 Amazing places｜六年级上册英语"
-  description="人教版 PEP 六年级上册英语 Unit 1 Amazing places 单元首页：按核心词汇、语法、课文、写作四块分开进入。"
-  active="home"
+  title="核心词汇｜Unit 1 Amazing places｜六年级上册英语"
+  description="人教版 PEP 六年级上册英语 Unit 1 核心词汇：必默写 18 个为主，认读 8 个、课文地名 6 个混脸熟；一行一个词，配教材例句，可一键遮中文或遮英文，也能每行单独遮挡。"
+  active="words"
 >
-  <section class="hub-intro card">
-    <div class="hub-intro-grid">
-      <div class="hub-question">
-        <span class="mini-label">单元大问题</span>
-        <p class="q-en" lang="en">{u.bigQuestion}</p>
-        <p class="q-cn">{u.bigQuestionCn}</p>
-        <p class="hub-summary">{u.summary}</p>
+  <section class="page-card card vocab-page">
+    <header class="page-intro">
+      <div>
+        <h2>核心词汇 · 本单元主攻</h2>
+        <p>本单元先抓两件事：把词背熟、把作文写顺。词表全收进这里，<strong>必默写 18 个是重点</strong>；认读 8 个和课文地名 6 个混个脸熟就行。</p>
       </div>
-      <div class="selfcheck">
-        <span class="mini-label">学完这一单元，我能……</span>
-        <ul>
-          {u.selfCheck.map((s) => (
-            <li>
-              <span class="sc-en" lang="en">{s.en}</span>
-              <span class="sc-cn">{s.cn}</span>
+      <div class="page-actions">
+        <button class="btn btn-sm print-page-btn no-print" type="button" data-print>打印本页</button>
+      </div>
+    </header>
+
+    <nav class="vocab-jumps no-print" aria-label="词汇分组速查">
+      {groups.map((g) => (
+        <a class:list={['vjump', { 'is-primary': g.primary }]} href={`#${g.anchor}`}>
+          <span class="vjump-name">{g.title}</span>
+          <span class="vjump-count">{g.count}</span>
+          {g.primary && <span class="vjump-flag">重点</span>}
+        </a>
+      ))}
+      <span class="vjump-tip">先拿下必默写 18 个</span>
+    </nav>
+
+    <div class="vocab-toolbar no-print">
+      <div class="vt-copy">
+        <span class="vt-label">一键遮挡</span>
+        <p>遮中文＝看英文说中文；遮英文＝看中文拼英文。每行右侧也能单独遮一个词。</p>
+      </div>
+      <div class="vt-controls">
+        <span class="vt-status" data-vocab-status aria-live="polite">当前：全部显示</span>
+        <div class="vt-seg" role="group" aria-label="全部词汇遮挡方式">
+          <button class="vt-btn is-active" type="button" data-vocab-all="none" aria-pressed="true">全部显示</button>
+          <button class="vt-btn" type="button" data-vocab-all="cn" aria-pressed="false">遮中文</button>
+          <button class="vt-btn" type="button" data-vocab-all="en" aria-pressed="false">遮英文</button>
+        </div>
+      </div>
+    </div>
+
+    {groups.map((g) => (
+      <section class:list={['vocab-group', { 'is-primary': g.primary }]} id={g.anchor}>
+        <div class="vg-head">
+          <div class="vg-title-row">
+            <span class:list={['vg-flag', { 'is-soft': !g.primary }]}>{g.flag}</span>
+            <h3>{g.title} <span class="vg-count">{g.count}</span></h3>
+          </div>
+          <p>{g.desc}</p>
+        </div>
+        <ul class="vocab-list">
+          {g.list.map((v, i) => (
+            <li class="vocab-row" data-vocab data-mask="none">
+              <div class="vw-left">
+                <div class="vw-head">
+                  <span class="vw-idx">{String(i + 1).padStart(2, '0')}</span>
+                  <span class="vw-en" lang="en">{v.en}</span>
+                  <span class="vw-page">{v.page}</span>
+                </div>
+              </div>
+              <div class="vw-main">
+                <p class="vw-meaning">
+                  <span class="vw-cn">{v.cn}</span>
+                  {v.note && <span class="vw-note">{v.note}</span>}
+                </p>
+                <p class="vw-ex" lang="en"><span class="vw-ex-text" set:html={v.ex}></span></p>
+                <p class="vw-ex-cn"><span class="vw-ex-cn-text">{v.exCn}</span></p>
+              </div>
+              <div class="vw-btns no-print" role="group" aria-label={`${v.en} 遮挡控制`}>
+                <button class="vw-mini" type="button" data-toggle-side="cn" aria-pressed="false">遮中文</button>
+                <button class="vw-mini" type="button" data-toggle-side="en" aria-pressed="false">遮英文</button>
+              </div>
             </li>
           ))}
         </ul>
-      </div>
-    </div>
-  </section>
-
-  <div class="hub-section-head">
-    <h2>本单元四块内容</h2>
-    <p>一块一页：考单词、看语法、背课文、写作文，想讲哪块就点哪块。</p>
-  </div>
-
-  <div class="hub-cards">
-    {cards.map((c) => (
-      <a class="hub-card card" href={c.href}>
-        <div class="hc-top">
-          <span class="hc-no">{c.no}</span>
-        </div>
-        <h3 class="hc-title">{c.title}</h3>
-        <p class="hc-desc">{c.desc}</p>
-        <p class="hc-meta">{c.meta}</p>
-        <span class="hc-enter">进入这一块 <span aria-hidden="true">→</span></span>
-      </a>
+      </section>
     ))}
-  </div>
-
-  <section class="hub-quick" aria-label="教材页码速查">
-    <p class="hub-quick-title">教材页码速查 · 2024 人教版 PEP 六年级上册</p>
-    <ul class="quick-pages">
-      {u.unitMap.map((m) => (
-        <li class="quick-item">
-          <span class="quick-page">{m.page}</span>
-          <span lang="en">{m.section}</span>
-        </li>
-      ))}
-    </ul>
   </section>
 </EnUnitShell>
+
+<script is:inline>
+  (() => {
+    const rows = [...document.querySelectorAll('[data-vocab]')];
+    const topBtns = [...document.querySelectorAll('[data-vocab-all]')];
+    const status = document.querySelector('[data-vocab-status]');
+    const total = rows.length;
+
+    const sync = () => {
+      let cn = 0;
+      let en = 0;
+      rows.forEach((row) => {
+        const mask = row.dataset.mask || 'none';
+        if (mask === 'cn') cn += 1;
+        else if (mask === 'en') en += 1;
+        row.querySelectorAll('[data-toggle-side]').forEach((btn) => {
+          const on = mask === btn.dataset.toggleSide;
+          btn.classList.toggle('is-on', on);
+          btn.setAttribute('aria-pressed', String(on));
+        });
+      });
+      topBtns.forEach((btn) => {
+        const mode = btn.dataset.vocabAll;
+        const active = mode === 'none'
+          ? cn === 0 && en === 0
+          : mode === 'cn'
+            ? cn === total
+            : en === total;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+      if (status) {
+        if (cn === 0 && en === 0) status.textContent = '当前：全部显示';
+        else if (cn === total) status.textContent = `遮中文 · ${cn} / ${total} 个`;
+        else if (en === total) status.textContent = `遮英文 · ${en} / ${total} 个`;
+        else status.textContent = `已遮 · ${cn + en} / ${total} 个`;
+      }
+    };
+
+    rows.forEach((row) => {
+      row.querySelectorAll('[data-toggle-side]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const side = btn.dataset.toggleSide;
+          row.dataset.mask = row.dataset.mask === side ? 'none' : side;
+          sync();
+        });
+      });
+    });
+
+    topBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.vocabAll;
+        rows.forEach((row) => { row.dataset.mask = mode; });
+        sync();
+      });
+    });
+
+    sync();
+  })();
+</script>

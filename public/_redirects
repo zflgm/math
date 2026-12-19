@@ -1,3 +1,5 @@
 /lessons/* /legacy/lessons/:splat 301
 /study/* /legacy/study/:splat 301
 /division/* /legacy/division/:splat 301
+/en/g6a/unit-01/words/* /en/g6a/unit-01/ 301
+/en/g6a/unit-01/words /en/g6a/unit-01/ 301
