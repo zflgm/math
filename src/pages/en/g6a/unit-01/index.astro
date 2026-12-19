@@ -6,27 +6,24 @@ const groups = [
   {
     id: 'must',
     anchor: 'vocab-must',
-    flag: '主攻',
     title: '必默写',
     count: '18 个',
-    desc: '会读、会认、会拼、会写中文；动词顺带记住括号里的过去式。',
+    desc: '会读、会认、会拼、会写中文；动词顺带记住过去式。',
     list: u.vocabMust,
     primary: true,
   },
   {
     id: 'read',
     anchor: 'vocab-read',
-    flag: '认读',
     title: '认读',
     count: '8 个',
-    desc: '教材词表里的白体词和专有名词，在语境中认识即可，不要求默写。',
+    desc: '教材白体词和专有名词，认识即可，不要求默写。',
     list: u.vocabRead,
     primary: false,
   },
   {
     id: 'places',
     anchor: 'vocab-places',
-    flag: '认读',
     title: '课文地名',
     count: '6 个',
     desc: '课文里反复出现的地名，认读、会说，不要求默写。',
@@ -41,72 +38,45 @@ const groups = [
   active="words"
 >
   <section class="page-card card vocab-page">
-    <header class="page-intro">
-      <div>
-        <h2>核心词汇 · 本单元主攻</h2>
-        <p>本单元先抓两件事：把词背熟、把作文写顺。词表全收进这里，<strong>必默写 18 个是重点</strong>；认读 8 个和课文地名 6 个混个脸熟就行。</p>
-      </div>
-      <div class="page-actions">
-        <button class="btn btn-sm print-page-btn no-print" type="button" data-print>打印本页</button>
-      </div>
-    </header>
-
-    <nav class="vocab-jumps no-print" aria-label="词汇分组速查">
-      {groups.map((g) => (
-        <a class:list={['vjump', { 'is-primary': g.primary }]} href={`#${g.anchor}`}>
-          <span class="vjump-name">{g.title}</span>
-          <span class="vjump-count">{g.count}</span>
-          {g.primary && <span class="vjump-flag">重点</span>}
-        </a>
-      ))}
-      <span class="vjump-tip">先拿下必默写 18 个</span>
-    </nav>
-
-    <div class="vocab-toolbar no-print">
-      <div class="vt-copy">
-        <span class="vt-label">一键遮挡</span>
-        <p>遮中文＝看英文说中文；遮英文＝看中文拼英文。每行右侧也能单独遮一个词。</p>
-      </div>
-      <div class="vt-controls">
-        <span class="vt-status" data-vocab-status aria-live="polite">当前：全部显示</span>
+    <div class="vocab-bar no-print">
+      <div class="vb-controls">
         <div class="vt-seg" role="group" aria-label="全部词汇遮挡方式">
           <button class="vt-btn is-active" type="button" data-vocab-all="none" aria-pressed="true">全部显示</button>
           <button class="vt-btn" type="button" data-vocab-all="cn" aria-pressed="false">遮中文</button>
           <button class="vt-btn" type="button" data-vocab-all="en" aria-pressed="false">遮英文</button>
         </div>
+        <span class="vt-hint">右侧「中 / 英」单独遮一行</span>
       </div>
+      <span class="vb-live" data-vocab-status aria-live="polite">全部显示</span>
+      <button class="btn btn-sm print-page-btn vb-print" type="button" data-print>打印</button>
     </div>
 
     {groups.map((g) => (
       <section class:list={['vocab-group', { 'is-primary': g.primary }]} id={g.anchor}>
-        <div class="vg-head">
-          <div class="vg-title-row">
-            <span class:list={['vg-flag', { 'is-soft': !g.primary }]}>{g.flag}</span>
-            <h3>{g.title} <span class="vg-count">{g.count}</span></h3>
-          </div>
+        <header class="vg-head">
+          <h2>{g.title}<span class="vg-count">{g.count}</span></h2>
           <p>{g.desc}</p>
-        </div>
+        </header>
         <ul class="vocab-list">
-          {g.list.map((v, i) => (
+          {g.list.map((v) => (
             <li class="vocab-row" data-vocab data-mask="none">
               <div class="vw-left">
-                <div class="vw-head">
-                  <span class="vw-idx">{String(i + 1).padStart(2, '0')}</span>
-                  <span class="vw-en" lang="en">{v.en}</span>
-                  <span class="vw-page">{v.page}</span>
-                </div>
+                <span class="vw-en" lang="en">{v.en}</span>
+                <span class="vw-page">{v.page}</span>
               </div>
               <div class="vw-main">
                 <p class="vw-meaning">
                   <span class="vw-cn">{v.cn}</span>
                   {v.note && <span class="vw-note">{v.note}</span>}
                 </p>
-                <p class="vw-ex" lang="en"><span class="vw-ex-text" set:html={v.ex}></span></p>
-                <p class="vw-ex-cn"><span class="vw-ex-cn-text">{v.exCn}</span></p>
+                <p class="vw-ex">
+                  <span class="vw-ex-text" lang="en" set:html={v.ex}></span>
+                  <span class="vw-ex-cn vw-ex-cn-text">{v.exCn}</span>
+                </p>
               </div>
               <div class="vw-btns no-print" role="group" aria-label={`${v.en} 遮挡控制`}>
-                <button class="vw-mini" type="button" data-toggle-side="cn" aria-pressed="false">遮中文</button>
-                <button class="vw-mini" type="button" data-toggle-side="en" aria-pressed="false">遮英文</button>
+                <button class="vw-mini" type="button" data-toggle-side="cn" title="遮住本行中文" aria-label={`遮住 ${v.en} 的中文`} aria-pressed="false">中</button>
+                <button class="vw-mini" type="button" data-toggle-side="en" title="遮住本行英文" aria-label={`遮住 ${v.en} 的英文`} aria-pressed="false">英</button>
               </div>
             </li>
           ))}
@@ -147,7 +117,7 @@ const groups = [
         btn.setAttribute('aria-pressed', String(active));
       });
       if (status) {
-        if (cn === 0 && en === 0) status.textContent = '当前：全部显示';
+        if (cn === 0 && en === 0) status.textContent = '全部显示';
         else if (cn === total) status.textContent = `遮中文 · ${cn} / ${total} 个`;
         else if (en === total) status.textContent = `遮英文 · ${en} / ${total} 个`;
         else status.textContent = `已遮 · ${cn + en} / ${total} 个`;

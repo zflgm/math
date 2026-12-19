@@ -7,49 +7,36 @@ import EnUnitShell from '../../../../components/EnUnitShell.astro';
   active="homework"
 >
   <section class="page-card card homework-page">
-    <header class="page-intro">
-      <div>
-        <h2>本单元作业 · 两张试卷 + 写作</h2>
-        <p>英语课后只盯两件事：背词、写作文。题目就用手里买好的纸质套卷，网站不再重复放题。</p>
-      </div>
-      <div class="page-actions">
-        <button class="btn btn-sm print-page-btn no-print" type="button" data-print>打印本页</button>
-      </div>
+    <header class="hw-head">
+      <h2>本单元作业</h2>
+      <button class="btn btn-sm print-page-btn hw-print no-print" type="button" data-print>打印</button>
     </header>
-
-    <div class="hw-banner">
-      <span class="hw-banner-label">作业只有这些</span>
-      <p>本单元 <strong>2 张试卷</strong>（纸质套卷） ＋ <strong>写作 1 篇</strong>（W1《我的旅行》）。</p>
-    </div>
+    <p class="hw-lead">两张纸质试卷 + 一篇写作，就这些。</p>
 
     <ol class="hw-list">
       <li class="hw-item">
-        <span class="hw-no">01</span>
+        <span class="hw-no">1</span>
         <div class="hw-body">
           <h3>本单元试卷 · 第 1 张</h3>
-          <p>用自己手里的本单元纸质套卷，完成第 1 张。</p>
+          <p>用自己手里的本单元纸质套卷。</p>
         </div>
-        <span class="hw-tag">纸质</span>
       </li>
       <li class="hw-item">
-        <span class="hw-no">02</span>
+        <span class="hw-no">2</span>
         <div class="hw-body">
           <h3>本单元试卷 · 第 2 张</h3>
-          <p>完成第 2 张纸质试卷。两张可以分两次做，不用一次写完。</p>
+          <p>同样用纸质套卷，两张可以分两次做。</p>
         </div>
-        <span class="hw-tag">纸质</span>
       </li>
       <li class="hw-item">
-        <span class="hw-no">03</span>
+        <span class="hw-no">3</span>
         <div class="hw-body">
           <h3>写作 · W1《我的旅行》</h3>
-          <p>按写作页的七句骨架完成一篇《我的旅行》。</p>
-          <p class="hw-link"><a href="/en/g6a/unit-01/writing/">打开写作讲义 →</a></p>
+          <p>按写作页的七句骨架写一篇《我的旅行》。<a href="/en/g6a/unit-01/writing/">打开写作讲义 →</a></p>
         </div>
-        <span class="hw-tag hw-tag-blue">写作</span>
       </li>
     </ol>
 
-    <p class="hw-note"><strong>说明：</strong>语法和课文是课堂选讲内容，时间够就讲、没时间就往后放，不单独布置作业。本单元把核心词汇和写作落实到位就行。</p>
+    <p class="hw-foot">语法、课文是课堂选讲，不单独布置作业。</p>
   </section>
 </EnUnitShell>

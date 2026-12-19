@@ -37,18 +37,14 @@ const next = idx < tabs.length - 1
       <span class="current">{activeTab.label}</span>
     </nav>
 
-    <header class="unit-top card">
+    <header class="unit-top">
       <div class="ut-main">
-        <div>
-          <p class="ut-kicker">英语 · 六年级上册 · Unit {u.no}</p>
-          <h1 class="ut-title">
-            <a href="/en/g6a/unit-01/">
-              <span class="ut-en" lang="en">{u.title}</span>
-              <span class="ut-cn">{u.titleCn}</span>
-            </a>
-          </h1>
-        </div>
-        <span class="ut-pages">书页 {u.pages}</span>
+        <h1 class="ut-title">
+          <a href="/en/g6a/unit-01/">
+            <span class="ut-en" lang="en">{u.title}</span>
+            <span class="ut-cn">{u.titleCn}</span>
+          </a>
+        </h1>
       </div>
       <nav class="ut-tabs no-print" aria-label="Unit 1 模块导航">
         {tabs.map((t) => (
@@ -69,8 +65,8 @@ const next = idx < tabs.length - 1
     </div>
 
     <nav class="unit-pager no-print" aria-label="模块切换">
-      <a class="btn" href={prev.href}><span aria-hidden="true">←</span> {prev.label}</a>
-      <a class="btn btn-primary" href={next.href}>{next.label} <span aria-hidden="true">→</span></a>
+      <a class="pager-link" href={prev.href}><span aria-hidden="true">←</span> {prev.label}</a>
+      <a class="pager-link is-next" href={next.href}>{next.label} <span aria-hidden="true">→</span></a>
     </nav>
   </div>
 </BaseLayout>
