@@ -23,6 +23,7 @@ export const GET: APIRoute = async () => {
     ...homeworkSets.map((s) => `/g6a/homework/${s.id}/`),
     '/search/',
     '/archive/',
+    '/g6a/conclusions/',
     ...units.map((u) => `/g6a/unit-${u.id}/`),
     ...all.map((q) => `/g6a/q/${q.data.id.toLowerCase()}/`),
     '/en/',

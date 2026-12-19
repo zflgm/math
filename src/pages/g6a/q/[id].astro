@@ -24,6 +24,7 @@ import InvariantPartsPlayer from '../../../components/InvariantPartsPlayer.astro
 import TapeDiagram from '../../../components/TapeDiagram.astro';
 import { renderInline, renderRich, extractPitfall } from '../../../lib/render';
 import { unitMap } from '../../../data/units';
+import { conclusions } from '../../../data/conclusions';
 import readGuidesData from '../../../data/read-guides.json';
 
 type ReadGuide = { ask: string; given: string; circle: string; mark: string; start: string; trap: string };
@@ -37,6 +38,7 @@ export async function getStaticPaths() {
   }));
 }
 const { q, prev, next } = Astro.props;
+const conclusionForHost = conclusions.find((c) => c.hostId === q.id);
 const unit = unitMap[q.unit];
 const published = q.status === 'published';
 const readGuide = readGuides[q.id];
@@ -255,6 +257,15 @@ const siblings = q.variantOf
                 </div>
               </section>
             )}
+            {conclusionForHost && (
+              <section class="conclusion-link no-print" aria-label="相关二级结论">
+                <a href={`/g6a/conclusions/#${conclusionForHost.id.toLowerCase()}`}>
+                  <span class="conclusion-link-tag">二级结论</span>
+                  <span class="conclusion-link-text">{conclusionForHost.id} · {conclusionForHost.title}</span>
+                  <span class="conclusion-link-arrow" aria-hidden="true">→</span>
+                </a>
+              </section>
+            )}
           </>
         )}
 
@@ -339,6 +350,12 @@ const siblings = q.variantOf
 .empty-card h2{font-size:20px;font-weight:800;margin-bottom:8px}
 .empty-card p{font-size:14px;color:var(--muted);line-height:1.8}
 .empty-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.conclusion-link{margin:4px 0 0}
+.conclusion-link a{display:flex;align-items:center;gap:10px;padding:12px 15px;border:1px solid #d5e2fb;border-radius:12px;background:linear-gradient(180deg,#f8fbff,#fff);color:var(--ink);font-size:14px;font-weight:750;line-height:1.5;transition:border-color .16s,background .16s}
+.conclusion-link a:hover{text-decoration:none;border-color:#9db7f5;background:var(--primary-50)}
+.conclusion-link-tag{flex:none;font-size:11.5px;font-weight:850;color:var(--primary-600);background:#eef4ff;border:1px solid #cfe0ff;border-radius:6px;padding:1px 7px;white-space:nowrap}
+.conclusion-link-text{flex:1;min-width:0}
+.conclusion-link-arrow{flex:none;color:var(--primary-600);font-weight:850}
 .pager{display:flex;justify-content:space-between;gap:12px;margin-top:24px;flex-wrap:wrap}
 .pager-btn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;max-width:48%;padding:12px 16px;height:auto;text-align:left}
 .pager-right{align-items:flex-end;margin-left:auto}
