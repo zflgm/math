@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/en.css';
+import { unit01 as u } from '../data/en/unit01';
+
+interface Props {
+  title: string;
+  description?: string;
+  active: 'home' | 'words' | 'phrases' | 'grammar' | 'passages' | 'writing' | 'checklist';
+}
+const { title, description = '人教版 PEP 六年级上册英语 Unit 1 Amazing places 单元基础包。', active } = Astro.props;
+
+const tabs = [
+  { id: 'home', label: '单元首页', href: '/en/g6a/unit-01/' },
+  { id: 'words', label: '核心词汇', href: '/en/g6a/unit-01/words/' },
+  { id: 'phrases', label: '短语与句型', href: '/en/g6a/unit-01/phrases/' },
+  { id: 'grammar', label: '语法速览', href: '/en/g6a/unit-01/grammar/' },
+  { id: 'passages', label: '必背篇目', href: '/en/g6a/unit-01/passages/' },
+  { id: 'writing', label: '写作抓手', href: '/en/g6a/unit-01/writing/' },
+  { id: 'checklist', label: '过关清单', href: '/en/g6a/unit-01/checklist/' },
+] as const;
+
+const idx = tabs.findIndex((t) => t.id === active);
+const activeTab = tabs[idx] ?? tabs[0];
+const prev = idx > 0
+  ? { label: tabs[idx - 1].label, href: tabs[idx - 1].href }
+  : { label: '返回英语六年级上册', href: '/en/g6a/' };
+const next = idx < tabs.length - 1
+  ? { label: tabs[idx + 1].label, href: tabs[idx + 1].href }
+  : { label: '返回单元首页', href: '/en/g6a/unit-01/' };
+---
+<BaseLayout title={title} description={description}>
+  <div class="container en-page">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="/">首页</a><span class="sep">/</span>
+      <a href="/en/">英语</a><span class="sep">/</span>
+      <a href="/en/g6a/">六年级上册</a><span class="sep">/</span>
+      {active === 'home' ? (
+        <span class="current">第 1 单元</span>
+      ) : (
+        <>
+          <a href="/en/g6a/unit-01/">第 1 单元</a><span class="sep">/</span>
+          <span class="current">{activeTab.label}</span>
+        </>
+      )}
+    </nav>
+
+    <header class="unit-top card">
+      <div class="ut-main">
+        <div>
+          <p class="ut-kicker">英语 · 六年级上册 · Unit {u.no}</p>
+          <h1 class="ut-title">
+            <a href="/en/g6a/unit-01/">
+              <span class="ut-en" lang="en">{u.title}</span>
+              <span class="ut-cn">{u.titleCn}</span>
+            </a>
+          </h1>
+        </div>
+        <span class="ut-pages">书页 {u.pages}</span>
+      </div>
+      <nav class="ut-tabs no-print" aria-label="Unit 1 模块导航">
+        {tabs.map((t) => (
+          <a
+            class:list={['ut-tab', { 'is-active': t.id === active }]}
+            href={t.href}
+            aria-current={t.id === active ? 'page' : undefined}
+          >
+            {t.label}
+          </a>
+        ))}
+      </nav>
+    </header>
+
+    <div class="unit-content">
+      <slot />
+    </div>
+
+    <nav class="unit-pager no-print" aria-label="模块切换">
+      <a class="btn" href={prev.href}><span aria-hidden="true">←</span> {prev.label}</a>
+      <a class="btn btn-primary" href={next.href}>{next.label} <span aria-hidden="true">→</span></a>
+    </nav>
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  // 过关清单：按单元保存在当前浏览器
+  const KEY = 'en-u01-checklist';
+  const boxes = [...document.querySelectorAll('[data-check]')];
+  if (boxes.length) {
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+      boxes.forEach((b) => { if (saved[b.dataset.check]) b.checked = true; });
+    } catch (e) {}
+    boxes.forEach((b) => b.addEventListener('change', () => {
+      const state = {};
+      boxes.forEach((x) => { if (x.checked) state[x.dataset.check] = 1; });
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+    }));
+  }
+
+  // 打印按钮：打印时自动展开折叠的译文，打印后恢复
+  document.querySelectorAll('[data-print]').forEach((btn) => {
+    btn.addEventListener('click', () => window.print());
+  });
+  let openedForPrint = [];
+  window.addEventListener('beforeprint', () => {
+    openedForPrint = [...document.querySelectorAll('details')].filter((d) => !d.open);
+    openedForPrint.forEach((d) => { d.open = true; });
+  });
+  window.addEventListener('afterprint', () => {
+    openedForPrint.forEach((d) => { d.open = false; });
+    openedForPrint = [];
+  });
+</script>

@@ -1,0 +1,107 @@
+---
+import EnUnitShell from '../../../../components/EnUnitShell.astro';
+import { unit01 as u } from '../../../../data/en/unit01';
+
+const cards = [
+  {
+    no: '01',
+    title: '核心词汇',
+    href: '/en/g6a/unit-01/words/',
+    desc: '教材词表全收，按“必默写 / 认读 / 课文地名”分层，先抓会拼写的词。',
+    meta: '必默写 18 · 认读 8 · 课文地名 6',
+  },
+  {
+    no: '02',
+    title: '短语与句型',
+    href: '/en/g6a/unit-01/phrases/',
+    desc: '6 组核心问答先练会问会答，再积累能直接搬进作文的教材原句。',
+    meta: '6 组问答 · 8 条教材原句',
+  },
+  {
+    no: '03',
+    title: '语法速览',
+    href: '/en/g6a/unit-01/grammar/',
+    desc: '只讲本单元出现的过去时：was / were、拼写四类、不规则动词和句型。',
+    meta: 'be 过去式 · 4 类拼写 · 12 个不规则动词',
+  },
+  {
+    no: '04',
+    title: '必背篇目',
+    href: '/en/g6a/unit-01/passages/',
+    desc: '两篇必背：一篇对话打问答底子，一篇 review 直接供写作仿用。',
+    meta: "Let's talk ① p.4 · Colin review p.8",
+  },
+  {
+    no: '05',
+    title: '写作抓手',
+    href: '/en/g6a/unit-01/writing/',
+    desc: 'W1 七句骨架，54 词成篇；写出地点、活动、细节和感受。',
+    meta: '七句骨架 · 四道变式',
+  },
+  {
+    no: '06',
+    title: '过关清单',
+    href: '/en/g6a/unit-01/checklist/',
+    desc: '课堂打基础，课后按清单逐项过关；纸质套卷单独作为作业完成。',
+    meta: '6 项过关 · 可勾选保存',
+  },
+];
+---
+<EnUnitShell
+  title="Unit 1 Amazing places｜六年级上册英语"
+  description="人教版 PEP 六年级上册英语 Unit 1 Amazing places 单元首页：按核心词汇、短语与句型、语法速览、必背篇目、写作抓手、过关清单六块分开进入。"
+  active="home"
+>
+  <section class="hub-intro card">
+    <div class="hub-intro-grid">
+      <div class="hub-question">
+        <span class="mini-label">单元大问题</span>
+        <p class="q-en" lang="en">{u.bigQuestion}</p>
+        <p class="q-cn">{u.bigQuestionCn}</p>
+        <p class="hub-summary">{u.summary}</p>
+      </div>
+      <div class="selfcheck">
+        <span class="mini-label">学完这一单元，我能……</span>
+        <ul>
+          {u.selfCheck.map((s) => (
+            <li>
+              <span class="sc-en" lang="en">{s.en}</span>
+              <span class="sc-cn">{s.cn}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="hub-section-head">
+    <h2>本单元六块内容</h2>
+    <p>一块一页，课堂上想讲哪块就点哪块。</p>
+  </div>
+
+  <div class="hub-cards">
+    {cards.map((c) => (
+      <a class="hub-card card" href={c.href}>
+        <div class="hc-top">
+          <span class="hc-no">{c.no}</span>
+        </div>
+        <h3 class="hc-title">{c.title}</h3>
+        <p class="hc-desc">{c.desc}</p>
+        <p class="hc-meta">{c.meta}</p>
+        <span class="hc-enter">进入这一块 <span aria-hidden="true">→</span></span>
+      </a>
+    ))}
+  </div>
+
+  <section class="hub-quick" aria-label="教材页码速查">
+    <p class="hub-quick-title">教材页码速查 · 2024 人教版 PEP 六年级上册</p>
+    <ul class="quick-pages">
+      {u.unitMap.map((m) => (
+        <li class="quick-item">
+          <span class="quick-page">{m.page}</span>
+          <span lang="en">{m.section}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+</EnUnitShell>

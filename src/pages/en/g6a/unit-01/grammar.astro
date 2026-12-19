@@ -1,0 +1,84 @@
+---
+import EnUnitShell from '../../../../components/EnUnitShell.astro';
+import { unit01 as u } from '../../../../data/en/unit01';
+---
+<EnUnitShell
+  title="语法速览｜Unit 1 Amazing places｜六年级上册英语"
+  description="人教版 PEP 六年级上册英语 Unit 1 一般过去时速览：was / were、规则动词四类拼写、12 个不规则动词、5 个教材句型。"
+  active="grammar"
+>
+  <section class="page-card card">
+    <header class="page-intro">
+      <div>
+        <h2>语法速览 · 一般过去时</h2>
+        <p>只做本单元的规则速览；更细的规则和语篇拆句放在专题 01 一般过去时。</p>
+      </div>
+      <div class="page-actions">
+        <button class="btn btn-sm print-page-btn no-print" type="button" data-print>打印本页</button>
+      </div>
+    </header>
+
+    <h3 class="en-subtitle">be 动词的过去式</h3>
+    <div class="en-table-wrap">
+      <table class="en-table">
+        <thead><tr><th>现在</th><th>过去</th><th>本单元原句</th></tr></thead>
+        <tbody>
+          {u.grammar.bePast.map((b) => (
+            <tr>
+              <td class="nowrap strong" lang="en">{b.now}</td>
+              <td class="nowrap"><span class="past-pill" lang="en">{b.past}</span></td>
+              <td>
+                <span class="g-en" lang="en">{b.example}</span>
+                <span class="g-cn">{b.cn}</span>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="rule-note">I / he / she / it / 单数名词 → was；you / we / they / 复数名词 → were。</p>
+
+    <h3 class="en-subtitle">规则动词的过去式：拼写四类</h3>
+    <div class="en-table-wrap">
+      <table class="en-table">
+        <thead><tr><th>#</th><th>情况</th><th>变化</th><th>本单元例词（及常用例词）</th></tr></thead>
+        <tbody>
+          {u.grammar.regularRules.map((r) => (
+            <tr>
+              <td class="no-cell">{r.no}</td>
+              <td>{r.rule}</td>
+              <td class="nowrap">{r.change}</td>
+              <td lang="en">{r.examples}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="en-subtitle">本单元常见不规则动词 <span class="en-count">12 个</span></h3>
+    <ul class="irregular-grid">
+      {u.grammar.irregular.map((v) => (
+        <li>
+          <span class="ir-base" lang="en">{v.base}</span>
+          <span class="ir-arrow" aria-hidden="true">→</span>
+          <span class="ir-past" lang="en">{v.past}</span>
+          <span class="ir-cn">{v.cn}</span>
+        </li>
+      ))}
+    </ul>
+
+    <h3 class="en-subtitle">本单元句型</h3>
+    <div class="pattern-list">
+      {u.grammar.patterns.map((p) => (
+        <div class="pattern-item">
+          <span class="pattern-label">{p.label}</span>
+          <div>
+            <p class="pattern-en" lang="en">{p.en}</p>
+            <p class="pattern-cn">{p.cn}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+    <p class="en-note">{u.grammar.note}</p>
+  </section>
+</EnUnitShell>

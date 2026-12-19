@@ -1,0 +1,60 @@
+---
+import EnUnitShell from '../../../../components/EnUnitShell.astro';
+import { unit01 as u } from '../../../../data/en/unit01';
+---
+<EnUnitShell
+  title="短语与句型｜Unit 1 Amazing places｜六年级上册英语"
+  description="人教版 PEP 六年级上册英语 Unit 1 重点短语与句型：6 组核心问答 + 8 条教材原句，全部取自教材 p.4–p.8。"
+  active="phrases"
+>
+  <section class="page-card card">
+    <header class="page-intro">
+      <div>
+        <h2>重点短语与句型</h2>
+        <p>先练会问会答，再积累能直接搬进作文的教材原句。所有句子均标注教材页码。</p>
+      </div>
+      <div class="page-actions">
+        <button class="btn btn-sm print-page-btn no-print" type="button" data-print>打印本页</button>
+      </div>
+    </header>
+
+    <div class="en-subhead">
+      <h3>核心问答 <span class="en-count">6 组</span></h3>
+    </div>
+    <div class="qa-list">
+      {u.coreQa.map((x) => (
+        <div class="qa-item">
+          <div class="qa-row">
+            <span class="qa-tag">问</span>
+            <p class="qa-en" lang="en">{x.q}</p>
+            <span class="src">{x.page}</span>
+          </div>
+          <p class="qa-cn">{x.qCn}</p>
+          <div class="qa-row is-answer">
+            <span class="qa-tag">答</span>
+            <p class="qa-en" lang="en">{x.a}</p>
+          </div>
+          <p class="qa-cn">{x.aCn}</p>
+        </div>
+      ))}
+    </div>
+
+    <div class="en-subhead">
+      <h3>描述与感受 <span class="en-count">教材原句</span></h3>
+    </div>
+    <div class="en-table-wrap">
+      <table class="en-table en-sentence-table">
+        <thead><tr><th>英文</th><th>中文</th><th>页码</th></tr></thead>
+        <tbody>
+          {u.keySentences.map((s) => (
+            <tr>
+              <td class="s-en" lang="en">{s.en}</td>
+              <td>{s.cn}</td>
+              <td class="page-ref">{s.page}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</EnUnitShell>
