@@ -71,18 +71,21 @@
 .vg-head p{margin:2px 0 0;font-size:13px;line-height:1.55;color:var(--muted)}
 
 .vocab-list{list-style:none;margin-top:10px;border-top:1px solid #e7edf6}
-.vocab-row{display:grid;grid-template-columns:minmax(170px,205px) minmax(0,1fr) auto;gap:6px 22px;align-items:start;padding:12px 2px;border-bottom:1px solid #e7edf6}
-.vw-left{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;min-width:0}
-.vw-en{font-size:23px;font-weight:850;line-height:1.3;color:var(--ink);letter-spacing:-.01em;overflow-wrap:anywhere;border-radius:4px}
-.vw-page{font-family:var(--font-mono);font-size:11.5px;font-weight:600;color:var(--muted-2);white-space:nowrap}
+.vocab-row{display:grid;grid-template-columns:28px minmax(150px,190px) minmax(0,1fr) auto;gap:4px 18px;align-items:start;padding:13px 2px 14px;border-bottom:1px solid #e7edf6}
+.vw-no{padding-top:6px;font-family:var(--font-mono);font-size:12.5px;font-weight:700;line-height:1;color:#95a6bc;font-variant-numeric:tabular-nums;letter-spacing:0}
+.vocab-group.is-primary .vw-no{color:var(--primary-600)}
+.vw-left{min-width:0}
+.vw-en{font-size:23px;font-weight:850;line-height:1.28;color:var(--ink);letter-spacing:-.01em;overflow-wrap:anywhere;border-radius:4px}
 .vw-main{min-width:0}
-.vw-meaning{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 9px;margin:0}
-.vw-cn{font-size:17.5px;font-weight:750;line-height:1.5;color:var(--ink);border-radius:4px}
+.vw-meaning{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin:0}
+.vw-cn{font-size:17.5px;font-weight:750;line-height:1.45;color:var(--ink);border-radius:4px}
 .vw-note{font-size:13px;line-height:1.5;color:var(--muted);border-radius:4px}
-.vw-ex{margin:2px 0 0;font-size:16.5px;line-height:1.6;color:var(--ink-2);font-weight:500;overflow-wrap:anywhere}
+.vw-note::before{content:"·";margin-right:5px;color:#b6c3d5;font-weight:700}
+.vw-ex{margin-top:7px;padding-left:11px;border-left:2px solid #e2eaf6}
+.vw-ex-en{margin:0;font-size:15.5px;line-height:1.55;color:var(--ink-2);font-weight:500;overflow-wrap:anywhere}
 .vw-ex-text{border-radius:4px}
 .vw-ex strong{color:var(--primary-600);font-weight:800}
-.vw-ex-cn{display:inline;margin-left:9px;font-size:13.5px;line-height:1.6;font-weight:400;color:var(--muted)}
+.vw-ex-cn{margin:2px 0 0;font-size:13.5px;line-height:1.55;font-weight:400;color:var(--muted);overflow-wrap:anywhere}
 .vw-ex-cn-text{border-radius:4px}
 .vw-btns{display:flex;align-items:center;gap:4px;padding-top:4px}
 .vw-mini{display:inline-grid;place-items:center;width:24px;height:24px;padding:0;border:1px solid #d9e3f0;border-radius:6px;background:#fff;color:var(--muted);font-size:11.5px;font-weight:750;line-height:1;cursor:pointer;transition:background .14s ease,color .14s ease,border-color .14s ease}
@@ -90,10 +93,10 @@
 .vw-mini:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
 .vw-mini.is-on{background:var(--primary);border-color:var(--primary);color:#fff}
 
-.vocab-group:not(.is-primary) .vocab-row{padding-top:10px;padding-bottom:10px}
+.vocab-group:not(.is-primary) .vocab-row{padding-top:11px;padding-bottom:12px}
 .vocab-group:not(.is-primary) .vw-en{font-size:19.5px;font-weight:800;color:var(--ink-2)}
 .vocab-group:not(.is-primary) .vw-cn{font-size:16px;font-weight:700;color:var(--ink-2)}
-.vocab-group:not(.is-primary) .vw-ex{font-size:15px}
+.vocab-group:not(.is-primary) .vw-ex-en{font-size:14.5px}
 .vocab-group:not(.is-primary) .vw-ex-cn{font-size:13px}
 
 /* 遮挡只在屏幕上生效；打印时永远显示全部 */
@@ -287,18 +290,20 @@
   .vocab-group{margin-top:20px}
   .vg-head h2{font-size:18px}
   .vocab-group:not(.is-primary) .vg-head h2{font-size:17px}
-  .vocab-row{grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;padding:11px 0}
-  .vw-left{grid-column:1 / 2}
-  .vw-btns{grid-column:2 / 3;grid-row:1;padding-top:1px;gap:5px}
-  .vw-main{grid-column:1 / -1}
+  .vocab-row{grid-template-columns:22px minmax(0,1fr) auto;gap:2px 8px;padding:12px 0}
+  .vw-no{grid-column:1;grid-row:1;padding-top:5px;font-size:11.5px}
+  .vw-left{grid-column:2;grid-row:1}
+  .vw-btns{grid-column:3;grid-row:1;padding-top:2px;gap:5px}
+  .vw-main{grid-column:2 / -1;grid-row:2;margin-top:2px}
   .vw-en{font-size:21px}
-  .vw-page{font-size:11px}
   .vw-cn{font-size:16.5px}
-  .vw-ex{font-size:16px}
-  .vw-ex-cn{margin-left:6px;font-size:13px}
+  .vw-note{font-size:12.5px}
+  .vw-ex{margin-top:6px;padding-left:10px}
+  .vw-ex-en{font-size:15.5px}
+  .vw-ex-cn{font-size:13px}
   .vocab-group:not(.is-primary) .vw-en{font-size:18.5px}
   .vocab-group:not(.is-primary) .vw-cn{font-size:15.5px}
-  .vocab-group:not(.is-primary) .vw-ex{font-size:14.5px}
+  .vocab-group:not(.is-primary) .vw-ex-en{font-size:14.5px}
   .vw-mini{width:28px;height:28px;font-size:12px}
   .hw-head h2{font-size:19px}
   .hw-item{padding:12px 0;gap:10px}
@@ -339,17 +344,19 @@
   .page-intro{margin-bottom:8px}
   .vocab-row,.model-card,.model-list li,.w-note,.w-table tr,.en-table tr,.pattern-item,.frame-item,.hw-item{break-inside:avoid}
   .vg-head{break-after:avoid}
-  .vocab-group{margin-top:14px !important}
+  .vocab-group{margin-top:10px !important}
   .vg-head h2{font-size:17px !important}
   .vg-head p{font-size:12px !important}
   .vocab-list{border-top:1px solid #e3e9f2 !important;margin-top:6px !important}
-  .vocab-row{grid-template-columns:minmax(120px,.65fr) minmax(0,2fr) !important;gap:4px 14px;padding:5px 0 !important}
+  .vocab-row{grid-template-columns:20px minmax(120px,.62fr) minmax(0,2fr) !important;gap:2px 10px;padding:4px 0 !important}
+  .vw-no{padding-top:3px !important;font-size:10.5px !important}
   .vw-btns{display:none !important}
   .vw-en{font-size:17px !important}
   .vw-cn{font-size:14.5px !important}
-  .vw-ex{font-size:13.5px !important;margin-top:1px !important}
-  .vw-ex-cn{display:inline !important;margin-left:6px !important;font-size:12.5px !important}
-  .vw-page{font-size:10.5px}
+  .vw-note{font-size:11.5px !important}
+  .vw-ex{margin-top:3px !important;padding-left:8px !important}
+  .vw-ex-en{font-size:13.5px !important;line-height:1.45 !important}
+  .vw-ex-cn{margin-top:0 !important;font-size:12.5px !important;line-height:1.45 !important}
   .passage-card{break-inside:auto;border:0;border-radius:0;padding:0;margin:0 0 9px !important}
   .passage-head{padding-bottom:5px;margin-bottom:6px;break-after:avoid}
   .passage-head h3{margin-top:4px;font-size:19px}

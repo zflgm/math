@@ -58,21 +58,21 @@ const groups = [
           <p>{g.desc}</p>
         </header>
         <ul class="vocab-list">
-          {g.list.map((v) => (
+          {g.list.map((v, i) => (
             <li class="vocab-row" data-vocab data-mask="none">
+              <span class="vw-no">{i + 1}</span>
               <div class="vw-left">
                 <span class="vw-en" lang="en">{v.en}</span>
-                <span class="vw-page">{v.page}</span>
               </div>
               <div class="vw-main">
                 <p class="vw-meaning">
                   <span class="vw-cn">{v.cn}</span>
                   {v.note && <span class="vw-note">{v.note}</span>}
                 </p>
-                <p class="vw-ex">
-                  <span class="vw-ex-text" lang="en" set:html={v.ex}></span>
-                  <span class="vw-ex-cn vw-ex-cn-text">{v.exCn}</span>
-                </p>
+                <div class="vw-ex">
+                  <p class="vw-ex-en"><span class="vw-ex-text" lang="en" set:html={v.ex}></span></p>
+                  <p class="vw-ex-cn"><span class="vw-ex-cn-text">{v.exCn}</span></p>
+                </div>
               </div>
               <div class="vw-btns no-print" role="group" aria-label={`${v.en} 遮挡控制`}>
                 <button class="vw-mini" type="button" data-toggle-side="cn" title="遮住本行中文" aria-label={`遮住 ${v.en} 的中文`} aria-pressed="false">中</button>
