@@ -4,7 +4,7 @@ export interface HomeworkSet {
   /** 归属单元（用于索引页分组） */
   unit: string;
   title: string;
-  /** 题目 id 列表，按卷面顺序（由易到难）排好 */
+  /** 题目 id 列表；作业页会按本单元 order 自动重排成讲课顺序 */
   questionIds: string[];
 }
 

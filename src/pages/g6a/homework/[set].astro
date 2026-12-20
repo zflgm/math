@@ -1,9 +1,11 @@
 ---
+import fs from 'node:fs';
+import path from 'node:path';
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { homeworkSets } from '../../../data/homework';
-import { unitMap, units } from '../../../data/units';
-import { renderRich } from '../../../lib/render';
+import { unitMap } from '../../../data/units';
+import { renderInline, renderRich } from '../../../lib/render';
 
 export async function getStaticPaths() {
   return homeworkSets.map((s) => ({ params: { set: s.id } }));
@@ -12,35 +14,68 @@ export async function getStaticPaths() {
 const set = homeworkSets.find((s) => s.id === Astro.params.set)!;
 const all = await getCollection('questions');
 const byId = new Map(all.map((q) => [q.data.id, q.data]));
-const items = set.questionIds.map((id) => {
-  const q = byId.get(id);
-  if (!q) throw new Error(`作业第 ${set.id} 套缺少题目：${id}`);
-  return q;
-});
-const unit = unitMap[set.unit];
 const unitNumbers = new Map(
   all
-    .filter((x) => x.data.unit === set.unit)
+    .filter((x) => x.data.unit === set.unit && x.data.status === 'published')
     .sort((a, b) => a.data.order - b.data.order)
     .map((x, i) => [x.data.id, i + 1]),
 );
+// 卷内题序与讲课顺序统一：按本单元 order 升序，题号直接用“本单元第 N 题”。
+const items = set.questionIds
+  .map((id) => {
+    const q = byId.get(id);
+    if (!q) throw new Error(`作业第 ${set.id} 套缺少题目：${id}`);
+    const no = unitNumbers.get(q.id);
+    if (!no) throw new Error(`作业第 ${set.id} 套题目 ${id} 找不到本单元序号`);
+    return { q, no };
+  })
+  .sort((a, b) => a.no - b.no);
+
+const unit = unitMap[set.unit];
 const setIndex = homeworkSets.findIndex((s) => s.id === set.id);
 const prevSet = setIndex > 0 ? homeworkSets[setIndex - 1] : null;
 const nextSet = setIndex < homeworkSets.length - 1 ? homeworkSets[setIndex + 1] : null;
 
+// 题图在构建时直接内嵌为 data URI：打印/导出 PDF 不再依赖现场网络请求，也不会被懒加载漏掉。
+const MIME_BY_EXT: Record<string, string> = {
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
+};
+const imageCache = new Map<string, string>();
+function inlineImage(src: string): string {
+  if (!src) return '';
+  if (!src.startsWith('/')) return src;
+  const cached = imageCache.get(src);
+  if (cached) return cached;
+  const filePath = path.join(process.cwd(), 'public', src.replace(/^\/+/, ''));
+  if (!fs.existsSync(filePath)) throw new Error(`作业第 ${set.id} 套题图不存在：${src}`);
+  const mime = MIME_BY_EXT[path.extname(filePath).toLowerCase()] || 'application/octet-stream';
+  const uri = `data:${mime};base64,${fs.readFileSync(filePath).toString('base64')}`;
+  imageCache.set(src, uri);
+  return uri;
+}
+
 // 按题型给作答区留白：选择/填空（短答案）少留，需要作图的留足。
 const DRAW_RE = /作图|画出|标出|补全|补线路|涂一涂|请在[^。\n]{0,20}(?:画|标)|在图上(?:画|标)|在图中(?:画|标)|在数轴上(?:标|表示)/;
 const SHORT_RE = /(?:^|\n)\s*[A-D][.．、]|[（(]\s*[）)]|_{3,}|＿{2,}/;
-const spaceOf = (q: (typeof items)[number]) => {
+const spaceOf = (q: (typeof items)[number]['q']) => {
   const text = `${q.title ?? ''}\n${q.stem ?? ''}`;
   if (DRAW_RE.test(text)) return 'draw';
   if (SHORT_RE.test(q.stem ?? '')) return 'short';
   return 'long';
 };
+const solutionOf = (q: (typeof items)[number]['q']) =>
+  (q.solution || '')
+    .split('\n')
+    .filter((line) => !/易错/.test(line))
+    .join('\n');
 ---
 <BaseLayout
   title={`第 ${set.id} 套 · ${set.title}｜六年级上册作业`}
-  description={`六年级上册数学家庭作业 · 第 ${set.id} 套「${set.title}」，共 ${items.length} 题，只含题干与题图，可打印或另存为 PDF。`}
+  description={`六年级上册数学家庭作业 · 第 ${set.id} 套「${set.title}」，共 ${items.length} 题，含题目、参考答案与解析，可打印或另存为 PDF。`}
 >
   <div class="container hw-page">
     <div class="hw-toolbar no-print">
@@ -52,12 +87,16 @@ const spaceOf = (q: (typeof items)[number]) => {
       </nav>
       <div class="hw-actions">
         <a class="btn" href="/g6a/homework/">← 作业列表</a>
-        <button class="btn btn-primary" type="button" id="printBtn">打印 / 导出 PDF</button>
+        <div class="hw-print-group">
+          <button class="btn btn-primary" type="button" data-print-mode="questions">打印题目</button>
+          <button class="btn" type="button" data-print-mode="answers">打印答案与解析</button>
+          <button class="btn" type="button" data-print-mode="both">题目 + 答案</button>
+        </div>
       </div>
-      <p class="hw-hint">点右上角按钮后，在打印窗口里把“目标打印机”选成“另存为 PDF”即可保存到电脑；直接打印也可以。A4 打印只在题目之间分页（一道题不会被拆到两页），页脚会自动印出页码；按钮和下方对照表不会被打印。</p>
+      <p class="hw-hint">题号已改成和课堂讲课一致的本单元题号。点“打印题目”只印题目；点“打印答案与解析”只印答案；点“题目 + 答案”按题目在前、答案在后导出。在打印窗口里把“目标打印机”选成“另存为 PDF”即可保存到电脑；按钮和下方对照表不会被打印。题图已随页面内嵌，网络不稳也不会缺图。</p>
     </div>
 
-    <article class="sheet">
+    <article class="sheet question-sheet">
       <header class="sheet-head">
         <div class="sheet-kicker">六年级上册 · 数学 · 家庭作业</div>
         <h1 class="sheet-title">第 {set.id} 套｜{set.title}</h1>
@@ -68,23 +107,61 @@ const spaceOf = (q: (typeof items)[number]) => {
           <span class="fld">用时 <i></i></span>
           <span class="fld">对 <i class="short"></i> / {items.length}</span>
         </div>
-        <p class="sheet-tip">独立完成，做完再对照解析；卡住的题号先圈出来。</p>
+        <p class="sheet-tip">独立完成，做完再对照解析；题号与课堂讲课顺序一致，卡住的题号先圈出来。</p>
       </header>
 
       <ol class="hw-questions">
-        {items.map((q, i) => (
-          <li class={`hw-q hw-space-${spaceOf(q)}`} id={`q${i + 1}`}>
-            <div class="hw-q-no">第 {i + 1} 题</div>
+        {items.map(({ q, no }) => (
+          <li class={`hw-q hw-space-${spaceOf(q)}`} id={`q${no}`}>
+            <div class="hw-q-no">第 {no} 题</div>
             <div class="prose hw-stem" set:html={renderRich(q.stem || q.title)} />
             {q.stemImage && (
               <figure class="hw-fig">
-                <img src={q.stemImage} alt={`第 ${i + 1} 题配图`} loading="lazy" />
+                <img src={inlineImage(q.stemImage)} alt={`第 ${no} 题配图`} loading="eager" decoding="sync" />
               </figure>
             )}
             <div class="work-space"><span class="ws-hint no-print">作答区（打印时保留为空白）</span></div>
           </li>
         ))}
       </ol>
+    </article>
+
+    <article class="sheet answer-sheet" id="answers" aria-labelledby="answers-title">
+      <header class="sheet-head">
+        <div class="sheet-kicker">六年级上册 · 数学 · 家庭作业答案</div>
+        <h2 class="sheet-title" id="answers-title">第 {set.id} 套｜{set.title}</h2>
+        <p class="answer-meta">参考答案与解析 · 共 {items.length} 题 · 题号与课堂讲课顺序一致</p>
+      </header>
+
+      <div class="answer-list">
+        {items.map(({ q, no }) => (
+          <section class="ans-item" id={`a${no}`}>
+            <div class="ans-head">
+              <span class="ans-no">第 {no} 题</span>
+              <h3 class="ans-title">{q.title}</h3>
+            </div>
+            <div class="ans-final">
+              <span class="ans-label">答案</span>
+              <span class="ans-value" set:html={renderInline(q.answer || '见解析')} />
+            </div>
+            {q.steps?.length ? (
+              <div class="ans-steps">
+                {q.steps.map((s, si) => (
+                  <section class="ans-step">
+                    <div class="ans-step-head">
+                      <span class="ans-step-no">{si + 1}</span>
+                      <h4 set:html={renderInline(s.title)} />
+                    </div>
+                    <div class="prose ans-step-body" set:html={renderRich(s.body)} />
+                  </section>
+                ))}
+              </div>
+            ) : (
+              <div class="prose ans-solution" set:html={renderRich(solutionOf(q))} />
+            )}
+          </section>
+        ))}
+      </div>
     </article>
 
     <div class="hw-pager no-print">
@@ -95,11 +172,11 @@ const spaceOf = (q: (typeof items)[number]) => {
     <details class="hw-map card no-print">
       <summary>本卷题目对照（仅屏幕显示，不打印）</summary>
       <ol>
-        {items.map((q, i) => (
+        {items.map(({ q, no }) => (
           <li>
-            <span class="map-no">第 {i + 1} 题</span>
+            <span class="map-no">第 {no} 题</span>
             <a href={`/g6a/q/${q.id.toLowerCase()}/`}>{q.title}</a>
-            <span class="map-src">本单元第 {unitNumbers.get(q.id)} 题 · 第 {Number(set.unit)} 单元 {unit.title}</span>
+            <span class="map-src">第 {Number(set.unit)} 单元 {unit.title}</span>
             <span class="map-level">{q.level}</span>
           </li>
         ))}
@@ -112,9 +189,11 @@ const spaceOf = (q: (typeof items)[number]) => {
 .hw-page{max-width:920px;padding-bottom:8px}
 .hw-toolbar{padding-top:4px}
 .hw-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px}
+.hw-print-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .hw-hint{margin-top:8px;font-size:12.5px;color:var(--muted);line-height:1.65}
 
 .sheet{margin-top:14px;padding:32px 40px 26px;background:#fff;border:1px solid #d3ddec;border-radius:16px;box-shadow:var(--shadow-1);color:#111}
+.answer-sheet{margin-top:24px}
 .sheet-head{padding-bottom:14px;border-bottom:2px solid #172033}
 .sheet-kicker{font-size:12px;font-weight:800;letter-spacing:.12em;color:#475569}
 .sheet-title{margin-top:6px;font-size:23px;font-weight:850;line-height:1.35;letter-spacing:-.01em;color:#111}
@@ -141,6 +220,30 @@ const spaceOf = (q: (typeof items)[number]) => {
 .hw-space-short .work-space{height:120px}
 .hw-space-draw .work-space{height:170px}
 .ws-hint{font-size:11px;color:#cbd5e1;line-height:1.4}
+
+.answer-meta{margin-top:8px;font-size:13px;color:#64748b;line-height:1.6}
+.answer-list{margin-top:4px}
+.ans-item{padding-top:18px}
+.ans-item + .ans-item{margin-top:18px;border-top:1px dashed #d5deec;padding-top:16px}
+.ans-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.ans-no{font-size:14px;font-weight:850;color:#1d46b3;white-space:nowrap;letter-spacing:.02em}
+.ans-title{font-size:16px;font-weight:800;color:#111;line-height:1.5}
+.ans-final{display:flex;align-items:baseline;gap:8px;margin-top:8px;padding:9px 12px;background:#f4f7ff;border:1px solid #d7e3ff;border-radius:8px;font-size:15.5px;font-weight:700;color:#111;line-height:1.65}
+.ans-label{flex:none;font-size:12.5px;font-weight:850;color:#1d46b3;letter-spacing:.04em}
+.ans-value{min-width:0}
+.ans-steps{display:flex;flex-direction:column;gap:14px;margin-top:12px}
+.ans-step{padding:0;background:transparent}
+.ans-step-head{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.ans-step-no{width:22px;height:22px;border-radius:50%;background:#eef4ff;color:#1d46b3;font-size:12px;font-weight:850;display:grid;place-items:center;flex:none;line-height:1}
+.ans-step-head h4{font-size:15px;font-weight:800;color:#111;line-height:1.5}
+.ans-step-body{font-size:15px;line-height:1.85;color:#1f2937}
+.ans-step-body :global(p),.ans-solution :global(p){margin:0 0 .4em}
+.ans-step-body :global(p:last-child),.ans-solution :global(p:last-child){margin-bottom:0}
+.ans-step-body :global(strong),.ans-solution :global(strong){color:#111;font-weight:800}
+.ans-step-body :global(ul),.ans-solution :global(ul){margin:.2em 0 .4em;padding-left:1.3em}
+.ans-step-body :global(.katex-display),.ans-solution :global(.katex-display){margin:.45em 0;padding:2px 0;overflow-x:auto;overflow-y:hidden}
+.ans-step-body :global(.katex-display .katex),.ans-solution :global(.katex-display .katex){font-size:.98em}
+.ans-solution{margin-top:12px;font-size:15px;line-height:1.85;color:#1f2937}
 
 .hw-pager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:16px}
 .hw-pager .btn{max-width:100%}
@@ -187,9 +290,87 @@ const spaceOf = (q: (typeof items)[number]) => {
   .work-space{height:150px;margin-top:4px;padding:0;border:0!important}
   .hw-space-short .work-space{height:120px}
   .hw-space-draw .work-space{height:160px}
+
+  /* 默认只印题目；答案区通过 body 上的模式类按需出现 */
+  .answer-sheet{display:none!important}
+  body.print-answers-only .question-sheet{display:none!important}
+  body.print-answers-only .answer-sheet{display:block!important}
+  body.print-both .answer-sheet{display:block!important;break-before:page;page-break-before:always}
+
+  .answer-meta{font-size:9pt;color:#333!important;margin-top:4px}
+  .answer-list{margin-top:2px}
+  .ans-item{padding-top:10px}
+  .ans-item + .ans-item{margin-top:10px;border-top:1px dashed #bbb;padding-top:10px}
+  .ans-head{gap:6px;break-after:avoid;page-break-after:avoid}
+  .ans-no{font-size:11pt;color:#000!important}
+  .ans-title{font-size:11pt}
+  .ans-final{margin-top:4px;padding:4px 8px;background:#f5f7fb!important;border:0!important;border-left:2.5px solid #333!important;border-radius:0!important;font-size:10.5pt;line-height:1.55;break-after:avoid;page-break-after:avoid}
+  .ans-label{font-size:9.5pt;color:#000!important}
+  .ans-steps{gap:6px;margin-top:7px}
+  .ans-step{border:0!important;border-radius:0!important;padding:0!important;background:#fff!important;break-inside:avoid;page-break-inside:avoid}
+  .ans-step-head{gap:6px;margin-bottom:2px}
+  .ans-step-no{width:16px;height:16px;background:#fff!important;border:1px solid #333;color:#000!important;font-size:8.5pt}
+  .ans-step-head h4{font-size:10.5pt;line-height:1.45}
+  .ans-step-body,.ans-solution{font-size:10.5pt;line-height:1.68;color:#111!important}
+  .ans-step-body :global(.katex),.ans-solution :global(.katex){font-size:1.02em}
+  .ans-step-body :global(.katex-display),.ans-solution :global(.katex-display){margin:.25em 0;overflow:visible!important;padding:0}
+  .ans-step-body :global(p),.ans-solution :global(p){margin-bottom:.2em}
+  .ans-solution{margin-top:6px}
 }
 </style>
 
 <script is:inline>
-  document.getElementById('printBtn')?.addEventListener('click', () => window.print());
+  (() => {
+    const body = document.body;
+    const modeClass = { questions: '', answers: 'print-answers-only', both: 'print-both' };
+    let busy = false;
+    // 支持 ?print=answers / ?print=both 直接打开对应打印模式，便于批量导出 PDF。
+    const initialMode = new URLSearchParams(location.search).get('print');
+    if (initialMode === 'answers' || initialMode === 'both') body.classList.add(modeClass[initialMode]);
+
+    const waitForAssets = async () => {
+      if (document.fonts?.ready) {
+        await Promise.race([document.fonts.ready.catch(() => {}), new Promise((r) => setTimeout(r, 2500))]);
+      }
+      const imgs = [...document.querySelectorAll('.sheet img')];
+      await Promise.all(
+        imgs.map(async (img) => {
+          if (!img.complete) {
+            await new Promise((resolve) => {
+              img.addEventListener('load', resolve, { once: true });
+              img.addEventListener('error', resolve, { once: true });
+            });
+          }
+          try {
+            await img.decode();
+          } catch {}
+        }),
+      );
+    };
+
+    const printMode = async (mode) => {
+      if (busy) return;
+      busy = true;
+      body.classList.remove('print-answers-only', 'print-both');
+      const cls = modeClass[mode];
+      if (cls) body.classList.add(cls);
+      try {
+        await waitForAssets();
+        const broken = [...document.querySelectorAll('.sheet img')].filter((img) => !img.complete || img.naturalWidth === 0);
+        if (broken.length) {
+          body.classList.remove('print-answers-only', 'print-both');
+          window.alert(`有 ${broken.length} 张题图没有加载成功，已取消打印。请刷新页面后再试。`);
+          return;
+        }
+        window.print();
+      } finally {
+        busy = false;
+      }
+    };
+
+    document.querySelectorAll('[data-print-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => printMode(btn.dataset.printMode || 'questions'));
+    });
+    window.addEventListener('afterprint', () => body.classList.remove('print-answers-only', 'print-both'));
+  })();
 </script>

@@ -18,7 +18,7 @@ const groups = units
   .filter((g) => g.sets.length);
 const totalQ = sets.reduce((n, s) => n + s.count, 0);
 ---
-<BaseLayout title="作业打印｜六年级上册｜培优题库" description={`按难点专题整理的 ${sets.length} 套可打印家庭作业单，共 ${totalQ} 道题，只含题干与题图，支持打印或另存为 PDF。`}>
+<BaseLayout title="作业打印｜六年级上册｜培优题库" description={`按难点专题整理的 ${sets.length} 套可打印家庭作业单，共 ${totalQ} 道题，含题目、参考答案与解析，可按题目 / 答案 / 题目+答案分别打印或另存为 PDF。`}>
   <div class="container hw-index">
     <nav class="breadcrumb" aria-label="面包屑">
       <a href="/">首页</a><span class="sep">/</span>
@@ -28,8 +28,8 @@ const totalQ = sets.reduce((n, s) => n + s.count, 0);
 
     <header class="hw-head">
       <h1>作业打印</h1>
-      <p class="hw-sub">按难点专题分成 {sets.length} 套，共 {totalQ} 道题。每套一张作业单，只含题干与题图，可打印或另存为 PDF。</p>
-      <p class="hw-usage"><strong>用法：</strong>第 3 轮独立完成（做完再对照解析）；第 4 轮隔天重新打印同一套，遮住上次的作答重做。</p>
+      <p class="hw-sub">按难点专题分成 {sets.length} 套，共 {totalQ} 道题。每套一张作业单，题号与课堂讲课顺序一致；可只打印题目、只打印答案，或题目与答案一起导出。</p>
+      <p class="hw-usage"><strong>用法：</strong>第 3 轮独立完成（做完再对照解析）；第 4 轮隔天重新打印同一套，遮住上次的作答重做。学生版只印题目，家长版可附答案与解析。</p>
     </header>
 
     {groups.map((g) => (
