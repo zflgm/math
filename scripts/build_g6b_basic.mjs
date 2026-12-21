@@ -131,6 +131,7 @@ const planHtmlShell = (title, unitTitle, body, backHref) => `<!DOCTYPE html>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${esc(title)} · 教案｜六年级下册数学基础课</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
   :root { --ink:#1f2937; --muted:#64748b; --line:#e2e8f0; --blue:#2563eb; --bg:#f5f7fb; }
   * { box-sizing: border-box; }
@@ -228,6 +229,9 @@ const pageStyle = `
   .card .more { color:var(--blue); font-size:14px; font-weight:600; }
   footer { border-top:1px solid var(--line); padding:20px 0 30px; color:var(--muted); font-size:13px; }
   footer a { color:var(--blue); text-decoration:none; }
+  .bank-entry { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 16px; margin:16px 0 0; background:#eff6ff; border:1px solid #bfdbfe; border-radius:12px; padding:12px 16px; text-align:left; }
+  .bank-entry span { color:#1e3a8a; font-size:14px; }
+  .bank-entry b { font-weight:700; }
   @media (max-width:760px) {
     header.hero h1 { font-size:26px; }
     .lesson { grid-template-columns:1fr; gap:8px; }
@@ -236,6 +240,9 @@ const pageStyle = `
   }
 `;
 
+// 第三单元题库入口（仅第 3 单元区块显示；由 build_g6b_u3.mjs 生成 /g6b/u3/）
+const BANK_ENTRY = `<div class="bank-entry"><span><b>第三单元题库</b>　60 道：精讲 35 题 ＋ 作业·变式 25 题，支持按知识点筛选、答案折叠。</span><a class="btn btn-primary" href="/g6b/u3/">进入第三单元题库 →</a></div>`;
+
 const pageShell = ({ title, desc, body, homeLink = true }) => `<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -243,6 +250,7 @@ const pageShell = ({ title, desc, body, homeLink = true }) => `<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>${pageStyle}</style>
 </head>
 <body>
@@ -317,7 +325,7 @@ for (const unit of units) {
   <div class="unit-nav">
     ${units.map((u) => `<a class="${u.id === unit.id ? 'active' : ''}" href="/g6b/basic/unit-${u.id}/">第 ${Number(u.id)} 单元 ${esc(u.title)}</a>`).join('')}
   </div>
-  <section class="unit-block" style="margin-top:22px">
+  ${unit.id === '03' ? BANK_ENTRY + '\n  ' : ''}<section class="unit-block" style="margin-top:22px">
     <div class="lesson-list">${unit.lessons.map((l) => rowHtml(unit, l)).join('\n')}</div>
   </section>
 </main>`;
@@ -350,6 +358,7 @@ const indexBody = `<header class="hero"><div class="wrap">
       <span class="no">第 ${Number(u.id)} 单元</span><h2>${esc(u.title)}</h2>
       <p>${esc(u.desc)}</p>
     </div>
+    ${u.id === '03' ? BANK_ENTRY : ''}
     <div class="lesson-list">${u.lessons.map((l) => rowHtml(u, l)).join('\n')}</div>
   </section>`).join('\n')}
   <div class="note">

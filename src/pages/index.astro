@@ -21,7 +21,7 @@ const subjectData = subjects.map((s) => {
   };
 });
 const firstLive = Math.max(0, subjectData.findIndex((s) => s.status === 'live'));
-const desc = '六年级培优题库：数学六年级上册、英语六年级上册六个单元已上线；数学六年级下册基础课（寒假入门课）已上线，题库陆续补充；小升初与英语六下筹备中。按学科、学段、单元逐级进入。';
+const desc = '六年级培优题库：数学六年级上册、英语六年级上册六个单元已上线；数学六年级下册基础课（寒假入门课）与第三单元《圆柱和圆锥》题库已上线；小升初与英语六下筹备中。按学科、学段、单元逐级进入。';
 const methodSteps = [
   {
     no: '第一遍',
@@ -115,6 +115,17 @@ const methodSteps = [
                   </li>
                 ))}
               </ol>
+              {st.extra && st.extra.length > 0 && (
+                <div class="stage-extra">
+                  {st.extra.map((x) => (
+                    <a class="unit-row extra-row" href={x.href}>
+                      <span class="u-no">题库</span>
+                      <span class="u-title">{x.label}</span>
+                      <span class="u-arrow" aria-hidden="true">→</span>
+                    </a>
+                  ))}
+                </div>
+              )}
               <a class="stage-enter" href={st.href}>
                 <span>进入{st.name}</span>
                 <span aria-hidden="true">→</span>
@@ -227,6 +238,10 @@ const methodSteps = [
 .u-no{font-family:var(--font-mono);font-size:12px;font-weight:800;color:var(--primary-600);white-space:nowrap}
 .u-title{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .u-arrow{color:#b6c4dc;font-weight:800;font-size:14px;line-height:1;transition:color .14s,transform .14s}
+.stage-extra{display:flex;flex-direction:column;gap:2px;padding:0 8px 8px}
+.stage-extra .extra-row{background:#f2f7ff;border:1px solid #d9e6fb}
+.stage-extra .extra-row:hover{background:var(--primary-50)}
+.stage-extra .extra-row .u-no{color:#1d4ed8}
 .stage-enter{margin:0 14px 14px;padding:9px 14px;border-radius:10px;background:var(--primary);color:#fff;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:8px;transition:background .16s}
 .stage-enter:hover{background:var(--primary-600);text-decoration:none}
 

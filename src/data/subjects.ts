@@ -9,6 +9,12 @@ export interface StageUnit {
   status?: 'live' | 'soon';
 }
 
+export interface StageExtraLink {
+  /** 首页学段卡片底部的额外入口标签（不显示题量等统计数字） */
+  label: string;
+  href: string;
+}
+
 export interface StageMeta {
   id: string;
   name: string;
@@ -19,6 +25,8 @@ export interface StageMeta {
   href: string;
   /** 已上线学段的单元列表；筹备中为空数组 */
   units: StageUnit[];
+  /** 学段卡片底部的额外入口（如单元题库）；缺省不显示 */
+  extra?: StageExtraLink[];
 }
 
 export interface SubjectMeta {
@@ -58,6 +66,7 @@ export const subjects: SubjectMeta[] = [
           { id: '02', title: '扇形统计图', short: '统计' },
           { id: '03', title: '圆柱与圆锥', short: '圆柱圆锥' },
         ],
+        extra: [{ label: '第三单元 圆柱和圆锥题库', href: '/g6b/u3/' }],
       },
       {
         id: 'xsc',
