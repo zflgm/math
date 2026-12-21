@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>解比例（初稿 v0.1） · 教案｜六年级下册数学基础课</title>
+<style>
+  :root { --ink:#1f2937; --muted:#64748b; --line:#e2e8f0; --blue:#2563eb; --bg:#f5f7fb; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.8 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; }
+  .topbar { position:sticky; top:0; z-index:5; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 22px; background:rgba(255,255,255,.96); border-bottom:1px solid var(--line); backdrop-filter:blur(8px); }
+  .topbar a { color:var(--blue); text-decoration:none; font-weight:600; font-size:14px; }
+  .topbar .actions { display:flex; gap:10px; align-items:center; }
+  .topbar button { border:1px solid #cbd5e1; background:#fff; color:var(--ink); border-radius:8px; padding:6px 12px; font-size:13px; cursor:pointer; }
+  .topbar button:hover { border-color:var(--blue); color:var(--blue); }
+  .crumb { color:var(--muted); font-size:13px; }
+  main { max-width:960px; margin:26px auto 64px; padding:0 18px; }
+  article { background:#fff; border:1px solid var(--line); border-radius:14px; padding:34px 42px 44px; box-shadow:0 4px 18px rgba(15,23,42,.04); }
+  h1 { font-size:28px; margin:0 0 18px; padding-bottom:14px; border-bottom:2px solid #dbeafe; }
+  h2 { font-size:20px; margin:30px 0 12px; padding-left:10px; border-left:4px solid var(--blue); }
+  h3 { font-size:17px; margin:22px 0 8px; color:#1e40af; }
+  h4 { font-size:16px; margin:18px 0 6px; }
+  p { margin:8px 0; }
+  ul, ol { padding-left:1.6em; margin:8px 0; }
+  li { margin:5px 0; }
+  li.sub { margin-left:1.1em; font-size:15px; color:#334155; }
+  hr { border:0; border-top:1px solid var(--line); margin:24px 0; }
+  blockquote { margin:12px 0; padding:8px 14px; border-left:3px solid #93c5fd; background:#eff6ff; color:#334155; }
+  code { background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:.92em; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; }
+  pre { background:#0f172a; color:#e2e8f0; padding:16px 18px; border-radius:10px; overflow:auto; line-height:1.6; }
+  pre code { background:none; padding:0; color:inherit; font-size:13px; }
+  .table-wrap { overflow-x:auto; margin:12px 0; }
+  table { border-collapse:collapse; width:100%; font-size:15px; }
+  th, td { border:1px solid var(--line); padding:8px 11px; text-align:left; vertical-align:top; }
+  th { background:#eff6ff; color:#1e3a8a; }
+  a { color:var(--blue); }
+  @media print {
+    body { background:#fff; font-size:12.5pt; }
+    .topbar { display:none; }
+    main { max-width:none; margin:0; padding:0; }
+    article { border:0; box-shadow:none; padding:0; }
+    h2, h3 { break-after:avoid; }
+    table, pre, blockquote { break-inside:avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div><a href="/g6b/basic/">← 六下基础课</a> <span class="crumb"> / 第 1 单元 比例</span></div>
+  <div class="actions"><button onclick="window.print()">打印教案</button></div>
+</div>
+<main><article>
+<h1>解比例（初稿 v0.1）</h1>
+<h2>1. 基本信息</h2>
+<div class="table-wrap"><table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>课题</td><td>解比例</td></tr><tr><td>课时</td><td>1 课时，40 分钟</td></tr><tr><td>教材页码</td><td>2027 春人教版数学六年级下册 p9–11</td></tr><tr><td>课型</td><td>新授</td></tr></tbody></table></div>
+<h2>2. 教学目标（3 条）</h2>
+<ol><li>说出解比例的意义：求比例中的未知项叫作解比例；知道根据比例的基本性质，已知比例中的任何三项，就可以求出未知项。</li><li>会解比例：先把比例改写成“外项积＝内项积”的乘积等式，再求未知项，并会代回检验；能解含小数、分数的比例。</li><li>能根据数量关系列比例解决“屏幕宽”“长方形形状相同”等实际问题。</li></ol>
+<h2>3. 核心概念与公式（5 条）</h2>
+<ul><li><strong>解比例的意义</strong>：根据比例的基本性质，已知比例中的任何三项，就可以求出这个比例中的未知项。求比例中的未知项，叫作解比例。</li><li><strong>一般步骤</strong>：① 根据“外项积＝内项积”，把比例改写成含未知数的乘积等式；② 求出未知项；③ 把结果代回原比例检验（外项积是否等于内项积）。</li><li><strong>未知项在外项位置</strong>：2.4/1.5 = 6/a 中，外项是 2.4 和 a，内项是 1.5 和 6；2.4a = 1.5×6 = 9，a = 9÷2.4 = 3.75。</li><li><strong>未知项在内项位置</strong>：0.8:4 = a:8 中，外项是 0.8 和 8，内项是 4 和 a；4a = 0.8×8 = 6.4，a = 6.4÷4 = 1.6。</li><li><strong>实际问题</strong>：屏幕长与宽的比是 16:9，长 104 cm，设宽为 a cm，104:a = 16:9，16a = 104×9 = 936，a = 936÷16 = 58.5，屏幕宽约 58.5 cm。</li></ul>
+<h2>4. 教学流程（40 分钟）</h2>
+<div class="table-wrap"><table><thead><tr><th>环节</th><th>内容</th><th>时间</th></tr></thead><tbody><tr><td>导入</td><td>复习比例的基本性质，由 3:a = 6:8 引出解比例</td><td>4 分钟</td></tr><tr><td>讲解/探究</td><td>解比例的意义与一般步骤：写乘积等式→求未知项→检验</td><td>15 分钟</td></tr><tr><td>例题</td><td>例 1 电视屏幕；例 2 分数形式（讲完播放动画）；例 3 0.8:4 = a:8</td><td>10 分钟</td></tr><tr><td>基础练习</td><td>当堂练 1–4 题（含长方形形状相同）</td><td>8 分钟</td></tr><tr><td>小结</td><td>梳理板书，布置作业</td><td>3 分钟</td></tr></tbody></table></div>
+<h3>环节一　导入</h3>
+<ul><li>教师活动：出示比例 3:a = 6:8，提问：这个比例中已知哪三项？未知项是哪个？根据比例的基本性质可以写出什么等式？能求出 a 吗？由此引出解比例，板书课题。</li><li>学生活动：口答 3×8 = 6a，6a = 24，a = 4。</li></ul>
+<h3>环节二　讲解/探究</h3>
+<ul><li>教师活动：</li><li class="sub">结合 3:a = 6:8 的解答说明：根据比例的基本性质，已知比例中的任何三项，就可以求出这个比例中的未知项；求比例中的未知项，叫作解比例。</li><li class="sub">归纳解比例的一般步骤：① 根据“外项积＝内项积”，把比例改写成含未知数的乘积等式（3:a = 6:8 → 6a = 3×8）；② 求出未知项（a = 24÷6 = 4）；③ 把结果代回原比例检验（外项积 3×8 = 24，内项积 6×4 = 24，相等）。</li><li class="sub">强调：写乘积等式时未知项也要参与相乘，不能漏掉；未知项在内项位置时，把含未知数的乘积写在等号左边更清楚。</li><li>学生活动：口答 3:a = 6:8 的解答过程；同桌互相复述“先写乘积等式，再求未知项，最后检验”三步。</li></ul>
+<h3>环节三　例题</h3>
+<ul><li>教师活动：出示例 1，引导找数量关系“屏幕的长:屏幕的宽 = 16:9”，设宽为 a cm，列比例 104:a = 16:9，按步骤板演并检验；出示例 2，强调 2.4/1.5 = 6/a 中 2.4 和 a 是外项、1.5 和 6 是内项，先写 2.4a = 1.5×6；讲完解比例的定义和例 2 之后播放动画（见第 11 节）；再出示例 3，强调 0.8:4 = a:8 中 a 在内项位置，仍写成 4a = 0.8×8。每道题做完都代回检验。</li><li>学生活动：独立解比例并板演，同桌互查乘积等式是否写对、检验是否相等。</li></ul>
+<h3>环节四　基础练习</h3>
+<ul><li>题目：当堂练第 1–4 题（见第 9 节）：前三题解比例，第 4 题判断长方形形状是否相同并求 a。</li><li>反馈要点：乘积等式是否按“外项积＝内项积”写出，分数形式是否按位置找外项、内项；未知项是否参与相乘；是否代回检验；第 4 题是否先用“高:宽”的比值相等说明形状相同，再列比例求 a。</li></ul>
+<h3>环节五　小结</h3>
+<ul><li>板书梳理：什么是解比例？解比例分哪几步？分数形式和未知项在内项位置时要注意什么？</li><li>作业布置：第 10 节 4 题（20 分钟内完成）。</li></ul>
+<h2>5. 板书设计</h2>
+<pre><code>                        解 比 例
+
+一、意义：求比例中的未知项，叫作解比例
+    （根据比例的基本性质，已知任何三项，可求未知项）
+
+二、步骤
+    ① 外项积 = 内项积 → 含有未知数的乘积等式
+    ② 求出未知项
+    ③ 代回检验
+
+三、例 1  屏幕的长:宽 = 16:9，长 104 cm
+    设宽为 a cm：104:a = 16:9
+    16a = 104×9 = 936
+    a = 936÷16 = 58.5
+    检验：16×58.5 = 936，104×9 = 936
+    答：屏幕宽约 58.5 cm。
+
+四、例 2  2.4/1.5 = 6/a        五、例 3  0.8:4 = a:8
+    外项 2.4 和 a，内项 1.5 和 6       外项 0.8 和 8，内项 4 和 a
+    2.4a = 1.5×6 = 9                4a = 0.8×8 = 6.4
+    a = 9÷2.4 = 3.75                a = 6.4÷4 = 1.6
+    检验：2.4×3.75 = 9，1.5×6 = 9     检验：0.8×8 = 6.4，4×1.6 = 6.4
+
+注意：分数形式按位置找外项、内项；未知项要参与相乘</code></pre>
+<h2>6. 基础例题（3 道，带解答）</h2>
+<h3>例题 1（p9 例 2：电视屏幕）</h3>
+<p>题干：有一类液晶电视，屏幕的长与宽之比是 16:9。王阿姨买了一台这样的电视机，屏幕长约 104 cm，屏幕宽约多少厘米？</p>
+<p>解答：屏幕的长:屏幕的宽 = 16:9。设屏幕的宽为 a cm。<br>104:a = 16:9<br>16a = 104×9（外项积＝内项积）<br>16a = 936<br>a = 936÷16<br>a = 58.5<br>检验：16×58.5 = 936，104×9 = 936，外项积＝内项积，正确。<br>答：屏幕宽约 58.5 cm。</p>
+<h3>例题 2（p10 做一做 1：分数形式）</h3>
+<p>题干：解比例：2.4/1.5 = 6/a。</p>
+<p>解答：2.4 和 a 是外项，1.5 和 6 是内项。<br>2.4a = 1.5×6（外项积＝内项积）<br>2.4a = 9<br>a = 9÷2.4<br>a = 3.75<br>检验：2.4×3.75 = 9，1.5×6 = 9，外项积＝内项积，正确。</p>
+<h3>例题 3（p11 练习二第 5(2) 题：未知项在内项位置）</h3>
+<p>题干：解比例：0.8:4 = a:8。</p>
+<p>解答：0.8 和 8 是外项，4 和 a 是内项。<br>4a = 0.8×8（外项积＝内项积）<br>4a = 6.4<br>a = 6.4÷4<br>a = 1.6<br>检验：0.8×8 = 6.4，4×1.6 = 6.4，外项积＝内项积，正确。</p>
+<h2>7. 基础题型（3 类）</h2>
+<div class="table-wrap"><table><thead><tr><th>题型</th><th>识别特征</th><th>做法</th><th>示例</th></tr></thead><tbody><tr><td>解比例（未知项在外项或内项位置）</td><td>给出整数、小数组成的比例式，含一个未知项 a</td><td>按位置找外项、内项，写成“外项积＝内项积”的等式，把含 a 的乘积写在左边，求出 a 后代回检验</td><td>0.8:4 = a:8 → 4a = 0.8×8 = 6.4 → a = 1.6；a:12 = 3:4 → 4a = 12×3 = 36 → a = 9</td></tr><tr><td>解分数形式的比例</td><td>比例写成分数形式，未知项 a 在分子或分母位置</td><td>按位置判断外项、内项（交叉位置的两个数是外项），写出含 a 的乘积等式，再求 a 并检验</td><td>2.4/1.5 = 6/a → 2.4a = 1.5×6 = 9 → a = 3.75；2/9 = 8/a → 2a = 9×8 = 72 → a = 36</td></tr><tr><td>列比例解决实际问题</td><td>已知两个量的比和其中一个量，求另一个量</td><td>按“甲:乙 = 前项:后项”设未知数为 a（带单位），列比例→写乘积等式→求 a→检验并作答</td><td>长方形长与宽的比是 5:3，长 25 m：设宽为 a m，25:a = 5:3 → 5a = 25×3 = 75 → a = 15，宽是 15 m</td></tr></tbody></table></div>
+<h2>8. 易错点（3 条）</h2>
+<ol><li>写乘积等式时漏掉未知项或乘错位置：104:a = 16:9 应写 16a = 104×9，不能写成 16×104；2.4/1.5 = 6/a 应写 2.4a = 1.5×6，不要把 2.4 和 6 相乘。</li><li>未知项在内项位置时把含 a 的乘积写反：0.8:4 = a:8 中 a 是内项，应与内项 4 相乘，写成 4a = 0.8×8；不要写成 8a = 0.8×4。</li><li>不检验、单位漏写：解出结果后代回原比例算外项积与内项积，看是否相等；实际问题设未知数要带单位，最后要写“答”。</li></ol>
+<h2>9. 当堂练（4 题，带答案）</h2>
+<ol><li>解比例：3/4 : a = 3 : 12。</li><li class="sub">答案：3/4 和 12 是外项，a 和 3 是内项。3a = 3/4×12 = 9，a = 9÷3 = 3。检验：3/4×12 = 9，3×3 = 9。</li><li>解比例：2/9 = 8/a。</li><li class="sub">答案：2 和 a 是外项，9 和 8 是内项。2a = 9×8 = 72，a = 72÷2 = 36。检验：2×36 = 72，9×8 = 72。</li><li>解比例：1/2 : 1/3 = 1/4 : a。</li><li class="sub">答案：1/2 和 a 是外项，1/3 和 1/4 是内项。1/2 a = 1/3×1/4 = 1/12，a = 1/12÷1/2 = 1/6。检验：1/2×1/6 = 1/12，1/3×1/4 = 1/12。</li><li>有四个长方形（高×宽）：第一个高 2 cm、宽 3 cm；第二个高 4 cm、宽 6 cm；第三个高 6 cm、宽 9 cm；第四个高 a cm、宽 15 cm。（1）第一个、第二个、第三个长方形的形状相同吗？为什么？（2）要使第四个长方形与它们形状相同，a 应是多少厘米？</li><li class="sub">答案：（1）相同。因为高与宽的比 2:3 = 4:6 = 6:9（比值都是 2/3），比值相等，所以形状相同。（2）设第四个长方形的高为 a cm，a:15 = 2:3，3a = 15×2 = 30，a = 30÷3 = 10。检验：10:15 = 2:3。答：a 应是 10 cm。</li></ol>
+<h2>10. 课后作业（4 题，带答案，20 分钟内）</h2>
+<ol><li>填空：（1）求比例中的未知项叫作（　）。（2）在比例 3:a = 6:8 中，可写成 6a =（　）。（3）在比例 2.4/1.5 = 6/a 中，可写成 2.4a =（　）。</li><li class="sub">答案：（1）解比例。（2）3×8（或 24）。（3）1.5×6（或 9）。</li><li>解比例：a:12 = 3:4；0.6:2 = a:10；5/8 = a/16。</li><li class="sub">答案：a:12 = 3:4，4a = 12×3 = 36，a = 9（检验：9×4 = 36，12×3 = 36）；0.6:2 = a:10，2a = 0.6×10 = 6，a = 3（检验：0.6×10 = 6，2×3 = 6）；5/8 = a/16，8a = 5×16 = 80，a = 10（检验：5×16 = 80，8×10 = 80）。</li><li>解比例：1.5:3 = 4:a；2/3 : a = 4 : 9。</li><li class="sub">答案：1.5:3 = 4:a，1.5a = 3×4 = 12，a = 8（检验：1.5×8 = 12，3×4 = 12）；2/3 : a = 4 : 9，4a = 2/3×9 = 6，a = 1.5（检验：2/3×9 = 6，4×1.5 = 6）。</li><li>一块长方形菜地长与宽的比是 5:3，长是 25 m，宽是多少米？（列比例解答）</li><li class="sub">答案：设宽是 a m。25:a = 5:3，5a = 25×3 = 75，a = 75÷5 = 15。检验：25×3 = 75，5×15 = 75。答：宽是 15 m。</li></ol>
+<h2>11. 本课动画</h2>
+<ul><li>动画编号：U1-04</li><li>文件名：<code>20_animations/unit-01/U1-04_解比例.html</code></li><li>使用时机：讲完解比例的定义和例 2 之后、做一做之前</li><li>说明：动画内容以主控锁定的《动画任务卡-U1-04》为准，本教案不另写分镜。</li></ul>
+</article></main>
+</body>
+</html>

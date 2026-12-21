@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>扇形统计图</title>
+<style>
+  :root {
+    --bg: #f6f7fb;
+    --card: #ffffff;
+    --ink: #2b2f38;
+    --muted: #6b7280;
+    --orange: #d99a4e;
+    --orange-light: #fbe8d3;
+    --blue: #4f8fd9;
+    --blue-light: #ddeafa;
+    --green: #5aa864;
+    --teal: #7fc8e8;
+    --gray: #9aa2af;
+    --accent: #e05a3a;
+    --line: #e4e7ee;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { max-width: 100%; overflow-x: hidden; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+    background: var(--bg); color: var(--ink);
+    line-height: 1.6; padding: 24px 16px 48px;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; }
+
+  header { text-align: center; margin-bottom: 24px; }
+  header h1 { font-size: 27px; letter-spacing: 1px; }
+  header p { color: var(--muted); font-size: 15px; margin-top: 6px; }
+
+  .card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 14px; padding: 20px 22px; margin-bottom: 20px;
+  }
+  .card h2 { font-size: 18px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .card h2 .tag {
+    font-size: 12px; font-weight: normal; color: #fff;
+    background: var(--blue); border-radius: 999px; padding: 2px 10px; white-space: nowrap;
+  }
+
+  .btn {
+    border: none; cursor: pointer; font-size: 15px; padding: 8px 20px;
+    border-radius: 999px; color: #fff; background: var(--blue);
+    box-shadow: 0 2px 6px rgba(79,143,217,.3); transition: transform .15s, opacity .2s;
+    font-family: inherit;
+  }
+  .btn.orange { background: var(--orange); box-shadow: 0 2px 6px rgba(217,154,78,.35); }
+  .btn.gray { background: #9aa2af; box-shadow: none; }
+  .btn:disabled { opacity: .5; cursor: default; transform: none; }
+  .btn:hover:not(:disabled) { transform: translateY(-1px); }
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; align-items: center; }
+
+  /* 概念区 */
+  .key-line {
+    text-align: center; font-size: 16px; font-weight: bold;
+    padding: 12px; border-radius: 10px; background: #fdf3ef; border: 1px dashed var(--accent);
+  }
+  .key-line .r { color: var(--accent); }
+  .formula-line { text-align: center; font-size: 18px; font-weight: bold; margin-top: 12px; font-variant-numeric: tabular-nums; }
+  .hint-bar {
+    text-align: center; margin-top: 12px; font-size: 15px; font-weight: bold;
+    padding: 8px; border-radius: 8px; background: var(--blue-light); color: var(--blue);
+  }
+
+  /* 主交互区 */
+  .q-text { font-size: 15px; background: #f4f6fa; border-radius: 10px; padding: 10px 12px; margin-bottom: 14px; }
+  .q-text .r { color: var(--accent); font-weight: bold; }
+
+  .main-stage { display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start; }
+  .table-panel { flex: 1; min-width: 270px; }
+  .pie-panel { flex: 1; min-width: 250px; text-align: center; }
+  .pie-panel svg { max-width: 100%; height: auto; }
+
+  .data-table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+  .data-table th, .data-table td { border: 1px solid var(--line); padding: 6px 8px; text-align: center; }
+  .data-table th { background: #eef0f4; color: var(--muted); font-weight: normal; }
+  .data-table td.q { color: #9aa2af; }
+  .data-table td.filled { color: var(--accent); font-weight: bold; }
+  .chip { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .legend-note { font-size: 13px; color: var(--muted); margin-top: 8px; text-align: center; }
+  .total-label {
+    display: none; text-align: center; font-size: 15px; font-weight: bold; color: var(--ink);
+    margin-top: 4px; font-variant-numeric: tabular-nums; animation: fadeIn .4s ease;
+  }
+  .total-label.show { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  .solve-step {
+    display: none; font-size: 16px; font-weight: bold; font-variant-numeric: tabular-nums;
+    text-align: center; padding: 9px; border-radius: 8px; background: #f4f6fa;
+    margin-top: 8px; animation: fadeIn .4s ease;
+  }
+  .solve-step.show { display: block; }
+  .solve-step .st {
+    display: inline-block; font-size: 13px; background: var(--blue); color: #fff;
+    border-radius: 6px; padding: 1px 10px; margin-bottom: 4px; font-weight: normal;
+  }
+  .solve-step .percs { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+  .solve-step .percs span { white-space: nowrap; font-size: 15px; }
+  .solve-step .answer-line {
+    display: block; font-size: 15px; color: var(--accent); background: var(--orange-light);
+    border: 1px dashed var(--accent); border-radius: 8px; padding: 6px; margin-top: 6px; font-weight: bold;
+  }
+  .observe-bar {
+    display: none; text-align: center; font-size: 15px; font-weight: bold; margin-top: 10px;
+    padding: 8px; border-radius: 8px; background: var(--orange-light);
+    border: 1px dashed var(--orange); animation: fadeIn .4s ease;
+  }
+  .observe-bar.show { display: block; }
+  .progress { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .initial-hint { text-align: center; font-size: 14px; color: var(--muted); margin-top: 10px; }
+
+  /* 扇形组：display 切换 + 逐片淡入动画，不用 opacity 占位 */
+  #pieSlices { display: none; }
+  #pieSlices.show { display: block; }
+  @keyframes sliceIn { from { opacity: 0; } to { opacity: 1; } }
+  #pieSlices.show path, #pieSlices.show text { animation: sliceIn .45s ease both; }
+  #pieSlices.show path:nth-of-type(1), #pieSlices.show text:nth-of-type(1) { animation-delay: 0s; }
+  #pieSlices.show path:nth-of-type(2), #pieSlices.show text:nth-of-type(2) { animation-delay: .25s; }
+  #pieSlices.show path:nth-of-type(3), #pieSlices.show text:nth-of-type(3) { animation-delay: .5s; }
+  #pieSlices.show path:nth-of-type(4), #pieSlices.show text:nth-of-type(4) { animation-delay: .75s; }
+  #pieSlices.show path:nth-of-type(5), #pieSlices.show text:nth-of-type(5) { animation-delay: 1s; }
+
+  /* 小练习 */
+  .quiz-item {
+    padding: 12px 14px; border-radius: 10px; background: #f4f6fa;
+    margin-bottom: 12px; font-size: 15px;
+  }
+  .quiz-item .ans-btn {
+    border: none; background: var(--blue); color: #fff; border-radius: 6px;
+    padding: 4px 14px; cursor: pointer; margin-left: 10px; font-size: 13px; font-family: inherit;
+  }
+  .quiz-item .answer {
+    display: none; margin-top: 8px; color: var(--accent); font-weight: bold;
+    animation: fadeIn .4s ease;
+  }
+  .quiz-item .answer.show { display: block; }
+
+  footer { text-align: center; color: #aab0bb; font-size: 12px; margin-top: 8px; }
+
+  @media (max-width: 640px) {
+    body { padding: 16px 10px 36px; }
+    header h1 { font-size: 21px; }
+    .card { padding: 16px 14px; }
+    .solve-step { font-size: 15px; }
+    .data-table { font-size: 13px; }
+    .key-line { font-size: 15px; }
+    .main-stage { gap: 14px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>扇形统计图</h1>
+    <p>认识扇形统计图 · 六年级下册</p>
+  </header>
+
+  <!-- 概念区 -->
+  <section class="card">
+    <h2>什么是扇形统计图</h2>
+    <div class="key-line"><span class="r">整个圆</span>表示总数量（100%），各个<span class="r">扇形</span>表示各部分占总数的百分比。</div>
+    <div class="formula-line">百分比 ＝ 部分量 ÷ 总量 × 100%</div>
+    <div class="hint-bar">扇形越大，所占百分比越大。</div>
+  </section>
+
+  <!-- 主交互区 -->
+  <section class="card">
+    <h2>例 1：六年级 200 名学生上学方式 <span class="tag">分三步画出来</span></h2>
+    <div class="q-text">某小学调查六年级学生上学采用的交通方式：<span class="r">步行 45 人，校车 80 人，公交车 25 人，私家车 18 人，其他 32 人</span>。</div>
+
+    <div class="main-stage">
+      <div class="table-panel">
+        <table class="data-table">
+          <tr><th>方式</th><th>人数</th><th>百分比</th></tr>
+          <tr><td><span class="chip" style="background:#4f8fd9"></span>步行</td><td>45</td><td class="q" id="p1">?</td></tr>
+          <tr><td><span class="chip" style="background:#5aa864"></span>校车</td><td>80</td><td class="q" id="p2">?</td></tr>
+          <tr><td><span class="chip" style="background:#7fc8e8"></span>公交车</td><td>25</td><td class="q" id="p3">?</td></tr>
+          <tr><td><span class="chip" style="background:#d99a4e"></span>私家车</td><td>18</td><td class="q" id="p4">?</td></tr>
+          <tr><td><span class="chip" style="background:#9aa2af"></span>其他</td><td>32</td><td class="q" id="p5">?</td></tr>
+        </table>
+        <div class="legend-note">整个圆代表总人数（100%）；蓝、绿、浅蓝为绿色出行。</div>
+      </div>
+
+      <div class="pie-panel">
+        <svg viewBox="0 0 220 220" width="220" role="img" aria-label="上学方式扇形统计图">
+          <!-- 浅灰空圆底 -->
+          <circle cx="110" cy="110" r="90" fill="#f4f6fa" stroke="#c9d0da" stroke-width="2"/>
+          <!-- 5 个扇形：严格按 81 / 144 / 45 / 32.4 / 57.6 度圆心角 -->
+          <g id="pieSlices">
+            <path d="M110,110 L110,20 A90,90 0 0,1 198.89,95.92 Z" fill="#4f8fd9"/>
+            <path d="M110,110 L198.89,95.92 A90,90 0 0,1 46.36,173.64 Z" fill="#5aa864"/>
+            <path d="M110,110 L46.36,173.64 A90,90 0 0,1 20,110 Z" fill="#7fc8e8"/>
+            <path d="M110,110 L20,110 A90,90 0 0,1 34.01,61.78 Z" fill="#d99a4e"/>
+            <path d="M110,110 L34.01,61.78 A90,90 0 0,1 110,20 Z" fill="#9aa2af"/>
+            <text x="148" y="68" font-size="11" fill="#fff" font-weight="bold" text-anchor="middle">22.5%</text>
+            <text x="136" y="164" font-size="12" fill="#fff" font-weight="bold" text-anchor="middle">40%</text>
+            <text x="50" y="137" font-size="10" fill="#2b2f38" font-weight="bold" text-anchor="middle">12.5%</text>
+            <text x="52" y="94" font-size="10" fill="#fff" font-weight="bold" text-anchor="middle">9%</text>
+            <text x="80" y="56" font-size="10" fill="#fff" font-weight="bold" text-anchor="middle">16%</text>
+          </g>
+          <circle cx="110" cy="110" r="90" fill="none" stroke="#c9d0da" stroke-width="2"/>
+        </svg>
+        <div class="total-label" id="totalLabel">总人数 200 人</div>
+      </div>
+    </div>
+    <div class="initial-hint" id="initialHint">点“下一步”，先求总人数，再求百分比</div>
+
+    <div class="solve-step" id="step1">
+      <span class="st">① 求总人数</span><br>
+      45 + 80 + 25 + 18 + 32 ＝ 200（人）
+    </div>
+    <div class="solve-step" id="step2">
+      <span class="st">② 求百分比</span>
+      <div class="percs">
+        <span>步行：45 ÷ 200 ＝ 22.5%</span>
+        <span>校车：80 ÷ 200 ＝ 40%</span>
+        <span>公交车：25 ÷ 200 ＝ 12.5%</span>
+        <span>私家车：18 ÷ 200 ＝ 9%</span>
+        <span>其他：32 ÷ 200 ＝ 16%</span>
+      </div>
+      <div class="percs" style="margin-top:4px;color:var(--accent)">22.5% + 40% + 12.5% + 9% + 16% ＝ 100%</div>
+    </div>
+    <div class="solve-step" id="step3">
+      <span class="st">③ 画扇形统计图</span>
+      <span class="answer-line">整个圆表示总人数 200 人，即 100%；扇形越大，所占百分比越大。</span>
+    </div>
+    <div class="observe-bar" id="observeBar">绿色出行：22.5% + 40% + 12.5% ＝ 75%，至少占 75%。</div>
+
+    <div class="btn-row" style="margin-top:10px">
+      <button class="btn" id="nextBtn">下一步</button>
+      <button class="btn gray" id="resetBtn">重置</button>
+      <button class="btn orange" id="autoBtn">▶ 自动演示</button>
+      <span class="progress" id="progress">0 / 3</span>
+    </div>
+  </section>
+
+  <!-- 小练习 -->
+  <section class="card">
+    <h2>小练习 <span class="tag">先想一想，再对答案</span></h2>
+    <div class="quiz-item">
+      某班一次体育测试成绩中，不合格的有 2 人，不合格人数占全班人数的 5%。这个班共有多少人？
+      <button class="ans-btn" onclick="showAns(this,'总人数 = 2 ÷ 5% = 40（人）。答：这个班共有 40 人。')">显示答案</button>
+      <span class="answer">总人数 = 2 ÷ 5% = 40（人）。答：这个班共有 40 人。</span>
+    </div>
+    <div class="quiz-item">
+      一袋牛奶 250 g，蛋白质占 5%，脂肪占 4%。这袋牛奶含蛋白质和脂肪各多少克？
+      <button class="ans-btn" onclick="showAns(this,'蛋白质：250 × 5% = 12.5（g）；脂肪：250 × 4% = 10（g）。答：含蛋白质 12.5 g，脂肪 10 g。')">显示答案</button>
+      <span class="answer">蛋白质：250 × 5% = 12.5（g）；脂肪：250 × 4% = 10（g）。答：含蛋白质 12.5 g，脂肪 10 g。</span>
+    </div>
+  </section>
+
+  <footer>扇形统计图 · 整个圆表示总数量，扇形表示各部分占总数的百分比</footer>
+</div>
+
+<script>
+(function () {
+  var steps = [1, 2, 3].map(function (i) { return document.getElementById('step' + i); });
+  var nextBtn = document.getElementById('nextBtn');
+  var resetBtn = document.getElementById('resetBtn');
+  var autoBtn = document.getElementById('autoBtn');
+  var progress = document.getElementById('progress');
+  var initialHint = document.getElementById('initialHint');
+  var observeBar = document.getElementById('observeBar');
+  var totalLabel = document.getElementById('totalLabel');
+  var pieSlices = document.getElementById('pieSlices');
+  var percentCells = [1, 2, 3, 4, 5].map(function (i) { return document.getElementById('p' + i); });
+  var PERCENTS = ['22.5%', '40%', '12.5%', '9%', '16%'];
+  var cur = 0;
+  var autoTimer = null;
+  var fillTimers = [];
+
+  function clearFillTimers() {
+    fillTimers.forEach(function (t) { clearTimeout(t); });
+    fillTimers = [];
+  }
+
+  function paintStep(n) {
+    if (n >= 1) {
+      totalLabel.classList.add('show');
+    }
+    if (n >= 2) {
+      percentCells.forEach(function (cell, idx) {
+        fillTimers.push(setTimeout(function () {
+          cell.textContent = PERCENTS[idx];
+          cell.classList.remove('q');
+          cell.classList.add('filled');
+        }, idx * 150));
+      });
+    }
+    if (n >= 3) {
+      pieSlices.classList.add('show');
+    }
+  }
+
+  function resetPaint() {
+    clearFillTimers();
+    totalLabel.classList.remove('show');
+    percentCells.forEach(function (cell) {
+      cell.textContent = '?';
+      cell.classList.add('q');
+      cell.classList.remove('filled');
+    });
+    pieSlices.classList.remove('show');
+  }
+
+  function setCur(n) {
+    cur = n;
+    resetPaint();
+    steps.forEach(function (el, idx) {
+      el.classList.toggle('show', idx < n);
+    });
+    initialHint.style.display = (n === 0) ? '' : 'none';
+    observeBar.classList.toggle('show', n >= 3);
+    paintStep(n);
+    nextBtn.disabled = (n >= 3);
+    progress.textContent = n + ' / 3';
+  }
+
+  nextBtn.addEventListener('click', function () {
+    stopAuto();
+    if (cur < 3) setCur(cur + 1);
+  });
+  resetBtn.addEventListener('click', function () {
+    stopAuto();
+    setCur(0);
+  });
+
+  function stopAuto() {
+    if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
+    autoBtn.disabled = false;
+    autoBtn.textContent = '▶ 自动演示';
+  }
+  autoBtn.addEventListener('click', function () {
+    stopAuto();
+    autoBtn.disabled = true;
+    autoBtn.textContent = '演示中…';
+    setCur(0);
+    var s = 1;
+    function tick() {
+      if (s > 3) { stopAuto(); return; }
+      setCur(s);
+      s++;
+      autoTimer = setTimeout(tick, 1200);
+    }
+    autoTimer = setTimeout(tick, 500);
+  });
+
+  window.showAns = function (btn, text) {
+    var span = btn.parentElement.querySelector('.answer');
+    span.textContent = text;
+    span.classList.add('show');
+    btn.disabled = true;
+    btn.textContent = '已显示';
+  };
+
+  setCur(0);
+})();
+</script>
+<!-- self-check: 重点句“整个圆表示总数量（100%），各个扇形表示各部分占总数的百分比”、公式“百分比 ＝ 部分量 ÷ 总量 × 100%”、提示条“扇形越大，所占百分比越大”逐字正确；数据：步行 45 人 22.5%、校车 80 人 40%、公交车 25 人 12.5%、私家车 18 人 9%、其他 32 人 16%，总人数 200，合计 100%，绿色出行 75%；第 1 步 45 + 80 + 25 + 18 + 32 ＝ 200（人）并在圆下显示“总人数 200 人”；第 2 步五条百分比逐条显示并填入数据表，合计 100%；第 3 步 SVG 5 个扇形按真实圆心角绘制：22.5% 为 81 度、40% 为 144 度、12.5% 为 45 度、9% 为 32.4 度、16% 为 57.6 度，合计 360 度，起点 12 点方向顺时针依次为步行蓝、校车绿、公交车浅蓝、私家车暖橙、其他灰，非等分扇形，22.5% 扇形明显大于 16% 扇形，百分比标签置于扇形内部且 390 宽下不重叠不溢出；未写“整个圆表示 100 人”，未把百分比算成 45÷80，未把绿色出行写成 100%；检验条“绿色出行：22.5% + 40% + 12.5% ＝ 75%，至少占 75%。”；步骤与答案用 display:none 折叠不占位、淡入显示，答案块级显示；类名沿用约定（nextBtn、resetBtn、autoBtn、progress、solve-step、step1 至 step3、observeBar、quiz-item、ans-btn），初始调用 setCur(0)，无内联 transform 覆盖类，定时器统一清理避免快速连点缺内容；下一步到 3/3 禁用，重置回 0/3 并停止计时器、百分比回到问号、扇形隐藏，自动演示 1.2 秒步进、结束恢复按钮文字可重播；两道小练习题干与答案逐字一致（40 人；蛋白质 12.5 g、脂肪 10 g）；纯内联 CSS/JS/SVG 无外部资源，file:// 可运行；数值全部恒定无 NaN；max-width 加 overflow-x:hidden 加 flex-wrap，390、1280、1920 三种宽度无横向滚动、无重叠、无隐藏占位留白；配色沿用暖橙加蓝色系、浅灰背景白色卡片。 -->
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>比例的意义和基本性质（初稿 v0.1） · 教案｜六年级下册数学基础课</title>
+<style>
+  :root { --ink:#1f2937; --muted:#64748b; --line:#e2e8f0; --blue:#2563eb; --bg:#f5f7fb; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.8 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; }
+  .topbar { position:sticky; top:0; z-index:5; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 22px; background:rgba(255,255,255,.96); border-bottom:1px solid var(--line); backdrop-filter:blur(8px); }
+  .topbar a { color:var(--blue); text-decoration:none; font-weight:600; font-size:14px; }
+  .topbar .actions { display:flex; gap:10px; align-items:center; }
+  .topbar button { border:1px solid #cbd5e1; background:#fff; color:var(--ink); border-radius:8px; padding:6px 12px; font-size:13px; cursor:pointer; }
+  .topbar button:hover { border-color:var(--blue); color:var(--blue); }
+  .crumb { color:var(--muted); font-size:13px; }
+  main { max-width:960px; margin:26px auto 64px; padding:0 18px; }
+  article { background:#fff; border:1px solid var(--line); border-radius:14px; padding:34px 42px 44px; box-shadow:0 4px 18px rgba(15,23,42,.04); }
+  h1 { font-size:28px; margin:0 0 18px; padding-bottom:14px; border-bottom:2px solid #dbeafe; }
+  h2 { font-size:20px; margin:30px 0 12px; padding-left:10px; border-left:4px solid var(--blue); }
+  h3 { font-size:17px; margin:22px 0 8px; color:#1e40af; }
+  h4 { font-size:16px; margin:18px 0 6px; }
+  p { margin:8px 0; }
+  ul, ol { padding-left:1.6em; margin:8px 0; }
+  li { margin:5px 0; }
+  li.sub { margin-left:1.1em; font-size:15px; color:#334155; }
+  hr { border:0; border-top:1px solid var(--line); margin:24px 0; }
+  blockquote { margin:12px 0; padding:8px 14px; border-left:3px solid #93c5fd; background:#eff6ff; color:#334155; }
+  code { background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:.92em; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; }
+  pre { background:#0f172a; color:#e2e8f0; padding:16px 18px; border-radius:10px; overflow:auto; line-height:1.6; }
+  pre code { background:none; padding:0; color:inherit; font-size:13px; }
+  .table-wrap { overflow-x:auto; margin:12px 0; }
+  table { border-collapse:collapse; width:100%; font-size:15px; }
+  th, td { border:1px solid var(--line); padding:8px 11px; text-align:left; vertical-align:top; }
+  th { background:#eff6ff; color:#1e3a8a; }
+  a { color:var(--blue); }
+  @media print {
+    body { background:#fff; font-size:12.5pt; }
+    .topbar { display:none; }
+    main { max-width:none; margin:0; padding:0; }
+    article { border:0; box-shadow:none; padding:0; }
+    h2, h3 { break-after:avoid; }
+    table, pre, blockquote { break-inside:avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div><a href="/g6b/basic/">← 六下基础课</a> <span class="crumb"> / 第 1 单元 比例</span></div>
+  <div class="actions"><button onclick="window.print()">打印教案</button></div>
+</div>
+<main><article>
+<h1>比例的意义和基本性质（初稿 v0.1）</h1>
+<h2>1. 基本信息</h2>
+<div class="table-wrap"><table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>课题</td><td>比例的意义和基本性质</td></tr><tr><td>课时</td><td>1 课时，40 分钟</td></tr><tr><td>教材页码</td><td>2027 春人教版数学六年级下册 p7–9</td></tr><tr><td>课型</td><td>新授</td></tr></tbody></table></div>
+<h2>2. 教学目标（3 条）</h2>
+<ol><li>结合三面国旗的比，说出比例的意义（表示两个比相等的式子叫作比例），能正确写出比例。</li><li>认识比例的项、外项和内项（含分数形式），通过计算外项积与内项积，归纳并说出比例的基本性质，写出 a:b = c:d → ad = bc（a、b、c、d 都不为 0）。</li><li>会用求比值或化简比判断两个比能否组成比例，会用“两组数的乘积相等”判断四个数能否组成比例。</li></ol>
+<h2>3. 核心概念与公式（5 条）</h2>
+<ul><li><strong>比例的意义</strong>：表示两个比相等的式子叫作比例。如 96:64 = 1.5，192:128 = 1.5，所以 96:64 = 192:128 是比例。</li><li><strong>比例的项</strong>：组成比例的四个数叫作比例的项；两端的两项叫作外项，中间的两项叫作内项。在 2.4:1.6 = 60:40 中，外项是 2.4 和 40，内项是 1.6 和 60。分数形式 2.4/1.6 = 60/40 仍按位置判断：2.4 和 40 是外项，1.6 和 60 是内项。</li><li><strong>比例的基本性质</strong>：在比例里，两个外项的积等于两个内项的积。如 2.4:1.6 = 60:40 中 2.4×40 = 96，1.6×60 = 96；3/5 = 9/15 中 3×15 = 45，5×9 = 45。</li><li><strong>字母表示</strong>：如果 a:b = c:d（a、b、c、d 都不为 0），那么 ad = bc。</li><li><strong>反过来</strong>：四个不为 0 的数，如果其中两个数的乘积和另外两个数的乘积相等，这四个数就可以组成比例。</li></ul>
+<h2>4. 教学流程（40 分钟）</h2>
+<div class="table-wrap"><table><thead><tr><th>环节</th><th>内容</th><th>时间</th></tr></thead><tbody><tr><td>导入</td><td>三面国旗长和高的比，引出比例</td><td>4 分钟</td></tr><tr><td>讲解/探究</td><td>探究一：比例的意义；探究二：外项、内项与比例的基本性质</td><td>16 分钟</td></tr><tr><td>例题</td><td>例 1 写比例；例 2 外项内项与性质；例 3 四个数组成比例</td><td>10 分钟</td></tr><tr><td>基础练习</td><td>当堂练 1–4 题</td><td>7 分钟</td></tr><tr><td>小结</td><td>梳理板书，布置作业</td><td>3 分钟</td></tr></tbody></table></div>
+<h3>环节一　导入</h3>
+<ul><li>教师活动：出示三面国旗长和高的比 96:64、192:128、288:192，提问：这三个比的比值各是多少？哪两个比相等？表示两个比相等的式子叫什么？板书课题。</li><li>学生活动：口算三个比的比值都是 1.5，说出 96:64 与 192:128、288:192 分别相等。</li></ul>
+<h3>环节二　讲解/探究</h3>
+<ul><li>教师活动：</li><li class="sub"><strong>探究一（7 分钟）</strong>：由 96:64 = 1.5、192:128 = 1.5，得 96:64 = 192:128；同理 96:64 = 288:192。指出表示两个比相等的式子叫作比例，可写成分数形式。再找其他比例，如 96:192 = 64:128（比值 0.5）、192:288 = 128:192（比值 2/3）。</li><li class="sub"><strong>探究二（9 分钟）</strong>：出示 2.4:1.6 = 60:40，说明组成比例的四个数叫比例的项，两端 2.4 和 40 是外项，中间 1.6 和 60 是内项；分数形式 2.4/1.6 = 60/40 仍按位置判断。算 2.4×40 = 96、1.6×60 = 96；再看 3/5 = 9/15，外项积 3×15 = 45，内项积 5×9 = 45。归纳<strong>比例的基本性质</strong>：两个外项的积等于两个内项的积；字母表示 a:b = c:d（a、b、c、d 都不为 0）→ ad = bc。追问：反过来，四个不为 0 的数满足什么条件就能组成比例？</li><li class="sub">归纳出“比例的基本性质”之后、做一做之前，播放动画（见第 11 节）。</li><li>学生活动：口算比值、写比例；指认外项、内项并计算外项积与内项积；说出比例的基本性质。</li></ul>
+<h3>环节三　例题</h3>
+<ul><li>教师活动：依次出示例 1、例 2、例 3。例 1 强调先求比值再判断；例 2 强调分数形式按位置判断外项、内项并算外项积与内项积；例 3 引导把四个数分成两组相乘，乘积相等才能组成比例，写出后求比值检验。</li><li>学生活动：独立完成，同桌互查，口述依据。</li></ul>
+<h3>环节四　基础练习</h3>
+<ul><li>题目：当堂练第 1–4 题（见第 9 节）：判断两个比能否组成比例，找外项、内项，用四个数组成比例。</li><li>反馈要点：是否先求比值（或化简比）再判断；分数形式下外项、内项是否按位置判断；比例两边比值是否相等。</li></ul>
+<h3>环节五　小结</h3>
+<ul><li>板书梳理：什么是比例？比例的各部分名称是什么？比例的基本性质是什么？怎样判断两个比能否组成比例？</li><li>作业布置：第 10 节 4 题（20 分钟内完成）。</li></ul>
+<h2>5. 板书设计</h2>
+<pre><code>                    比例的意义和基本性质
+
+一、比例：表示两个比相等的式子叫作比例
+    96:64 = 1.5   192:128 = 1.5   288:192 = 1.5
+    96:64 = 192:128    96:64 = 288:192
+    96:192 = 64:128（比值 0.5）
+
+二、比例的项
+    2.4 : 1.6 = 60 : 40
+    外项：2.4 和 40      内项：1.6 和 60
+    2.4/1.6 = 60/40：2.4 和 40 仍是外项，1.6 和 60 仍是内项
+
+三、比例的基本性质
+    两个外项的积 = 两个内项的积
+    2.4×40 = 96，1.6×60 = 96        3×15 = 45，5×9 = 45
+    如果 a:b = c:d（a、b、c、d 都不为 0），那么 ad = bc
+    反过来：四个不为 0 的数，两组乘积相等 → 可以组成比例</code></pre>
+<h2>6. 基础例题（3 道，带解答）</h2>
+<h3>例题 1（p7 国旗比例）</h3>
+<p>题干：三面国旗长和高的比分别是 96:64、192:128、288:192。（1）分别求这三个比的比值；（2）写出两个比例；（3）另外写出一个比例，并算出两边的比值验证。</p>
+<p>解答：<br>（1）96÷64 = 1.5，192÷128 = 1.5，288÷192 = 1.5。<br>（2）因为 96:64 和 192:128 的比值都是 1.5，所以 96:64 = 192:128；同理 96:64 = 288:192（或 192:128 = 288:192）。<br>（3）96:192 = 64:128，两边比值都是 0.5（也可写 192:288 = 128:192，比值都是 2/3）。</p>
+<h3>例题 2（p8 外项、内项与基本性质）</h3>
+<p>题干：分别在比例 2.4:1.6 = 60:40 和 3/5 = 9/15 中指出外项和内项，计算两个外项的积与两个内项的积，你发现了什么？</p>
+<p>解答：在 2.4:1.6 = 60:40 中，外项是 2.4 和 40，内项是 1.6 和 60，外项积 2.4×40 = 96，内项积 1.6×60 = 96（分数形式 2.4/1.6 = 60/40 仍按位置判断）。在 3/5 = 9/15 中，外项是 3 和 15，内项是 5 和 9，3×15 = 45，5×9 = 45。<br>发现：在比例里，两个外项的积等于两个内项的积，这就是比例的基本性质。</p>
+<h3>例题 3（判断四个数能否组成比例）</h3>
+<p>题干：判断下面每组中的四个数能否组成比例，能组成的写出一个比例并验证。<br>（1）3、1.5、4、2；（2）2、3、4、5。</p>
+<p>解答：<br>（1）能。因为 3×2 = 6，1.5×4 = 6，两组数的乘积相等，所以能组成比例。如 3:1.5 = 4:2，两边比值都是 2；也可写 3:4 = 1.5:2，两边比值都是 0.75。<br>（2）不能。2×5 = 10 而 3×4 = 12，2×4 = 8 而 3×5 = 15，2×3 = 6 而 4×5 = 20，找不到乘积相等的两组数。</p>
+<h2>7. 基础题型（3 类）</h2>
+<div class="table-wrap"><table><thead><tr><th>题型</th><th>识别特征</th><th>做法</th><th>示例</th></tr></thead><tbody><tr><td>判断两个比能否组成比例</td><td>给出两个比，问“能否组成比例”</td><td>分别求比值（或化成最简单的整数比），比值相等就能组成比例，写成“a:b = c:d”；不相等则不能</td><td>6:3 = 2，8:5 = 1.6，比值不相等，不能组成比例；0.2:2.5 = 0.08，4:50 = 0.08，能组成比例 0.2:2.5 = 4:50</td></tr><tr><td>找外项、内项并验证基本性质</td><td>给出一个比例式（含分数形式）</td><td>两端为外项，中间为内项（分数形式按位置判断）；再算外项积与内项积看是否相等</td><td>2.4:1.6 = 60:40 中，外项 2.4 和 40，内项 1.6 和 60，2.4×40 = 1.6×60 = 96</td></tr><tr><td>用四个数组成比例</td><td>给出四个数，问“能组成哪些比例”</td><td>先把四个数分成两组相乘，若两组乘积相等就能组成比例；写出比例后求比值检验</td><td>3、1.5、4、2 中 3×2 = 1.5×4 = 6，可组成 3:1.5 = 4:2、3:4 = 1.5:2</td></tr></tbody></table></div>
+<h2>8. 易错点（3 条）</h2>
+<ol><li>分数形式下外项、内项看错：在 2.4/1.6 = 60/40 中，2.4 和 40 在两端是外项，1.6 和 60 在中间是内项；不能把两个分子都当外项、两个分母都当内项。</li><li>忽略“四个数都不为 0、两组乘积相等”：任意四个数不一定能组成比例，如 2、3、4、5 中，2×5 = 10 与 3×4 = 12，2×4 = 8 与 3×5 = 15，2×3 = 6 与 4×5 = 20，三组两两相乘都不相等；用基本性质反推比例时，四个数还都不能为 0。</li><li>判断两个比能否组成比例只凭感觉：应分别求比值（或化简比）再判断，如 1.2:3/4 = 1.6，4/5:5 = 0.16，比值不相等，不能组成比例。</li></ol>
+<h2>9. 当堂练（4 题，带答案）</h2>
+<ol><li>判断下面各题中的两个比能否组成比例，能组成的写出比例式，不能的说明理由：（1）6:3 和 8:5；（2）0.2:2.5 和 4:50；（3）1/3:1/6 和 1/2:1/4；（4）1.2:3/4 和 4/5:5。</li><li class="sub">答案：（1）不能，6:3 = 2，8:5 = 1.6，比值不相等。（2）能，0.2:2.5 = 0.08，4:50 = 0.08，0.2:2.5 = 4:50。（3）能，1/3:1/6 = 2，1/2:1/4 = 2，1/3:1/6 = 1/2:1/4。（4）不能，1.2:3/4 = 1.6，4/5:5 = 0.16，比值不相等。</li><li>填空：在比例 3:4 = 9:12 中，外项是（　）和（　），内项是（　）和（　），外项积是（　），内项积是（　）；在比例 2.4/1.6 = 60/40 中，外项是（　）和（　），内项是（　）和（　）。</li><li class="sub">答案：3 和 12；4 和 9；36；36；2.4 和 40；1.6 和 60。</li><li>判断下面每组中的四个数能否组成比例，能组成的写出一个比例，不能的说明理由：（1）6、3、8、4；（2）2、3、4、5。</li><li class="sub">答案：（1）能，6×4 = 3×8 = 24，如 6:3 = 8:4（两边比值都是 2）。（2）不能，2×5 = 10 与 3×4 = 12，2×4 = 8 与 3×5 = 15，2×3 = 6 与 4×5 = 20，都不相等。</li><li>有四个数据：3 cm、1.5 cm、4 cm、2 cm。用这四个数据组成比例，写出两个不同的比例，并求比值验证。</li><li class="sub">答案：3:1.5 = 4:2（比值都是 2）；3:4 = 1.5:2（比值都是 0.75）。（答案不唯一）</li></ol>
+<h2>10. 课后作业（4 题，带答案，20 分钟内）</h2>
+<ol><li>填空：（1）表示两个比（　）的式子叫作比例。（2）在比例 6:8 = 3:4 中，外项是（　）和（　），内项是（　）和（　）。（3）如果 a:b = c:d（a、b、c、d 都不为 0），那么 ad =（　）。</li><li class="sub">答案：（1）相等。（2）6 和 4；8 和 3。（3）bc。</li><li>判断下面各题中的两个比能否组成比例，能组成的写出比例式，并说明理由：（1）0.5:0.2 和 25:10；（2）3/4:1/2 和 9:6；（3）12:8 和 15:9。</li><li class="sub">答案：（1）能，0.5:0.2 = 2.5，25:10 = 2.5，0.5:0.2 = 25:10。（2）能，3/4:1/2 = 1.5，9:6 = 1.5，3/4:1/2 = 9:6。（3）不能，12:8 = 1.5，15:9 = 5/3，比值不相等。</li><li>判断下面每组中的四个数能否组成比例，能组成的写出一个比例，不能的说明理由：（1）1.2、2、3、5；（2）0.5、1、2、3。</li><li class="sub">答案：（1）能，1.2×5 = 2×3 = 6，如 1.2:2 = 3:5（两边比值都是 0.6）。（2）不能，0.5×3 = 1.5 与 1×2 = 2，0.5×2 = 1 与 1×3 = 3，0.5×1 = 0.5 与 2×3 = 6，都不相等。</li><li>判断对错，错的说明理由：（1）在比例里，两个外项的积等于两个内项的积。（2）任意四个数都能组成比例。（3）在比例 2.4/1.6 = 60/40 中，2.4 和 1.6 是外项。（4）因为 3×8 = 4×6，所以 3:4 = 6:8 是比例。</li><li class="sub">答案：（1）对。（2）错，四个数都不为 0，且要能分成乘积相等的两组才行，如 2、3、4、5 不能组成比例。（3）错，2.4 和 40 在两端是外项，1.6 和 60 在中间是内项。（4）对，外项积 3×8 = 24，内项积 4×6 = 24，且 3:4 = 0.75，6:8 = 0.75。</li></ol>
+<h2>11. 本课动画</h2>
+<ul><li>动画编号：U1-03</li><li>文件名：<code>20_animations/unit-01/U1-03_比例的意义和基本性质.html</code></li><li>使用时机：归纳出“比例的基本性质”之后、做一做之前</li><li>说明：动画内容以主控锁定的《动画任务卡-U1-03》为准，本教案不另写分镜。</li></ul>
+</article></main>
+</body>
+</html>

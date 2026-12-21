@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第 2 单元 扇形统计图｜六年级下册数学基础课</title>
+<meta name="description" content="六年级下册数学基础课第 2 单元 扇形统计图，共 2 课，每课含教案与交互动画。">
+<style>
+  :root { --ink:#1f2937; --muted:#64748b; --line:#e2e8f0; --blue:#2563eb; --blue-dark:#1d4ed8; --bg:#f5f7fb; --soft:#eff6ff; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; }
+  .wrap { max-width:1020px; margin:0 auto; padding:0 20px; }
+  header.hero { background:linear-gradient(135deg,#1e3a8a,#2563eb 55%,#3b82f6); color:#fff; padding:44px 0 40px; }
+  header.hero .wrap { display:flex; flex-direction:column; gap:8px; }
+  .kicker { font-size:13px; letter-spacing:.12em; opacity:.85; }
+  header.hero h1 { margin:0; font-size:32px; line-height:1.3; }
+  header.hero p { margin:4px 0 0; max-width:760px; opacity:.94; font-size:15px; }
+  .hero-meta { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .pill { display:inline-flex; align-items:center; padding:4px 12px; border-radius:999px; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.28); font-size:13px; }
+  .crumb { margin:22px 0 0; font-size:14px; }
+  .crumb a { color:var(--blue); text-decoration:none; }
+  .unit-nav { display:flex; flex-wrap:wrap; gap:10px; margin:18px 0 6px; }
+  .unit-nav a { text-decoration:none; color:var(--ink); background:#fff; border:1px solid var(--line); border-radius:999px; padding:7px 15px; font-size:14px; transition:.15s; }
+  .unit-nav a:hover, .unit-nav a.active { background:var(--blue); border-color:var(--blue); color:#fff; }
+  main { padding-bottom:64px; }
+  .unit-block { margin-top:30px; }
+  .unit-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:10px 14px; margin-bottom:12px; }
+  .unit-head h2 { margin:0; font-size:22px; }
+  .unit-head .no { color:var(--blue); font-weight:700; }
+  .unit-head p { margin:0; color:var(--muted); font-size:14px; flex:1 1 100%; }
+  .lesson-list { display:flex; flex-direction:column; gap:10px; }
+  .lesson { display:grid; grid-template-columns:76px 1fr auto; gap:14px; align-items:center; background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 16px; box-shadow:0 2px 8px rgba(15,23,42,.03); }
+  .lesson .code { font-weight:700; color:var(--blue); font-size:14px; letter-spacing:.02em; }
+  .lesson .info h3 { margin:0 0 3px; font-size:17px; }
+  .lesson .info p { margin:0; color:var(--muted); font-size:13.5px; }
+  .lesson .info .pages { display:inline-block; margin-top:5px; font-size:12.5px; color:#475569; background:#f1f5f9; border-radius:5px; padding:1px 7px; }
+  .lesson .btns { display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; text-decoration:none; border-radius:9px; padding:8px 14px; font-size:14px; font-weight:600; white-space:nowrap; border:1px solid transparent; transition:.15s; }
+  .btn-primary { background:var(--blue); color:#fff; }
+  .btn-primary:hover { background:var(--blue-dark); }
+  .btn-ghost { background:#fff; color:var(--ink); border-color:#cbd5e1; }
+  .btn-ghost:hover { border-color:var(--blue); color:var(--blue); }
+  .note { margin-top:34px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px 18px; color:#475569; font-size:14px; }
+  .note strong { color:var(--ink); }
+  .cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:26px; }
+  .card { display:block; text-decoration:none; color:var(--ink); background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px 18px 16px; box-shadow:0 2px 8px rgba(15,23,42,.03); transition:.15s; }
+  .card:hover { border-color:#93c5fd; transform:translateY(-2px); box-shadow:0 8px 22px rgba(37,99,235,.10); }
+  .card .u { color:var(--blue); font-size:13px; font-weight:700; }
+  .card h2 { margin:4px 0 6px; font-size:20px; }
+  .card p { margin:0 0 12px; color:var(--muted); font-size:13.5px; min-height:44px; }
+  .card .more { color:var(--blue); font-size:14px; font-weight:600; }
+  footer { border-top:1px solid var(--line); padding:20px 0 30px; color:var(--muted); font-size:13px; }
+  footer a { color:var(--blue); text-decoration:none; }
+  @media (max-width:760px) {
+    header.hero h1 { font-size:26px; }
+    .lesson { grid-template-columns:1fr; gap:8px; }
+    .lesson .btns { justify-content:flex-start; }
+    .cards { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <span class="kicker">六年级下册 · 数学基础课</span>
+  <h1>第 2 单元　扇形统计图</h1>
+  <p>读懂扇形统计图，知道部分与整体的关系，并能根据问题选择合适的统计图。</p>
+  <div class="hero-meta"><span class="pill">2 课</span><span class="pill">每课含教案 + 交互动画</span></div>
+</div></header>
+<main class="wrap">
+  <div class="crumb"><a href="/g6b/basic/">← 六下数学基础课</a>　/　第 2 单元</div>
+  <div class="unit-nav">
+    <a class="" href="/g6b/basic/unit-01/">第 1 单元 比例</a><a class="active" href="/g6b/basic/unit-02/">第 2 单元 扇形统计图</a><a class="" href="/g6b/basic/unit-03/">第 3 单元 圆柱与圆锥</a>
+  </div>
+  <section class="unit-block" style="margin-top:22px">
+    <div class="lesson-list"><div class="lesson">
+      <div class="code">第 9 课</div>
+      <div class="info">
+        <h3>扇形统计图的认识与计算</h3>
+        <p>扇形表示部分占整体的百分比，会读图、会算数量。</p>
+        <span class="pages">2027 春人教版数学六年级下册 p40–48</span>
+      </div>
+      <div class="btns">
+        <a class="btn btn-primary" href="/g6b/basic/animations/unit-02/U2-01_%E6%89%87%E5%BD%A2%E7%BB%9F%E8%AE%A1%E5%9B%BE%E7%9A%84%E8%AE%A4%E8%AF%86%E4%B8%8E%E8%AE%A1%E7%AE%97.html">看动画</a>
+        <a class="btn btn-ghost" href="/g6b/basic/lesson-plans/unit-02/U2-01_%E6%89%87%E5%BD%A2%E7%BB%9F%E8%AE%A1%E5%9B%BE%E7%9A%84%E8%AE%A4%E8%AF%86%E4%B8%8E%E8%AE%A1%E7%AE%97.html">看教案</a>
+      </div>
+    </div>
+<div class="lesson">
+      <div class="code">第 10 课</div>
+      <div class="info">
+        <h3>统计图的选择与整理复习</h3>
+        <p>条形、折线、扇形统计图的特点与选择。</p>
+        <span class="pages">2027 春人教版数学六年级下册 p49–52</span>
+      </div>
+      <div class="btns">
+        <a class="btn btn-primary" href="/g6b/basic/animations/unit-02/U2-02_%E7%BB%9F%E8%AE%A1%E5%9B%BE%E7%9A%84%E9%80%89%E6%8B%A9%E4%B8%8E%E6%95%B4%E7%90%86%E5%A4%8D%E4%B9%A0.html">看动画</a>
+        <a class="btn btn-ghost" href="/g6b/basic/lesson-plans/unit-02/U2-02_%E7%BB%9F%E8%AE%A1%E5%9B%BE%E7%9A%84%E9%80%89%E6%8B%A9%E4%B8%8E%E6%95%B4%E7%90%86%E5%A4%8D%E4%B9%A0.html">看教案</a>
+      </div>
+    </div></div>
+  </section>
+</main>
+<footer><div class="wrap"><a href="/">← 返回六年级培优题库</a> · <a href="/g6b/basic/">六下数学基础课</a> · 人教版 2027 春新教材 · 前三单元</div></footer>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>圆锥的认识与体积（定稿 v1.0） · 教案｜六年级下册数学基础课</title>
+<style>
+  :root { --ink:#1f2937; --muted:#64748b; --line:#e2e8f0; --blue:#2563eb; --bg:#f5f7fb; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.8 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; }
+  .topbar { position:sticky; top:0; z-index:5; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 22px; background:rgba(255,255,255,.96); border-bottom:1px solid var(--line); backdrop-filter:blur(8px); }
+  .topbar a { color:var(--blue); text-decoration:none; font-weight:600; font-size:14px; }
+  .topbar .actions { display:flex; gap:10px; align-items:center; }
+  .topbar button { border:1px solid #cbd5e1; background:#fff; color:var(--ink); border-radius:8px; padding:6px 12px; font-size:13px; cursor:pointer; }
+  .topbar button:hover { border-color:var(--blue); color:var(--blue); }
+  .crumb { color:var(--muted); font-size:13px; }
+  main { max-width:960px; margin:26px auto 64px; padding:0 18px; }
+  article { background:#fff; border:1px solid var(--line); border-radius:14px; padding:34px 42px 44px; box-shadow:0 4px 18px rgba(15,23,42,.04); }
+  h1 { font-size:28px; margin:0 0 18px; padding-bottom:14px; border-bottom:2px solid #dbeafe; }
+  h2 { font-size:20px; margin:30px 0 12px; padding-left:10px; border-left:4px solid var(--blue); }
+  h3 { font-size:17px; margin:22px 0 8px; color:#1e40af; }
+  h4 { font-size:16px; margin:18px 0 6px; }
+  p { margin:8px 0; }
+  ul, ol { padding-left:1.6em; margin:8px 0; }
+  li { margin:5px 0; }
+  li.sub { margin-left:1.1em; font-size:15px; color:#334155; }
+  hr { border:0; border-top:1px solid var(--line); margin:24px 0; }
+  blockquote { margin:12px 0; padding:8px 14px; border-left:3px solid #93c5fd; background:#eff6ff; color:#334155; }
+  code { background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:.92em; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; }
+  pre { background:#0f172a; color:#e2e8f0; padding:16px 18px; border-radius:10px; overflow:auto; line-height:1.6; }
+  pre code { background:none; padding:0; color:inherit; font-size:13px; }
+  .table-wrap { overflow-x:auto; margin:12px 0; }
+  table { border-collapse:collapse; width:100%; font-size:15px; }
+  th, td { border:1px solid var(--line); padding:8px 11px; text-align:left; vertical-align:top; }
+  th { background:#eff6ff; color:#1e3a8a; }
+  a { color:var(--blue); }
+  @media print {
+    body { background:#fff; font-size:12.5pt; }
+    .topbar { display:none; }
+    main { max-width:none; margin:0; padding:0; }
+    article { border:0; box-shadow:none; padding:0; }
+    h2, h3 { break-after:avoid; }
+    table, pre, blockquote { break-inside:avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div><a href="/g6b/basic/">← 六下基础课</a> <span class="crumb"> / 第 3 单元 圆柱与圆锥</span></div>
+  <div class="actions"><button onclick="window.print()">打印教案</button></div>
+</div>
+<main><article>
+<h1>圆锥的认识与体积（定稿 v1.0）</h1>
+<h2>1. 基本信息</h2>
+<div class="table-wrap"><table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>课题</td><td>圆锥的认识与体积</td></tr><tr><td>课时</td><td>1 课时，40 分钟</td></tr><tr><td>教材页码</td><td>2027 春人教版数学六年级下册 p66–69</td></tr><tr><td>课型</td><td>新授</td></tr></tbody></table></div>
+<h2>2. 教学目标（3 条）</h2>
+<ol><li>认识圆锥，说出底面、侧面、顶点和高的含义，知道圆锥只有一条高，能说明直角三角形绕一条直角边旋转一周形成圆锥。</li><li>经历等底等高圆柱和圆锥的倒水实验，说出圆锥体积等于等底等高圆柱体积的 1/3，掌握 V锥＝1/3Sh＝1/3πr²h。</li><li>会求圆锥的体积，能解决圆锥形帐篷、水杯、铅锤等容积与质量的实际问题。</li></ol>
+<h2>3. 核心概念与公式（5 条）</h2>
+<ul><li><strong>圆锥的特征</strong>：底面是一个圆，侧面是曲面；从圆锥的顶点到底面圆心的距离是圆锥的高，圆锥只有一条高（高不是侧面上的斜线，也不是顶点到圆周的连线）。</li><li><strong>测量与形成</strong>：测量圆锥的高，底面要放水平，用直尺和三角尺配合；直角三角形硬纸贴在木棒上快速转动一周可以形成圆锥。</li><li><strong>实验</strong>：等底、等高的圆柱和圆锥容器，用倒沙子或倒水的方法，圆锥装满后往圆柱里倒，正好倒 3 次装满圆柱。</li><li><strong>体积公式</strong>：圆锥体积等于与它等底等高的圆柱体积的 1/3：V圆锥＝1/3V圆柱＝1/3Sh；已知半径 r、高 h 时 V圆锥＝1/3πr²h。</li><li><strong>计算要点</strong>：强调“等底等高”；求体积先求底面积，再乘高，最后乘 1/3；容积单位 1 mL＝1 cm³。</li></ul>
+<h2>4. 教学流程（40 分钟）</h2>
+<div class="table-wrap"><table><thead><tr><th>环节</th><th>内容</th><th>时间</th></tr></thead><tbody><tr><td>导入</td><td>斗笠、蛋筒、纸杯、交通锥等圆锥实物，引出特征与体积</td><td>3 分钟</td></tr><tr><td>讲解/探究</td><td>圆锥特征与高、三角尺测高、直角三角形旋转形成、等底等高倒水实验、公式推导</td><td>15 分钟</td></tr><tr><td>例题</td><td>例 1 帐篷；例 2 水杯；例 3 铅锤</td><td>10 分钟</td></tr><tr><td>基础练习</td><td>当堂练 1–4 题</td><td>9 分钟</td></tr><tr><td>小结</td><td>梳理板书，布置作业</td><td>3 分钟</td></tr></tbody></table></div>
+<h3>环节一　导入</h3>
+<ul><li>教师活动：出示斗笠、脆皮蛋筒、纸杯、交通锥等物体，提问：这些物体有什么共同形状？圆锥有哪些特征？它的体积怎样计算？板书课题。</li><li>学生活动：观察实例，指出圆锥形象，猜想圆锥体积与圆柱的关系。</li></ul>
+<h3>环节二　讲解/探究</h3>
+<ul><li>教师活动：</li><li class="sub"><strong>圆锥的特征（4 分钟）</strong>：底面是一个圆，侧面是曲面；从圆锥的顶点到底面圆心的距离是圆锥的高，圆锥只有一条高；高不是侧面上的斜线，也不是顶点到圆周的连线。</li><li class="sub"><strong>测量与形成（3 分钟）</strong>：测量圆锥的高时底面放水平，用直尺和三角尺配合；把直角三角形硬纸贴在木棒上快速转动一周，可以形成圆锥。</li><li class="sub"><strong>倒水实验（4 分钟）</strong>：取等底、等高的圆柱和圆锥容器，圆锥装满沙子（或水）往圆柱里倒，正好倒 3 次装满圆柱；说明圆锥体积等于与它等底等高的圆柱体积的 1/3，强调“等底等高”。</li><li class="sub"><strong>公式推导（4 分钟）</strong>：V圆锥＝1/3V圆柱＝1/3Sh；已知半径 r、高 h 时 S＝πr²，V圆锥＝1/3πr²h；求体积先求底面积，再乘高，最后乘 1/3；1 mL＝1 cm³。推导公式时播放动画（见第 11 节），动画用底面半径 3 cm、高 6 cm 的圆锥和等底等高圆柱演示：等底等高→圆锥装满水倒 3 次正好装满圆柱→得出 V锥＝1/3Sh＝1/3πr²h 并求体积 56.52 cm³。</li><li>学生活动：指认圆锥的底面、侧面、顶点和高；用直尺和三角尺演示测高；观察倒水实验并说出“正好 3 次”；口述公式。</li></ul>
+<h3>环节三　例题</h3>
+<ul><li>教师活动：出示例 1，先求占地面积（底面积），再求空间（体积）；出示例 2，先算底面积，再乘高乘 1/3，得数保留一位小数并换算成 mL；出示例 3，先求体积 25.12 cm³，再乘每立方厘米质量 7.9 g，得数保留整数。</li><li>学生活动：独立计算，同桌互查；口述“先求底面积，再乘高，最后乘 1/3”。</li></ul>
+<h3>环节四　基础练习</h3>
+<ul><li>题目：当堂练第 1–4 题（见第 9 节）：圆锥特征填空、已知半径求体积、已知直径求体积、沙堆质量。</li><li>反馈要点：是否记得乘 1/3；是否先求底面积；已知直径是否先求半径；容积单位是否换算正确；质量计算是否按要求取近似数。</li></ul>
+<h3>环节五　小结</h3>
+<ul><li>板书梳理：圆锥有哪些特征？高怎样量？圆锥体积公式是什么？为什么要强调“等底等高”？</li><li>作业：第 10 节 4 题（20 分钟内完成）。</li></ul>
+<h2>5. 板书设计</h2>
+<pre><code>                        圆锥的认识与体积
+
+一、圆锥的特征
+    底面：一个圆        侧面：曲面        顶点
+    高：从顶点到底面圆心的距离，只有 1 条
+    （高不是侧面上的斜线，也不是顶点到圆周的连线）
+    测量：底面放水平，直尺 + 三角尺
+
+二、形成：直角三角形硬纸贴木棒，快速旋转一周 → 圆锥
+
+三、体积实验（等底等高）
+    圆锥装满水往圆柱里倒，正好倒 3 次装满
+    V圆锥 = 1/3 V圆柱 = 1/3 S h = 1/3 πr²h
+
+四、计算：先求底面积 → 乘高 → 乘 1/3
+    例 1 占地面积 3.14×(6÷2)² = 28.26（m²）
+         空间 1/3×28.26×3 = 28.26（m³）</code></pre>
+<h2>6. 基础例题（3 道，带解答）</h2>
+<h3>例题 1（p69 例 1：帐篷）</h3>
+<p>题干：一顶帐篷近似于圆锥形，它的底面直径是 6 m，高是 3 m。帐篷的占地面积是多少平方米？帐篷里面的空间有多大？</p>
+<p>解答：<br>占地面积：3.14×(6÷2)²＝3.14×9＝28.26（m²）<br>空间：1/3×28.26×3＝28.26（m³）<br>答：帐篷的占地面积是 28.26 m²，帐篷里面的空间有 28.26 m³。</p>
+<h3>例题 2（p69 做一做第 1 题：圆锥形水杯）</h3>
+<p>题干：一个圆锥形水杯，高是 9 cm，底面半径是 3.5 cm，它能装多少毫升水？（得数保留一位小数。）</p>
+<p>解答：V＝1/3×3.14×3.5²×9＝3.14×12.25×3＝115.395（cm³）≈115.4（mL）。<br>答：能装 115.4 mL 水。</p>
+<h3>例题 3（p69 做一做第 2 题：圆锥形铅锤）</h3>
+<p>题干：一个用钢铸造而成的圆锥形铅锤，底面积是 12.56 cm²，高是 6 cm。每立方厘米钢的质量大约是 7.9 g，这个铅锤的质量大约是多少克？（得数保留整数。）</p>
+<p>解答：V＝1/3×12.56×6＝25.12（cm³）；质量 25.12×7.9＝198.448≈198（g）。<br>答：这个铅锤的质量大约是 198 g。</p>
+<h2>7. 基础题型（3 类）</h2>
+<div class="table-wrap"><table><thead><tr><th>题型</th><th>识别特征</th><th>做法</th><th>示例</th></tr></thead><tbody><tr><td>圆锥特征与高的判断</td><td>问底面、侧面、顶点、高有几条，或判断哪条是高</td><td>底面是一个圆，侧面是曲面，从顶点到底面圆心的距离是高，只有 1 条；斜线、顶点到圆周的连线都不是高</td><td>圆锥有 1 个底面（圆）、1 条高，侧面是曲面</td></tr><tr><td>已知底面积和高（或半径/直径/周长和高）求圆锥体积</td><td>给出 S 与 h，或 r、d、C 与高 h</td><td>先求底面积 S＝πr²（d 先求 r＝d÷2，C 先求 r＝C÷2π）；再 V＝1/3Sh</td><td>S＝18 cm²、h＝5 cm：V＝1/3×18×5＝30 cm³；r＝3 cm、h＝8 cm：V＝1/3×28.26×8＝75.36 cm³</td></tr><tr><td>圆锥形物体容积或质量的实际应用</td><td>水杯装水、铅锤质量、沙堆质量等</td><td>先求体积（容积 1 mL＝1 cm³）；再按“每立方厘米质量×体积”求质量；按题目要求取近似数</td><td>沙堆 S＝15 m²、h＝1.2 m：V＝1/3×15×1.2＝6 m³，每立方米 1.5 t，质量 6×1.5＝9 t</td></tr></tbody></table></div>
+<h2>8. 易错点（3 条）</h2>
+<ol><li>忘记乘 1/3：把圆锥体积当成等底等高圆柱体积（如底面积 28.26 cm²、高 6 cm 的圆锥，体积是 1/3×28.26×6＝56.52 cm³，不是 169.56 cm³）。</li><li>把圆锥的高当成侧面斜线或顶点到圆周的线段：高是从顶点到底面圆心的距离，只有一条；侧面上斜着的线、顶点到圆周的连线都不是高。</li><li>不看清“等底等高”条件、已知直径忘记先求半径：只有等底等高的圆锥和圆柱才有 1/3 的关系；已知直径求体积要先求 r＝d÷2，再算底面积，最后乘高乘 1/3。</li></ol>
+<h2>9. 当堂练（4 题，带答案）</h2>
+<ol><li>填空：圆锥有（　）个底面，底面是一个（　）；侧面是一个（　）面；从（　）到底面（　）的距离叫作圆锥的高，圆锥有（　）条高。</li><li class="sub">答案：1；圆；曲；顶点；圆心；1。</li><li>一个圆锥的底面半径是 3 cm，高是 8 cm。求它的体积。</li><li class="sub">答案：底面积 3.14×3²＝28.26（cm²）；体积 1/3×28.26×8＝75.36（cm³）。</li><li>一个圆锥的底面直径是 8 dm，高是 6 dm。求它的体积。</li><li class="sub">答案：半径 8÷2＝4（dm）；底面积 3.14×4²＝50.24（dm²）；体积 1/3×50.24×6＝100.48（dm³）。</li><li>一个圆锥形沙堆，底面积是 15 m²，高是 1.2 m。每立方米沙约重 1.5 t，这堆沙重多少吨？</li><li class="sub">答案：体积 1/3×15×1.2＝6（m³）；质量 6×1.5＝9（t）。</li></ol>
+<h2>10. 课后作业（4 题，带答案，20 分钟内）</h2>
+<ol><li>一个圆锥的底面积是 18 cm²，高是 5 cm。求它的体积。</li><li class="sub">答案：V＝1/3×18×5＝30（cm³）。</li><li>一个圆锥的底面周长是 12.56 cm，高是 9 cm。求它的体积。</li><li class="sub">答案：半径 12.56÷3.14÷2＝2（cm）；底面积 3.14×2²＝12.56（cm²）；体积 1/3×12.56×9＝37.68（cm³）。</li><li>一个圆锥形帐篷，底面直径是 4 m，高是 2.4 m。帐篷里面的空间是多少立方米？</li><li class="sub">答案：半径 4÷2＝2（m）；底面积 3.14×2²＝12.56（m²）；体积 1/3×12.56×2.4＝10.048（m³）。</li><li>一个圆锥形零件，底面积是 9.42 cm²，高是 4 cm。每立方厘米钢约重 7.8 g，这个零件大约重多少克？（得数保留整数。）</li><li class="sub">答案：体积 1/3×9.42×4＝12.56（cm³）；质量 12.56×7.8＝97.968≈98（g）。</li></ol>
+<h2>11. 本课动画</h2>
+<ul><li>动画编号：U3-03</li><li>文件名：<code>20_animations/unit-03/U3-03_圆锥的认识与体积.html</code></li><li>使用时机：讲解圆锥体积实验与公式时播放，动画用“底面半径 3 cm、高 6 cm 的圆锥和等底等高圆柱”演示：等底等高 → 圆锥装满水倒 3 次正好装满圆柱 → 得出 V锥＝1/3Sh＝1/3πr²h 并求体积 56.52 cm³</li><li>说明：动画内容以主控锁定的《动画任务卡-U3-03》为准，本教案不另写分镜。</li></ul>
+</article></main>
+</body>
+</html>

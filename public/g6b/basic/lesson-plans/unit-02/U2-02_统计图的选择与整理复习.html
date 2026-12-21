@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>扇形统计图整理与复习 / 统计图的选择（定稿 v1.0） · 教案｜六年级下册数学基础课</title>
+<style>
+  :root { --ink:#1f2937; --muted:#64748b; --line:#e2e8f0; --blue:#2563eb; --bg:#f5f7fb; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.8 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; }
+  .topbar { position:sticky; top:0; z-index:5; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 22px; background:rgba(255,255,255,.96); border-bottom:1px solid var(--line); backdrop-filter:blur(8px); }
+  .topbar a { color:var(--blue); text-decoration:none; font-weight:600; font-size:14px; }
+  .topbar .actions { display:flex; gap:10px; align-items:center; }
+  .topbar button { border:1px solid #cbd5e1; background:#fff; color:var(--ink); border-radius:8px; padding:6px 12px; font-size:13px; cursor:pointer; }
+  .topbar button:hover { border-color:var(--blue); color:var(--blue); }
+  .crumb { color:var(--muted); font-size:13px; }
+  main { max-width:960px; margin:26px auto 64px; padding:0 18px; }
+  article { background:#fff; border:1px solid var(--line); border-radius:14px; padding:34px 42px 44px; box-shadow:0 4px 18px rgba(15,23,42,.04); }
+  h1 { font-size:28px; margin:0 0 18px; padding-bottom:14px; border-bottom:2px solid #dbeafe; }
+  h2 { font-size:20px; margin:30px 0 12px; padding-left:10px; border-left:4px solid var(--blue); }
+  h3 { font-size:17px; margin:22px 0 8px; color:#1e40af; }
+  h4 { font-size:16px; margin:18px 0 6px; }
+  p { margin:8px 0; }
+  ul, ol { padding-left:1.6em; margin:8px 0; }
+  li { margin:5px 0; }
+  li.sub { margin-left:1.1em; font-size:15px; color:#334155; }
+  hr { border:0; border-top:1px solid var(--line); margin:24px 0; }
+  blockquote { margin:12px 0; padding:8px 14px; border-left:3px solid #93c5fd; background:#eff6ff; color:#334155; }
+  code { background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:.92em; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; }
+  pre { background:#0f172a; color:#e2e8f0; padding:16px 18px; border-radius:10px; overflow:auto; line-height:1.6; }
+  pre code { background:none; padding:0; color:inherit; font-size:13px; }
+  .table-wrap { overflow-x:auto; margin:12px 0; }
+  table { border-collapse:collapse; width:100%; font-size:15px; }
+  th, td { border:1px solid var(--line); padding:8px 11px; text-align:left; vertical-align:top; }
+  th { background:#eff6ff; color:#1e3a8a; }
+  a { color:var(--blue); }
+  @media print {
+    body { background:#fff; font-size:12.5pt; }
+    .topbar { display:none; }
+    main { max-width:none; margin:0; padding:0; }
+    article { border:0; box-shadow:none; padding:0; }
+    h2, h3 { break-after:avoid; }
+    table, pre, blockquote { break-inside:avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div><a href="/g6b/basic/">← 六下基础课</a> <span class="crumb"> / 第 2 单元 扇形统计图</span></div>
+  <div class="actions"><button onclick="window.print()">打印教案</button></div>
+</div>
+<main><article>
+<h1>扇形统计图整理与复习 / 统计图的选择（定稿 v1.0）</h1>
+<h2>1. 基本信息</h2>
+<div class="table-wrap"><table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>课题</td><td>扇形统计图整理与复习 / 统计图的选择</td></tr><tr><td>课时</td><td>1 课时，40 分钟</td></tr><tr><td>教材页码</td><td>2027 春人教版数学六年级下册 p49–52</td></tr><tr><td>课型</td><td>整理复习</td></tr></tbody></table></div>
+<h2>2. 教学目标（3 条）</h2>
+<ol><li>说出统计的一般过程：收集数据→整理数据→描述数据→分析数据→作出判断、决策；知道统计表和条形、折线、扇形统计图都是描述数据的方式。</li><li>说出三类统计图的特点，能根据数据特点和要回答的问题选择最合适的统计图并说明理由。</li><li>复习扇形统计图的百分比关系，会求部分量、总量和百分比，并能进行简单的百分数计算。</li></ol>
+<h2>3. 核心概念与公式（5 条）</h2>
+<ul><li><strong>统计过程</strong>：收集数据 → 整理数据 → 描述数据（统计表、统计图）→ 分析数据 → 作出判断、决策。</li><li><strong>三类统计图</strong>：条形统计图直观看出数量多少，便于比较；折线统计图直观表示数量增减变化趋势；扇形统计图直观表示各部分与总体的百分比关系。</li><li><strong>选图依据</strong>：看数据特点和要回答的问题；条形看多少，折线看趋势，扇形看占比。</li><li><strong>扇形统计图</strong>：整个圆表示总数量（100%），扇形表示各部分占总数的百分比；部分量 = 总量×百分比；总量 = 部分量÷百分比。</li><li><strong>典型数据</strong>：校园图书 2019—2023 年总量 300、360、420、500、600 本；2023 年各类图书占比故事书 40%、科技书 25%、文艺书 20%、其他 15%（对应 240、150、120、90 本）。</li></ul>
+<h2>4. 教学流程（40 分钟）</h2>
+<div class="table-wrap"><table><thead><tr><th>环节</th><th>内容</th><th>时间</th></tr></thead><tbody><tr><td>导入</td><td>回顾数据统计过程与三类统计图</td><td>3 分钟</td></tr><tr><td>讲解/探究</td><td>统计过程知识结构、三类统计图特点与选择依据、扇形计算公式</td><td>12 分钟</td></tr><tr><td>例题</td><td>例 1 土地面积；例 2 选统计图（播放动画）；例 3 空气氧气</td><td>11 分钟</td></tr><tr><td>基础练习</td><td>当堂练 1–4 题</td><td>11 分钟</td></tr><tr><td>小结</td><td>梳理板书，布置作业</td><td>3 分钟</td></tr></tbody></table></div>
+<h3>环节一　导入</h3>
+<ul><li>教师活动：提问：我们学过哪些统计图？要描述一组数据，一般要经过哪些过程？引导学生说出统计表、条形、折线、扇形统计图，板书课题。</li><li>学生活动：回忆并说出统计过程与三类统计图名称。</li></ul>
+<h3>环节二　讲解/探究</h3>
+<ul><li>教师活动：</li><li class="sub"><strong>统计过程（4 分钟）</strong>：收集数据 → 整理数据 → 描述数据（统计表、统计图）→ 分析数据 → 作出判断、决策。描述数据的统计图有条形、折线、扇形三类。（p49 信息技术应用：可用电子表格软件输入数据、插入饼图绘制扇形统计图，了解即可。）</li><li class="sub"><strong>三类统计图的特点与选择（4 分钟）</strong>：条形——直观看出数量多少，便于比较；折线——直观表示数量增减变化趋势；扇形——直观表示各部分与总体的百分比关系。选图看数据特点和要回答的问题：条形看多少，折线看趋势，扇形看占比；扇形统计图能看出占比，不能直接看出具体数量。</li><li class="sub"><strong>扇形统计图计算（4 分钟）</strong>：整个圆表示总数量（100%），扇形表示各部分占总数的百分比；部分量 = 总量×百分比；总量 = 部分量÷百分比；百分比 = 部分量÷总量×100%。</li><li>学生活动：口答三类统计图各表示什么；举例说“看数量多少、看趋势、看占比”各选哪种统计图；口算简单百分数乘法。</li></ul>
+<h3>环节三　例题</h3>
+<ul><li>教师活动：出示例 1，算 960×33%、960×26%、960×19%、960×12%、960×10% 并检验合计 960；出示例 2，逐组分析数据特点选择统计图，讲例 2 时播放动画（见第 11 节），动画用三组图书数据演示总量变化选折线、各类占比选扇形、各类具体本数选条形，归纳三种统计图的特点与选择依据；出示例 3，先算 100×21%，再把 150 m³ 换算成 150000 L 后算 150000×21%。</li><li>学生活动：独立计算、同桌互查；口述选图理由。</li></ul>
+<h3>环节四　基础练习</h3>
+<ul><li>题目：当堂练第 1–4 题（见第 9 节）：按百分比求部分量、判断选图并说理由、求百分比并选图、各情境选图。</li><li>反馈要点：百分比是否用“部分量÷总量”；部分量是否用“总量×百分比”；求总量是否用“部分量÷百分比”；选图是否说明数据特点和要回答的问题。</li></ul>
+<h3>环节五　小结</h3>
+<ul><li>板书梳理：统计过程分哪几步？三类统计图各有什么特点？怎样选择统计图？扇形统计图的计算公式有哪些？</li><li>作业：第 10 节 4 题（20 分钟内完成）。</li></ul>
+<h2>5. 板书设计</h2>
+<pre><code>              扇形统计图整理与复习 / 统计图的选择
+
+一、统计过程
+    收集数据 → 整理数据 → 描述数据 → 分析数据 → 作出判断、决策
+    描述数据：统计表、统计图（条形、折线、扇形）
+
+二、三类统计图
+    条形：看清数量多少，便于比较
+    折线：看清数量增减变化趋势
+    扇形：看清各部分与总体的百分比关系
+    选图：看数据特点和要回答的问题（条形看多少，折线看趋势，扇形看占比）
+
+三、扇形统计图计算
+    部分量 = 总量 × 百分比        总量 = 部分量 ÷ 百分比
+    百分比 = 部分量 ÷ 总量 × 100%</code></pre>
+<h2>6. 基础例题（3 道，带解答）</h2>
+<h3>例题 1（p51 练习八第 2 题：陆地地形面积）</h3>
+<p>题干：我国陆地领土面积约 960 万平方千米，山地占 33%、高原占 26%、盆地占 19%、平原占 12%、丘陵占 10%。各种地形的面积分别是多少万平方千米？合计多少？</p>
+<p>解答：山地 960×33% = 316.8（万平方千米）；高原 960×26% = 249.6（万平方千米）；盆地 960×19% = 182.4（万平方千米）；平原 960×12% = 115.2（万平方千米）；丘陵 960×10% = 96（万平方千米）。<br>合计 316.8+249.6+182.4+115.2+96 = 960（万平方千米）。<br>答：山地 316.8、高原 249.6、盆地 182.4、平原 115.2、丘陵 96（万平方千米），合计 960 万平方千米。</p>
+<h3>例题 2（整理复习：统计图的选择）</h3>
+<p>题干：某校图书角调查：① 2019—2023 年图书总量依次为 300、360、420、500、600 本；② 2023 年故事书占 40%、科技书占 25%、文艺书占 20%、其他占 15%；③ 2023 年故事书 240 本、科技书 150 本、文艺书 120 本、其他 90 本。三组数据分别选用哪种统计图更合适？</p>
+<p>解答：① 折线统计图，能直观看出图书总量逐年增多的变化趋势（条形图也能表示数量变化）；② 扇形统计图，能直观看出各类图书与总量之间的百分比关系（条形图也能表示百分比）；③ 条形统计图，能直观看出各类图书的具体本数（扇形图看不出具体数量）。</p>
+<h3>例题 3（p51 练习八第 1 题：空气成分）</h3>
+<p>题干：空气主要成分的体积所占百分比：氮气 78%、氧气 21%、其他 1%。（1）100 L 空气中含氧气多少升？（2）一间教室约 150 m³，合多少升？其中氧气大约有多少升？</p>
+<p>解答：（1）100×21% = 21（L）。<br>（2）150 m³ = 150000 L，150000×21% = 31500（L）。<br>答：100 L 空气中含氧气 21 L；150 m³ 合 150000 L，其中氧气大约有 31500 L。</p>
+<h2>7. 基础题型（3 类）</h2>
+<div class="table-wrap"><table><thead><tr><th>题型</th><th>识别特征</th><th>做法</th><th>示例</th></tr></thead><tbody><tr><td>扇形统计图计算（求部分量/总量/百分比）</td><td>给总量与百分比、部分量与百分比或部分量与总量</td><td>部分量 = 总量×百分比；总量 = 部分量÷百分比；百分比 = 部分量÷总量×100%；算后检验合计</td><td>960×33% = 316.8；5.42÷73.54% ≈ 7.37；20÷50 = 40%</td></tr><tr><td>统计图的选择与理由</td><td>问“哪种统计图最合适”并说明理由</td><td>看数据特点和要回答的问题：数量多少→条形；增减变化→折线；部分与总体百分比→扇形</td><td>逐年变化趋势→折线；各类占比→扇形；各班捐书多少→条形</td></tr><tr><td>统计图综合读图与百分数计算</td><td>结合统计图或数据求百分比、求一个数比另一个数多百分之几</td><td>先找准“单位 1”（总量或原数），再列式计算：（现在−原来）÷原来</td><td>(450−300)÷300 = 50%；370÷800 = 46.25%</td></tr></tbody></table></div>
+<h2>8. 易错点（3 条）</h2>
+<ol><li>扇形统计图中的百分比不是具体数量：如“故事书占 40%”不是 40 本，求具体本数要用“总量×百分比”（600×40% = 240 本）。</li><li>要表示具体数量多少却选扇形：扇形统计图能看出占比，不能直接看出具体数量；表示数量多少应选条形统计图。</li><li>要看变化趋势却选条形或扇形：要表示增减变化趋势应选折线统计图。</li></ol>
+<h2>9. 当堂练（4 题，带答案）</h2>
+<ol><li>某公园共有树木 1500 棵，其中柳树占 32%、杨树占 28%、松树占 24%、其他占 16%。四种树木各有多少棵？</li><li class="sub">答案：柳树 1500×32% = 480（棵），杨树 1500×28% = 420（棵），松树 1500×24% = 360（棵），其他 1500×16% = 240（棵）；检验合计 1500 棵。</li><li>某地 2019—2023 年森林面积依次为 120、125、132、140、150 万亩。要表示森林面积逐年变化趋势，选择哪种统计图最合适？为什么？</li><li class="sub">答案：折线统计图；折线统计图能直观表示数量的增减变化趋势。</li><li>某班 50 名学生上学到校方式：步行 20 人、家长接送 18 人、乘公交车 12 人。（1）三种方式人数各占全班的百分之几？（2）要表示三种方式人数占全班人数的百分比，选择哪种统计图最合适？</li><li class="sub">答案：（1）步行 20÷50 = 40%，家长接送 18÷50 = 36%，公交车 12÷50 = 24%，合计 100%；（2）扇形统计图。</li><li>下面各情境分别选择哪种统计图更合适？（1）表示某城市一周内每天最高气温的变化；（2）比较四个小组植树的棵数；（3）表示某品牌酸奶各营养成分占总质量的百分比。</li><li class="sub">答案：（1）折线统计图；（2）条形统计图；（3）扇形统计图。</li></ol>
+<h2>10. 课后作业（4 题，带答案，20 分钟内）</h2>
+<ol><li>某果园共有果树 2000 棵，苹果树占 40%、桃树占 25%、梨树占 20%、其他果树占 15%。（1）四种果树各有多少棵？（2）要表示各种果树占果树总数的百分比，选择哪种统计图最合适？</li><li class="sub">答案：（1）苹果 2000×40% = 800（棵）、桃 2000×25% = 500（棵）、梨 2000×20% = 400（棵）、其他 2000×15% = 300（棵）（检验合计 2000 棵）；（2）扇形统计图。</li><li>某超市 2020—2024 年营业额依次为 300、330、360、400、450 万元。（1）要表示营业额逐年变化趋势，选什么统计图最合适？（2）2024 年营业额比 2020 年多百分之几？</li><li class="sub">答案：（1）折线统计图；（2）(450−300)÷300 = 150÷300 = 50%。</li><li>2020 年我国原油消费总量中，进口原油约占 73.54%，国产原油约占 26.46%。进口原油约 5.42 亿吨。（1）2020 年我国原油消费总量约多少亿吨？（2）国产原油约多少亿吨？（得数保留两位小数）</li><li class="sub">答案：（1）5.42÷73.54% ≈ 7.37（亿吨）；（2）7.37−5.42 = 1.95（亿吨）（或 7.37×26.46% ≈ 1.95 亿吨）。</li><li>六年级四个班捐书数量：一班 80 本、二班 95 本、三班 110 本、四班 85 本。（1）要表示各班捐书的多少，选什么统计图最合适？（2）四个班共捐书多少本？这四个班的捐书总数占全校 800 本的百分之几？</li><li class="sub">答案：（1）条形统计图；（2）80+95+110+85 = 370（本），370÷800 = 46.25%。</li></ol>
+<h2>11. 本课动画</h2>
+<ul><li>动画编号：U2-02</li><li>文件名：<code>20_animations/unit-02/U2-02_统计图的选择与整理复习.html</code></li><li>使用时机：讲例 2（图书角数据选择统计图）时播放，动画用三组图书数据演示：总量变化选折线、各类占比选扇形、各类具体本数选条形；三种统计图的特点与选择依据</li><li>说明：动画内容以主控锁定的《动画任务卡-U2-02》为准，本教案不另写分镜。</li></ul>
+</article></main>
+</body>
+</html>

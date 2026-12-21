@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>圆柱的体积（定稿 v1.0） · 教案｜六年级下册数学基础课</title>
+<style>
+  :root { --ink:#1f2937; --muted:#64748b; --line:#e2e8f0; --blue:#2563eb; --bg:#f5f7fb; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.8 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; }
+  .topbar { position:sticky; top:0; z-index:5; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 22px; background:rgba(255,255,255,.96); border-bottom:1px solid var(--line); backdrop-filter:blur(8px); }
+  .topbar a { color:var(--blue); text-decoration:none; font-weight:600; font-size:14px; }
+  .topbar .actions { display:flex; gap:10px; align-items:center; }
+  .topbar button { border:1px solid #cbd5e1; background:#fff; color:var(--ink); border-radius:8px; padding:6px 12px; font-size:13px; cursor:pointer; }
+  .topbar button:hover { border-color:var(--blue); color:var(--blue); }
+  .crumb { color:var(--muted); font-size:13px; }
+  main { max-width:960px; margin:26px auto 64px; padding:0 18px; }
+  article { background:#fff; border:1px solid var(--line); border-radius:14px; padding:34px 42px 44px; box-shadow:0 4px 18px rgba(15,23,42,.04); }
+  h1 { font-size:28px; margin:0 0 18px; padding-bottom:14px; border-bottom:2px solid #dbeafe; }
+  h2 { font-size:20px; margin:30px 0 12px; padding-left:10px; border-left:4px solid var(--blue); }
+  h3 { font-size:17px; margin:22px 0 8px; color:#1e40af; }
+  h4 { font-size:16px; margin:18px 0 6px; }
+  p { margin:8px 0; }
+  ul, ol { padding-left:1.6em; margin:8px 0; }
+  li { margin:5px 0; }
+  li.sub { margin-left:1.1em; font-size:15px; color:#334155; }
+  hr { border:0; border-top:1px solid var(--line); margin:24px 0; }
+  blockquote { margin:12px 0; padding:8px 14px; border-left:3px solid #93c5fd; background:#eff6ff; color:#334155; }
+  code { background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:.92em; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; }
+  pre { background:#0f172a; color:#e2e8f0; padding:16px 18px; border-radius:10px; overflow:auto; line-height:1.6; }
+  pre code { background:none; padding:0; color:inherit; font-size:13px; }
+  .table-wrap { overflow-x:auto; margin:12px 0; }
+  table { border-collapse:collapse; width:100%; font-size:15px; }
+  th, td { border:1px solid var(--line); padding:8px 11px; text-align:left; vertical-align:top; }
+  th { background:#eff6ff; color:#1e3a8a; }
+  a { color:var(--blue); }
+  @media print {
+    body { background:#fff; font-size:12.5pt; }
+    .topbar { display:none; }
+    main { max-width:none; margin:0; padding:0; }
+    article { border:0; box-shadow:none; padding:0; }
+    h2, h3 { break-after:avoid; }
+    table, pre, blockquote { break-inside:avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div><a href="/g6b/basic/">← 六下基础课</a> <span class="crumb"> / 第 3 单元 圆柱与圆锥</span></div>
+  <div class="actions"><button onclick="window.print()">打印教案</button></div>
+</div>
+<main><article>
+<h1>圆柱的体积（定稿 v1.0）</h1>
+<h2>1. 基本信息</h2>
+<div class="table-wrap"><table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>课题</td><td>圆柱的体积</td></tr><tr><td>课时</td><td>1 课时，40 分钟</td></tr><tr><td>教材页码</td><td>2027 春人教版数学六年级下册 p60–62（p59 练习六“综合运用”不新授）</td></tr><tr><td>课型</td><td>新授</td></tr></tbody></table></div>
+<h2>2. 教学目标（3 条）</h2>
+<ol><li>经历把圆柱切拼成近似长方体的过程，说出转化前后底面积、高的对应关系，推导并记住 V＝Sh＝πr²h。</li><li>会求圆柱的体积，能正确进行直径、周长与半径的转化以及 cm³、dm³、mL、L 的单位换算。</li><li>能用圆柱体积解决杯子、水井、粮囤等实际问题，会用“倒置后水的体积不变”求瓶子容积。</li></ol>
+<h2>3. 核心概念与公式（5 条）</h2>
+<ul><li><strong>转化</strong>：把圆柱的底面分成许多相等的扇形，沿扇形把圆柱切开，可以拼成一个近似的长方体。</li><li><strong>对应关系</strong>：近似长方体的底面积＝圆柱的底面积，高＝圆柱的高；长方体体积＝底面积×高，所以圆柱体积＝底面积×高。</li><li><strong>公式</strong>：V＝Sh；已知底面半径 r 和高 h 时，S＝πr²，V＝πr²h。</li><li><strong>方法</strong>：求体积先求底面积（已知直径先求半径），再乘高；容积从里面量，1 L＝1000 mL，1 mL＝1 cm³，1 L＝1 dm³。</li><li><strong>不规则瓶子</strong>：倒置后水的体积不变，无水部分变成规则圆柱；瓶子容积＝有水部分体积＋无水部分体积，可写成 V＝πr²×(正放水高＋倒置空高)。</li></ul>
+<h2>4. 教学流程（40 分钟）</h2>
+<div class="table-wrap"><table><thead><tr><th>环节</th><th>内容</th><th>时间</th></tr></thead><tbody><tr><td>导入</td><td>复习长方体体积、圆面积转化，提出圆柱体积怎么求</td><td>3 分钟</td></tr><tr><td>讲解/探究</td><td>切拼转化、对应关系、推导 V＝Sh＝πr²h、单位换算</td><td>15 分钟</td></tr><tr><td>例题</td><td>例 1 木料；例 2 杯子装牛奶；例 3 瓶子容积（例 2 前播放动画）</td><td>10 分钟</td></tr><tr><td>基础练习</td><td>当堂练 1–4 题</td><td>9 分钟</td></tr><tr><td>小结</td><td>梳理板书，布置作业</td><td>3 分钟</td></tr></tbody></table></div>
+<h3>环节一　导入</h3>
+<ul><li>教师活动：提问：长方体、正方体的体积怎样计算？圆的面积公式是怎样推导的？圆柱的体积能不能也用“转化”的方法求？板书课题。</li><li>学生活动：口答长方体体积 V＝Sh、圆切拼成近似长方形，猜想圆柱可转化成学过的立体图形。</li></ul>
+<h3>环节二　讲解/探究</h3>
+<ul><li>教师活动：</li><li class="sub"><strong>切拼转化（5 分钟）</strong>：把圆柱的底面分成许多相等的扇形，沿扇形把圆柱切开，可以拼成一个近似的长方体（分得越细，越接近长方体）。</li><li class="sub"><strong>对应关系与公式（6 分钟）</strong>：近似长方体的底面积＝圆柱的底面积，高＝圆柱的高；长方体体积＝底面积×高，所以圆柱体积＝底面积×高，V＝Sh；已知底面半径 r 和高 h 时，S＝πr²，V＝πr²h。</li><li class="sub"><strong>方法与单位（4 分钟）</strong>：求体积先求底面积（已知直径先求半径），再乘高；容积从里面量，1 L＝1000 mL，1 mL＝1 cm³，1 L＝1 dm³。</li><li>学生活动：观察切拼过程，指一说一：长方体的底面积、高分别对应圆柱的什么；口述 V＝Sh＝πr²h；口答单位换算。</li></ul>
+<h3>环节三　例题</h3>
+<ul><li>教师活动：出示例 1，直接代入 V＝Sh；出示例 2 前播放动画（见第 11 节），动画用底面半径 3 cm、高 8 cm 的圆柱演示底面分扇形切开→拼成近似长方体（底面积不变、高不变）→推导 V＝Sh＝πr²h 并求体积 226.08 cm³，再讲例 2：由直径求半径、底面积和容积 502.4 cm³＝502.4 mL，与 2 袋牛奶 480 mL 比较；出示例 3，说明倒置后水的体积不变，无水部分变成高 18 cm 的圆柱，容积＝底面积×(7＋18)，强调 18 cm 是无水部分的高，不是瓶子的总高。</li><li>学生活动：独立计算，同桌互查；口述例 3 的转化思路。</li></ul>
+<h3>环节四　基础练习</h3>
+<ul><li>题目：当堂练第 1–4 题（见第 9 节）：已知半径求体积、已知底面积求体积、水井挖土、水桶容积（升）。</li><li>反馈要点：是否先求底面积；直径是否先除以 2 再平方；单位换算是否正确（1 dm³＝1 L）；容积是否从里面量。</li></ul>
+<h3>环节五　小结</h3>
+<ul><li>板书梳理：圆柱怎样转化成近似长方体？转化前后什么不变？体积公式是什么？求瓶子容积的关键是什么？</li><li>作业：第 10 节 4 题（20 分钟内完成）。</li></ul>
+<h2>5. 板书设计</h2>
+<pre><code>                          圆柱的体积
+
+一、转化：底面分成许多相等的扇形 → 沿扇形切开 → 拼成近似长方体
+
+二、对应关系
+    长方体的底面积 = 圆柱的底面积 S
+    长方体的高 = 圆柱的高 h
+    长方体体积 = 底面积 × 高  →  圆柱体积 V = S h
+
+三、公式
+    V = S h = πr²h
+    先求底面积，再乘高；已知直径先求半径 r = d ÷ 2
+
+四、单位：1 L = 1000 mL    1 mL = 1 cm³    1 L = 1 dm³
+
+五、例 3 瓶子：倒置后水的体积不变
+    容积 = 底面积 ×(正放水高 + 倒置空高)
+         = 3.14×(8÷2)²×(7+18) = 3.14×16×25 = 1256（mL）</code></pre>
+<h2>6. 基础例题（3 道，带解答）</h2>
+<h3>例题 1（p61 做一做第 1 题：圆柱形木料）</h3>
+<p>题干：一根圆柱形木料，底面积是 75 cm²，长是 90 cm。它的体积是多少？</p>
+<p>解答：V＝Sh＝75×90＝6750（cm³）。<br>答：它的体积是 6750 cm³。</p>
+<h3>例题 2（p61 例 2：杯子装牛奶）</h3>
+<p>题干：一个杯子的底面直径是 8 cm，高是 10 cm（从里面量）；一袋牛奶 240 mL。这个杯子能不能装下 2 袋这样的牛奶？</p>
+<p>解答：<br>底面积：3.14×(8÷2)²＝3.14×16＝50.24（cm²）<br>容积：50.24×10＝502.4（cm³）＝502.4（mL）<br>2 袋牛奶：240×2＝480（mL）<br>502.4＞480<br>答：这个杯子能装下 2 袋这样的牛奶。</p>
+<h3>例题 3（p62 例 3：瓶子容积）</h3>
+<p>题干：一个底面内直径是 8 cm 的瓶子里，水的高度是 7 cm；把瓶盖拧紧倒置放平，无水部分是圆柱形，高度是 18 cm。这个瓶子的容积是多少？</p>
+<p>解答：<br>3.14×(8÷2)²×7＋3.14×(8÷2)²×18<br>＝3.14×16×(7＋18)<br>＝3.14×16×25<br>＝1256（cm³）<br>＝1256（mL）<br>答：这个瓶子的容积是 1256 mL。<br>（倒置后水的体积不变，无水部分变成规则圆柱；18 cm 是无水部分的高，不是瓶子的总高。）</p>
+<h2>7. 基础题型（3 类）</h2>
+<div class="table-wrap"><table><thead><tr><th>题型</th><th>识别特征</th><th>做法</th><th>示例</th></tr></thead><tbody><tr><td>直接已知底面积和高求体积</td><td>给出底面积 S 和高 h</td><td>V＝Sh，直接相乘</td><td>S＝75 cm²、h＝90 cm：V＝75×90＝6750 cm³</td></tr><tr><td>已知半径/直径/周长和高求体积</td><td>给出 r、d 或 C 与高 h</td><td>先求底面积：r 已知用 S＝πr²；d 先求 r＝d÷2；C 先求 r＝C÷2π；再 V＝Sh</td><td>r＝4 cm、h＝10 cm：S＝50.24 cm²，V＝502.4 cm³；d＝6 dm、h＝8 dm：V＝226.08 dm³＝226.08 L</td></tr><tr><td>圆柱形容器/瓶子容积（含倒置瓶子、单位换算）</td><td>问“能装多少”“容积是多少”，或倒置瓶子</td><td>容积从里面量；1 mL＝1 cm³、1 L＝1000 mL；倒置瓶子：容积＝底面积×(正放水高＋倒置空高)</td><td>d＝8 cm，水高 7 cm、倒置空高 18 cm：3.14×16×(7＋18)＝1256 cm³＝1256 mL</td></tr></tbody></table></div>
+<h2>8. 易错点（3 条）</h2>
+<ol><li>把侧面积公式“底面周长×高”当作体积公式：侧面积是 2πrh（或 Ch），体积是底面积×高＝πr²h，两者不要混。</li><li>已知直径求体积忘记除以 2 再平方（或漏平方）：应先求 r＝d÷2，再算 S＝πr²，最后 V＝Sh；不能把直径直接代入 πr²h。</li><li>瓶子问题把倒置无水高 18 cm 当成瓶子总高：应把正放水高 7 cm 与倒置空高 18 cm 相加，容积＝底面积×(7＋18)＝1256 mL，不是底面积×18。</li></ol>
+<h2>9. 当堂练（4 题，带答案）</h2>
+<ol><li>一个圆柱的底面半径是 4 cm，高是 10 cm。求它的体积。</li><li class="sub">答案：底面积 3.14×4²＝50.24（cm²）；体积 50.24×10＝502.4（cm³）。</li><li>一个圆柱的底面积是 28.26 dm²，高是 6 dm。求它的体积。</li><li class="sub">答案：V＝Sh＝28.26×6＝169.56（dm³）。</li><li>挖一口圆柱形水井，地面以下的井深是 10 m，底面直径是 1 m。挖出的土有多少立方米？</li><li class="sub">答案：半径 1÷2＝0.5（m）；体积 3.14×0.5²×10＝3.14×0.25×10＝7.85（m³）。</li><li>一个圆柱形水桶，从里面量底面直径是 6 dm，高是 8 dm。这个水桶最多能装水多少升？</li><li class="sub">答案：半径 6÷2＝3（dm）；体积 3.14×3²×8＝3.14×9×8＝226.08（dm³）＝226.08（L）。</li></ol>
+<h2>10. 课后作业（4 题，带答案，20 分钟内）</h2>
+<ol><li>一个圆柱的底面周长是 12.56 dm，高是 5 dm。求它的体积。</li><li class="sub">答案：半径 12.56÷3.14÷2＝2（dm）；底面积 3.14×2²＝12.56（dm²）；体积 12.56×5＝62.8（dm³）。</li><li>一个圆柱的底面积是 18.84 cm²，高是 7 cm。求它的体积。</li><li class="sub">答案：V＝18.84×7＝131.88（cm³）。</li><li>一个圆柱形粮囤，从里面量底面直径是 4 m，高是 2.5 m。每立方米稻谷约重 600 kg，这个粮囤大约能装稻谷多少千克？</li><li class="sub">答案：半径 4÷2＝2（m）；体积 3.14×2²×2.5＝3.14×4×2.5＝31.4（m³）；质量 31.4×600＝18840（kg）。</li><li>一个瓶子的下半部是圆柱形，内底面直径是 6 cm。瓶内水高 8 cm；把瓶盖拧紧倒置放平，无水部分高 12 cm。这个瓶子的容积是多少毫升？</li><li class="sub">答案：半径 6÷2＝3（cm）；底面积 3.14×3²＝28.26（cm²）；容积 28.26×(8＋12)＝28.26×20＝565.2（cm³）＝565.2（mL）。</li></ol>
+<h2>11. 本课动画</h2>
+<ul><li>动画编号：U3-02</li><li>文件名：<code>20_animations/unit-03/U3-02_圆柱的体积.html</code></li><li>使用时机：讲例 2 之前播放，动画用“底面半径 3 cm、高 8 cm 的圆柱”演示：底面分扇形切开 → 拼成近似长方体（底面积不变、高不变）→ 推导 V＝Sh＝πr²h 并求体积 226.08 cm³</li><li>说明：动画内容以主控锁定的《动画任务卡-U3-02》为准，本教案不另写分镜。</li></ul>
+</article></main>
+</body>
+</html>

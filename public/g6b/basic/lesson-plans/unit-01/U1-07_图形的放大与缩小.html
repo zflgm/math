@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>图形的放大与缩小（定稿 v1.0） · 教案｜六年级下册数学基础课</title>
+<style>
+  :root { --ink:#1f2937; --muted:#64748b; --line:#e2e8f0; --blue:#2563eb; --bg:#f5f7fb; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.8 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; }
+  .topbar { position:sticky; top:0; z-index:5; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 22px; background:rgba(255,255,255,.96); border-bottom:1px solid var(--line); backdrop-filter:blur(8px); }
+  .topbar a { color:var(--blue); text-decoration:none; font-weight:600; font-size:14px; }
+  .topbar .actions { display:flex; gap:10px; align-items:center; }
+  .topbar button { border:1px solid #cbd5e1; background:#fff; color:var(--ink); border-radius:8px; padding:6px 12px; font-size:13px; cursor:pointer; }
+  .topbar button:hover { border-color:var(--blue); color:var(--blue); }
+  .crumb { color:var(--muted); font-size:13px; }
+  main { max-width:960px; margin:26px auto 64px; padding:0 18px; }
+  article { background:#fff; border:1px solid var(--line); border-radius:14px; padding:34px 42px 44px; box-shadow:0 4px 18px rgba(15,23,42,.04); }
+  h1 { font-size:28px; margin:0 0 18px; padding-bottom:14px; border-bottom:2px solid #dbeafe; }
+  h2 { font-size:20px; margin:30px 0 12px; padding-left:10px; border-left:4px solid var(--blue); }
+  h3 { font-size:17px; margin:22px 0 8px; color:#1e40af; }
+  h4 { font-size:16px; margin:18px 0 6px; }
+  p { margin:8px 0; }
+  ul, ol { padding-left:1.6em; margin:8px 0; }
+  li { margin:5px 0; }
+  li.sub { margin-left:1.1em; font-size:15px; color:#334155; }
+  hr { border:0; border-top:1px solid var(--line); margin:24px 0; }
+  blockquote { margin:12px 0; padding:8px 14px; border-left:3px solid #93c5fd; background:#eff6ff; color:#334155; }
+  code { background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:.92em; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; }
+  pre { background:#0f172a; color:#e2e8f0; padding:16px 18px; border-radius:10px; overflow:auto; line-height:1.6; }
+  pre code { background:none; padding:0; color:inherit; font-size:13px; }
+  .table-wrap { overflow-x:auto; margin:12px 0; }
+  table { border-collapse:collapse; width:100%; font-size:15px; }
+  th, td { border:1px solid var(--line); padding:8px 11px; text-align:left; vertical-align:top; }
+  th { background:#eff6ff; color:#1e3a8a; }
+  a { color:var(--blue); }
+  @media print {
+    body { background:#fff; font-size:12.5pt; }
+    .topbar { display:none; }
+    main { max-width:none; margin:0; padding:0; }
+    article { border:0; box-shadow:none; padding:0; }
+    h2, h3 { break-after:avoid; }
+    table, pre, blockquote { break-inside:avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div><a href="/g6b/basic/">← 六下基础课</a> <span class="crumb"> / 第 1 单元 比例</span></div>
+  <div class="actions"><button onclick="window.print()">打印教案</button></div>
+</div>
+<main><article>
+<h1>图形的放大与缩小（定稿 v1.0）</h1>
+<h2>1. 基本信息</h2>
+<div class="table-wrap"><table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>课题</td><td>图形的放大与缩小</td></tr><tr><td>课时</td><td>1 课时，40 分钟</td></tr><tr><td>教材页码</td><td>2027 春人教版数学六年级下册 p21–24（新授 p21–22；p23–24 练习四为综合练习，本课不逐题展开）</td></tr><tr><td>课型</td><td>新授</td></tr></tbody></table></div>
+<h2>2. 教学目标（3 条）</h2>
+<ol><li>结合放大镜、照片放大缩小生活情境，说出图形放大与缩小的特点：形状不变，大小变了。</li><li>理解按 2:1 放大、按 1:2 缩小的含义，会在方格纸上按比画出放大或缩小后的图形，正确算出各边与周长的变化。</li><li>能说明放大或缩小后内角不变、形状不变，每条边和周长都按同一个比同时变化。</li></ol>
+<h2>3. 核心概念与公式（5 条）</h2>
+<ul><li><strong>按 2:1 放大</strong>：把各条边放大到原来的 2 倍，放大后的边长:原来的边长 = 2:1。<strong>按 1:2 缩小</strong>：把各条边缩小到原来的 1/2，缩小后的边长:原来的边长 = 1:2。</li><li><strong>变与不变</strong>：放大或缩小后的图形，内角不变，形状不变，大小变了；每条边和周长都按同一个比同时变化。</li><li><strong>画法</strong>：数原图每条边占几格 → 每条边乘同一个倍数 → 在方格纸上按新格数画图。</li><li><strong>直角三角形</strong>：两条直角边 4 格、3 格，斜边 5 格；按 2:1 放大后两条直角边 8 格、6 格，斜边 10 格（斜边也变为原来的 2 倍）。</li><li><strong>连续变化</strong>：正方形边长 6 格按 1:3 缩小得 2 格；长方形长 8 格、宽 4 格按 1:4 缩小得长 2 格、宽 1 格；直角三角形直角边 8 格、6 格按 1:2 缩小回 4 格、3 格。</li></ul>
+<h2>4. 教学流程（40 分钟）</h2>
+<div class="table-wrap"><table><thead><tr><th>环节</th><th>内容</th><th>时间</th></tr></thead><tbody><tr><td>导入</td><td>放大镜、照片放大缩小等生活情境</td><td>4 分钟</td></tr><tr><td>讲解/探究</td><td>按 2:1 放大、按 1:2 缩小的含义；方格画法；三个图形放大；观察变与不变</td><td>15 分钟</td></tr><tr><td>例题</td><td>例 1 正方形；例 2 长方形放大再缩小；播放动画讲例 3 直角三角形</td><td>10 分钟</td></tr><tr><td>基础练习</td><td>当堂练 1–4 题</td><td>8 分钟</td></tr><tr><td>小结</td><td>梳理板书，布置作业</td><td>3 分钟</td></tr></tbody></table></div>
+<h3>环节一　导入</h3>
+<ul><li>教师活动：出示放大镜看报纸、放映机投画面、复印机复印文件等情境，提问：这些现象中图形的什么变了、什么没变？引导说出“形状不变，大小变了”，揭示按一定的比放大或缩小，板书课题。</li><li>学生活动：观察情境，说出“形状不变，大小变了”。</li></ul>
+<h3>环节二　讲解/探究</h3>
+<ul><li>教师活动：</li><li class="sub"><strong>按 2:1 放大（5 分钟）</strong>：按 2:1 放大就是把各条边放大到原来的 2 倍，放大后的边长:原来的边长 = 2:1；2:1 表示新图是原图的 2 倍，不是每条边多 2 格（边长 3 格放大后 3×2 = 6 格）。按 1:2 缩小就是各边缩小到原来的 1/2，缩小后的边长:原来的边长 = 1:2。</li><li class="sub"><strong>方格画法（5 分钟）</strong>：归纳三步：数原图每条边占几格 → 每条边乘同一个倍数 → 按新格数画图。依次完成：正方形边长 3 格放大得 6 格；长方形长 4 格、宽 2 格放大得 8 格、4 格；直角三角形直角边 4 格、3 格（斜边 5 格）放大得 8 格、6 格，斜边 10 格（先画两条直角边，再连两端点）。</li><li class="sub"><strong>观察变与不变（5 分钟）</strong>：对比原图与放大图：内角不变，形状不变，大小变了；每条边和周长都放大到原来的 2 倍，斜边也变为原来的 2 倍。反过来缩小：边长 6 格的正方形按 1:3 得 2 格；长 8 格、宽 4 格的长方形按 1:4 得 2 格、1 格；直角边 8 格、6 格的三角形按 1:2 缩回 4 格、3 格。</li><li>学生活动：口答放大、缩小后的格数；在方格纸上画图；说出“内角不变、形状不变、大小变了，边和周长按同一个比变化”。</li></ul>
+<h3>环节三　例题</h3>
+<ul><li>教师活动：出示例 1，算 3×2 = 6（格），画边长 6 格的正方形，再算周长 3×4 = 12（格）、6×4 = 24（格）、24÷12 = 2；出示例 2，算 4×2 = 8（格）、2×2 = 4（格），再算 8×1/4 = 2（格）、4×1/4 = 1（格）；讲例 3 时播放动画（见第 11 节），动画完整演示按 2:1 放大直角三角形（直角边 4 格、3 格 → 8 格、6 格，斜边 5 格 → 10 格），引导观察内角不变、形状不变、边长和周长变为原来的 2 倍，再算 4×2 = 8、3×2 = 6、5×2 = 10 验证。</li><li>学生活动：独立计算、画图，同桌互查；看动画说出变与不变。</li></ul>
+<h3>环节四　基础练习</h3>
+<ul><li>题目：当堂练第 1–4 题（见第 9 节）：连续放大再缩小、正方形缩小、三角形放大、判断。</li><li>反馈要点：是否用“乘比”而不是“加格数”；缩小是否乘分数；三条边（含斜边）是否都按同一比变化；周长是否同倍变化；判断理由是否说清。</li></ul>
+<h3>环节五　小结</h3>
+<ul><li>板书梳理：按 2:1 放大、按 1:2 缩小各表示什么？放大或缩小后什么变了、什么没变？怎样画？</li><li>作业布置：第 10 节 4 题（20 分钟内完成）。</li></ul>
+<h2>5. 板书设计</h2>
+<pre><code>                    图形的放大与缩小
+
+一、按 2:1 放大：各边放大到原来的 2 倍
+    放大后的边长 : 原来的边长 = 2:1
+    按 1:2 缩小：各边缩小到原来的 1/2
+    缩小后的边长 : 原来的边长 = 1:2
+
+二、画法
+    数原图每条边占几格 → 每条边乘同一个倍数 → 按新格数画图
+
+三、例 1 正方形 3 格 → 3×2 = 6（格）
+    周长 3×4 = 12（格）→ 6×4 = 24（格），24÷12 = 2（2 倍）
+
+四、例 2 长方形 长 4 格、宽 2 格
+    按 2:1 放大：4×2 = 8（格），2×2 = 4（格）
+    再按 1:4 缩小：8×1/4 = 2（格），4×1/4 = 1（格）
+
+五、例 3 直角三角形 直角边 4 格、3 格，斜边 5 格
+    按 2:1 放大：4×2 = 8，3×2 = 6，5×2 = 10
+    内角不变，形状不变，大小变了；边、周长都变为原来的 2 倍</code></pre>
+<h2>6. 基础例题（3 道，带解答）</h2>
+<h3>例题 1</h3>
+<p>题干：在方格纸上，一个正方形的边长是 3 格。把它按 2:1 放大，边长是多少格？画出放大后的正方形，并算一算放大后的周长是原来的几倍。</p>
+<p>解答：3×2 = 6（格），画边长 6 格的正方形。原周长 3×4 = 12（格），放大后周长 6×4 = 24（格），24÷12 = 2，是原来的 2 倍。内角不变，形状不变，大小变了。</p>
+<h3>例题 2</h3>
+<p>题干：在方格纸上，一个长方形的长是 4 格、宽是 2 格。把它按 2:1 放大，长和宽各是多少格？如果把放大后的长方形再按 1:4 缩小，得到的长方形长和宽各是多少格？</p>
+<p>解答：4×2 = 8（格），2×2 = 4（格）；8×1/4 = 2（格），4×1/4 = 1（格）。放大后长 8 格、宽 4 格；再缩小后长 2 格、宽 1 格。</p>
+<h3>例题 3</h3>
+<p>题干：在方格纸上，一个直角三角形的两条直角边分别是 4 格和 3 格，斜边长 5 格。把它按 2:1 放大，两条直角边和斜边各是多少？放大后的图形与原来相比，内角、边长、周长和形状怎样变化？</p>
+<p>解答：4×2 = 8（格），3×2 = 6（格），5×2 = 10（格）。两条直角边是 8 格和 6 格，斜边是 10 格。内角不变；对应边长和周长都变为原来的 2 倍；形状不变，大小变了。斜边也变为原来的 2 倍。</p>
+<h2>7. 基础题型（3 类）</h2>
+<div class="table-wrap"><table><thead><tr><th>题型</th><th>识别特征</th><th>做法</th><th>示例</th></tr></thead><tbody><tr><td>按比求放大或缩小后的边长</td><td>给出原边长和比</td><td>每条边乘同一个倍数：按 a:1 放大乘 a，按 1:b 缩小乘 1/b</td><td>边长 3 格按 2:1 放大：3×2 = 6（格）；边长 8 格按 1:4 缩小：8×1/4 = 2（格）</td></tr><tr><td>连续放大再缩小</td><td>有两个比，分两步变化</td><td>按顺序一步一步乘：先算第一步的各边，再用第一步的结果乘第二个倍数</td><td>直角边 2 格、1 格先按 4:1 放大再按 1:2 缩小：2×4 = 8，1×4 = 4；8×1/2 = 4，4×1/2 = 2，最后是 4 格、2 格</td></tr><tr><td>判断变化</td><td>问内角、边长、周长、形状什么变了什么没变</td><td>内角不变、形状不变、大小变了；每条边和周长都按同一个比同时变化</td><td>按 2:1 放大：对应边和周长都变为原来的 2 倍，内角、形状不变</td></tr></tbody></table></div>
+<h2>8. 易错点（3 条）</h2>
+<ol><li>把“按 2:1 放大”理解成每条边增加 2 格：正确是每条边乘 2，如边长 3 格放大后是 3×2 = 6（格），不是 3+2 = 5（格）。</li><li>把“按 1:2 缩小”理解成扩大 2 倍：正确是缩小到原来的 1/2，如边长 6 格缩小后是 6×1/2 = 3（格）。</li><li>只改变长或只改变一条边，忘记宽、高、斜边和周长也要按同一个比变化；或误以为放大后内角会变大：放大或缩小后内角不变、形状不变，每条边和周长都按同一个比同时变化。</li></ol>
+<h2>9. 当堂练（4 题，带答案）</h2>
+<ol><li>在方格纸上，一个直角三角形的两条直角边分别是 2 格和 1 格。先按 4:1 把这个三角形放大，再把放大后的三角形按 1:2 缩小。最后得到的两条直角边各是多少格？</li><li class="sub">答案：2×4 = 8（格），1×4 = 4（格）；8×1/2 = 4（格），4×1/2 = 2（格）。最后两条直角边分别是 4 格和 2 格。</li><li>一个正方形的边长是 5 cm。把它按 1:2 缩小后，边长是多少厘米？周长是多少厘米？缩小后的周长是原来的几分之几？</li><li class="sub">答案：5×1/2 = 2.5（cm），2.5×4 = 10（cm）；原来周长 5×4 = 20（cm），10÷20 = 1/2。缩小后的边长是 2.5 cm，周长是 10 cm，缩小后的周长是原来的 1/2。</li><li>一个直角三角形的两条直角边分别是 3 cm 和 4 cm，斜边是 5 cm。把它按 3:1 放大后，三条边分别长多少厘米？周长是原来的几倍？</li><li class="sub">答案：3×3 = 9（cm），4×3 = 12（cm），5×3 = 15（cm）；原来周长 3+4+5 = 12（cm），放大后周长 9+12+15 = 36（cm），36÷12 = 3。三条边分别长 9 cm、12 cm、15 cm，周长是原来的 3 倍。</li><li>判断（对的打“√”，错的打“×”）：</li></ol>
+<p>   （1）把图形按 2:1 放大，就是给每条边添上 2 格。（　）<br>   （2）一个正方形按 1:3 缩小后，仍是正方形。（　）<br>   （3）把一个图形按 4:1 放大，它的每条边和周长都变为原来的 4 倍。（　）</p>
+<ul><li class="sub">答案：（1）×（2）√（3）√</li></ul>
+<h2>10. 课后作业（4 题，带答案，20 分钟内）</h2>
+<ol><li>填空：（1）按 3:1 放大，就是把各边放大到原来的（　）倍；按 1:4 缩小，就是把各边缩小到原来的（　）。（2）图形放大或缩小后，形状（　），大小（　）。（3）正方形的边长扩大到原来的 2 倍，周长扩大到原来的（　）倍。</li><li class="sub">答案：（1）3；1/4。（2）不变；变了。（3）2。</li><li>在方格纸上，一个长方形的长是 8 格、宽是 4 格。把它按 1:2 缩小后，长和宽各是多少格？缩小后的长方形与原长方形相比，形状变了吗？</li><li class="sub">答案：8×1/2 = 4（格），4×1/2 = 2（格）；长 4 格、宽 2 格，形状不变，大小变了。</li><li>一个正方形的边长是 4 cm，把它按 3:1 放大后，边长是多少厘米？周长是多少厘米？</li><li class="sub">答案：4×3 = 12（cm），12×4 = 48（cm）。边长是 12 cm，周长是 48 cm。</li><li>一个直角三角形的两条直角边分别是 6 cm 和 8 cm，斜边是 10 cm。把它按 1:2 缩小后，三条边分别长多少厘米？</li><li class="sub">答案：6×1/2 = 3（cm），8×1/2 = 4（cm），10×1/2 = 5（cm）；三条边分别长 3 cm、4 cm、5 cm。</li></ol>
+<h2>11. 本课动画</h2>
+<ul><li>动画编号：U1-07</li><li>文件名：<code>20_animations/unit-01/U1-07_图形的放大与缩小.html</code></li><li>使用时机：讲例 3 时播放，动画完整演示按 2:1 放大直角三角形（两条直角边 4 格、3 格 → 8 格、6 格，斜边 5 格 → 10 格），辅助观察内角不变、形状不变与边长、周长变为原来的 2 倍</li><li>说明：动画内容以主控锁定的《动画任务卡-U1-07》为准，本教案不另写分镜。</li></ul>
+</article></main>
+</body>
+</html>

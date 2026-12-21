@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>扇形统计图的认识、读图与计算（定稿 v1.0） · 教案｜六年级下册数学基础课</title>
+<style>
+  :root { --ink:#1f2937; --muted:#64748b; --line:#e2e8f0; --blue:#2563eb; --bg:#f5f7fb; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.8 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; }
+  .topbar { position:sticky; top:0; z-index:5; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 22px; background:rgba(255,255,255,.96); border-bottom:1px solid var(--line); backdrop-filter:blur(8px); }
+  .topbar a { color:var(--blue); text-decoration:none; font-weight:600; font-size:14px; }
+  .topbar .actions { display:flex; gap:10px; align-items:center; }
+  .topbar button { border:1px solid #cbd5e1; background:#fff; color:var(--ink); border-radius:8px; padding:6px 12px; font-size:13px; cursor:pointer; }
+  .topbar button:hover { border-color:var(--blue); color:var(--blue); }
+  .crumb { color:var(--muted); font-size:13px; }
+  main { max-width:960px; margin:26px auto 64px; padding:0 18px; }
+  article { background:#fff; border:1px solid var(--line); border-radius:14px; padding:34px 42px 44px; box-shadow:0 4px 18px rgba(15,23,42,.04); }
+  h1 { font-size:28px; margin:0 0 18px; padding-bottom:14px; border-bottom:2px solid #dbeafe; }
+  h2 { font-size:20px; margin:30px 0 12px; padding-left:10px; border-left:4px solid var(--blue); }
+  h3 { font-size:17px; margin:22px 0 8px; color:#1e40af; }
+  h4 { font-size:16px; margin:18px 0 6px; }
+  p { margin:8px 0; }
+  ul, ol { padding-left:1.6em; margin:8px 0; }
+  li { margin:5px 0; }
+  li.sub { margin-left:1.1em; font-size:15px; color:#334155; }
+  hr { border:0; border-top:1px solid var(--line); margin:24px 0; }
+  blockquote { margin:12px 0; padding:8px 14px; border-left:3px solid #93c5fd; background:#eff6ff; color:#334155; }
+  code { background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:.92em; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; }
+  pre { background:#0f172a; color:#e2e8f0; padding:16px 18px; border-radius:10px; overflow:auto; line-height:1.6; }
+  pre code { background:none; padding:0; color:inherit; font-size:13px; }
+  .table-wrap { overflow-x:auto; margin:12px 0; }
+  table { border-collapse:collapse; width:100%; font-size:15px; }
+  th, td { border:1px solid var(--line); padding:8px 11px; text-align:left; vertical-align:top; }
+  th { background:#eff6ff; color:#1e3a8a; }
+  a { color:var(--blue); }
+  @media print {
+    body { background:#fff; font-size:12.5pt; }
+    .topbar { display:none; }
+    main { max-width:none; margin:0; padding:0; }
+    article { border:0; box-shadow:none; padding:0; }
+    h2, h3 { break-after:avoid; }
+    table, pre, blockquote { break-inside:avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div><a href="/g6b/basic/">← 六下基础课</a> <span class="crumb"> / 第 2 单元 扇形统计图</span></div>
+  <div class="actions"><button onclick="window.print()">打印教案</button></div>
+</div>
+<main><article>
+<h1>扇形统计图的认识、读图与计算（定稿 v1.0）</h1>
+<h2>1. 基本信息</h2>
+<div class="table-wrap"><table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>课题</td><td>扇形统计图的认识、读图与计算</td></tr><tr><td>课时</td><td>1 课时，40 分钟</td></tr><tr><td>教材页码</td><td>2027 春人教版数学六年级下册 p40–48（核心新授 p40–43，练习七选基础题）</td></tr><tr><td>课型</td><td>新授</td></tr></tbody></table></div>
+<h2>2. 教学目标（3 条）</h2>
+<ol><li>认识扇形统计图，说出“整个圆表示总数量（100%），扇形表示各部分占总数的百分比”，知道所有百分比之和是 100%。</li><li>会求百分比，能根据总量和百分比求部分量、根据部分量和百分比求总量，并解决相关实际问题。</li><li>能根据数据特点选择合适的统计图：数量多少用条形，变化趋势用折线，部分与总体的百分比关系用扇形。</li></ol>
+<h2>3. 核心概念与公式（5 条）</h2>
+<ul><li><strong>扇形统计图</strong>：整个圆表示总数量（100%），扇形表示各部分数量占总数的百分比；扇形越大，所占百分比越大；所有百分比之和是 100%。</li><li><strong>公式</strong>：百分比 = 部分量 ÷ 总量 × 100%；部分量 = 总量 × 百分比；总量 = 部分量 ÷ 百分比。</li><li><strong>例 1</strong>：200 名学生上学方式：步行 45 人（22.5%）、校车 80 人（40%）、公交车 25 人（12.5%）、私家车 18 人（9%）、其他 32 人（16%）；步行、校车、公交合计至少占 75%。</li><li><strong>例 2</strong>：250 g 牛奶，蛋白质 5%、脂肪 4%，蛋白质 250×5% = 12.5（g），脂肪 250×4% = 10（g）。</li><li><strong>统计图选择</strong>：数量多少用条形统计图；增减变化趋势用折线统计图；各部分与总体的百分比关系用扇形统计图。</li></ul>
+<h2>4. 教学流程（40 分钟）</h2>
+<div class="table-wrap"><table><thead><tr><th>环节</th><th>内容</th><th>时间</th></tr></thead><tbody><tr><td>导入</td><td>“低碳生活，绿色出行”调查情境</td><td>3 分钟</td></tr><tr><td>讲解/探究</td><td>扇形统计图的意义、百分比计算、部分量 = 总量×百分比、统计图选择</td><td>12 分钟</td></tr><tr><td>例题</td><td>例 1 上学方式（播放动画）；例 2 牛奶；例 3 选择统计图</td><td>11 分钟</td></tr><tr><td>基础练习</td><td>当堂练 1–4 题</td><td>11 分钟</td></tr><tr><td>小结</td><td>梳理板书，布置作业</td><td>3 分钟</td></tr></tbody></table></div>
+<h3>环节一　导入</h3>
+<ul><li>教师活动：出示“绿色出行”调查数据（步行 45 人、校车 80 人、公交车 25 人、私家车 18 人、其他 32 人），问：怎样清楚表示各方式人数占总人数的多少？引出扇形统计图，板书课题。</li><li>学生活动：读数据，口算总人数 200 人。</li></ul>
+<h3>环节二　讲解/探究</h3>
+<ul><li>教师活动：</li><li class="sub"><strong>扇形统计图的意义（4 分钟）</strong>：整个圆表示总人数 200 人（100%），扇形表示各部分占总数的百分比。算百分比（如步行 45÷200 = 22.5%）并检验合计 100%；扇形越大，百分比越大；步行、校车、公交车合计 22.5%+40%+12.5% = 75%，至少占 75%。</li><li class="sub"><strong>部分量、总量与百分比（4 分钟）</strong>：部分量 = 总量×百分比（250×5% = 12.5 g）；总量 = 部分量÷百分比。</li><li class="sub"><strong>统计图选择（4 分钟）</strong>：数量多少用条形，增减变化用折线，部分与总体的百分比关系用扇形。</li><li>学生活动：口算百分比并检验；说出“整个圆表示 100%”；举例说明三种统计图的特点。</li></ul>
+<h3>环节三　例题</h3>
+<ul><li>教师活动：出示例 1，求总人数、各百分比并检验；讲例 1 时播放动画（见第 11 节）；出示例 2，算 250×5%、250×4%；出示例 3，逐组分析数据特点选择统计图。</li><li>学生活动：独立完成例 1、例 2，同桌互查；例 3 口述选择依据。</li></ul>
+<h3>环节四　基础练习</h3>
+<ul><li>题目：当堂练第 1–4 题（见第 9 节）：求总量、求部分量、求百分比、选统计图。</li><li>反馈要点：百分比是否用“部分量÷总量”；部分量是否用“总量×百分比”；百分比合计是否为 100%；选图是否看数据特点。</li></ul>
+<h3>环节五　小结</h3>
+<ul><li>板书梳理：扇形统计图表示什么？求百分比、部分量、总量各用什么公式？三种统计图各有什么特点？</li><li>作业布置：第 10 节 4 题（20 分钟内完成）。</li></ul>
+<h2>5. 板书设计</h2>
+<pre><code>              扇形统计图的认识、读图与计算
+一、整个圆 = 总数量（100%）；扇形 = 各部分占总数的百分比
+    扇形越大，百分比越大；所有百分比之和 = 100%
+二、百分比 = 部分量 ÷ 总量 × 100%
+    部分量 = 总量 × 百分比；总量 = 部分量 ÷ 百分比
+三、例 1：总人数 200 人，绿色出行至少 75%
+四、例 2：蛋白质 250×5% = 12.5（g）；脂肪 250×4% = 10（g）
+五、统计图选择：数量多少用条形；变化趋势用折线；占比用扇形</code></pre>
+<h2>6. 基础例题（3 道，带解答）</h2>
+<h3>例题 1（p40：六年级学生上学方式）</h3>
+<p>题干：某小学调查六年级学生上学采用的交通方式：步行 45 人，校车 80 人，公交车 25 人，私家车 18 人，其他 32 人。总人数是多少？各种交通方式人数占总人数的百分比分别是多少？步行、校车、公交车至少占总人数的百分之几？</p>
+<p>解答：总人数 45+80+25+18+32 = 200（人）。<br>步行：45÷200 = 22.5%；校车：80÷200 = 40%；公交车：25÷200 = 12.5%；私家车：18÷200 = 9%；其他：32÷200 = 16%。<br>检验：22.5%+40%+12.5%+9%+16% = 100%。<br>步行、校车、公交车：22.5%+40%+12.5% = 75%，至少占总人数的 75%。<br>答：总人数 200 人；五种方式分别占 22.5%、40%、12.5%、9%、16%；步行、校车、公交车至少占 75%。</p>
+<h3>例题 2（p41 做一做：牛奶营养成分）</h3>
+<p>题干：一袋牛奶 250 g，其中水分 87%、蛋白质 5%、脂肪 4%、乳糖 3.3%、其他 0.7%。这袋牛奶含蛋白质和脂肪各多少克？</p>
+<p>解答：蛋白质 250×5% = 12.5（g），脂肪 250×4% = 10（g）。<br>答：含蛋白质 12.5 g，脂肪 10 g。</p>
+<h3>例题 3（p41–43 例 2：选择统计图）</h3>
+<p>题干：某小学调查校园树木：① 2018—2022 年树木总量依次为 100、120、150、170、200 棵；② 2022 年杨树 25%、柳树 20%、松树 15%、槐树 15%、其他 25%；③ 2022 年杨树 50 棵、柳树 40 棵、松树 30 棵、槐树 30 棵、其他 50 棵。三组数据分别选用哪种统计图更合适？</p>
+<p>解答：① 折线统计图，能直观看出总量逐年增多的变化趋势（条形图也能表示数量变化）；② 扇形统计图，能直观看出各种树与总量之间的百分比关系（条形图也能表示百分比）；③ 条形统计图，能直接看出各种树的具体棵数，扇形图看不出具体数量。</p>
+<h2>7. 基础题型（3 类）</h2>
+<div class="table-wrap"><table><thead><tr><th>题型</th><th>识别特征</th><th>做法</th><th>示例</th></tr></thead><tbody><tr><td>读扇形统计图求百分比、补全统计图</td><td>给总量和各部分数量（或百分比），求百分比或补全</td><td>百分比 = 部分量÷总量×100%；各百分比之和为 100%，缺少的用 100% 减已知的</td><td>200 人中步行 45 人：45÷200 = 22.5%；三类共 75%，其余 25%</td></tr><tr><td>已知总量和百分比求部分量（或反之求总量）</td><td>给总量与百分比，或给部分量与对应百分比</td><td>部分量 = 总量×百分比；总量 = 部分量÷百分比；算完检验合计</td><td>250 g 的 5%：250×5% = 12.5 g；2 人占 5%：2÷5% = 40 人</td></tr><tr><td>选择合适的统计图</td><td>问“哪种统计图更合适”</td><td>数量多少用条形；增减变化用折线；部分与总体的百分比用扇形</td><td>逐年收入变化 → 折线；各支出占总支出的比重 → 扇形；各班人数 → 条形</td></tr></tbody></table></div>
+<h2>8. 易错点（3 条）</h2>
+<ol><li>把百分比直接当具体数量：扇形统计图中的 22.5% 表示步行人数占总人数的百分比，不是 22.5 人；求人数还要用“总人数×百分比”。</li><li>部分量与百分比不对应：250 g 牛奶的 5% 是 250×5% = 12.5 g，不是 5%×100；缺少的百分比用“100% − 已知百分比之和”求。</li><li>不看数据特点乱选统计图：表示“占比”用扇形，表示“变化趋势”用折线，表示“具体数量多少”用条形。</li></ol>
+<h2>9. 当堂练（4 题，带答案）</h2>
+<ol><li>某班一次体育测试成绩中，不合格的有 2 人，不合格人数占全班人数的 5%。这个班共有多少人？成绩为优、良、合格的人数分别占 60%、25%、10%，优、良、合格各有多少人？</li><li class="sub">答案：总人数 2÷5% = 40（人）；优 40×60% = 24（人），良 40×25% = 10（人），合格 40×10% = 4（人）；检验 24+10+4+2 = 40（人）。</li><li>某果园共有果树 1200 棵，其中苹果树占 35%、桃树占 25%、梨树占 30%、其他果树占 10%。苹果树、桃树、梨树和其他果树各有多少棵？</li><li class="sub">答案：苹果树 1200×35% = 420（棵），桃树 1200×25% = 300（棵），梨树 1200×30% = 360（棵），其他 1200×10% = 120（棵）；检验 420+300+360+120 = 1200（棵）。</li><li>某校调查 100 名学生最喜欢的球类运动：篮球 35 人、足球 25 人、乒乓球 20 人、羽毛球 12 人、其他 8 人。各种球类运动的人数占总人数的百分比分别是多少？</li><li class="sub">答案：篮球 35%、足球 25%、乒乓球 20%、羽毛球 12%、其他 8%；合计 100%。</li><li>下面各情境分别选择哪种统计图更合适？（1）记录一位病人一天中体温的变化；（2）调查六年级各班近视的人数；（3）表示一袋牛奶中各种营养成分占总质量的百分比。</li><li class="sub">答案：（1）折线统计图；（2）条形统计图；（3）扇形统计图。</li></ol>
+<h2>10. 课后作业（4 题，带答案，20 分钟内）</h2>
+<ol><li>小东家每月计划支出 2000 元，其中食品占 30%、还购房贷款占 30%、教育占 15%、服装占 10%、水电占 5%、其他占 10%。（1）食品和还购房贷款各支出多少元？（2）教育支出比服装支出多多少元？</li><li class="sub">答案：（1）食品 2000×30% = 600（元），还购房贷款 2000×30% = 600（元）；（2）教育 2000×15% = 300（元），服装 2000×10% = 200（元），300−200 = 100（元）。</li><li>六（1）班学生去年 1～5 月课外阅读数量：1 月 125 本、2 月 105 本、3 月 75 本、4 月 85 本、5 月 60 本；阅读的课外书中，文学类占 50%、科学类占 40%、其他占 10%；平均每星期阅读时间：2 小时以下 5 人、2～4 小时 12 人、4～6 小时 15 人、6 小时以上 8 人。（1）哪幅统计图能看出阅读数量逐月的变化情况？（2）平均每星期阅读 4～6 小时的学生有多少人？从哪幅图看出来？（3）“文学类相当于科学类和其他类的总和”从哪幅图可以得出？</li><li class="sub">答案：（1）数量折线统计图；（2）15 人，从平均每星期课外阅读时间条形统计图看出；（3）从各类课外书百分比扇形统计图看出，50% = 40%+10%。</li><li>某超市一天销售水果共 8000 kg，其中苹果占 40%、梨占 25%、香蕉占 20%、其他水果占 15%。四种水果各销售多少千克？</li><li class="sub">答案：苹果 8000×40% = 3200（kg），梨 8000×25% = 2000（kg），香蕉 8000×20% = 1600（kg），其他 8000×15% = 1200（kg）；检验 3200+2000+1600+1200 = 8000（kg）。</li><li>2015—2022 年全国居民人均可支配收入依次为 21966、23821、25974、28228、30733、32189、35128、36883 元；2022 年全国居民人均消费支出：食品烟酒 7481 元、衣着 1365 元、居住 5882 元、生活用品及服务 1432 元、交通通信 3195 元、教育文化娱乐 2469 元、医疗保健 2120 元、其他用品及服务 595 元。（1）体现人均可支配收入增长趋势，选什么统计图？（2）体现各类消费占人均消费支出的比重，选什么统计图？（3）2022 年人均消费支出合计多少元？</li><li class="sub">答案：（1）折线统计图；（2）扇形统计图；（3）7481+1365+5882+1432+3195+2469+2120+595 = 24539（元）。</li></ol>
+<h2>11. 本课动画</h2>
+<ul><li>动画编号：U2-01</li><li>文件名：<code>20_animations/unit-02/U2-01_扇形统计图的认识与计算.html</code></li><li>使用时机：讲例 1（p40 六年级学生上学方式）时播放，动画用扇形统计图演示总人数 200 人、五种交通方式各占百分比、整个圆代表总数量 100%，并标出步行、校车、公交车合计至少占 75%</li><li>说明：动画内容以主控锁定的《动画任务卡-U2-01》为准，本教案不另写分镜。</li></ul>
+</article></main>
+</body>
+</html>

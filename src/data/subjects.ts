@@ -50,10 +50,14 @@ export const subjects: SubjectMeta[] = [
       {
         id: 'g6b',
         name: '六年级下册',
-        status: 'soon',
-        brief: '教材同步，按单元收录。上线后这里直接列出各单元，点一行就能进。',
-        href: '',
-        units: [],
+        status: 'live',
+        brief: '',
+        href: '/g6b/basic/',
+        units: [
+          { id: '01', title: '比例', short: '比例' },
+          { id: '02', title: '扇形统计图', short: '统计' },
+          { id: '03', title: '圆柱与圆锥', short: '圆柱圆锥' },
+        ],
       },
       {
         id: 'xsc',
