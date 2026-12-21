@@ -66,7 +66,10 @@ export const subjects: SubjectMeta[] = [
           { id: '02', title: '扇形统计图', short: '统计' },
           { id: '03', title: '圆柱与圆锥', short: '圆柱圆锥' },
         ],
-        extra: [{ label: '第三单元 圆柱和圆锥题库', href: '/g6b/u3/' }],
+        extra: [
+          { label: '第一单元 比和比例关系题库', href: '/g6b/u1/' },
+          { label: '第三单元 圆柱和圆锥题库', href: '/g6b/u3/' },
+        ],
       },
       {
         id: 'xsc',
