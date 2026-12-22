@@ -62,8 +62,8 @@ export const subjects: SubjectMeta[] = [
         learnHref: '/g6b/basic/',
         enterLabel: '进入六年级下册精讲题库',
         units: [
-          { id: '01', title: '比和比例关系', short: '比和比例', href: '/g6b/u1/' },
-          { id: '03', title: '圆柱和圆锥', short: '圆柱圆锥', href: '/g6b/u3/' },
+          { id: '01', title: '比和比例关系', short: '比和比例', href: '/g6b/unit-01/' },
+          { id: '03', title: '圆柱和圆锥', short: '圆柱圆锥', href: '/g6b/unit-03/' },
         ],
       },
       {

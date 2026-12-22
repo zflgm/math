@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import G6bQuestionCard from '../../components/G6bQuestionCard.astro';
+import { g6bUnits, g6bUnitMap } from '../../data/g6b-units';
+import rawQuestions from '../../data/g6b-questions.json';
+
+const allQ = rawQuestions as unknown as Array<{
+  id: string; unit: string; order: number; kind: 'lecture' | 'homework'; title: string;
+}>;
+
+export function getStaticPaths() {
+  return g6bUnits.map((u) => ({ params: { unit: u.id } }));
+}
+const unitId = Astro.params.unit!;
+const unit = g6bUnitMap[unitId];
+const list = allQ.filter((q) => q.unit === unitId).sort((a, b) => a.order - b.order);
+const idx = g6bUnits.findIndex((u) => u.id === unitId);
+const prevUnit = idx > 0 ? g6bUnits[idx - 1] : null;
+const nextUnit = idx < g6bUnits.length - 1 ? g6bUnits[idx + 1] : null;
+const lectureN = list.filter((q) => q.kind === 'lecture').length;
+const homeworkN = list.filter((q) => q.kind === 'homework').length;
+---
+<BaseLayout title={`${unit.title}｜六年级下册｜培优题库`} description={unit.description}>
+  <div class="container">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="/">首页</a><span class="sep">/</span>
+      <a href="/g6b/bank/">六年级下册</a><span class="sep">/</span>
+      <span class="current">{unit.title}</span>
+    </nav>
+
+    <header class="unit-hero">
+      <div>
+        <span class="unit-no">第 {Number(unit.id)} 单元</span>
+        <h1>{unit.title}</h1>
+        <p>{unit.description}</p>
+      </div>
+      <div class="unit-stats card" aria-label="本单元概况">
+        <div><strong>{list.length}</strong><span>道题</span></div>
+        <div><strong>{lectureN}</strong><span>精讲</span></div>
+        <div><strong>{homeworkN}</strong><span>作业·变式</span></div>
+      </div>
+    </header>
+
+    {list.length === 0 ? (
+      <p class="muted">本单元题目整理中。</p>
+    ) : (
+      <div class="q-grid">
+        {list.map((q, i) => <G6bQuestionCard q={q} index={i + 1} />)}
+      </div>
+    )}
+
+    <nav class="pager" aria-label="单元切换">
+      {prevUnit ? <a class="btn" href={`/g6b/unit-${prevUnit.id}/`}>← {prevUnit.title}</a> : <span></span>}
+      <a class="btn" href="/g6b/bank/">回到题库目录</a>
+      {nextUnit ? <a class="btn" href={`/g6b/unit-${nextUnit.id}/`}>{nextUnit.title} →</a> : <span></span>}
+    </nav>
+  </div>
+</BaseLayout>
+
+<style>
+.unit-hero{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:10px 0 24px}
+.unit-no{display:inline-block;font-family:var(--font-mono);font-size:12px;font-weight:800;color:var(--primary-600);background:var(--primary-50);padding:3px 8px;border-radius:6px;margin-bottom:8px}
+.unit-hero h1{font-size:var(--fs-h1);font-weight:850;letter-spacing:-.02em;line-height:1.25}
+.unit-hero p{color:var(--muted);font-size:15px;margin-top:8px;max-width:640px}
+.unit-stats{display:flex;gap:0;padding:12px 4px;flex:none}
+.unit-stats div{display:flex;flex-direction:column;align-items:center;padding:0 16px;border-right:1px solid var(--line)}
+.unit-stats div:last-child{border-right:0}
+.unit-stats strong{font-size:22px;font-weight:850;line-height:1.2}
+.unit-stats span{font-size:11px;color:var(--muted);font-weight:650;white-space:nowrap}
+.q-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:36px;flex-wrap:wrap}
+@media (max-width:960px){.q-grid{grid-template-columns:repeat(2,1fr)}.unit-hero{flex-direction:column;align-items:flex-start}}
+@media (max-width:640px){.q-grid{grid-template-columns:1fr}.unit-stats div{padding:0 12px}}
+</style>
