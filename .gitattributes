@@ -1,0 +1,2 @@
+# 生成脚本输出的 SVG 统一使用 LF 换行，避免 Windows 下重跑生成器出现整批换行 diff
+*.svg text eol=lf

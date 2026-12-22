@@ -524,7 +524,7 @@ def u2_13():
     # 1) 折线：2018—2022 树木总量
     b.append(T(150, 30, "2018—2022 年树木总量（棵）", size=14.5, weight=800))
     lc, _ = line_chart(56, 86, 278, 340, ["2018", "2019", "2020", "2021", "2022"], [100, 120, 150, 170, 200],
-                       0, 200, 50, lambda v: f"{v}", color=TEAL, fs_val=11, cat_fs=10.5, dot_r=3.6)
+                       0, 200, 50, lambda v: f"{v}", color=TEAL, fs_val=12.5, cat_fs=11.5, dot_r=3.6)
     b.append(lc)
     # 2) 扇形：2022 各种树木所占百分比
     b.append(T(440, 30, "2022 年各种树木所占百分比", size=14.5, weight=800))
@@ -535,7 +535,7 @@ def u2_13():
         dict(value=15, color=PURPLE, name="槐树", txt="15%"),
         dict(value=25, color=GRAY, name="其他", txt="25%"),
     ]
-    b.append(pie(440, 200, 104, slices, fs_name=12.5, fs_val=13))
+    b.append(pie(440, 200, 104, slices, fs_name=13.5, fs_val=14.5))
     # 3) 条形：2022 各种树木数量
     b.append(T(730, 30, "2022 年各种树木数量（棵）", size=14.5, weight=800))
     cats = ["杨树", "柳树", "松树", "槐树", "其他"]
@@ -549,8 +549,8 @@ def u2_13():
         c = px0 + slot * (i + 0.5)
         hgt = v / 60.0 * (py1 - py0)
         bc.append(f'<rect x="{c - 17:.1f}" y="{py1 - hgt:.1f}" width="34" height="{hgt:.1f}" rx="3" fill="{cols[i]}"/>')
-        bc.append(T(c, py1 - hgt - 6, str(v), size=11.5, fill=INK, weight=750))
-        bc.append(T(c, py1 + 19, cats[i], size=11, fill=INK, weight=600))
+        bc.append(T(c, py1 - hgt - 6, str(v), size=12.5, fill=INK, weight=750))
+        bc.append(T(c, py1 + 19, cats[i], size=12, fill=INK, weight=600))
     b.append("".join(bc))
     return svg_doc(w, h, "".join(b), "三幅统计图：2018至2022年树木总量折线图100/120/150/170/200棵；2022年树木占比扇形图杨树25%、柳树20%、松树15%、槐树15%、其他25%；2022年数量条形图50/40/30/30/50棵")
 
@@ -598,14 +598,14 @@ def u2_16():
     # 1 折线
     b.append(T(150, 30, "1～5 月阅读数量（本）", size=14.5, weight=800))
     lc, _ = line_chart(56, 86, 278, 326, ["1月", "2月", "3月", "4月", "5月"], [125, 105, 75, 85, 60],
-                       0, 140, 20, lambda v: f"{v}", color=BLUE, fs_val=11, cat_fs=11, dot_r=3.6)
+                       0, 140, 20, lambda v: f"{v}", color=BLUE, fs_val=12, cat_fs=11.5, dot_r=3.6)
     b.append(lc)
     # 2 扇形
     b.append(T(440, 30, "各类课外书所占百分比", size=14.5, weight=800))
     slices = [
-        dict(value=50, color=TEAL, name="文学", txt="50%", rfac=0.58, name_fs=13, val_fs=14),
-        dict(value=40, color=ORANGE, name="科学", txt="40%", rfac=0.6, name_fs=13, val_fs=14),
-        dict(value=10, color=PURPLE, name="其他", txt="10%", name_fs=12.5, val_fs=13),
+        dict(value=50, color=TEAL, name="文学", txt="50%", rfac=0.58, name_fs=14, val_fs=15),
+        dict(value=40, color=ORANGE, name="科学", txt="40%", rfac=0.6, name_fs=14, val_fs=15),
+        dict(value=10, color=PURPLE, name="其他", txt="10%", name_fs=13.5, val_fs=14),
     ]
     b.append(pie(440, 198, 102, slices))
     # 3 条形
@@ -620,9 +620,9 @@ def u2_16():
         cxx = px0 + slot * (i + 0.5)
         hgt = v / 16.0 * (py1 - py0)
         bc.append(f'<rect x="{cxx - 20:.1f}" y="{py1 - hgt:.1f}" width="40" height="{hgt:.1f}" rx="3" fill="{c}"/>')
-        bc.append(T(cxx, py1 - hgt - 6, str(v), size=11.5, fill=INK, weight=750))
+        bc.append(T(cxx, py1 - hgt - 6, str(v), size=12.5, fill=INK, weight=750))
         for k, line in enumerate(lines):
-            bc.append(T(cxx, py1 + 19 + k * 14, line, size=11, fill=INK, weight=600))
+            bc.append(T(cxx, py1 + 19 + k * 15, line, size=11.5, fill=INK, weight=600))
     b.append("".join(bc))
     b.append(T(730, 404, "注：2～4 小时含 2 小时，不含 4 小时。", size=11.5, fill=MUTED, weight=550))
     return svg_doc(w, h, "".join(b), "三幅统计图：1至5月阅读数量折线图125/105/75/85/60本；文学50%、科学40%、其他10%扇形图；每周阅读时间2小时以下5人、2至4小时12人、4至6小时15人、6小时以上8人条形图")
@@ -637,14 +637,14 @@ def u2_18():
     cats = ["一年级", "二年级", "三年级", "四年级", "五年级", "六年级"]
     vals = [125, 129, 135, 140, 150, 157]
     # 图 A：0~160，每格 20
-    b.append(T(230, 34, "图 A　纵轴从 0 cm 开始（每格 20 cm）", size=15, weight=800))
+    b.append(T(230, 34, "图 A　纵轴从 0 cm 开始（每格 20 cm）", size=15.5, weight=800))
     a, _ = line_chart(74, 74, 420, 352, cats, vals, 0, 160, 20, lambda v: f"{v}", color=BLUE,
-                      fs_val=11, cat_fs=10.5, dot_r=3.8, axis_label="身高 / cm")
+                      fs_val=12, cat_fs=11.5, dot_r=3.8, axis_label="身高 / cm")
     b.append(a)
     # 图 B：120~160，每格 5
-    b.append(T(660, 34, "图 B　纵轴从 120 cm 开始（每格 5 cm）", size=15, weight=800))
+    b.append(T(660, 34, "图 B　纵轴从 120 cm 开始（每格 5 cm）", size=15.5, weight=800))
     bb, _ = line_chart(514, 74, 860, 352, cats, vals, 120, 160, 5, lambda v: f"{v}", color=CORAL,
-                       fs_val=11, cat_fs=10.5, dot_r=3.8, axis_label="身高 / cm")
+                       fs_val=12, cat_fs=11.5, dot_r=3.8, axis_label="身高 / cm")
     b.append(bb)
     return svg_doc(w, h, "".join(b), "两幅身高折线统计图，数据为一至六年级125、129、135、140、150、157厘米：图A纵轴0至160厘米每格20厘米，图B纵轴120至160厘米每格5厘米")
 
@@ -747,8 +747,8 @@ def u2_22():
     series = [("互联网宽带接入用户数", BLUE, [34854, 40738, 44928, 48355, 53579]),
               ("移动互联网用户数", ORANGE, [127154, 127482, 131853, 134852, 141565])]
     bc = bar_chart(px0, py0, px1, py1, ["2017 年", "2018 年", "2019 年", "2020 年", "2021 年"], series,
-                   0, 160000, 20000, lambda v: f"{int(v // 10000)}万", lambda v: f"{v}",
-                   bar_w=46, gap=10, fs_val=11, cat_fs=13)
+                   0, 160000, 20000, lambda v: f"{int(v)}", lambda v: f"{v}",
+                   bar_w=46, gap=10, fs_val=11.5, cat_fs=13)
     b.append(bc)
     b.append(f'<rect x="306" y="58" width="15" height="15" rx="3" fill="{BLUE}"/>')
     b.append(T(327, 71, "互联网宽带接入用户数", size=12.5, anchor="start", weight=600))

@@ -50,7 +50,9 @@ for(const f of files){
     if(q.figure){
       const figPath = path.join(ROOT, 'public', 'images', 'questions', q.figure.file);
       if(!fs.existsSync(figPath)) throw new Error(`missing figure ${ctx}: ${q.figure.file}`);
-      if(!q.figure.alt) throw new Error(`missing figure alt ${ctx}`);
+      if(!q.figure.alt || q.figure.alt.length < 12 || !/\d/.test(q.figure.alt)) throw new Error(`bad figure alt ${ctx}`);
+      const figTxt = fs.readFileSync(figPath, 'utf8');
+      if(!figTxt.includes('<svg') || !figTxt.includes('viewBox')) throw new Error(`bad svg ${ctx}: ${q.figure.file}`);
       stemImage = `/images/questions/${q.figure.file}`;
       stemImageAlt = q.figure.alt;
     }
@@ -68,6 +70,16 @@ u2.sort((a,b)=>a.order-b.order);
 if(u2.length !== 23) throw new Error(`U2 expected 23, got ${u2.length}`);
 const ids = new Set(u2.map(q=>q.id));
 if(ids.size !== u2.length) throw new Error('duplicate U2 ids');
+// 题图完整性：除 U2-17（纯概念填空）外每题必须有图；引用集合必须与 public/images/questions/u2-*.svg 完全一致
+for(const q of u2){
+  if(q.id === 'U2-17'){ if(q.stemImage) throw new Error('U2-17 should not have a figure'); }
+  else if(!q.stemImage) throw new Error(`missing figure for ${q.id}`);
+}
+const figDir = path.join(ROOT, 'public', 'images', 'questions');
+const figFiles = fs.readdirSync(figDir).filter(f=>/^u2-\d+\.svg$/.test(f)).map(f=>`/images/questions/${f}`);
+const figRefs = new Set(u2.map(q=>q.stemImage).filter(Boolean));
+const orphan = figFiles.filter(f=>!figRefs.has(f));
+if(orphan.length) throw new Error(`orphan u2 figures: ${orphan.join(', ')}`);
 const old = JSON.parse(fs.readFileSync(OUT, 'utf8'));
 const u1 = old.filter(q=>q.unit==='01');
 const u3 = old.filter(q=>q.unit==='03');
