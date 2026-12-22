@@ -382,7 +382,7 @@ export const diagrams: Record<string, DiagramSpec> = {
         brackets: [{ from: 0, to: 2, text: '总量“1”＝整项工程', }],
       },
     ],
-    note: '乙后来 18 天完成的部分已知算法；剩下那一部分才是两队合作完成的。',
+    note: '乙后来 18 天完成的部分可以先算出来；剩下那一部分才是两队合作完成的。',
   },
   'u2-chase': {
     title: '同向走：每分钟走的路程比＝速度比',
