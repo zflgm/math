@@ -34,8 +34,9 @@ const LESSONS = [
       {
         no: '例 1',
         src: '教材 p3 例 1',
-        q: '王叔叔身高 1.75 m，体重 83 kg。BMI = 体重 ÷ 身高²，成年人正常范围是 18.5～23.9（低于 18.5 偏瘦，高于 23.9 偏胖）。他的体重指数（BMI）是多少（得数保留一位小数）？对照标准判断他的体重情况。',
-        sol: 'BMI = 体重 ÷ 身高² = 83 ÷ 1.75² = 83 ÷ 3.0625 ≈ 27.1（kg/m²）。<br>27.1 &gt; 23.9，王叔叔体重偏胖，应加强锻炼。',
+        q: '王叔叔身高 1.75 m，体重 83 kg。BMI = 体重 ÷ 身高²，中国成年人正常范围是 18.5～23.9（低于 18.5 偏瘦，高于 23.9 偏胖）。请列出求 BMI 的算式，用计算器算出结果（得数保留一位小数），再判断他的体重情况。',
+        tip: '这题不要求手算：1.75² 和后面的除法用计算器，重点是把数量关系列成“体重 ÷ 身高²”，再对照标准判断。',
+        sol: 'BMI = 83 ÷ 1.75²。<br>先算 1.75² = 3.0625，再用计算器算 83 ÷ 3.0625 ≈ 27.1（kg/m²）。<br>27.1 &gt; 23.9，王叔叔偏胖，应加强锻炼。',
       },
       {
         no: '例 2',
@@ -81,6 +82,7 @@ const EXTRA_CSS = `
   .example .ex-no { font-weight: 700; font-size: 15px; color: #1d4ed8; }
   .example .ex-src { font-size: 12px; color: var(--muted); }
   .example .ex-q { margin: 0; font-size: 15px; line-height: 1.8; color: var(--ink); }
+  .example .ex-tip { margin: 8px 0 0; padding: 8px 10px; background: #fff7ed; border-radius: 6px; font-size: 13.5px; line-height: 1.7; color: #9a3412; }
   .example details { margin-top: 8px; }
   .example summary { cursor: pointer; color: var(--water); font-weight: 600; font-size: 14px; user-select: none; width: fit-content; }
   .example .ex-sol { margin-top: 10px; padding: 10px 12px 10px 14px; background: #f7f9fc; border-left: 3px solid #93c5fd; border-radius: 6px; font-size: 15px; line-height: 1.85; color: #334155; }
@@ -125,6 +127,7 @@ function buildLesson(l) {
   const examplesHtml = l.examples.map((e) => `<div class="example">
         <div class="ex-head"><span class="ex-no">${esc(e.no)}</span>${e.src ? `<span class="ex-src">${esc(e.src)}</span>` : ''}</div>
         <p class="ex-q">${e.q}</p>
+        ${e.tip ? `<p class="ex-tip">${e.tip}</p>` : ''}
         <details>
           <summary>看解答</summary>
           <div class="ex-sol">${e.sol}</div>

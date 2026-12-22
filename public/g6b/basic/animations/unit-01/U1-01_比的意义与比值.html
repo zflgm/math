@@ -47,9 +47,8 @@
   }
 
   /* 主交互区 */
-  .slider-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
-  .demo-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
-  .demo-row .demo-result { margin-top: 0; min-height: 0; font-size: 14px; }
+  .slider-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .hint { font-size: 13px; font-weight: normal; color: var(--muted); }
   .slider-row label { font-size: 15px; white-space: nowrap; }
   input[type="range"] {
     flex: 1; min-width: 180px; height: 8px; -webkit-appearance: none;
@@ -91,15 +90,16 @@
   .cup-label .f { color: var(--flour); }
   .cup-label .w { color: var(--water); }
 
-  /* 比例条 */
-  .bars { flex: 1; min-width: 240px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
-  .bar-row { display: flex; align-items: center; gap: 10px; }
-  .bar-row .name { width: 44px; font-size: 14px; text-align: right; white-space: nowrap; }
-  .bar-track { flex: 1; height: 26px; background: #eef0f4; border-radius: 6px; overflow: hidden; }
-  .bar-fill { height: 100%; transition: width .45s cubic-bezier(.4,0,.2,1); border-radius: 6px 0 0 6px; }
-  .bar-fill.f { background: var(--flour); }
-  .bar-fill.w { background: var(--water); }
-  .bar-row .num { width: 80px; font-size: 14px; font-variant-numeric: tabular-nums; color: var(--muted); }
+  /* 方格比例条：1 个小方格 = 50 g */
+  .bars { flex: 1; min-width: 260px; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+  .bar-row { display: flex; align-items: center; gap: 8px; }
+  .bar-row .name { width: 40px; font-size: 14px; text-align: right; white-space: nowrap; }
+  .grid-strip { display: flex; gap: 4px; }
+  .grid-cell { width: 20px; height: 24px; border-radius: 4px; background: #eef0f4; border: 1px solid #e2e5ec; transition: background .25s, border-color .25s; }
+  .grid-cell.on.f { background: var(--flour); border-color: var(--flour); }
+  .grid-cell.on.w { background: var(--water); border-color: var(--water); }
+  .bar-row .num { min-width: 86px; font-size: 14px; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+  .bar-row .num b { color: var(--ink); }
 
   .relation {
     margin-top: 16px; text-align: center; font-size: 20px; font-weight: bold;
@@ -130,20 +130,6 @@
   .formula .frac span { display: block; padding: 0 6px; }
   .formula .frac span:first-child { border-bottom: 2px solid var(--ink); }
   .note { color: var(--muted); font-size: 14px; margin-top: 10px; text-align: center; }
-
-  /* 演示按钮 */
-  .demo-row { text-align: center; }
-  .btn {
-    display: inline-block; border: none; cursor: pointer; font-size: 16px;
-    padding: 10px 28px; border-radius: 999px; color: #fff;
-    background: var(--accent); box-shadow: 0 2px 6px rgba(224,90,58,.35);
-    transition: transform .15s, opacity .2s;
-    font-family: inherit;
-  }
-  .btn:hover { transform: translateY(-1px); }
-  .btn:disabled { opacity: .55; cursor: default; transform: none; }
-  .demo-result { margin-top: 12px; font-size: 15px; color: var(--ink); min-height: 24px; }
-  .demo-result b { color: var(--accent); }
 
   /* 练习区 */
   .quiz-item {
@@ -193,15 +179,11 @@
 
   <!-- 主交互区 -->
   <section class="card">
-    <h2>配比实验</h2>
+    <h2>配比实验 <span class="hint">拖动滑块，1 个小方格 = 50 g</span></h2>
     <div class="slider-row">
       <label for="flourSlider">面粉质量</label>
-      <input type="range" id="flourSlider" min="0" max="500" step="10" value="100">
+      <input type="range" id="flourSlider" min="0" max="500" step="100" value="100">
       <span class="flour-value" id="flourValue">100 g</span>
-    </div>
-    <div class="demo-row">
-      <button class="btn" id="demoBtn">▶ 自动演示</button>
-      <div class="demo-result" id="demoResult"></div>
     </div>
 
     <div class="stage">
@@ -229,13 +211,13 @@
       <div class="bars">
         <div class="bar-row">
           <span class="name">面粉</span>
-          <div class="bar-track"><div class="bar-fill f" id="flourBar"></div></div>
-          <span class="num" id="flourBarNum">100 g</span>
+          <div class="grid-strip" id="flourGrid"></div>
+          <span class="num"><b id="flourBarNum">100</b> g（<span id="flourCells">2</span> 格）</span>
         </div>
         <div class="bar-row">
           <span class="name">水</span>
-          <div class="bar-track"><div class="bar-fill w" id="waterBar"></div></div>
-          <span class="num" id="waterBarNum">50 g</span>
+          <div class="grid-strip" id="waterGrid"></div>
+          <span class="num"><b id="waterBarNum">50</b> g（<span id="waterCells">1</span> 格）</span>
         </div>
       </div>
     </div>
@@ -295,20 +277,33 @@
   var waterNum = document.getElementById('waterNum');
   var flourLiquid = document.getElementById('flourLiquid');
   var waterLiquid = document.getElementById('waterLiquid');
-  var flourBar = document.getElementById('flourBar');
-  var waterBar = document.getElementById('waterBar');
+  var flourGrid = document.getElementById('flourGrid');
+  var waterGrid = document.getElementById('waterGrid');
   var flourBarNum = document.getElementById('flourBarNum');
   var waterBarNum = document.getElementById('waterBarNum');
+  var flourCellCountEl = document.getElementById('flourCells');
+  var waterCellCountEl = document.getElementById('waterCells');
   var ratioText = document.getElementById('ratioText');
   var ratioValue = document.getElementById('ratioValue');
   var narration = document.getElementById('narration');
-  var demoBtn = document.getElementById('demoBtn');
-  var demoResult = document.getElementById('demoResult');
 
-  var FLOUR_MAX = 500;
+  var FLOUR_MAX = 500;     // 面粉最多 500 g = 10 格
+  var WATER_MAX = 250;     // 水最多 250 g = 5 格
+  var UNIT = 50;           // 1 个小方格 = 50 g
+  var STEP = 100;          // 滑块每次加 100 g 面粉（水同步加 50 g = 1 格）
   var CUP_MAX = 500;       // 杯子刻度上限（g）
-  var BAR_MAX = 600;       // 比例条上限（g）
   var narrateTimer = null;
+
+  // 生成方格：面粉 10 格，水 5 格，每格都是 50 g
+  function buildCells(grid, count, type) {
+    for (var i = 0; i < count; i++) {
+      var cell = document.createElement('span');
+      cell.className = 'grid-cell ' + type;
+      grid.appendChild(cell);
+    }
+  }
+  buildCells(flourGrid, FLOUR_MAX / UNIT, 'f');
+  buildCells(waterGrid, WATER_MAX / UNIT, 'w');
 
   // 更新滑块轨道填充色
   function paintTrack(val) {
@@ -318,24 +313,27 @@
   }
 
   function render(flour) {
-    // 保证数值安全：非数字一律按 0 处理，面粉最多 500 g、水最多 250 g
     if (!isFinite(flour)) flour = 0;
-    flour = Math.min(FLOUR_MAX, Math.max(0, flour));
+    flour = Math.min(FLOUR_MAX, Math.max(0, Math.round(flour / STEP) * STEP));
     var water = flour / 2; // 面粉:水 = 2:1
+    var fCount = flour / UNIT;
+    var wCount = water / UNIT;
 
-    var fPct = (flour / CUP_MAX) * 100;
-    var wPct = (water / CUP_MAX) * 100;
-    flourLiquid.style.height = fPct + '%';
-    waterLiquid.style.height = wPct + '%';
+    flourLiquid.style.height = (flour / CUP_MAX * 100) + '%';
+    waterLiquid.style.height = (water / CUP_MAX * 100) + '%';
 
-    flourBar.style.width = (flour / BAR_MAX * 100) + '%';
-    waterBar.style.width = (water / BAR_MAX * 100) + '%';
+    // 点亮对应格数
+    var fCells = flourGrid.children, wCells = waterGrid.children;
+    for (var i = 0; i < fCells.length; i++) fCells[i].classList.toggle('on', i < fCount);
+    for (var j = 0; j < wCells.length; j++) wCells[j].classList.toggle('on', j < wCount);
 
-    flourValue.textContent = Math.round(flour) + ' g';
-    flourNum.textContent = Math.round(flour);
-    waterNum.textContent = Math.round(water);
-    flourBarNum.textContent = Math.round(flour) + ' g';
-    waterBarNum.textContent = Math.round(water) + ' g';
+    flourValue.textContent = flour + ' g';
+    flourNum.textContent = flour;
+    waterNum.textContent = water;
+    flourBarNum.textContent = flour;
+    waterBarNum.textContent = water;
+    flourCellCountEl.textContent = fCount;
+    waterCellCountEl.textContent = wCount;
 
     if (flour === 0) {
       ratioText.textContent = '— : —';
@@ -357,11 +355,10 @@
   }
 
   slider.addEventListener('input', function () {
-    stopDemo();
     var v = parseFloat(slider.value);
     render(v);
     if (v === 0) narrate('面粉是 0 g，配比液还没有配成。');
-    else narrate('面粉增加，水也按同样倍数增加，比值始终是 2。');
+    else narrate('面粉 ' + (v / UNIT) + ' 格，水 ' + (v / 2 / UNIT) + ' 格，面粉 : 水 = 2 : 1。');
   });
 
   // 练习答案
@@ -373,43 +370,9 @@
     btn.textContent = '已显示';
   };
 
-  // 自动演示：100g → 500g，同步动画
-  var demoRAF = null;
-  function stopDemo() {
-    if (demoRAF) { cancelAnimationFrame(demoRAF); demoRAF = null; }
-    demoBtn.disabled = false;
-    demoBtn.textContent = '▶ 自动演示';
-  }
-  demoBtn.addEventListener('click', function () {
-    var start = 100, end = 500, dur = 3000;
-    var t0 = performance.now();
-    demoBtn.disabled = true;
-    demoBtn.textContent = '演示中…';
-    demoResult.innerHTML = '';
-
-    function step(now) {
-      var t = Math.min(1, (now - t0) / dur);
-      var ease = 0.5 - 0.5 * Math.cos(Math.PI * t); // 缓入缓出
-      var flour = start + (end - start) * ease;
-      slider.value = Math.round(flour / 10) * 10;
-      render(Math.round(flour / 10) * 10);
-      if (t < 1) {
-        demoRAF = requestAnimationFrame(step);
-      } else {
-        slider.value = 500;
-        render(500);
-        demoResult.innerHTML = '面粉 <b>500 g</b>，水 <b>250 g</b> —— 面粉 : 水 = <b>2 : 1</b>，比值始终是 <b>2</b>';
-        demoBtn.disabled = false;
-        demoBtn.textContent = '▶ 再看一遍';
-        demoRAF = null;
-      }
-    }
-    demoRAF = requestAnimationFrame(step);
-  });
-
   render(100);
 })();
 </script>
-<!-- self-check: 滑块0–500g、杯子量程500g、比例条量程600g；默认100g/50g时杯内水位20%/10%、比例条约17%/8%，清晰可见且不越界；500g时水250g，面粉杯满、水杯50%；概念区为一行公式 a : b = a ÷ b = a/b（b≠0）；主交互区2:1旁标注前项/比号/后项；小练习题干已写明“按面粉和水的质量比2:1配制”；无NaN；纯内联CSS/JS，file://可运行；三档尺寸无横向滚动。 -->
+<!-- self-check: 滑块0–500g（步长100g，保证水为50g整倍数），1格=50g，面粉10格、水5格；默认100g/50g = 面粉2格/水1格；500g时水250g = 10格/5格，杯子满/半杯；无自动演示按钮；无NaN。 -->
 </body>
 </html>
