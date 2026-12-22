@@ -5,7 +5,7 @@ import rawQuestions from '../../../data/g6b-questions.json';
 
 type Step = { titleHtml: string; bodyHtml: string };
 type Question = {
-  id: string; unit: string; order: number; kind: 'lecture' | 'homework'; title: string;
+  id: string; unit: string; order: number; kind: 'lecture' | 'homework'; tier?: string; title: string;
   source: string; kp: { id: string; name: string }; testPoint: string;
   stemHtml: string; answerHtml: string; clueHtml: string; steps: Step[];
   summaryHtml: string; pitfallHtml: string; variantHtml: string; variantAnswerHtml: string;
@@ -21,7 +21,7 @@ export function getStaticPaths() {
 }
 const { q, prev, next } = Astro.props;
 const unit = g6bUnitMap[q.unit];
-const kindLabel = q.kind === 'lecture' ? '精讲' : '作业·变式';
+const kindLabel = q.tier ?? '精讲';
 ---
 <BaseLayout title={`${q.title}｜六年级下册`} description={`${q.id} ${q.title}：${q.testPoint}（${unit.title}）`}>
   <div class="container">
@@ -40,9 +40,9 @@ const kindLabel = q.kind === 'lecture' ? '精讲' : '作业·变式';
           <div class="stem-top">
             <div class="block-label">题目</div>
             <div class="stem-tags">
-              {q.kind === 'lecture'
-                ? <span class="badge badge-blue">精讲</span>
-                : <span class="badge badge-green">作业·变式</span>}
+              {q.tier
+                ? <span class={`badge ${q.tier === '难题' ? 'badge-red' : 'badge-blue'}`}>{q.tier}</span>
+                : <span class="badge badge-blue">精讲</span>}
             </div>
           </div>
           <div class="prose stem" set:html={q.stemHtml} />

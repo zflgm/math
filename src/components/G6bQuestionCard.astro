@@ -1,6 +1,6 @@
 ---
 interface Props {
-  q: { id: string; title: string; kind: 'lecture' | 'homework' };
+  q: { id: string; title: string; kind: 'lecture' | 'homework'; tier?: string };
   index?: number;
 }
 const { q, index } = Astro.props;
@@ -10,9 +10,9 @@ const href = `/g6b/q/${q.id.toLowerCase()}/`;
   <div class="qcard-top">
     <div class="qcard-left">
       {index != null && <span class="qnum">第 {index} 题</span>}
-      {q.kind === 'lecture'
-        ? <span class="badge badge-blue">精讲</span>
-        : <span class="badge badge-green">作业·变式</span>}
+      {q.tier
+        ? <span class={`badge ${q.tier === '难题' ? 'badge-red' : 'badge-blue'}`}>{q.tier}</span>
+        : <span class="badge badge-blue">精讲</span>}
     </div>
   </div>
   <h3 class="qtitle">{q.title}</h3>

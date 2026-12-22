@@ -5,14 +5,12 @@ import { g6bUnits } from '../../../data/g6b-units';
 import rawQuestions from '../../../data/g6b-questions.json';
 
 const all = rawQuestions as unknown as Array<{
-  id: string; unit: string; order: number; kind: 'lecture' | 'homework'; title: string;
+  id: string; unit: string; order: number; kind: 'lecture' | 'homework'; tier?: string; title: string;
 }>;
 const byUnit: Record<string, typeof all> = Object.fromEntries(
   g6bUnits.map((u) => [u.id, all.filter((q) => q.unit === u.id).sort((a, b) => a.order - b.order)]),
 );
 const total = all.length;
-const lecture = all.filter((q) => q.kind === 'lecture').length;
-const homework = all.filter((q) => q.kind === 'homework').length;
 ---
 <BaseLayout title="六年级下册 · 全部题目｜培优题库">
   <div class="container">
@@ -22,12 +20,8 @@ const homework = all.filter((q) => q.kind === 'homework').length;
     </nav>
     <h1 class="sr-only">六年级下册｜精讲题库</h1>
 
-    <div class="filter-bar card no-print" role="group" aria-label="按分区筛选">
-      <div class="filter-chips">
-        <button class="chip on" type="button" data-filter="all" aria-pressed="true">全部 <span class="chip-n">{total}</span></button>
-        <button class="chip" type="button" data-filter="lecture" aria-pressed="false">精讲 <span class="chip-n">{lecture}</span></button>
-        <button class="chip" type="button" data-filter="homework" aria-pressed="false">作业·变式 <span class="chip-n">{homework}</span></button>
-      </div>
+    <div class="filter-bar card no-print">
+      <div class="filter-title">六年级下册 · 精讲题库</div>
       <div class="filter-actions">
         <a class="btn btn-sm" href="/g6b/basic/">六下基础学习</a>
         <button class="btn btn-sm" type="button" id="toggleAll">展开全部</button>
@@ -38,8 +32,6 @@ const homework = all.filter((q) => q.kind === 'homework').length;
       {g6bUnits.map((u) => {
         const list = byUnit[u.id] ?? [];
         if (!list.length) return null;
-        const uLecture = list.filter((q) => q.kind === 'lecture').length;
-        const uHomework = list.filter((q) => q.kind === 'homework').length;
         return (
           <details class="unit-block" data-unit={u.id}>
             <summary class="unit-head">
@@ -50,14 +42,13 @@ const homework = all.filter((q) => q.kind === 'homework').length;
               <span class="unit-desc muted small">{u.description}</span>
               <div class="unit-summary">
                 <span class="unit-total" data-total={list.length}>{list.length} 题</span>
-                <span class="sum-extra">精讲 {uLecture} · 作业 {uHomework}</span>
                 <span class="chev" aria-hidden="true"></span>
               </div>
             </summary>
             <div class="q-grid">
               {list.map((q, i) => (
                 <div class="q-cell" data-kind={q.kind}>
-                  <G6bQuestionCard q={{ id: q.id, title: q.title, kind: q.kind }} index={i + 1} />
+                  <G6bQuestionCard q={{ id: q.id, title: q.title, kind: q.kind, tier: q.tier }} index={i + 1} />
                 </div>
               ))}
             </div>
@@ -78,6 +69,7 @@ const homework = all.filter((q) => q.kind === 'homework').length;
 .chip.on{background:var(--primary);border-color:var(--primary);color:#fff}
 .chip-n{font-weight:750;font-variant-numeric:tabular-nums;opacity:.68}
 .chip.on .chip-n{opacity:.95}
+.filter-title{font-size:14px;font-weight:800;color:var(--ink)}
 .filter-actions{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
 .unit-list{display:flex;flex-direction:column;gap:12px}
 .unit-block{background:var(--surface);border:1px solid #d3ddec;border-radius:16px;overflow:hidden;box-shadow:var(--shadow-1)}
@@ -119,10 +111,7 @@ const homework = all.filter((q) => q.kind === 'homework').length;
 </style>
 
 <script is:inline>
-  const chips = [...document.querySelectorAll('.chip')];
-  const cells = [...document.querySelectorAll('.q-cell')];
   const blocks = [...document.querySelectorAll('.unit-block')];
-  const empty = document.querySelector('[data-empty]');
   const toggleAll = document.getElementById('toggleAll');
   const visibleBlocks = () => blocks.filter((b) => !b.hidden);
   const syncToggle = () => {
@@ -133,28 +122,6 @@ const homework = all.filter((q) => q.kind === 'homework').length;
   };
   blocks.forEach((b) => b.addEventListener('toggle', syncToggle));
   syncToggle();
-  chips.forEach((chip) => chip.addEventListener('click', () => {
-    chips.forEach((c) => { c.classList.remove('on'); c.setAttribute('aria-pressed', 'false'); });
-    chip.classList.add('on');
-    chip.setAttribute('aria-pressed', 'true');
-    const f = chip.dataset.filter;
-    let shown = 0;
-    blocks.forEach((b) => {
-      let unitShown = 0;
-      b.querySelectorAll('.q-cell').forEach((cell) => {
-        const ok = f === 'all' || cell.dataset.kind === f;
-        cell.hidden = !ok;
-        if (ok) { shown++; unitShown++; }
-      });
-      b.hidden = unitShown === 0;
-      if (unitShown > 0 && f !== 'all') b.open = true;
-      const totalEl = b.querySelector('.unit-total');
-      const total = Number(totalEl.dataset.total);
-      totalEl.textContent = f === 'all' ? `${total} 题` : `${unitShown} / ${total} 题`;
-    });
-    if (empty) empty.hidden = shown > 0;
-    syncToggle();
-  }));
   toggleAll?.addEventListener('click', () => {
     const visible = visibleBlocks();
     const allOpen = visible.length > 0 && visible.every((b) => b.open);

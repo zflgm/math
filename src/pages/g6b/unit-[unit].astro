@@ -5,7 +5,7 @@ import { g6bUnits, g6bUnitMap } from '../../data/g6b-units';
 import rawQuestions from '../../data/g6b-questions.json';
 
 const allQ = rawQuestions as unknown as Array<{
-  id: string; unit: string; order: number; kind: 'lecture' | 'homework'; title: string;
+  id: string; unit: string; order: number; kind: 'lecture' | 'homework'; tier?: string; title: string;
 }>;
 
 export function getStaticPaths() {
@@ -17,8 +17,9 @@ const list = allQ.filter((q) => q.unit === unitId).sort((a, b) => a.order - b.or
 const idx = g6bUnits.findIndex((u) => u.id === unitId);
 const prevUnit = idx > 0 ? g6bUnits[idx - 1] : null;
 const nextUnit = idx < g6bUnits.length - 1 ? g6bUnits[idx + 1] : null;
-const lectureN = list.filter((q) => q.kind === 'lecture').length;
-const homeworkN = list.filter((q) => q.kind === 'homework').length;
+const classicN = list.filter((q) => q.tier === '经典题').length;
+const hardN = list.filter((q) => q.tier === '难题').length;
+const otherN = list.length - classicN - hardN;
 ---
 <BaseLayout title={`${unit.title}｜六年级下册｜培优题库`} description={unit.description}>
   <div class="container">
@@ -36,8 +37,9 @@ const homeworkN = list.filter((q) => q.kind === 'homework').length;
       </div>
       <div class="unit-stats card" aria-label="本单元概况">
         <div><strong>{list.length}</strong><span>道题</span></div>
-        <div><strong>{lectureN}</strong><span>精讲</span></div>
-        <div><strong>{homeworkN}</strong><span>作业·变式</span></div>
+        {unitId === '01'
+          ? (<><div><strong>{classicN}</strong><span>经典题</span></div><div><strong>{hardN}</strong><span>难题</span></div></>)
+          : (<div><strong>{otherN || list.length}</strong><span>精讲题</span></div>)}
       </div>
     </header>
 
