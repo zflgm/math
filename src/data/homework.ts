@@ -80,6 +80,7 @@ export const homeworkSets: HomeworkSet[] = [
     questionIds: [
       'S03-19',
       '6A-03-02', '6A-03-03', 'S05-22', 'S10-14', 'S12-21', 'S06-21', 'S06-22', 'S12-24',
+      'S17-01', 'S17-02',
     ],
   },
   {

@@ -136,6 +136,9 @@ for override_name in ("unit01_overrides.json", "unit02_overrides.json", "unit03_
                 by_id[qid].update(patch)
         print(f"applied {override_name}:", len(ov), "new:", len(raw_override.get("new", [])))
 
+assert len(out) == 281, len(out)
+assert len({x["id"] for x in out}) == 281, "题目 id 必须唯一"
+
 # 第 05 单元旧稿的配图原先只写了 Obsidian 本地图片名，网页上会露出 ![](文件名)。
 # 这里改为 public 下的正式图片字段，并把题干里的本地图片占位符去掉。
 UNIT05_IMAGE = {
@@ -319,15 +322,16 @@ for x in out:
         active.append(x)
 
 assert len(archived) == 88, len(archived)
-assert len(active) == 191, len(active)
+assert len(active) == 193, len(active)
 assert not ((set(ARCHIVE_META) & set(MOVE_TO)) - ACTIVE_ARCHIVE_20261218), "同一题不能既归档又移动"
 
 (BASE / "src/data/questions.json").write_text(json.dumps(active, ensure_ascii=False, indent=1), encoding="utf-8")
 (BASE / "src/data/archive.json").write_text(json.dumps(archived, ensure_ascii=False, indent=1), encoding="utf-8")
 from collections import Counter
 print("active", len(active), Counter(x["unit"] for x in active), Counter(x["status"] for x in active), Counter(x["level"] for x in active))
-assert sum(1 for x in active if x["status"] == "published") == 191
+assert sum(1 for x in active if x["status"] == "published") == 193
 assert sum(1 for x in active if x["status"] == "catalog") == 0
+assert sum(1 for x in active if x["unit"] == "03" and x["status"] == "published") == 64
 assert sum(1 for x in active if x["unit"] == "04" and x["status"] == "published") == 37
 assert sum(1 for x in active if x["unit"] == "05" and x["status"] == "published") == 24
 assert sum(1 for x in active if x["unit"] == "06" and x["status"] == "published") == 23

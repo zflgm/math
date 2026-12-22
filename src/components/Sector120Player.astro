@@ -1,0 +1,270 @@
+---
+// 半圆半径 6 cm、圆心 O；∠AOP＝60°，∠POB＝120°；左侧直角三角形 CAP 的两直角边 CP＝3、CA＝5
+const O = [380, 410], A = [140, 410], B = [620, 410];
+const P = [260, 202.154], C = [140, 202.154];
+const outerArc = `M${A[0]} ${A[1]} A240 240 0 0 1 ${B[0]} ${B[1]}`;
+const rightSector = `M${O[0]} ${O[1]} L${P[0]} ${P[1]} A240 240 0 0 1 ${B[0]} ${B[1]} Z`;
+const leftSector = `M${O[0]} ${O[1]} L${A[0]} ${A[1]} A240 240 0 0 1 ${P[0]} ${P[1]} Z`;
+const triOAP = `M${O[0]} ${O[1]} L${A[0]} ${A[1]} L${P[0]} ${P[1]} Z`;
+const segment = `M${A[0]} ${A[1]} A240 240 0 0 1 ${P[0]} ${P[1]} L${A[0]} ${A[1]} Z`;
+const leftBlue = `M${C[0]} ${C[1]} L${P[0]} ${P[1]} A240 240 0 0 0 ${A[0]} ${A[1]} Z`;
+const triCAP = `M${C[0]} ${C[1]} L${P[0]} ${P[1]} L${A[0]} ${A[1]} Z`;
+const lines = `M${A[0]} ${A[1]} H${B[0]} M${O[0]} ${O[1]} L${P[0]} ${P[1]} M${C[0]} ${C[1]} H${P[0]} M${C[0]} ${C[1]} V${A[1]}`;
+---
+<div class="sb-player" data-sb-player tabindex="0" aria-label="半圆里的60度扇形与120度扇形的分步动画：右边直接求120度扇形，左边用直角三角形减去弓形">
+  <div class="sb-head">
+    <div class="sb-stat"><span>右扇形（120°）</span><strong>37.68 cm²</strong></div>
+    <div class="sb-stat"><span>左弓形</span><strong data-seg-area>—</strong></div>
+    <div class="sb-stat"><span>左涂色</span><strong data-left-area>—</strong></div>
+    <div class="sb-stat sb-stat-accent"><span>涂色总面积</span><strong data-total-area>—</strong></div>
+  </div>
+
+  <div class="sb-stage">
+    <svg viewBox="55 130 700 390" role="img" aria-label="O为圆心、半径6厘米的半圆，∠AOP为60度，左侧直角三角形CAP两直角边为3厘米和5厘米">
+      <defs>
+        <pattern id="sbHatchO" width="9" height="9" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+          <line x1="0" y1="0" x2="0" y2="9" stroke="#b45309" stroke-width="2.2" opacity="0.7"/>
+        </pattern>
+        <pattern id="sbHatchB" width="9" height="9" patternTransform="rotate(-45)" patternUnits="userSpaceOnUse">
+          <line x1="0" y1="0" x2="0" y2="9" stroke="#1d4ed8" stroke-width="2.2" opacity="0.7"/>
+        </pattern>
+      </defs>
+
+      <path class="sb-leftsector" data-leftsector d={leftSector}/>
+      <path class="sb-right " data-right d={rightSector}/>
+
+      <path class="sb-trioap" data-trioap d={triOAP} fill="url(#sbHatchO)"/>
+      <path class="sb-seg" data-seg d={segment} fill="url(#sbHatchB)"/>
+
+      <path class="sb-leftblue" data-leftblue d={leftBlue}/>
+      <path class="sb-tricap" data-tricap d={triCAP}/>
+
+      <path class="sb-arc" d={outerArc}/>
+      <path class="sb-line" d={lines}/>
+
+      <!-- 60° 角弧 -->
+      <path class="sb-angle" d="M334 410 A46 46 0 0 1 357 370.2"/>
+      <text class="sb-angle-text" x="342" y="390">60°</text>
+
+      <!-- 顶点 -->
+      <circle cx={O[0]} cy={O[1]} r="4.5" fill="#172033"/>
+      <text class="sb-point" x="384" y="436">O</text>
+      <text class="sb-point" x="128" y="436">A</text>
+      <text class="sb-point" x="628" y="436">B</text>
+      <text class="sb-point sb-point-p" x="248" y="190">P</text>
+      <text class="sb-point" x="128" y="190">C</text>
+
+      <!-- 尺寸标注 -->
+      <line class="sb-dim" x1="140" y1="172" x2="260" y2="172"/>
+      <path d="M140 167 L140 177 M260 167 L260 177 M142 172 l10 -4 v8 Z M258 172 l-10 -4 v8 Z" fill="#475569"/>
+      <text class="sb-dim-text" x="200" y="162">3 cm</text>
+
+      <line class="sb-dim" x1="108" y1="202.154" x2="108" y2="410"/>
+      <path d="M103 202.154 L113 202.154 M103 410 L113 410 M108 204 l-4 10 h8 Z M108 408 l-4 -10 h8 Z" fill="#475569"/>
+      <text class="sb-dim-text sb-dim-text-side" x="98" y="312">5 cm</text>
+
+      <line class="sb-dim" x1="380" y1="462" x2="620" y2="462"/>
+      <path d="M380 457 L380 467 M620 457 L620 467 M382 462 l10 -4 v8 Z M618 462 l-10 -4 v8 Z" fill="#475569"/>
+      <text class="sb-dim-text" x="500" y="490">6 cm</text>
+
+      <!-- 弓形小标签 -->
+      <text class="sb-seg-label" data-seg-label x="176" y="270">弓形</text>
+    </svg>
+  </div>
+
+  <div class="sb-legend">
+    <span><i class="sb-dot sb-dot-blue"></i>涂色部分</span>
+    <span><i class="sb-dot sb-dot-green"></i>60° 空白扇形</span>
+    <span><i class="sb-dot sb-dot-orange"></i>三角形 OAP</span>
+    <span><i class="sb-dot sb-dot-seg"></i>弓形（弧 AP 与弦 AP 之间）</span>
+  </div>
+
+  <p class="sb-caption" data-caption aria-live="polite"></p>
+
+  <div class="player-controls">
+    <button class="btn btn-sm" type="button" data-prev disabled>← 上一步</button>
+    <button class="btn btn-sm btn-primary" type="button" data-play>▶ 播放</button>
+    <button class="btn btn-sm" type="button" data-next>下一步 →</button>
+    <button class="btn btn-sm btn-ghost" type="button" data-reset>重置</button>
+    <span class="player-progress" data-progress>第 1 步 / 共 6 步</span>
+    <span class="player-dots" data-dots></span>
+  </div>
+</div>
+
+<style>
+.sb-player{margin-top:6px;outline:none}
+.sb-player:focus-visible{outline:2px solid var(--primary);outline-offset:4px;border-radius:12px}
+.sb-head{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.sb-stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:1px;min-width:0}
+.sb-stat span{font-size:11px;color:var(--muted);font-weight:650}
+.sb-stat strong{font-size:15px;font-weight:800;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.sb-stat-accent{background:var(--primary-50);border-color:var(--primary-100)}
+.sb-stat-accent strong{color:var(--primary-600)}
+.sb-stage{background:linear-gradient(180deg,#fbfdff,#f8fbff);border:1px solid var(--line);border-radius:14px;padding:4px 10px;overflow:hidden}
+.sb-stage svg{display:block;width:100%;height:auto;max-height:430px;margin:0 auto}
+.sb-leftsector{fill:#86efac;fill-opacity:.42;stroke:none;opacity:0}
+.sb-right{fill:#60a5fa;fill-opacity:.62;stroke:none;opacity:0}
+.sb-trioap{opacity:0}
+.sb-seg{opacity:0}
+.sb-leftblue{fill:#60a5fa;fill-opacity:.62;stroke:none;opacity:0}
+.sb-tricap{fill:none;stroke:#b45309;stroke-width:2.4;stroke-dasharray:8 6;opacity:0}
+.sb-arc{fill:none;stroke:#334155;stroke-width:2.8;stroke-linecap:round}
+.sb-line{fill:none;stroke:#334155;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.sb-angle{fill:none;stroke:#475569;stroke-width:2}
+.sb-angle-text,.sb-point{font-family:var(--font-sans);font-size:15px;font-weight:750;fill:#172033;text-anchor:middle}
+.sb-angle-text{font-size:14px}
+.sb-point-p{paint-order:stroke;stroke:#fbfdff;stroke-width:5px}
+.sb-dim{stroke:#64748b;stroke-width:1.8}
+.sb-dim-text{font-family:var(--font-sans);font-size:12px;font-weight:750;fill:#475569;text-anchor:middle}
+.sb-dim-text-side{text-anchor:end}
+.sb-seg-label{font-family:var(--font-sans);font-size:12px;font-weight:800;fill:#1d4ed8;opacity:0;transition:opacity .35s ease;paint-order:stroke;stroke:#fbfdff;stroke-width:4px}
+.sb-legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;font-size:12px;color:var(--ink-2);font-weight:650}
+.sb-legend span{display:inline-flex;align-items:center;gap:6px}
+.sb-dot{width:10px;height:10px;border-radius:3px;display:inline-block}
+.sb-dot-blue{background:#93c5fd;border:1.5px solid #2563eb}
+.sb-dot-green{background:#bbf7d0;border:1.5px solid #16a34a}
+.sb-dot-orange{background:#fde68a;border:1.5px solid #b45309}
+.sb-dot-seg{background:#bfdbfe;border:1.5px solid #1d4ed8}
+.sb-caption{font-size:14px;line-height:1.75;color:var(--ink-2);margin-top:10px;min-height:50px}
+.sb-caption strong{color:var(--primary-600)}
+@media (max-width:720px){.sb-head{grid-template-columns:repeat(2,1fr)}.player-dots{display:none}}
+</style>
+
+<script is:inline>
+  const root = document.querySelector('[data-sb-player]');
+  if (root) {
+    const $ = (sel) => root.querySelector(sel);
+    const rightEl = $('[data-right]'), leftSectorEl = $('[data-leftsector]');
+    const triOAPEl = $('[data-trioap]'), segEl = $('[data-seg]');
+    const leftBlueEl = $('[data-leftblue]'), triCAPEl = $('[data-tricap]');
+    const segLabel = $('[data-seg-label]');
+    const dots = $('[data-dots]');
+
+    const steps = [
+      { right: 0, leftSector: 0, triOAP: 0, seg: 0, leftBlue: 0, triCAP: 0,
+        segArea: '—', leftArea: '—', totalArea: '—',
+        html: '先把图形拆成左右两块：O 是圆心，OA＝OP＝OB＝6 cm；∠AOP＝60°，所以右边圆心角是 180°−60°＝<strong>120°</strong>。右边涂色是一个 120° 扇形；左边涂色是直角三角形 CAP 去掉一块弓形。' },
+      { right: 1, leftSector: 0, triOAP: 0, seg: 0, leftBlue: 0, triCAP: 0,
+        segArea: '—', leftArea: '—', totalArea: '—',
+        html: '右边是半径 6 cm、圆心角 120° 的扇形：<br>3.14×6²×120÷360＝3.14×36÷3＝<strong>37.68 cm²</strong>。' },
+      { right: 1, leftSector: 1, triOAP: 0, seg: 0, leftBlue: 0, triCAP: 0,
+        segArea: '—', leftArea: '—', totalArea: '—',
+        html: '左边空白是以 O 为圆心、圆心角 60° 的扇形 OAP（绿色）：<br>3.14×6²×60÷360＝3.14×36÷6＝<strong>18.84 cm²</strong>。' },
+      { right: 0.6, leftSector: 1, triOAP: 1, seg: 1, leftBlue: 0, triCAP: 0,
+        segArea: '3.84 cm²', leftArea: '—', totalArea: '—',
+        html: '扇形 OAP 分成两块：三角形 OAP 的底 OA＝6 cm，高是图中标注的 5 cm，面积 6×5÷2＝15 cm²；剩下的<b>弓形</b>（弧 AP 与弦 AP 之间）＝18.84−15＝<strong>3.84 cm²</strong>。' },
+      { right: 1, leftSector: 0, triOAP: 0, seg: 1, leftBlue: 1, triCAP: 1,
+        segArea: '3.84 cm²', leftArea: '3.66 cm²', totalArea: '—',
+        html: '左边直角三角形 CAP 的两条直角边是 3 cm 和 5 cm，面积 3×5÷2＝7.5 cm²。去掉压在弧边的弓形，左边涂色＝7.5−3.84＝<strong>3.66 cm²</strong>。' },
+      { right: 1, leftSector: 0, triOAP: 0, seg: 0, leftBlue: 1, triCAP: 0,
+        segArea: '3.84 cm²', leftArea: '3.66 cm²', totalArea: '41.34 cm²',
+        html: '最后把左右两块合起来：37.68＋3.66＝<strong>41.34 cm²</strong>。检验：整个半圆面积是 3.14×6²÷2＝56.52 cm²，涂色 41.34 cm² 小于半圆面积，合理。答：涂色部分的面积是 41.34 cm²。' },
+    ];
+    let step = 0, raf = null, playTimer = null, playing = false, lastAnimMs = 0;
+    const keys = ['right', 'leftSector', 'triOAP', 'seg', 'leftBlue', 'triCAP'];
+    let cur = { right: 0, leftSector: 0, triOAP: 0, seg: 0, leftBlue: 0, triCAP: 0 };
+    const totalSteps = steps.length;
+
+    steps.forEach((_, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'player-dot'; b.setAttribute('aria-label', `第 ${i + 1} 步`);
+      b.addEventListener('click', () => { stopPlay(); go(i); });
+      dots.appendChild(b);
+    });
+    const dotEls = [...dots.children];
+
+    function render(state) {
+      rightEl.style.opacity = String(state.right);
+      leftSectorEl.style.opacity = String(state.leftSector);
+      triOAPEl.style.opacity = String(state.triOAP);
+      segEl.style.opacity = String(state.seg);
+      leftBlueEl.style.opacity = String(state.leftBlue);
+      triCAPEl.style.opacity = String(state.triCAP);
+      segLabel.style.opacity = state.seg > .5 ? '1' : '0';
+    }
+    function cancelAnim() { if (raf) { cancelAnimationFrame(raf); raf = null; } }
+    function animateTo(target, duration) {
+      cancelAnim();
+      const from = { ...cur };
+      let same = true;
+      keys.forEach((k) => { if (Math.abs(target[k] - from[k]) > .001) same = false; });
+      if (duration <= 0 || same) { cur = { ...target }; render(cur); lastAnimMs = 0; return; }
+      const start = performance.now();
+      lastAnimMs = duration;
+      function frame(now) {
+        const t = Math.min(1, (now - start) / duration);
+        const e = t * t * (3 - 2 * t);
+        const next = {};
+        keys.forEach((k) => { next[k] = from[k] + (target[k] - from[k]) * e; });
+        cur = next;
+        render(cur);
+        if (t < 1) raf = requestAnimationFrame(frame);
+        else { raf = null; cur = { ...target }; render(cur); }
+      }
+      raf = requestAnimationFrame(frame);
+    }
+    function paintStep() {
+      const s = steps[step];
+      $('[data-caption]').innerHTML = s.html;
+      $('[data-seg-area]').textContent = s.segArea;
+      $('[data-left-area]').textContent = s.leftArea;
+      $('[data-total-area]').textContent = s.totalArea;
+      $('[data-progress]').textContent = `第 ${step + 1} 步 / 共 ${totalSteps} 步`;
+      $('[data-prev]').disabled = step === 0;
+      $('[data-next]').disabled = step === totalSteps - 1;
+      $('[data-next]').textContent = step === totalSteps - 1 ? '已讲完' : '下一步 →';
+      dotEls.forEach((d, i) => d.setAttribute('aria-current', i === step ? 'true' : 'false'));
+    }
+    function go(n) {
+      const next = Math.max(0, Math.min(totalSteps - 1, n));
+      step = next; paintStep();
+      const s = steps[step];
+      let diff = 0;
+      keys.forEach((k) => { diff = Math.max(diff, Math.abs(s[k] - cur[k])); });
+      const dur = diff > .001 ? 1000 : 0;
+      const target = {};
+      keys.forEach((k) => { target[k] = s[k]; });
+      animateTo(target, dur);
+      if (playing && step === totalSteps - 1) {
+        setTimeout(() => { if (playing && step === totalSteps - 1) stopPlay(); }, lastAnimMs + 1100);
+      }
+    }
+    function stopPlay() {
+      playing = false;
+      if (playTimer) { clearTimeout(playTimer); playTimer = null; }
+      $('[data-play]').textContent = '▶ 播放';
+    }
+    function playNext() {
+      if (!playing) return;
+      if (step >= totalSteps - 1) { stopPlay(); return; }
+      go(step + 1);
+      playTimer = setTimeout(playNext, lastAnimMs + 1400);
+    }
+    function togglePlay() {
+      if (playing) { stopPlay(); return; }
+      if (step === totalSteps - 1) {
+        cancelAnim(); step = 0;
+        cur = { right: 0, leftSector: 0, triOAP: 0, seg: 0, leftBlue: 0, triCAP: 0 };
+        paintStep(); render(cur);
+      }
+      playing = true;
+      $('[data-play]').textContent = '❚❚ 暂停';
+      playNext();
+    }
+    $('[data-next]').addEventListener('click', () => { stopPlay(); go(step + 1); });
+    $('[data-prev]').addEventListener('click', () => { stopPlay(); go(step - 1); });
+    $('[data-play]').addEventListener('click', togglePlay);
+    $('[data-reset]').addEventListener('click', () => {
+      stopPlay(); cancelAnim(); step = 0;
+      cur = { right: 0, leftSector: 0, triOAP: 0, seg: 0, leftBlue: 0, triCAP: 0 };
+      paintStep(); render(cur);
+    });
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); stopPlay(); go(step + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); stopPlay(); go(step - 1); }
+      if (e.key === ' ') { e.preventDefault(); togglePlay(); }
+    });
+    paintStep();
+    render(cur);
+  }
+</script>

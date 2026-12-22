@@ -3,7 +3,7 @@
 
 检查项：
   1. 题库与归档的数据一致性（数量、ID 唯一、无交叉、必填字段、状态）；
-  2. 191 道在册题目的页面存在、必备板块齐全、无重复 id、无未渲染 Markdown、无内部编号泄露；
+  2. 193 道在册题目的页面存在、必备板块齐全、无重复 id、无未渲染 Markdown、无内部编号泄露；
   3. 首页/单元页/归档页卡片数量与数据一致；
   4. dist 所有 HTML 的本地 href/src/srcset 与 CSS url() 是否都能落到真实文件（断链、断图）；
   5. 图片 alt、题图文件存在性；
@@ -19,7 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
 SRC = ROOT / "src" / "data"
-EXPECTED_UNITS = {"01": 24, "02": 10, "03": 62, "04": 37, "05": 24, "06": 23, "07": 11}
+EXPECTED_UNITS = {"01": 24, "02": 10, "03": 64, "04": 37, "05": 24, "06": 23, "07": 11}
 CHECK_ARCHIVE = [
     "S02-10", "S07-06", "S07-10", "S07-11", "S08-14", "S08-09", "S08-11", "S08-13",
     "S08-02", "S08-19", "S09-16", "S13-09", "S15-06", "S15-01",
@@ -69,8 +69,8 @@ def main():
                     err(f"{q['id']} 步骤 {k} 含内部编号 {m.group(0)}")
     if unit_counts != EXPECTED_UNITS:
         err(f"单元题量不符：{unit_counts} != {EXPECTED_UNITS}")
-    if len(qs) != 191:
-        err(f"在册题数 {len(qs)} != 191")
+    if len(qs) != 193:
+        err(f"在册题数 {len(qs)} != 193")
     if len(arc) != 88:
         err(f"归档题数 {len(arc)} != 88")
 

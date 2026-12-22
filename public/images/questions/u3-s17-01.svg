@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" width="760" height="520" role="img" aria-label="长6厘米宽4厘米的长方形，以右下角为圆心画半径6厘米的四分之一圆，以左上角为圆心画半径4厘米的四分之一圆，涂色为两弧重叠的叶形和上方凸出的月牙形">
+  <style>
+    .ln{fill:none;stroke:#334155;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+    .thin{fill:none;stroke:#475569;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .fill{fill:#bfdbfe;stroke:none}
+    .t{font-family:"Microsoft YaHei","PingFang SC",sans-serif;fill:#172033;font-size:19px;font-weight:600}
+    .tc{text-anchor:middle}
+    .tr{text-anchor:end}
+  </style>
+
+  <!-- 涂色部分：两弧重叠的叶形 + 长方形上方凸出的月牙形 -->
+  <path d="M230 440 A300 300 0 0 1 306.393 240 L430 240 A200 200 0 0 1 230 440 Z" class="fill"/>
+  <path d="M306.393 240 L530 240 L530 140 A300 300 0 0 0 306.393 240 Z" class="fill"/>
+
+  <!-- 长方形与两条圆弧 -->
+  <path d="M230 240 H530 V440 H230 Z M530 240 V140" class="ln"/>
+  <path d="M230 440 A300 300 0 0 1 530 140" class="ln"/>
+  <path d="M230 440 A200 200 0 0 0 430 240" class="ln"/>
+
+  <!-- 两个圆心 -->
+  <circle cx="230" cy="240" r="4.5" fill="#172033"/>
+  <circle cx="530" cy="440" r="4.5" fill="#172033"/>
+
+  <!-- 尺寸标注 -->
+  <line x1="230" y1="474" x2="530" y2="474" class="thin"/>
+  <path d="M230 469 L230 479 M530 469 L530 479" class="thin"/>
+  <path d="M232 474 l11 -5 v10 Z M528 474 l-11 -5 v10 Z" fill="#475569"/>
+  <text x="380" y="502" class="t tc">6 cm</text>
+
+  <line x1="194" y1="240" x2="194" y2="440" class="thin"/>
+  <path d="M189 240 L199 240 M189 440 L199 440" class="thin"/>
+  <path d="M194 242 l-5 11 h10 Z M194 438 l-5 -11 h10 Z" fill="#475569"/>
+  <text x="180" y="346" class="t tr">4 cm</text>
+</svg>

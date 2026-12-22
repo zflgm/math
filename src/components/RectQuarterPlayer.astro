@@ -1,0 +1,253 @@
+---
+// 6×4 长方形与两个四分之一圆：以右下角为圆心、半径 6 cm 的大 1/4 圆；以左上角为圆心、半径 4 cm 的小 1/4 圆
+const A = [200, 420], C = [500, 420], D = [200, 220], E = [500, 220], T = [500, 120];
+const F = [276.393, 220], G = [400, 220];
+const rect = `M${D[0]} ${D[1]} H${E[0]} V${C[1]} H${A[0]} Z`;
+const bigSector = `M${C[0]} ${C[1]} L${A[0]} ${A[1]} A300 300 0 0 1 ${T[0]} ${T[1]} Z`;
+const bigArc = `M${A[0]} ${A[1]} A300 300 0 0 1 ${T[0]} ${T[1]}`;
+const smallSector = `M${D[0]} ${D[1]} L${G[0]} ${G[1]} A200 200 0 0 1 ${A[0]} ${A[1]} Z`;
+const smallArc = `M${A[0]} ${A[1]} A200 200 0 0 0 ${G[0]} ${G[1]}`;
+const leaf = `M${A[0]} ${A[1]} A300 300 0 0 1 ${F[0]} ${F[1]} L${G[0]} ${G[1]} A200 200 0 0 1 ${A[0]} ${A[1]} Z`;
+const bulge = `M${F[0]} ${F[1]} L${E[0]} ${E[1]} L${T[0]} ${T[1]} A300 300 0 0 0 ${F[0]} ${F[1]} Z`;
+const blank = `M${G[0]} ${G[1]} L${E[0]} ${E[1]} L${C[0]} ${C[1]} L${A[0]} ${A[1]} A200 200 0 0 0 ${G[0]} ${G[1]} Z`;
+---
+<div class="rq-player" data-rq-player tabindex="0" aria-label="长方形与两个四分之一圆的分步动画：大、小两个四分之一圆合起来盖满长方形，涂色等于两个扇形之和减去长方形">
+  <div class="rq-head">
+    <div class="rq-stat"><span>大 1/4 圆（r＝6）</span><strong>28.26 cm²</strong></div>
+    <div class="rq-stat"><span>小 1/4 圆（r＝4）</span><strong>12.56 cm²</strong></div>
+    <div class="rq-stat"><span>长方形 6×4</span><strong>24 cm²</strong></div>
+    <div class="rq-stat rq-stat-accent"><span>涂色面积</span><strong data-area>—</strong></div>
+  </div>
+
+  <div class="rq-stage">
+    <svg viewBox="100 90 490 420" role="img" aria-label="长6厘米宽4厘米的长方形，两个四分之一圆重叠，涂色为叶形与上方月牙形">
+      <defs>
+        <pattern id="rqHatch" width="9" height="9" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+          <line x1="0" y1="0" x2="0" y2="9" stroke="#92400e" stroke-width="2.2" opacity="0.55"/>
+        </pattern>
+      </defs>
+
+      <path class="rq-rect" d={rect}/>
+
+      <path class="rq-big-fill" data-big-fill d={bigSector}/>
+      <path class="rq-small-fill" data-small-fill d={smallSector}/>
+
+      <path class="rq-blank" data-blank d={blank} fill="url(#rqHatch)"/>
+
+      <path class="rq-leaf" data-leaf d={leaf}/>
+      <path class="rq-bulge" data-bulge d={bulge}/>
+
+      <path class="rq-edge" data-big-edge d={`M${E[0]} ${E[1]} V${T[1]}`}/>
+      <path class="rq-arc rq-arc-big" data-big-arc d={bigArc}/>
+      <path class="rq-arc rq-arc-small" data-small-arc d={smallArc}/>
+
+      <circle cx={D[0]} cy={D[1]} r="4.5" fill="#172033"/>
+      <circle cx={C[0]} cy={C[1]} r="4.5" fill="#172033"/>
+      <text class="rq-mark" x="452" y="314">①</text>
+      <text class="rq-mark rq-mark-b" x="292" y="384">②</text>
+
+      <line class="rq-dim" x1={A[0]} y1="452" x2={C[0]} y2="452"/>
+      <path d="M200 447 L200 457 M500 447 L500 457 M202 452 l10 -4 v8 Z M498 452 l-10 -4 v8 Z" fill="#475569"/>
+      <text class="rq-dim-text" x="350" y="480">6 cm</text>
+
+      <line class="rq-dim" x1="170" y1={D[1]} x2="170" y2={A[1]}/>
+      <path d="M165 220 L175 220 M165 420 L175 420 M170 222 l-4 10 h8 Z M170 418 l-4 -10 h8 Z" fill="#475569"/>
+      <text class="rq-dim-text rq-dim-text-side" x="156" y="326">4 cm</text>
+    </svg>
+  </div>
+
+  <div class="rq-legend">
+    <span><i class="rq-dot rq-dot-big"></i>① 大 1/4 圆（半径 6 cm）</span>
+    <span><i class="rq-dot rq-dot-small"></i>② 小 1/4 圆（半径 4 cm）</span>
+    <span><i class="rq-dot rq-dot-shade"></i>涂色：叶形＋上方月牙形</span>
+  </div>
+
+  <p class="rq-caption" data-caption aria-live="polite"></p>
+
+  <div class="player-controls">
+    <button class="btn btn-sm" type="button" data-prev disabled>← 上一步</button>
+    <button class="btn btn-sm btn-primary" type="button" data-play>▶ 播放</button>
+    <button class="btn btn-sm" type="button" data-next>下一步 →</button>
+    <button class="btn btn-sm btn-ghost" type="button" data-reset>重置</button>
+    <span class="player-progress" data-progress>第 1 步 / 共 6 步</span>
+    <span class="player-dots" data-dots></span>
+  </div>
+</div>
+
+<style>
+.rq-player{margin-top:6px;outline:none}
+.rq-player:focus-visible{outline:2px solid var(--primary);outline-offset:4px;border-radius:12px}
+.rq-head{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.rq-stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:1px;min-width:0}
+.rq-stat span{font-size:11px;color:var(--muted);font-weight:650}
+.rq-stat strong{font-size:15px;font-weight:800;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.rq-stat-accent{background:var(--primary-50);border-color:var(--primary-100)}
+.rq-stat-accent strong{color:var(--primary-600)}
+.rq-stage{background:linear-gradient(180deg,#fbfdff,#f8fbff);border:1px solid var(--line);border-radius:14px;padding:4px 10px;overflow:hidden}
+.rq-stage svg{display:block;width:100%;height:auto;max-height:440px;margin:0 auto}
+.rq-rect{fill:#fff;stroke:#334155;stroke-width:2.6;stroke-linejoin:round}
+.rq-big-fill{fill:#3b82f6;fill-opacity:.2;stroke:none;opacity:0}
+.rq-small-fill{fill:#16a34a;fill-opacity:.2;stroke:none;opacity:0}
+.rq-blank{opacity:0}
+.rq-leaf{fill:#fb923c;fill-opacity:.85;stroke:#ea580c;stroke-width:2.2;stroke-linejoin:round;opacity:0}
+.rq-bulge{fill:#fb923c;fill-opacity:.85;stroke:#ea580c;stroke-width:2.2;stroke-linejoin:round;opacity:0}
+.rq-arc{fill:none;stroke-width:3.6;stroke-linecap:round;stroke-dasharray:0 9999}
+.rq-arc-big{stroke:#2563eb}
+.rq-arc-small{stroke:#16a34a}
+.rq-edge{fill:none;stroke:#334155;stroke-width:2.6;stroke-linecap:round;opacity:0}
+.rq-mark{font-family:var(--font-sans);font-size:14px;font-weight:800;fill:#2563eb;opacity:0;transition:opacity .35s ease}
+.rq-mark-b{fill:#15803d}
+.rq-dim{stroke:#64748b;stroke-width:1.8}
+.rq-dim-text{font-family:var(--font-sans);font-size:12px;font-weight:750;fill:#475569;text-anchor:middle}
+.rq-dim-text-side{text-anchor:end}
+.rq-legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;font-size:12px;color:var(--ink-2);font-weight:650}
+.rq-legend span{display:inline-flex;align-items:center;gap:6px}
+.rq-dot{width:10px;height:10px;border-radius:3px;display:inline-block}
+.rq-dot-big{background:#bfdbfe;border:1.5px solid #2563eb}
+.rq-dot-small{background:#bbf7d0;border:1.5px solid #16a34a}
+.rq-dot-shade{background:#fdba74;border:1.5px solid #ea580c}
+.rq-caption{font-size:14px;line-height:1.75;color:var(--ink-2);margin-top:10px;min-height:50px}
+.rq-caption strong{color:var(--primary-600)}
+@media (max-width:720px){.rq-head{grid-template-columns:repeat(2,1fr)}.player-dots{display:none}}
+</style>
+
+<script is:inline>
+  const root = document.querySelector('[data-rq-player]');
+  if (root) {
+    const $ = (sel) => root.querySelector(sel);
+    const bigArcEl = $('[data-big-arc]'), smallArcEl = $('[data-small-arc]');
+    const bigFill = $('[data-big-fill]'), smallFill = $('[data-small-fill]');
+    const leaf = $('[data-leaf]'), bulge = $('[data-bulge]'), blank = $('[data-blank]');
+    const bigEdge = $('[data-big-edge]');
+    const dots = $('[data-dots]');
+    const L1 = bigArcEl.getTotalLength(), L2 = smallArcEl.getTotalLength();
+    bigArcEl.style.strokeDasharray = `${L1} ${L1}`;
+    smallArcEl.style.strokeDasharray = `${L2} ${L2}`;
+    bigArcEl.style.strokeDashoffset = String(L1);
+    smallArcEl.style.strokeDashoffset = String(L2);
+
+    const steps = [
+      { big: 0, small: 0, bigFill: 0, smallFill: 0, overlap: 0, bulge: 0, blank: 0, area: '—',
+        html: '长方形长 6 cm、宽 4 cm。图中左边是<b>大 1/4 圆</b>（以右下角为圆心、半径 6 cm），右边是<b>小 1/4 圆</b>（以左上角为圆心、半径 4 cm）。先看这两个扇形是怎样盖在长方形上的。' },
+      { big: 1, small: 0, bigFill: 1, smallFill: 0, overlap: 0, bulge: 0, blank: 0, area: '—',
+        html: '先画大 1/4 圆：半径 $r=6$ cm，面积是 3.14×6²÷4＝<strong>28.26 cm²</strong>。它的弧从长方形左下角一直扫到右上方，比长方形还要高出一块。' },
+      { big: 1, small: 1, bigFill: 1, smallFill: 1, overlap: 0, bulge: 0, blank: 0, area: '—',
+        html: '再画小 1/4 圆：半径 $r=4$ cm，面积是 3.14×4²÷4＝<strong>12.56 cm²</strong>。它的弧从左下角扫到长方形上边 4 cm 处。' },
+      { big: 1, small: 1, bigFill: 1, smallFill: 1, overlap: 1, bulge: 1, blank: 0, area: '—',
+        html: '两个 1/4 圆合起来，正好把整个 6×4 长方形盖满；其中重叠的<b>叶形</b>被算了两次，大圆还在长方形上方多出一块<b>月牙形</b>。这两块合起来就是涂色部分，所以：<br>大 1/4 圆＋小 1/4 圆＝长方形＋涂色。' },
+      { big: 1, small: 1, bigFill: 1, smallFill: 1, overlap: 1, bulge: 1, blank: 0, area: '16.82 cm²',
+        html: '长方形面积是 6×4＝24 cm²。把多算的一次留下来：<br>涂色＝28.26＋12.56−24＝40.82−24＝<strong>16.82 cm²</strong>。' },
+      { big: 1, small: 1, bigFill: 1, smallFill: 0, overlap: 0.78, bulge: 0.78, blank: 1, area: '16.82 cm²',
+        html: '换个角度检查：斜线部分＝长方形−小 1/4 圆＝24−12.56＝11.44 cm²。涂色＝大 1/4 圆−斜线部分＝28.26−11.44＝<strong>16.82 cm²</strong>，与刚才的结果一致。' },
+    ];
+    let step = 0, raf = null, playTimer = null, playing = false, lastAnimMs = 0;
+    const keys = ['big', 'small', 'bigFill', 'smallFill', 'overlap', 'bulge', 'blank'];
+    let cur = { big: 0, small: 0, bigFill: 0, smallFill: 0, overlap: 0, bulge: 0, blank: 0 };
+    const totalSteps = steps.length;
+
+    steps.forEach((_, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'player-dot'; b.setAttribute('aria-label', `第 ${i + 1} 步`);
+      b.addEventListener('click', () => { stopPlay(); go(i); });
+      dots.appendChild(b);
+    });
+    const dotEls = [...dots.children];
+
+    function drawArc(el, L, p) { el.style.strokeDashoffset = String(L * (1 - Math.max(0, Math.min(1, p)))); }
+    function render(state) {
+      drawArc(bigArcEl, L1, state.big);
+      drawArc(smallArcEl, L2, state.small);
+      bigFill.style.opacity = String(state.bigFill);
+      smallFill.style.opacity = String(state.smallFill);
+      blank.style.opacity = String(state.blank);
+      leaf.style.opacity = String(state.overlap);
+      bulge.style.opacity = String(state.bulge);
+      bigEdge.style.opacity = String(state.big > .5 ? 1 : 0);
+      root.querySelector('.rq-mark').style.opacity = state.big > .5 ? '1' : '0';
+      root.querySelector('.rq-mark-b').style.opacity = state.small > .5 ? '1' : '0';
+    }
+    function cancelAnim() { if (raf) { cancelAnimationFrame(raf); raf = null; } }
+    function animateTo(target, duration) {
+      cancelAnim();
+      const from = { ...cur };
+      let same = true;
+      keys.forEach((k) => { if (Math.abs(target[k] - from[k]) > .001) same = false; });
+      if (duration <= 0 || same) { cur = { ...target }; render(cur); lastAnimMs = 0; return; }
+      const start = performance.now();
+      lastAnimMs = duration;
+      function frame(now) {
+        const t = Math.min(1, (now - start) / duration);
+        const e = t * t * (3 - 2 * t);
+        const next = {};
+        keys.forEach((k) => { next[k] = from[k] + (target[k] - from[k]) * e; });
+        cur = next;
+        render(cur);
+        if (t < 1) raf = requestAnimationFrame(frame);
+        else { raf = null; cur = { ...target }; render(cur); }
+      }
+      raf = requestAnimationFrame(frame);
+    }
+    function paintStep() {
+      const s = steps[step];
+      $('[data-caption]').innerHTML = s.html.replace(/\$r=(\d+)\$/g, 'r＝$1');
+      $('[data-area]').textContent = s.area;
+      $('[data-progress]').textContent = `第 ${step + 1} 步 / 共 ${totalSteps} 步`;
+      $('[data-prev]').disabled = step === 0;
+      $('[data-next]').disabled = step === totalSteps - 1;
+      $('[data-next]').textContent = step === totalSteps - 1 ? '已讲完' : '下一步 →';
+      dotEls.forEach((d, i) => d.setAttribute('aria-current', i === step ? 'true' : 'false'));
+    }
+    function go(n) {
+      const next = Math.max(0, Math.min(totalSteps - 1, n));
+      step = next; paintStep();
+      const s = steps[step];
+      let diff = 0;
+      keys.forEach((k) => { diff = Math.max(diff, Math.abs(s[k] - cur[k])); });
+      let dur = 0;
+      if (diff > .001) dur = step === 1 ? 1700 : (step === 2 ? 1300 : 1000);
+      const target = {};
+      keys.forEach((k) => { target[k] = s[k]; });
+      animateTo(target, dur);
+      if (playing && step === totalSteps - 1) {
+        setTimeout(() => { if (playing && step === totalSteps - 1) stopPlay(); }, lastAnimMs + 1100);
+      }
+    }
+    function stopPlay() {
+      playing = false;
+      if (playTimer) { clearTimeout(playTimer); playTimer = null; }
+      $('[data-play]').textContent = '▶ 播放';
+    }
+    function playNext() {
+      if (!playing) return;
+      if (step >= totalSteps - 1) { stopPlay(); return; }
+      go(step + 1);
+      playTimer = setTimeout(playNext, lastAnimMs + 1400);
+    }
+    function togglePlay() {
+      if (playing) { stopPlay(); return; }
+      if (step === totalSteps - 1) {
+        cancelAnim(); step = 0;
+        cur = { big: 0, small: 0, bigFill: 0, smallFill: 0, overlap: 0, bulge: 0, blank: 0 };
+        paintStep(); render(cur);
+      }
+      playing = true;
+      $('[data-play]').textContent = '❚❚ 暂停';
+      playNext();
+    }
+    $('[data-next]').addEventListener('click', () => { stopPlay(); go(step + 1); });
+    $('[data-prev]').addEventListener('click', () => { stopPlay(); go(step - 1); });
+    $('[data-play]').addEventListener('click', togglePlay);
+    $('[data-reset]').addEventListener('click', () => {
+      stopPlay(); cancelAnim(); step = 0;
+      cur = { big: 0, small: 0, bigFill: 0, smallFill: 0, overlap: 0, bulge: 0, blank: 0 };
+      paintStep(); render(cur);
+    });
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); stopPlay(); go(step + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); stopPlay(); go(step - 1); }
+      if (e.key === ' ') { e.preventDefault(); togglePlay(); }
+    });
+    paintStep();
+    render(cur);
+  }
+</script>

@@ -2904,6 +2904,128 @@ $$S_{\triangle ABC}<S_{\triangle ADB}$$
     ],
 }
 
+# 第 15 题（一周一测）：新增长方形双四分之一圆、半圆里的 60° 扇形与弓形
+DATA["S17-01"] = {
+    "title": "长方形与两个四分之一圆",
+    "stem": "如图（单位：cm），长方形的长是 6 cm、宽是 4 cm。以右下角为圆心、6 cm 为半径画一个大四分之一圆，以左上角为圆心、4 cm 为半径画一个小四分之一圆。求涂色部分的面积。（π 取 3.14）",
+    "stemImage": "/images/questions/u3-s17-01.svg",
+    "animModel": "rect-quarter",
+    "clue": "不要硬算叶形：大、小两个四分之一圆合起来正好盖满 6×4 的长方形，重叠的叶形加上方多出的月牙形，就是涂色部分。",
+    "answer": "16.82 cm²",
+    "steps": [
+        S("分别求出两个四分之一圆的面积", r"""
+图中有两个四分之一圆：
+
+- 以右下角为圆心、半径 $6$ cm 的大四分之一圆；
+- 以左上角为圆心、半径 $4$ cm 的小四分之一圆。
+
+大四分之一圆的面积：
+
+$$3.14\times6^2\div4=3.14\times36\div4=28.26\ (\text{cm}^2)$$
+
+小四分之一圆的面积：
+
+$$3.14\times4^2\div4=3.14\times16\div4=12.56\ (\text{cm}^2)$$
+"""),
+        S("为什么相加后再减长方形", r"""
+长方形的面积：
+
+$$6\times4=24\ (\text{cm}^2)$$
+
+两个四分之一圆合起来，正好把整个长方形盖满；同时：
+
+- 长方形里两弧重叠的叶形被算了两次；
+- 大四分之一圆还在长方形上方多出一块月牙形。
+
+这两块合起来正是涂色部分。所以：
+
+$$S_{\text{大扇形}}+S_{\text{小扇形}}=S_{\text{长方形}}+S_{\text{涂色}}$$
+"""),
+        S("算出涂色面积", r"""
+把“多算的一次”留下来，就是涂色部分：
+
+$$S_{\text{涂色}}=28.26+12.56-24=40.82-24=16.82\ (\text{cm}^2)$$
+"""),
+        S("换一种看法（检验）", r"""
+涂色部分也可以看成“大四分之一圆去掉空白部分”。
+
+空白部分＝长方形－小四分之一圆：
+
+$$24-12.56=11.44\ (\text{cm}^2)$$
+
+所以：
+
+$$28.26-11.44=16.82\ (\text{cm}^2)$$
+
+两种算法结果相同。
+"""),
+        S("检验并作答", r"""
+涂色面积 $16.82$ cm²，小于长方形面积 $24$ cm²，也小于大四分之一圆面积 $28.26$ cm²；把空白部分 $11.44$ cm² 补回去，正好得到 $28.26$ cm²，数据合理。
+
+**答：涂色部分的面积是 16.82 cm²。**
+"""),
+    ],
+}
+
+DATA["S17-02"] = {
+    "title": "半圆里的 60° 扇形与弓形",
+    "stem": "如图（单位：cm），O 是半圆的圆心，AB 是直径，P 是半圆弧上一点，∠AOP＝60°，OB＝6 cm；左上角 C 满足 CP＝3 cm、CA＝5 cm，且 CP⊥CA。求涂色部分的面积。（π 取 3.14，按图中标注数据计算）",
+    "stemImage": "/images/questions/u3-s17-02.svg",
+    "animModel": "sector-120-bow",
+    "clue": "右边是半径 6 cm、圆心角 180°−60°＝120° 的扇形；左边涂色藏在 3×5 的直角三角形里，要减去一块弓形（60° 扇形－三角形）。",
+    "answer": "41.34 cm²",
+    "steps": [
+        S("把图形拆成左右两块", r"""
+$OA$、$OP$、$OB$ 都是半径，$OA=OP=OB=6$ cm。
+
+已知 $\angle AOP=60^\circ$，所以：
+
+$$\angle POB=180^\circ-60^\circ=120^\circ$$
+
+右边涂色是半径 6 cm、圆心角 120° 的扇形；左边涂色是直角三角形 $CAP$ 去掉一块弓形（弧 $AP$ 与弦 $AP$ 之间那一块）。
+"""),
+        S("算右边 120° 扇形", r"""
+$$S_{\text{右扇形}}=3.14\times6^2\times\dfrac{120}{360}=3.14\times36\div3=37.68\ (\text{cm}^2)$$
+"""),
+        S("左边空白是 60° 扇形", r"""
+左边空白部分是以 $O$ 为圆心、圆心角 $60^\circ$ 的扇形 $OAP$：
+
+$$S_{\text{扇形}OAP}=3.14\times6^2\times\dfrac{60}{360}=3.14\times36\div6=18.84\ (\text{cm}^2)$$
+"""),
+        S("扇形减去三角形，得到弓形", r"""
+扇形 $OAP$ 可以分成三角形 $OAP$ 和一块弓形。
+
+三角形 $OAP$ 的底 $OA=6$ cm，高是图中标注的 5 cm：
+
+$$6\times5\div2=15\ (\text{cm}^2)$$
+
+所以弓形面积：
+
+$$18.84-15=3.84\ (\text{cm}^2)$$
+
+注意：弓形只是弧 $AP$ 与弦 $AP$ 之间那一块，不是整个空白扇形。
+"""),
+        S("算左边涂色", r"""
+左边直角三角形 $CAP$ 的两条直角边分别是 3 cm 和 5 cm：
+
+$$3\times5\div2=7.5\ (\text{cm}^2)$$
+
+从直角三角形里去掉压在弧边的弓形，得到左边涂色：
+
+$$7.5-3.84=3.66\ (\text{cm}^2)$$
+"""),
+        S("合并、检验并作答", r"""
+涂色总面积：
+
+$$37.68+3.66=41.34\ (\text{cm}^2)$$
+
+检验：整个半圆的面积是 $3.14\times6^2\div2=56.52$ cm²，涂色 $41.34$ cm² 小于半圆面积；左边 $3.66$ cm² 加上右边 $37.68$ cm² 正好是 $41.34$ cm²，合理。
+
+**答：涂色部分的面积是 41.34 cm²。**
+"""),
+    ],
+}
+
 # 新增题（不在原 83 道目录里，来自第 8 周卷第 9 题）
 NEW_S04_09 = {
     "id": "S04-09",
@@ -2989,6 +3111,8 @@ ORDER = [
     "S12-14",
     "S13-11",
     "S12-24",
+    "S17-01",
+    "S17-02",
 ]
 for i, qid in enumerate(ORDER, 1):
     DATA[qid]["order"] = 300 + i
@@ -2998,9 +3122,40 @@ for qid, item in DATA.items():
     item["solution"] = "\n\n".join(f"**{s['title']}**\n\n{s['body']}" for s in item["steps"])
     item["status"] = "published"
 
-assert len(DATA) == 62, len(DATA)
+assert len(DATA) == 64, len(DATA)
 
-out = {"ids": DATA, "new": [NEW_S04_09]}
+
+def new_item(qid: str, source: str, level: str) -> dict:
+    d = DATA[qid]
+    return {
+        "id": qid,
+        "title": d["title"],
+        "unit": "03",
+        "source": source,
+        "level": level,
+        "tags": [],
+        "answer": d["answer"],
+        "clue": d["clue"],
+        "stem": d["stem"],
+        "solution": d["solution"],
+        "stemImage": d["stemImage"],
+        "diagram": "",
+        "steps": d["steps"],
+        "status": "published",
+        "animModel": d.get("animModel", ""),
+        "variantOf": "",
+        "order": d["order"],
+    }
+
+
+out = {
+    "ids": DATA,
+    "new": [
+        NEW_S04_09,
+        new_item("S17-01", "一周一测·六上·第15题（1）", "🔴"),
+        new_item("S17-02", "一周一测·六上·第15题（2）", "🔴"),
+    ],
+}
 target = BASE / "src/data/unit03_overrides.json"
 target.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
 print(f"wrote {target} ({len(DATA)} questions, {sum(len(v['steps']) for v in DATA.values())} steps)")

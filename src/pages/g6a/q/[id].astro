@@ -14,6 +14,8 @@ import SheepTrianglePlayer from '../../../components/SheepTrianglePlayer.astro';
 import CowWarehousePlayer from '../../../components/CowWarehousePlayer.astro';
 import TaijiPlayer from '../../../components/TaijiPlayer.astro';
 import LeafSquarePlayer from '../../../components/LeafSquarePlayer.astro';
+import RectQuarterPlayer from '../../../components/RectQuarterPlayer.astro';
+import Sector120Player from '../../../components/Sector120Player.astro';
 import SemicircleCutPlayer from '../../../components/SemicircleCutPlayer.astro';
 import TwoSemiPlayer from '../../../components/TwoSemiPlayer.astro';
 import TrackLanePlayer from '../../../components/TrackLanePlayer.astro';
@@ -73,6 +75,8 @@ const animHints: Record<string, string> = {
   'cow-warehouse': '牛拴在仓库外：每一步只讲一块——先看路线怎么走（三条路线互不接力），再看扫出的图形。',
   'taiji': '太极图：先看 S 形曲线把圆分成两条鱼，再把白鱼转 180° 压到蓝鱼上，验证它们一样大。',
   'leaf-square': '叶形：先看两个 1/4 圆怎么画出来，重叠处就是叶形；再用“1/4 圆 − 直角三角形”算出一片弓形。',
+  'rect-quarter': '两个 1/4 圆合起来正好盖满 6×4 长方形：重叠的叶形和上方月牙形就是涂色，用“大扇形＋小扇形−长方形”。',
+  'sector-120-bow': '先算右边 120° 扇形（37.68），再把左边拆成“3×5 直角三角形 − 弓形”，弓形＝60° 扇形−三角形。',
   'semicircle-cut': '图（1）直接相加；图（4）把两块不规则阴影拆成“三角形 ± 弓形”，两片弓形一加一减正好抵消。',
   'two-semicircle': '两个半圆叠在三角形上：先看两个半圆和弧的交点 D，再用“两个半圆和 − 三角形”求涂色。',
   'track-lane-400': '两条直道先抵消，再把左右两个弯道拼成一个整圆：起跑线的差距，就是整圆的周长差。',
@@ -199,6 +203,8 @@ const siblings = q.variantOf
                 {animModel === 'cow-warehouse' && <CowWarehousePlayer />}
       {animModel === 'taiji' && <TaijiPlayer />}
       {animModel === 'leaf-square' && <LeafSquarePlayer />}
+      {animModel === 'rect-quarter' && <RectQuarterPlayer />}
+      {animModel === 'sector-120-bow' && <Sector120Player />}
       {animModel === 'semicircle-cut' && <SemicircleCutPlayer />}
       {animModel === 'two-semicircle' && <TwoSemiPlayer />}
       {animModel === 'track-lane-400' && <TrackLanePlayer variant="s04-13" />}
