@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { g6bUnitMap } from '../../../data/g6b-units';
+import { g6b3dMap, get3dHref } from '../../../data/g6b-3d';
 import rawQuestions from '../../../data/g6b-questions.json';
 
 type Step = { titleHtml: string; bodyHtml: string };
@@ -22,6 +23,8 @@ export function getStaticPaths() {
 const { q, prev, next } = Astro.props;
 const unit = g6bUnitMap[q.unit];
 const kindLabel = q.tier ?? '精讲';
+const info3d = g6b3dMap[q.id.toUpperCase()];
+const href3d = get3dHref(q.id);
 ---
 <BaseLayout title={`${q.title}｜六年级下册`} description={`${q.id} ${q.title}：${q.testPoint}（${unit.title}）`}>
   <div class="container">
@@ -35,6 +38,17 @@ const kindLabel = q.tier ?? '精讲';
     <div class="detail-layout">
       <main class="detail-main">
         <h1 class="sr-only">{q.title}</h1>
+
+        {href3d && info3d && (
+          <a class="card block d3d-entry" href={href3d} target="_blank" rel="noopener">
+            <span class="d3d-icon">3D</span>
+            <span class="d3d-text">
+              <strong>本题有 3D 精讲动画</strong>
+              <span>可旋转、暂停、逐步播放 · {info3d.pages} 页 · 第 {info3d.batch} 批</span>
+            </span>
+            <span class="d3d-go">进入 3D 演示 →</span>
+          </a>
+        )}
 
         <section id="stem" class="card block">
           <div class="stem-top">
@@ -122,6 +136,13 @@ const kindLabel = q.tier ?? '精讲';
 .detail-main{min-width:0}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .block{padding:24px 26px;margin-bottom:16px}
+.d3d-entry{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);background:linear-gradient(120deg,#eef4ff,#f7fbff);border:1px solid #c7d7fb;padding:16px 20px;transition:border-color .15s,box-shadow .15s}
+.d3d-entry:hover{border-color:#93c5fd;box-shadow:0 6px 18px rgba(37,99,235,.10)}
+.d3d-icon{flex:none;width:42px;height:42px;border-radius:11px;background:var(--primary);color:#fff;font-weight:900;font-size:15px;display:grid;place-items:center;letter-spacing:.02em}
+.d3d-text{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.d3d-text strong{font-size:16px;font-weight:800}
+.d3d-text span{font-size:13px;color:var(--muted)}
+.d3d-go{flex:none;font-size:14px;font-weight:800;color:var(--primary-600);white-space:nowrap}
 .block-label{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:850;letter-spacing:.05em;color:var(--primary-600);margin-bottom:14px}
 .block-label::before{content:"";width:4px;height:16px;border-radius:2px;background:var(--primary)}
 #stem .block-label{font-size:15.5px;letter-spacing:.04em;color:#1b4fd1;background:#eef4ff;padding:5px 12px 5px 10px;border-radius:8px;margin-bottom:0}

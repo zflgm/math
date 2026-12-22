@@ -1,10 +1,12 @@
 ---
+import { g6b3dMap } from '../data/g6b-3d';
 interface Props {
   q: { id: string; title: string; kind: 'lecture' | 'homework'; tier?: string };
   index?: number;
 }
 const { q, index } = Astro.props;
 const href = `/g6b/q/${q.id.toLowerCase()}/`;
+const has3d = Boolean(g6b3dMap[q.id.toUpperCase()]);
 ---
 <a class="qcard" href={href}>
   <div class="qcard-top">
@@ -13,6 +15,7 @@ const href = `/g6b/q/${q.id.toLowerCase()}/`;
       {q.tier
         ? <span class={`badge ${q.tier === '难题' ? 'badge-red' : 'badge-blue'}`}>{q.tier}</span>
         : <span class="badge badge-blue">精讲</span>}
+      {has3d && <span class="badge badge-3d">3D 精讲</span>}
     </div>
   </div>
   <h3 class="qtitle">{q.title}</h3>
@@ -24,5 +27,6 @@ const href = `/g6b/q/${q.id.toLowerCase()}/`;
 .qcard-left{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}
 .qnum{font-size:13px;font-weight:850;color:var(--primary-600);letter-spacing:.01em;white-space:nowrap}
 .qcard-top .badge{font-size:11.5px;padding:1px 7px}
+.badge-3d{background:#e6f7f1;color:#0b7a5c;border:1px solid #a7e3d0}
 .qtitle{font-size:16.5px;font-weight:750;line-height:1.45;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 </style>
