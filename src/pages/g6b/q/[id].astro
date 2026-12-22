@@ -39,17 +39,6 @@ const href3d = get3dHref(q.id);
       <main class="detail-main">
         <h1 class="sr-only">{q.title}</h1>
 
-        {href3d && info3d && (
-          <a class="card block d3d-entry" href={href3d} target="_blank" rel="noopener">
-            <span class="d3d-icon">3D</span>
-            <span class="d3d-text">
-              <strong>本题有 3D 精讲动画</strong>
-              <span>可旋转、暂停、逐步播放 · {info3d.pages} 页 · 第 {info3d.batch} 批</span>
-            </span>
-            <span class="d3d-go">进入 3D 演示 →</span>
-          </a>
-        )}
-
         <section id="stem" class="card block">
           <div class="stem-top">
             <div class="block-label">题目</div>
@@ -70,6 +59,28 @@ const href3d = get3dHref(q.id);
             <span>知识点：{q.kp.name}</span>
           </div>
         </section>
+
+        {href3d && info3d && (
+          <details class="card block d3d-card">
+            <summary class="d3d-summary">
+              <span class="d3d-icon">3D</span>
+              <span class="d3d-text">
+                <strong>3D 精讲动画</strong>
+                <span>可旋转、暂停、逐步播放 · {info3d.pages} 页 · 点击展开，就在本页看</span>
+              </span>
+              <span class="d3d-toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="d3d-body">
+              <iframe
+                class="d3d-frame"
+                data-src={href3d}
+                title={`${q.id} ${q.title} · 3D 精讲动画`}
+                loading="lazy"
+                allowfullscreen></iframe>
+              <p class="d3d-note">演示已内嵌在本页；如需全屏或单独打开：<a href={href3d} target="_blank" rel="noopener">在新窗口打开 3D 演示 ↗</a></p>
+            </div>
+          </details>
+        )}
 
         <section id="clue" class="card block clue-block">
           <div class="block-label">破题关键</div>
@@ -133,6 +144,17 @@ const href3d = get3dHref(q.id);
       </main>
     </div>
   </div>
+  <script is:inline>
+    document.querySelectorAll('details.d3d-card').forEach(function (d) {
+      var f = d.querySelector('iframe[data-src]');
+      if (!f) return;
+      var load = function () {
+        if (d.open && !f.getAttribute('src')) f.setAttribute('src', f.getAttribute('data-src'));
+      };
+      d.addEventListener('toggle', load);
+      load();
+    });
+  </script>
 </BaseLayout>
 
 <style>
@@ -141,13 +163,21 @@ const href3d = get3dHref(q.id);
 .detail-main{min-width:0}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .block{padding:24px 26px;margin-bottom:16px}
-.d3d-entry{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);background:linear-gradient(120deg,#eef4ff,#f7fbff);border:1px solid #c7d7fb;padding:16px 20px;transition:border-color .15s,box-shadow .15s}
-.d3d-entry:hover{border-color:#93c5fd;box-shadow:0 6px 18px rgba(37,99,235,.10)}
+.d3d-card{padding:0;overflow:hidden;background:linear-gradient(120deg,#eef4ff,#f7fbff);border:1px solid #c7d7fb}
+.d3d-summary{display:flex;align-items:center;gap:14px;padding:16px 20px;cursor:pointer;list-style:none;user-select:none}
+.d3d-summary::-webkit-details-marker{display:none}
 .d3d-icon{flex:none;width:42px;height:42px;border-radius:11px;background:var(--primary);color:#fff;font-weight:900;font-size:15px;display:grid;place-items:center;letter-spacing:.02em}
 .d3d-text{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
 .d3d-text strong{font-size:16px;font-weight:800}
 .d3d-text span{font-size:13px;color:var(--muted)}
-.d3d-go{flex:none;font-size:14px;font-weight:800;color:var(--primary-600);white-space:nowrap}
+.d3d-toggle{flex:none;width:26px;height:26px;border-radius:50%;background:#fff;border:1px solid #c7d7fb;display:grid;place-items:center;transition:transform .15s}
+.d3d-toggle::before{content:"▾";font-size:13px;line-height:1;color:var(--primary-600)}
+.d3d-card[open] .d3d-toggle::before{content:"▴"}
+.d3d-body{padding:0 16px 14px}
+.d3d-frame{display:block;width:100%;height:760px;border:1px solid #c7d7fb;border-radius:14px;background:#f7faff}
+.d3d-note{margin:8px 2px 0;font-size:12.5px;color:var(--muted)}
+.d3d-note a{color:var(--primary-600);font-weight:700;text-decoration:none}
+.d3d-note a:hover{text-decoration:underline}
 .block-label{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:850;letter-spacing:.05em;color:var(--primary-600);margin-bottom:14px}
 .block-label::before{content:"";width:4px;height:16px;border-radius:2px;background:var(--primary)}
 #stem .block-label{font-size:15.5px;letter-spacing:.04em;color:#1b4fd1;background:#eef4ff;padding:5px 12px 5px 10px;border-radius:8px;margin-bottom:0}
