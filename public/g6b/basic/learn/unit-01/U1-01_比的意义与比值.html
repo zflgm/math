@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>比的意义与比值 · 学习｜六年级下册数学基础课</title>
-<meta name="description" content="六年级下册数学第 1 单元第 1 课 比的意义与比值（p1–3）：动手演示、核心必记、典型例题、易错点，学完直接做对应题。">
+<meta name="description" content="六年级下册数学第 1 单元第 1 课 比的意义与比值（p1–3）：动手理解、核心要点、例题与练一练。">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
   :root {
@@ -49,7 +49,9 @@
   }
 
   /* 主交互区 */
-  .slider-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .slider-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
+  .demo-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
+  .demo-row .demo-result { margin-top: 0; min-height: 0; font-size: 14px; }
   .slider-row label { font-size: 15px; white-space: nowrap; }
   input[type="range"] {
     flex: 1; min-width: 180px; height: 8px; -webkit-appearance: none;
@@ -183,94 +185,63 @@
   }
 
 
-  /* ===== 学习页外壳与合并区块（由 build_g6b_basic_learn.mjs 注入） ===== */
-  .learn-topbar { position:sticky; top:0; z-index:30; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:10px 20px; background:rgba(255,255,255,.96); border-bottom:1px solid var(--line); backdrop-filter:blur(8px); font-size:14px; }
-  .learn-topbar .lt-left { display:flex; align-items:center; gap:8px; flex-wrap:wrap; color:var(--muted); }
-  .learn-topbar a { color:var(--water); text-decoration:none; font-weight:600; }
-  .learn-topbar a:hover { text-decoration:underline; }
-  .learn-topbar .sep { color:#c3c9d4; }
-  .learn-topbar .cur { color:var(--ink); font-weight:600; }
-  .learn-topbar .lt-badge { font-size:12px; font-weight:700; color:#fff; background:var(--water); border-radius:999px; padding:3px 12px; letter-spacing:.08em; }
+  /* ===== 学习页外壳：统一、简洁（由 build_g6b_basic_learn.mjs 注入） ===== */
+  body { padding: 28px 20px 56px; background: #f7f8fb; }
+  .wrap { max-width: 860px; }
+  .crumb { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14px; color: var(--muted); margin-bottom: 18px; }
+  .crumb a { color: var(--muted); text-decoration: none; }
+  .crumb a:hover { color: var(--water); }
+  .crumb .sep { color: #c3c9d4; }
+  .page-head { text-align: left; margin-bottom: 22px; }
+  .page-head h1 { font-size: 26px; letter-spacing: 0; }
+  .page-head p { font-size: 14px; margin-top: 6px; }
+  .card { padding: 22px 24px; margin-bottom: 16px; border-radius: 12px; }
+  .card h2 { font-size: 18px; margin-bottom: 14px; }
 
-  .learn-steps { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:0 0 20px; }
-  .learn-steps a { display:inline-flex; align-items:center; gap:6px; text-decoration:none; font-size:13.5px; font-weight:600; color:#334155; background:#fff; border:1px solid var(--line); border-radius:999px; padding:6px 13px; transition:.15s; }
-  .learn-steps a:hover { border-color:var(--water); color:var(--water); }
-  .learn-steps a i { font-style:normal; width:18px; height:18px; border-radius:50%; background:#e8eef7; color:var(--water); font-size:11.5px; font-weight:700; display:inline-flex; align-items:center; justify-content:center; }
+  .core-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 11px; }
+  .core-list li { position: relative; padding-left: 16px; font-size: 15.5px; line-height: 1.85; }
+  .core-list li::before { content: ""; position: absolute; left: 0; top: .72em; width: 5px; height: 5px; border-radius: 50%; background: var(--water); }
+  .core-list b { color: var(--ink); }
 
-  .card { scroll-margin-top:64px; }
-  .must-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:9px; }
-  .must-list li { display:flex; gap:10px; align-items:flex-start; padding:10px 12px; background:#f8fafc; border:1px solid #eef2f7; border-radius:10px; font-size:15px; line-height:1.75; }
-  .must-list .idx { flex:0 0 24px; width:24px; height:24px; border-radius:50%; background:var(--water); color:#fff; font-size:13px; font-weight:700; display:inline-flex; align-items:center; justify-content:center; margin-top:3px; }
+  .example { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; background: #fff; margin-bottom: 12px; }
+  .example .ex-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .example .ex-no { font-weight: 700; font-size: 15px; color: #1d4ed8; }
+  .example .ex-src { font-size: 12px; color: var(--muted); }
+  .example .ex-q { margin: 0; font-size: 15px; line-height: 1.8; color: var(--ink); }
+  .example details { margin-top: 8px; }
+  .example summary { cursor: pointer; color: var(--water); font-weight: 600; font-size: 14px; user-select: none; width: fit-content; }
+  .example .ex-sol { margin-top: 10px; padding: 10px 12px 10px 14px; background: #f7f9fc; border-left: 3px solid #93c5fd; border-radius: 6px; font-size: 15px; line-height: 1.85; color: #334155; }
 
-  .example { border:1px solid var(--line); border-radius:10px; padding:14px 16px; background:#fff; margin-bottom:12px; }
-  .example:last-child { margin-bottom:0; }
-  .example .ex-head { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:6px; }
-  .example .ex-no { font-weight:700; color:#1d4ed8; font-size:14.5px; }
-  .example .ex-src { font-size:12px; color:var(--muted); background:#f3f4f6; border-radius:5px; padding:1px 8px; }
-  .example .ex-q { margin:0; font-size:15px; line-height:1.8; color:var(--ink); }
-  .example details { margin-top:10px; }
-  .example summary { cursor:pointer; color:var(--water); font-weight:600; font-size:14px; user-select:none; width:fit-content; }
-  .example .ex-sol { margin-top:10px; padding:10px 12px 10px 14px; background:#f8fafc; border-left:3px solid #93c5fd; border-radius:6px; font-size:15px; line-height:1.85; color:#334155; }
+  .sub-h { font-size: 15px; font-weight: 700; margin: 18px 0 10px; color: var(--ink); }
+  .quiz-item { margin-bottom: 10px; font-size: 15px; line-height: 1.85; }
+  .quiz-item:last-child { margin-bottom: 0; }
 
-  .trap-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:9px; }
-  .trap-list li { padding:10px 12px; background:#f8fafc; border:1px solid #eef2f7; border-radius:10px; font-size:14.5px; line-height:1.75; }
-  .trap-list .row { display:flex; gap:8px; align-items:flex-start; }
-  .trap-list .row + .row { margin-top:5px; }
-  .trap-list .mark { flex:0 0 20px; width:20px; height:20px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; margin-top:3px; }
-  .trap-list .bad .mark { background:#fee2e2; color:#b91c1c; }
-  .trap-list .good .mark { background:#dcfce7; color:#166534; }
-  .trap-list .bad .txt { color:#7f1d1d; }
-  .trap-list .good .txt { color:#14532d; }
-
-  .practice-card { background:linear-gradient(135deg,#eff6ff,#ffffff 70%); border-color:#bfdbfe; }
-  .practice-desc { margin:0 0 14px; font-size:15px; color:#334155; line-height:1.8; }
-  .practice-desc b { color:#1e3a8a; }
-  .cta-row { display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; }
-  .cta-btn { display:inline-flex; align-items:center; gap:6px; background:var(--water); color:#fff; text-decoration:none; font-weight:700; font-size:16px; padding:11px 22px; border-radius:10px; box-shadow:0 2px 8px rgba(79,143,217,.30); transition:transform .15s, background .15s; }
-  .cta-btn:hover { background:#3d7cc4; transform:translateY(-1px); }
-  .cta-note { font-size:13px; color:var(--muted); }
-
-  .learn-footer { text-align:center; color:#9aa2ae; font-size:12.5px; margin:8px 0 0; }
-  .learn-footer a { color:var(--water); text-decoration:none; }
-
-  @media (max-width: 640px) {
-    .learn-topbar { padding:8px 12px; font-size:13px; gap:6px; }
-    .learn-topbar .lt-badge { display:none; }
-    .learn-steps { gap:6px; margin-bottom:16px; }
-    .learn-steps a { font-size:12.5px; padding:5px 10px; }
-    .must-list li, .example .ex-q, .example .ex-sol { font-size:14.5px; }
-  }
+  .go-bank { text-align: center; margin: 26px 0 20px; }
+  .go-btn { display: inline-block; background: var(--water); color: #fff; text-decoration: none; font-weight: 700; font-size: 16px; padding: 12px 28px; border-radius: 10px; box-shadow: 0 2px 8px rgba(79,143,217,.28); transition: background .15s, transform .15s; }
+  .go-btn:hover { background: #3d7cc4; transform: translateY(-1px); }
+  footer a { color: var(--water); text-decoration: none; }
 </style>
 </head>
 <body>
-<div class="learn-topbar">
-  <div class="lt-left">
-    <a href="/g6b/basic/">← 六下基础课</a><span class="sep">/</span><a href="/g6b/basic/unit-01/">第 1 单元 比和比例关系</a><span class="sep">/</span><span class="cur">第 1 课 比的意义与比值（p1–3 · 约 10 分钟）</span>
-  </div>
-  <span class="lt-badge">学 习</span>
-</div>
-
 <div class="wrap">
-
-  <header>
-    <h1>比的意义：2<span class="colon"> : </span>1 配比实验</h1>
-    <p>六年级下册 · 比和比例关系</p>
-  </header>
-  <nav class="learn-steps" aria-label="学习步骤">
-    <a href="#demo"><i>1</i>动手玩</a>
-    <a href="#must"><i>2</i>记核心</a>
-    <a href="#ex"><i>3</i>看例题</a>
-    <a href="#trap"><i>4</i>避易错</a>
-    <a href="#practice"><i>5</i>去练题</a>
+  <nav class="crumb">
+    <a href="/g6b/basic/">← 六下基础课</a><span class="sep">/</span><a href="/g6b/basic/unit-01/">第 1 单元 比和比例关系</a>
   </nav>
+  <header class="page-head">
+    <h1>比的意义与比值</h1>
+    <p>第 1 课 · 教材 p1–3 · 约 10 分钟</p>
+  </header>
 
-  <!-- 主交互区 -->
   <section class="card" id="demo">
-    <h2>配比实验 <span class="tag">拖动滑块试试</span></h2>
+    <h2>配比实验</h2>
     <div class="slider-row">
       <label for="flourSlider">面粉质量</label>
       <input type="range" id="flourSlider" min="0" max="500" step="10" value="100">
       <span class="flour-value" id="flourValue">100 g</span>
+    </div>
+    <div class="demo-row">
+      <button class="btn" id="demoBtn">▶ 自动演示</button>
+      <div class="demo-result" id="demoResult"></div>
     </div>
 
     <div class="stage">
@@ -316,111 +287,41 @@
     <div class="narration" id="narration">面粉增加，水也按同样倍数增加，比值始终是 2。</div>
   </section>
 
-  <!-- 概念解释区 -->
-  <section class="card">
-    <h2>认识比的各部分</h2>
-    <div class="concept-grid">
-      <div class="ratio-parts">
-        <div class="part p1">2<small>前项</small></div>
-        <div class="part p2">:<small>比号</small></div>
-        <div class="part p3">1<small>后项</small></div>
-      </div>
-      <div class="formula">
-        2 ÷ 1 = 2
-        <div class="note">比的前项除以后项所得的商，叫做<b>比值</b>。</div>
-      </div>
-      <div class="formula">
-        a : b = a ÷ b = a/b（b ≠ 0）
-        <div class="note">用字母表示：前项÷后项=比值。</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 一键演示 -->
-  <section class="card">
-    <h2>自动演示 <span class="tag">观察比值不变</span></h2>
-    <div class="demo-row">
-      <button class="btn" id="demoBtn">▶ 自动演示</button>
-      <div class="demo-result" id="demoResult"></div>
-    </div>
-  </section>
-
-  <!-- 小练习 -->
-  <section class="card">
-    <h2>小练习 <span class="tag">先想一想，再对答案</span></h2>
-    <div class="quiz-item">
-      按面粉和水的质量比 2:1 配制一杯配比液，面粉 300 g，水应该是多少克？
-      <button class="ans-btn" onclick="showAns(this,'150 g（300÷2=150）')">显示答案</button>
-      <span class="answer">150 g（300÷2=150）</span>
-    </div>
-    <div class="quiz-item">
-      面粉 600 g，水 300 g，面粉和水的比是（&nbsp;&nbsp;），比值是（&nbsp;&nbsp;）。
-      <button class="ans-btn" onclick="showAns(this,'2 : 1，比值是 2')">显示答案</button>
-      <span class="answer">2 : 1，比值是 2</span>
-    </div>
-  </section>
-
-  
-  <!-- ===== 合并补充区块：必记 / 例题 / 易错 / 练题 ===== -->
-  <section class="card" id="must">
-    <h2>本课必记 <span class="tag">5 条，先记牢</span></h2>
-    <ol class="must-list">
-        <li><span class="idx">1</span><span><b>比的意义</b>：两个数相除又叫做两个数的比。2:1 读作“2 比 1”，也可以写成分数形式 2/1，仍读作“2 比 1”。</span></li>
-        <li><span class="idx">2</span><span><b>比的各部分</b>：比号“:”前面的数叫前项，后面的数叫后项。面粉、水和酵母的质量比可以写成连比 100:50:1。</span></li>
-        <li><span class="idx">3</span><span><b>比值</b>：前项除以后项所得的商，叫做比值。2:1 的比值是 2÷1=2，表示面粉的质量是水的质量的 2 倍；国旗长和高的比是 3:2，比值是 3/2，表示国旗长是高的 3/2。</span></li>
-        <li><span class="idx">4</span><span><b>字母表示</b>：a:b = a÷b = a/b（b≠0）。后项不能为 0。</span></li>
-        <li><span class="idx">5</span><span><b>两类比</b>：同类量的比表示两个数量之间的关系；不同类量的比会产生新的量，如 路程:时间=速度，总价:数量=单价。</span></li>
-    </ol>
-  </section>
-
-  <section class="card" id="ex">
-    <h2>典型例题 <span class="tag">先想，再点看解答</span></h2>
-        <div class="example">
-          <div class="ex-head"><span class="ex-no">例 1</span><span class="ex-src">教材 p3 例 1</span></div>
-          <p class="ex-q">王叔叔身高 1.75 m，体重 83 kg。BMI = 体重 ÷ 身高²，成年人正常范围是 18.5～23.9（低于 18.5 偏瘦，高于 23.9 偏胖）。他的体重指数（BMI）是多少（得数保留一位小数）？对照标准判断他的体重情况。</p>
-          <details>
-            <summary>看解答</summary>
-            <div class="ex-sol">BMI = 体重 ÷ 身高² = 83 ÷ 1.75² = 83 ÷ 3.0625 ≈ 27.1（kg/m²）。<br>27.1 &gt; 23.9，王叔叔体重偏胖，应加强锻炼。</div>
-          </details>
-        </div>
-        <div class="example">
-          <div class="ex-head"><span class="ex-no">例 2</span><span class="ex-src">教材 p1、p3</span></div>
-          <p class="ex-q">求下面各比的比值，并说一说比值的实际含义。<br>（1）面粉和水的质量比 2:1；<br>（2）国旗的长和高的比是 3:2；<br>（3）爸爸用 50 元买了 5 kg 苹果，总价与数量的比 50:5。</p>
-          <details>
-            <summary>看解答</summary>
-            <div class="ex-sol">（1）2÷1=2，比值是 2，表示面粉的质量是水的质量的 2 倍。<br>（2）3÷2=3/2（=1.5），比值是 3/2，表示国旗长是高的 3/2。<br>（3）50÷5=10，比值是 10，表示苹果的单价是 10 元/kg。</div>
-          </details>
-        </div>
-  </section>
-
-  <section class="card" id="trap">
-    <h2>易错点 <span class="tag">做题前扫一眼</span></h2>
-    <ul class="trap-list">
-        <li>
-          <div class="row bad"><span class="mark">✗</span><span class="txt">把比和比值混为一谈。</span></div>
-          <div class="row good"><span class="mark">✓</span><span class="txt">3:2 是比，比值是 3÷2=3/2；2/1 是比的分数形式，仍读作“2 比 1”。</span></div>
-        </li>
-        <li>
-          <div class="row bad"><span class="mark">✗</span><span class="txt">前项、后项顺序说反：把 2:1 说成“水是面粉的 2 倍”。</span></div>
-          <div class="row good"><span class="mark">✓</span><span class="txt">2:1 表示面粉的质量是水的质量的 2 倍；不同类量的比要说清产生的新量，如 50:5 的比值 10 元/kg 是单价。</span></div>
-        </li>
-        <li>
-          <div class="row bad"><span class="mark">✗</span><span class="txt">以为后项可以是 0，或算 BMI 时除以身高。</span></div>
-          <div class="row good"><span class="mark">✓</span><span class="txt">a:b = a÷b = a/b 中 b≠0，2:0 没有意义；BMI = 体重 ÷ 身高²，除的是身高的平方（1.75²）。</span></div>
-        </li>
+  <section class="card" id="core">
+    <h2>核心要点</h2>
+    <ul class="core-list">
+      <li><b>比的意义</b>：两个数相除又叫做两个数的比。2:1 读作“2 比 1”，也可以写成分数形式 2/1，仍读作“2 比 1”。</li>
+      <li><b>各部分与比值</b>：比号前面的数叫前项，后面的数叫后项；前项除以后项所得的商叫比值。2:1 的比值是 2÷1=2。</li>
+      <li><b>字母式</b>：a:b = a÷b = a/b（b≠0）。</li>
     </ul>
   </section>
 
-  <section class="card practice-card" id="practice">
-    <h2>学完就练 <span class="tag">趁热做题</span></h2>
-    <p class="practice-desc">这一课对应的题在 <b>第一单元题库</b> 的「比的意义与连比」知识点里，共 <b>3 道</b>。进入题库后点一下「比的意义与连比」筛选，做完这组再学下一课。</p>
-    <div class="cta-row">
-      <a class="cta-btn" href="/g6b/u1/">去第一单元题库练这 3 题 →</a>
-      <span class="cta-note">做完题，这一课才算学完</span>
-    </div>
+  <section class="card" id="example">
+    <h2>例题与练一练</h2>
+      <div class="example">
+        <div class="ex-head"><span class="ex-no">例 1</span><span class="ex-src">教材 p3 例 1</span></div>
+        <p class="ex-q">王叔叔身高 1.75 m，体重 83 kg。BMI = 体重 ÷ 身高²，成年人正常范围是 18.5～23.9（低于 18.5 偏瘦，高于 23.9 偏胖）。他的体重指数（BMI）是多少（得数保留一位小数）？对照标准判断他的体重情况。</p>
+        <details>
+          <summary>看解答</summary>
+          <div class="ex-sol">BMI = 体重 ÷ 身高² = 83 ÷ 1.75² = 83 ÷ 3.0625 ≈ 27.1（kg/m²）。<br>27.1 &gt; 23.9，王叔叔体重偏胖，应加强锻炼。</div>
+        </details>
+      </div>
+      <div class="example">
+        <div class="ex-head"><span class="ex-no">例 2</span><span class="ex-src">教材 p1、p3</span></div>
+        <p class="ex-q">求下面各比的比值，并说一说比值的实际含义。<br>（1）面粉和水的质量比 2:1；<br>（2）国旗的长和高的比是 3:2；<br>（3）爸爸用 50 元买了 5 kg 苹果，总价与数量的比 50:5。</p>
+        <details>
+          <summary>看解答</summary>
+          <div class="ex-sol">（1）2÷1=2，比值是 2，表示面粉的质量是水的质量的 2 倍。<br>（2）3÷2=3/2（=1.5），比值是 3/2，表示国旗长是高的 3/2。<br>（3）50÷5=10，比值是 10，表示苹果的单价是 10 元/kg。</div>
+        </details>
+      </div>
+      <h3 class="sub-h">练一练</h3>
+      <div class="quiz-item">按面粉和水的质量比 2:1 配制一杯配比液，面粉 300 g，水应该是多少克？ <button class="ans-btn" onclick="showAns(this,'150 g（300÷2=150）')">显示答案</button><span class="answer"></span></div>
+      <div class="quiz-item">面粉 600 g，水 300 g，面粉和水的比是（　　），比值是（　　）。 <button class="ans-btn" onclick="showAns(this,'2 : 1，比值是 2')">显示答案</button><span class="answer"></span></div>
   </section>
 
-  <footer class="learn-footer">六年级下册数学 · 第 1 单元 比和比例关系 · 第 1 课 比的意义与比值 · <a href="/g6b/basic/unit-01/">返回单元目录</a></footer>
+  <div class="go-bank"><a class="go-btn" href="/g6b/u1/">去第一单元题库做本课练习 →</a></div>
+
+  <footer>六年级下册数学 · 第 1 单元 比和比例关系 · 第 1 课 比的意义与比值 · <a href="/g6b/basic/unit-01/">返回单元目录</a></footer>
 </div>
 <script>
 (function () {

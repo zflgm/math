@@ -47,7 +47,9 @@
   }
 
   /* 主交互区 */
-  .slider-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .slider-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
+  .demo-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
+  .demo-row .demo-result { margin-top: 0; min-height: 0; font-size: 14px; }
   .slider-row label { font-size: 15px; white-space: nowrap; }
   input[type="range"] {
     flex: 1; min-width: 180px; height: 8px; -webkit-appearance: none;
@@ -191,11 +193,15 @@
 
   <!-- 主交互区 -->
   <section class="card">
-    <h2>配比实验 <span class="tag">拖动滑块试试</span></h2>
+    <h2>配比实验</h2>
     <div class="slider-row">
       <label for="flourSlider">面粉质量</label>
       <input type="range" id="flourSlider" min="0" max="500" step="10" value="100">
       <span class="flour-value" id="flourValue">100 g</span>
+    </div>
+    <div class="demo-row">
+      <button class="btn" id="demoBtn">▶ 自动演示</button>
+      <div class="demo-result" id="demoResult"></div>
     </div>
 
     <div class="stage">
@@ -261,18 +267,11 @@
     </div>
   </section>
 
-  <!-- 一键演示 -->
-  <section class="card">
-    <h2>自动演示 <span class="tag">观察比值不变</span></h2>
-    <div class="demo-row">
-      <button class="btn" id="demoBtn">▶ 自动演示</button>
-      <div class="demo-result" id="demoResult"></div>
-    </div>
-  </section>
+  <!-- 一键演示按钮已并入上方配比实验卡片，和动画同屏 -->
 
   <!-- 小练习 -->
   <section class="card">
-    <h2>小练习 <span class="tag">先想一想，再对答案</span></h2>
+    <h2>小练习</h2>
     <div class="quiz-item">
       按面粉和水的质量比 2:1 配制一杯配比液，面粉 300 g，水应该是多少克？
       <button class="ans-btn" onclick="showAns(this,'150 g（300÷2=150）')">显示答案</button>
