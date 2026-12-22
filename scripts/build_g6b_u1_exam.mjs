@@ -43,7 +43,7 @@ for(const f of files){
   }
 }
 u1.sort((a,b)=>a.order-b.order);
-if(u1.length!==40) throw new Error(`U1 expected 40, got ${u1.length}`);
+if(u1.length!==45) throw new Error(`U1 expected 45, got ${u1.length}`);
 const old=JSON.parse(fs.readFileSync(OUT,'utf8'));
 const u3=old.filter(q=>q.unit==='03');
 const merged=[...u1.map((q,i)=>({...q,order:i+1})),...u3];
