@@ -37,9 +37,9 @@ const otherN = list.length - classicN - hardN;
       </div>
       <div class="unit-stats card" aria-label="本单元概况">
         <div><strong>{list.length}</strong><span>道题</span></div>
-        {unitId === '01'
+        {classicN + hardN === list.length
           ? (<><div><strong>{classicN}</strong><span>经典题</span></div><div><strong>{hardN}</strong><span>难题</span></div></>)
-          : (<div><strong>{otherN || list.length}</strong><span>精讲题</span></div>)}
+          : (<div><strong>{list.length}</strong><span>精讲题</span></div>)}
       </div>
     </header>
 
