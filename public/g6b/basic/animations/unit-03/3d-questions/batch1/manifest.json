@@ -1,0 +1,289 @@
+{
+  "batch": "u3_3d_bakeoff_external_ai",
+  "generatedAt": "2026-12-22",
+  "engine": "Three.js r149（每题单文件内联，无外部资源）",
+  "layout": "桌面端 1280×720 / 1920×1080",
+  "questions": [
+    {
+      "id": "T-21",
+      "title": "分别以长和宽为轴旋转，求体积比",
+      "file": "T-21.html",
+      "pages": 5,
+      "pageNames": [
+        "读题标图",
+        "绕长旋转",
+        "绕宽旋转",
+        "对照与公式",
+        "分步计算"
+      ],
+      "keyPage": 3,
+      "keyAction": "绕长、绕宽旋转扫出两个圆柱，对照体积比 1:2",
+      "answer": "1:2",
+      "screenshots": {
+        "p1_1280": "screenshots/1280/T-21-p1.png",
+        "key_1280": "screenshots/1280/T-21-key.png",
+        "p1_1920": "screenshots/1920/T-21-p1.png",
+        "key_1920": "screenshots/1920/T-21-key.png"
+      }
+    },
+    {
+      "id": "P-005",
+      "title": "直角梯形绕直角边旋转成组合体",
+      "file": "P-005.html",
+      "pages": 4,
+      "pageNames": [
+        "读题标图",
+        "绕MN旋转",
+        "拆开看公式",
+        "分步计算"
+      ],
+      "keyPage": 2,
+      "keyAction": "直角梯形绕 MN 旋转扫出圆柱＋圆锥组合体",
+      "answer": "A（2512 cm³）",
+      "screenshots": {
+        "p1_1280": "screenshots/1280/P-005-p1.png",
+        "key_1280": "screenshots/1280/P-005-key.png",
+        "p1_1920": "screenshots/1920/P-005-p1.png",
+        "key_1920": "screenshots/1920/P-005-key.png"
+      }
+    },
+    {
+      "id": "P-058",
+      "title": "圆柱切拼成近似长方体",
+      "file": "P-058.html",
+      "pages": 5,
+      "pageNames": [
+        "读题标图",
+        "切成16份",
+        "翻转拼合",
+        "对照底面积",
+        "分步计算"
+      ],
+      "keyPage": 3,
+      "keyAction": "16 块扇形柱翻转重排，拼成近似长方体",
+      "answer": "28.26 cm²；282.6 cm³；94.2 cm³",
+      "screenshots": {
+        "p1_1280": "screenshots/1280/P-058-p1.png",
+        "key_1280": "screenshots/1280/P-058-key.png",
+        "p1_1920": "screenshots/1920/P-058-p1.png",
+        "key_1920": "screenshots/1920/P-058-key.png"
+      }
+    },
+    {
+      "id": "P-091",
+      "title": "圆锥沿高切开，表面积增加 24 cm²",
+      "file": "P-091.html",
+      "pages": 4,
+      "pageNames": [
+        "读题标图",
+        "沿高切开",
+        "对应公式",
+        "分步计算"
+      ],
+      "keyPage": 2,
+      "keyAction": "圆锥沿高切开，露出两个三角形切面",
+      "answer": "25.12 cm³",
+      "screenshots": {
+        "p1_1280": "screenshots/1280/P-091-p1.png",
+        "key_1280": "screenshots/1280/P-091-key.png",
+        "p1_1920": "screenshots/1920/P-091-p1.png",
+        "key_1920": "screenshots/1920/P-091-key.png"
+      }
+    },
+    {
+      "id": "T-30",
+      "title": "圆柱形木桶最多能装多少水（等效为直桶斜口）",
+      "file": "T-30.html",
+      "pages": 4,
+      "pageNames": [
+        "读题标图",
+        "水面水平",
+        "有效高度",
+        "分步计算"
+      ],
+      "keyPage": 2,
+      "keyAction": "注水到最低桶口 5 dm，水面保持水平",
+      "answer": "62.8 L",
+      "screenshots": {
+        "p1_1280": "screenshots/1280/T-30-p1.png",
+        "key_1280": "screenshots/1280/T-30-key.png",
+        "p1_1920": "screenshots/1920/T-30-p1.png",
+        "key_1920": "screenshots/1920/T-30-key.png"
+      }
+    },
+    {
+      "id": "T-34",
+      "title": "正方体木料加工成最大圆柱",
+      "file": "T-34.html",
+      "pages": 4,
+      "pageNames": [
+        "读题标图",
+        "找最大底面圆",
+        "长成最大圆柱",
+        "分步计算"
+      ],
+      "keyPage": 3,
+      "keyAction": "正方体顶面内切圆向下长成最大圆柱",
+      "answer": "50.24 dm³",
+      "screenshots": {
+        "p1_1280": "screenshots/1280/T-34-p1.png",
+        "key_1280": "screenshots/1280/T-34-key.png",
+        "p1_1920": "screenshots/1920/T-34-p1.png",
+        "key_1920": "screenshots/1920/T-34-key.png"
+      }
+    },
+    {
+      "id": "P-014",
+      "title": "棱长 6 cm 正方体削成最大圆锥",
+      "file": "P-014.html",
+      "pages": 4,
+      "pageNames": [
+        "读题标图",
+        "定最大圆锥",
+        "剩下多少",
+        "分步计算"
+      ],
+      "keyPage": 2,
+      "keyAction": "正方体内切圆锥：底面圆与四条棱相切后长出高",
+      "answer": "56.52 cm³；159.48 cm³",
+      "screenshots": {
+        "p1_1280": "screenshots/1280/P-014-p1.png",
+        "key_1280": "screenshots/1280/P-014-key.png",
+        "p1_1920": "screenshots/1920/P-014-p1.png",
+        "key_1920": "screenshots/1920/P-014-key.png"
+      }
+    },
+    {
+      "id": "P-009",
+      "title": "正方体上放圆柱的组合体",
+      "file": "P-009.html",
+      "pages": 5,
+      "pageNames": [
+        "读题标图",
+        "接触圆",
+        "求表面积",
+        "求体积",
+        "分步计算"
+      ],
+      "keyPage": 2,
+      "keyAction": "抬起圆柱看接触圆：一遮一补抵消",
+      "answer": "584.96 dm²；913.92 dm³",
+      "screenshots": {
+        "p1_1280": "screenshots/1280/P-009-p1.png",
+        "key_1280": "screenshots/1280/P-009-key.png",
+        "p1_1920": "screenshots/1920/P-009-p1.png",
+        "key_1920": "screenshots/1920/P-009-key.png"
+      }
+    },
+    {
+      "id": "P-079",
+      "title": "双层水箱（容积、铁皮、注水折线图）",
+      "file": "P-079.html",
+      "pages": 4,
+      "pageNames": [
+        "读题标图",
+        "注水过程",
+        "选择折线图",
+        "分步计算"
+      ],
+      "keyPage": 3,
+      "keyAction": "三幅折线图对照：先缓后陡，选第二幅",
+      "answer": "158.8 L；214.8 dm²；第二幅（先缓后陡）",
+      "screenshots": {
+        "p1_1280": "screenshots/1280/P-079-p1.png",
+        "key_1280": "screenshots/1280/P-079-key.png",
+        "p1_1920": "screenshots/1920/P-079-p1.png",
+        "key_1920": "screenshots/1920/P-079-key.png"
+      }
+    },
+    {
+      "id": "P-112",
+      "title": "蒙古包的空间（圆锥＋圆柱组合体）",
+      "file": "P-112.html",
+      "pages": 4,
+      "pageNames": [
+        "读题标图",
+        "求半径与底面积",
+        "拆成圆锥和圆柱",
+        "分步计算"
+      ],
+      "keyPage": 3,
+      "keyAction": "蒙古包拆成共底的圆锥＋圆柱",
+      "answer": "125.6 m³",
+      "screenshots": {
+        "p1_1280": "screenshots/1280/P-112-p1.png",
+        "key_1280": "screenshots/1280/P-112-key.png",
+        "p1_1920": "screenshots/1920/P-112-p1.png",
+        "key_1920": "screenshots/1920/P-112-key.png"
+      }
+    }
+  ],
+  "selfCheck": {
+    "T-21": {
+      "pass1280": true,
+      "pass1920": true,
+      "fails1280": [],
+      "fails1920": []
+    },
+    "P-005": {
+      "pass1280": true,
+      "pass1920": true,
+      "fails1280": [],
+      "fails1920": []
+    },
+    "P-058": {
+      "pass1280": true,
+      "pass1920": true,
+      "fails1280": [],
+      "fails1920": []
+    },
+    "P-091": {
+      "pass1280": true,
+      "pass1920": true,
+      "fails1280": [],
+      "fails1920": []
+    },
+    "T-30": {
+      "pass1280": true,
+      "pass1920": true,
+      "fails1280": [],
+      "fails1920": []
+    },
+    "T-34": {
+      "pass1280": true,
+      "pass1920": true,
+      "fails1280": [],
+      "fails1920": []
+    },
+    "P-014": {
+      "pass1280": true,
+      "pass1920": true,
+      "fails1280": [],
+      "fails1920": []
+    },
+    "P-009": {
+      "pass1280": true,
+      "pass1920": true,
+      "fails1280": [],
+      "fails1920": []
+    },
+    "P-079": {
+      "pass1280": true,
+      "pass1920": true,
+      "fails1280": [],
+      "fails1920": []
+    },
+    "P-112": {
+      "pass1280": true,
+      "pass1920": true,
+      "fails1280": [],
+      "fails1920": []
+    }
+  },
+  "notes": [
+    "每题独立 HTML，内联 Three.js r149，可离线双击打开。",
+    "自检通过 window.__G6B_Q3D__.getState() 暴露 ready/page/pageCount/playing/progress/view/labels/panel/errors。",
+    "可用 URL 哈希采样中间态：<题号>.html#page=N&t=0.5（page 从 0 开始）；?qa=1 输出页内自检结果到 #qaProbe。",
+    "2026-12-22 已按《外部AI_3D修复提示词》修复 P0/P1/P2 各项问题，详见 修复说明.md。"
+  ]
+}

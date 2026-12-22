@@ -1,0 +1,293 @@
+{
+  "batch": "u3_3d_bakeoff_batch2_external_ai",
+  "generatedAt": "2026-12-22",
+  "engine": "Three.js r149（每题单文件内联，无外部资源）",
+  "layout": "桌面端 1280×720 / 1920×1080",
+  "questions": [
+    {
+      "id": "T-05",
+      "title": "圆柱的展开图判断",
+      "file": "T-05.html",
+      "pages": 5,
+      "pageNames": [
+        "读题标图",
+        "卷①正好",
+        "卷②多出",
+        "卷③相差",
+        "对照与答句"
+      ],
+      "keyPage": 2,
+      "keyAction": "长方形卷成圆筒：长 6.28 正好等于底面圆周长 6.28",
+      "answer": "图形①",
+      "screenshots": {
+        "p1_1280": "screenshots/1280/T-05-p1.png",
+        "key_1280": "screenshots/1280/T-05-key.png",
+        "p1_1920": "screenshots/1920/T-05-p1.png",
+        "key_1920": "screenshots/1920/T-05-key.png"
+      }
+    },
+    {
+      "id": "P-066",
+      "title": "长方形铁皮配底面，谁的容积最大",
+      "file": "P-066.html",
+      "pages": 5,
+      "pageNames": [
+        "读题标图",
+        "围法①长作周长",
+        "围法②宽作周长",
+        "对照与公式",
+        "分步计算"
+      ],
+      "keyPage": 3,
+      "keyAction": "同一张铁皮第二种围法：宽 15.7 作周长，与第一种对照",
+      "answer": "C（9 cm）",
+      "screenshots": {
+        "p1_1280": "screenshots/1280/P-066-p1.png",
+        "key_1280": "screenshots/1280/P-066-key.png",
+        "p1_1920": "screenshots/1920/P-066-p1.png",
+        "key_1920": "screenshots/1920/P-066-key.png"
+      }
+    },
+    {
+      "id": "P-052",
+      "title": "酒瓶倒立，求酒瓶的容积",
+      "file": "P-052.html",
+      "pages": 5,
+      "pageNames": [
+        "读题标图",
+        "倒立翻转",
+        "空柱高10",
+        "等效圆柱",
+        "分步计算"
+      ],
+      "keyPage": 2,
+      "keyAction": "酒瓶真实翻转 180°，酒面始终水平、体积不变",
+      "answer": "1962.5 mL",
+      "screenshots": {
+        "p1_1280": "screenshots/1280/P-052-p1.png",
+        "key_1280": "screenshots/1280/P-052-key.png",
+        "p1_1920": "screenshots/1920/P-052-p1.png",
+        "key_1920": "screenshots/1920/P-052-key.png"
+      }
+    },
+    {
+      "id": "P-002",
+      "title": "圆柱截成 3 段，求底面积和体积",
+      "file": "P-002.html",
+      "pages": 5,
+      "pageNames": [
+        "读题标图",
+        "锯2刀",
+        "4个新增底面",
+        "对应公式",
+        "分步计算"
+      ],
+      "keyPage": 2,
+      "keyAction": "圆柱锯 2 刀成 3 段，每刀露出 2 个底面",
+      "answer": "底面积 3.14 dm²；体积 125.6 dm³",
+      "screenshots": {
+        "p1_1280": "screenshots/1280/P-002-p1.png",
+        "key_1280": "screenshots/1280/P-002-key.png",
+        "p1_1920": "screenshots/1920/P-002-p1.png",
+        "key_1920": "screenshots/1920/P-002-key.png"
+      }
+    },
+    {
+      "id": "P-016",
+      "title": "两个同样的圆柱拼起来，表面积减少 16 cm²",
+      "file": "P-016.html",
+      "pages": 4,
+      "pageNames": [
+        "读题标图",
+        "拼接藏2面",
+        "对应公式",
+        "分步计算"
+      ],
+      "keyPage": 2,
+      "keyAction": "两个相同小圆柱拼接，接口藏起 2 个底面",
+      "answer": "80 cm³",
+      "screenshots": {
+        "p1_1280": "screenshots/1280/P-016-p1.png",
+        "key_1280": "screenshots/1280/P-016-key.png",
+        "p1_1920": "screenshots/1920/P-016-p1.png",
+        "key_1920": "screenshots/1920/P-016-key.png"
+      }
+    },
+    {
+      "id": "P-015",
+      "title": "圆锥量杯倒水，水面降低多少",
+      "file": "P-015.html",
+      "pages": 5,
+      "pageNames": [
+        "读题标图",
+        "倒水",
+        "对应公式",
+        "降低多少",
+        "分步计算"
+      ],
+      "keyPage": 2,
+      "keyAction": "圆锥水倒入等底圆柱，水高降为 1/3",
+      "answer": "16 厘米",
+      "screenshots": {
+        "p1_1280": "screenshots/1280/P-015-p1.png",
+        "key_1280": "screenshots/1280/P-015-key.png",
+        "p1_1920": "screenshots/1920/P-015-p1.png",
+        "key_1920": "screenshots/1920/P-015-key.png"
+      }
+    },
+    {
+      "id": "P-011",
+      "title": "圆锥铁块浸没，水面上升多少",
+      "file": "P-011.html",
+      "pages": 4,
+      "pageNames": [
+        "读题标图",
+        "浸没上升",
+        "对应公式",
+        "分步计算"
+      ],
+      "keyPage": 2,
+      "keyAction": "圆锥铁块浸没，水面上升 1.28 cm",
+      "answer": "1.28 cm",
+      "screenshots": {
+        "p1_1280": "screenshots/1280/P-011-p1.png",
+        "key_1280": "screenshots/1280/P-011-key.png",
+        "p1_1920": "screenshots/1920/P-011-p1.png",
+        "key_1920": "screenshots/1920/P-011-key.png"
+      }
+    },
+    {
+      "id": "P-076",
+      "title": "求空心圆柱的体积",
+      "file": "P-076.html",
+      "pages": 4,
+      "pageNames": [
+        "读题标图",
+        "挖去内圆柱",
+        "对应公式",
+        "分步计算"
+      ],
+      "keyPage": 2,
+      "keyAction": "从空心圆柱中挖出同心小圆柱",
+      "answer": "628 cm³",
+      "screenshots": {
+        "p1_1280": "screenshots/1280/P-076-p1.png",
+        "key_1280": "screenshots/1280/P-076-key.png",
+        "p1_1920": "screenshots/1920/P-076-p1.png",
+        "key_1920": "screenshots/1920/P-076-key.png"
+      }
+    },
+    {
+      "id": "P-059",
+      "title": "绕直角三角形的一条边旋转，一定得到圆锥吗",
+      "file": "P-059.html",
+      "pages": 5,
+      "pageNames": [
+        "读题标图",
+        "绕直角边①",
+        "绕直角边②",
+        "绕斜边旋转",
+        "对照与判断"
+      ],
+      "keyPage": 4,
+      "keyAction": "绕斜边旋转得到两个共底面的圆锥（不是圆锥）",
+      "answer": "×（错误）",
+      "screenshots": {
+        "p1_1280": "screenshots/1280/P-059-p1.png",
+        "key_1280": "screenshots/1280/P-059-key.png",
+        "p1_1920": "screenshots/1920/P-059-p1.png",
+        "key_1920": "screenshots/1920/P-059-key.png"
+      }
+    },
+    {
+      "id": "P-074",
+      "title": "圆锥捏成等底圆柱，求圆柱的高",
+      "file": "P-074.html",
+      "pages": 4,
+      "pageNames": [
+        "读题标图",
+        "捏成等底圆柱",
+        "对应公式",
+        "分步计算"
+      ],
+      "keyPage": 2,
+      "keyAction": "圆锥捏成等底圆柱：体积不变，高由 6 变 2",
+      "answer": "圆锥体积 30 cm³；圆柱高 2 cm",
+      "screenshots": {
+        "p1_1280": "screenshots/1280/P-074-p1.png",
+        "key_1280": "screenshots/1280/P-074-key.png",
+        "p1_1920": "screenshots/1920/P-074-p1.png",
+        "key_1920": "screenshots/1920/P-074-key.png"
+      }
+    }
+  ],
+  "selfCheck": {
+    "T-05": {
+      "pass1280": true,
+      "pass1920": true,
+      "fails1280": [],
+      "fails1920": []
+    },
+    "P-066": {
+      "pass1280": true,
+      "pass1920": true,
+      "fails1280": [],
+      "fails1920": []
+    },
+    "P-052": {
+      "pass1280": true,
+      "pass1920": true,
+      "fails1280": [],
+      "fails1920": []
+    },
+    "P-002": {
+      "pass1280": true,
+      "pass1920": true,
+      "fails1280": [],
+      "fails1920": []
+    },
+    "P-016": {
+      "pass1280": true,
+      "pass1920": true,
+      "fails1280": [],
+      "fails1920": []
+    },
+    "P-015": {
+      "pass1280": true,
+      "pass1920": true,
+      "fails1280": [],
+      "fails1920": []
+    },
+    "P-011": {
+      "pass1280": true,
+      "pass1920": true,
+      "fails1280": [],
+      "fails1920": []
+    },
+    "P-076": {
+      "pass1280": true,
+      "pass1920": true,
+      "fails1280": [],
+      "fails1920": []
+    },
+    "P-059": {
+      "pass1280": true,
+      "pass1920": true,
+      "fails1280": [],
+      "fails1920": []
+    },
+    "P-074": {
+      "pass1280": true,
+      "pass1920": true,
+      "fails1280": [],
+      "fails1920": []
+    }
+  },
+  "notes": [
+    "第 2 批 10 题独立 HTML，内联 Three.js r149，可离线双击打开。",
+    "自检通过 window.__G6B_Q3D__.getState() 暴露 ready/page/pageCount/playing/progress/view/labels/panel/errors。",
+    "可用 URL 哈希采样中间态：<题号>.html#page=N&t=0.5（page 从 0 开始）；?qa=1 输出页内自检结果到 #qaProbe。",
+    "2026-12-22 已按《第二批_外部AI_3D问题清单与修复要求》修复 P-052/P-011/P-016/P-076/P-015 共 4 P0 + 2 P1（含可选 P2），详见 复检报告.md。",
+    "MCP（http://127.0.0.1:8765/mcp）本次连接被拒绝，未通过 MCP 提交结果，交付以本目录文件为准。"
+  ]
+}
