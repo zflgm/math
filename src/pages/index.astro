@@ -8,7 +8,7 @@ const subjectData = subjects.map((s) => {
     anchorId: 'stage-' + st.id,
     unitRows: st.units.map((u) => ({
       ...u,
-      href: st.href + 'unit-' + u.id + '/',
+      href: u.href ?? st.href + 'unit-' + u.id + '/',
       isSoon: u.status === 'soon',
     })),
   }));
@@ -94,52 +94,36 @@ const methodSteps = [
             <section class="stage-card card is-live" aria-labelledby={st.anchorId}>
               <header class="stage-head">
                 <h2 id={st.anchorId}>{st.name}</h2>
+                {st.learnHref ? (
+                  <a class="head-link" href={st.learnHref}>基础学习 →</a>
+                ) : <span></span>}
                 <span class="badge badge-green">已上线</span>
               </header>
-              {st.bankHref ? (
-                <div class="stage-choices">
-                  <a class="stage-choice" href={st.href}>
-                    <span class="choice-text">
-                      <span class="choice-main">基础学习</span>
-                      <span class="choice-sub">1–3 单元 · 每课一个学习页</span>
-                    </span>
-                    <span class="choice-arrow" aria-hidden="true">→</span>
-                  </a>
-                  <a class="stage-choice is-primary" href={st.bankHref}>
-                    <span class="choice-text">
-                      <span class="choice-main">精讲题库</span>
-                      <span class="choice-sub">按单元进入精讲题</span>
-                    </span>
-                    <span class="choice-arrow" aria-hidden="true">→</span>
-                  </a>
-                </div>
-              ) : (
-                <div class="stage-zone">
-                  <ol class="unit-index">
-                    {st.unitRows.map((u) => (
-                      <li>
-                        {u.isSoon ? (
-                          <div class="unit-row is-soon" aria-disabled="true">
-                            <span class="u-no">第 {Number(u.id)} 单元</span>
-                            <span class="u-title" lang={s.id === 'en' ? 'en' : undefined}>{u.title}</span>
-                            <span class="u-soon">筹备中</span>
-                          </div>
-                        ) : (
-                          <a class="unit-row" href={u.href}>
-                            <span class="u-no">第 {Number(u.id)} 单元</span>
-                            <span class="u-title" lang={s.id === 'en' ? 'en' : undefined}>{u.title}</span>
-                            <span class="u-arrow" aria-hidden="true">→</span>
-                          </a>
-                        )}
-                      </li>
-                    ))}
-                  </ol>
-                  <a class="stage-enter" href={st.href}>
-                    <span>进入{st.name}</span>
-                    <span aria-hidden="true">→</span>
-                  </a>
-                </div>
-              )}
+              <div class="stage-zone">
+                <ol class="unit-index">
+                  {st.unitRows.map((u) => (
+                    <li>
+                      {u.isSoon ? (
+                        <div class="unit-row is-soon" aria-disabled="true">
+                          <span class="u-no">第 {Number(u.id)} 单元</span>
+                          <span class="u-title" lang={s.id === 'en' ? 'en' : undefined}>{u.title}</span>
+                          <span class="u-soon">筹备中</span>
+                        </div>
+                      ) : (
+                        <a class="unit-row" href={u.href}>
+                          <span class="u-no">第 {Number(u.id)} 单元</span>
+                          <span class="u-title" lang={s.id === 'en' ? 'en' : undefined}>{u.title}</span>
+                          <span class="u-arrow" aria-hidden="true">→</span>
+                        </a>
+                      )}
+                    </li>
+                  ))}
+                </ol>
+                <a class="stage-enter" href={st.href}>
+                  <span>{st.enterLabel ?? `进入${st.name}`}</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
             </section>
           ))}
           {s.soonStageCards.map((st) => (
@@ -235,8 +219,11 @@ const methodSteps = [
 .stage-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
 .stage-card{display:flex;flex-direction:column;border-radius:16px;overflow:hidden}
 .is-live{border-color:#d3ddec}
-.stage-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 16px 12px 18px;background:#f7f9fd;border-bottom:1px solid #cbd8eb}
+.stage-head{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;padding:13px 16px 12px 18px;background:#f7f9fd;border-bottom:1px solid #cbd8eb}
 .stage-head h2{font-size:20px;font-weight:800;line-height:1.3;letter-spacing:-.01em}
+.stage-head .badge{justify-self:end}
+.head-link{justify-self:center;display:inline-flex;align-items:center;padding:3px 10px;border:1px solid #bcd3f7;border-radius:999px;background:#fff;color:var(--primary-600);font-size:12.5px;font-weight:750;line-height:1.6;white-space:nowrap;transition:background .14s,border-color .14s,color .14s}
+.head-link:hover{background:var(--primary);border-color:var(--primary);color:#fff;text-decoration:none}
 .stage-zone{display:flex;flex-direction:column}
 .stage-zone:first-child{flex:1}
 .unit-index{list-style:none;display:flex;flex-direction:column;gap:2px;padding:8px 8px 0;flex:1}
@@ -250,17 +237,6 @@ const methodSteps = [
 .u-no{font-family:var(--font-mono);font-size:12px;font-weight:800;color:var(--primary-600);white-space:nowrap}
 .u-title{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .u-arrow{color:#b6c4dc;font-weight:800;font-size:14px;line-height:1;transition:color .14s,transform .14s}
-.stage-choices{display:flex;flex:1;flex-direction:column;justify-content:center;gap:12px;padding:18px 16px}
-.stage-choice{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border:1.5px solid #bcd3f7;border-radius:12px;background:#f7faff;color:var(--ink);transition:background .14s,border-color .14s,box-shadow .14s,transform .14s}
-.stage-choice:hover{background:var(--primary-50);border-color:var(--primary);text-decoration:none;box-shadow:0 4px 14px rgba(37,99,235,.12);transform:translateY(-1px)}
-.choice-text{display:flex;flex-direction:column;gap:3px}
-.choice-main{font-size:18px;font-weight:850;line-height:1.3;letter-spacing:.01em}
-.choice-sub{font-size:12.5px;color:var(--muted);line-height:1.5}
-.choice-arrow{font-size:18px;font-weight:800;color:var(--primary-600);line-height:1}
-.stage-choice.is-primary{background:var(--primary);border-color:var(--primary);color:#fff}
-.stage-choice.is-primary:hover{background:var(--primary-600);border-color:var(--primary-600)}
-.stage-choice.is-primary .choice-sub{color:rgba(255,255,255,.86)}
-.stage-choice.is-primary .choice-arrow{color:#fff}
 .stage-enter{margin:0 14px 14px;padding:9px 14px;border-radius:10px;background:var(--primary);color:#fff;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:8px;transition:background .16s}
 .stage-enter:hover{background:var(--primary-600);text-decoration:none}
 
