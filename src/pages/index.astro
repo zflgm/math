@@ -96,40 +96,52 @@ const methodSteps = [
                 <h2 id={st.anchorId}>{st.name}</h2>
                 <span class="badge badge-green">已上线</span>
               </header>
-              <ol class="unit-index">
-                {st.unitRows.map((u) => (
-                  <li>
-                    {u.isSoon ? (
-                      <div class="unit-row is-soon" aria-disabled="true">
-                        <span class="u-no">第 {Number(u.id)} 单元</span>
-                        <span class="u-title" lang={s.id === 'en' ? 'en' : undefined}>{u.title}</span>
-                        <span class="u-soon">筹备中</span>
-                      </div>
-                    ) : (
-                      <a class="unit-row" href={u.href}>
-                        <span class="u-no">第 {Number(u.id)} 单元</span>
-                        <span class="u-title" lang={s.id === 'en' ? 'en' : undefined}>{u.title}</span>
+              <div class="stage-zone">
+                <div class="zone-head">
+                  <span class="zone-name">基础学习</span>
+                  <span class="zone-hint">{st.bank ? '第 1–3 单元 · 每课一个学习页' : '按单元逐级进入'}</span>
+                </div>
+                <ol class="unit-index">
+                  {st.unitRows.map((u) => (
+                    <li>
+                      {u.isSoon ? (
+                        <div class="unit-row is-soon" aria-disabled="true">
+                          <span class="u-no">第 {Number(u.id)} 单元</span>
+                          <span class="u-title" lang={s.id === 'en' ? 'en' : undefined}>{u.title}</span>
+                          <span class="u-soon">筹备中</span>
+                        </div>
+                      ) : (
+                        <a class="unit-row" href={u.href}>
+                          <span class="u-no">第 {Number(u.id)} 单元</span>
+                          <span class="u-title" lang={s.id === 'en' ? 'en' : undefined}>{u.title}</span>
+                          <span class="u-arrow" aria-hidden="true">→</span>
+                        </a>
+                      )}
+                    </li>
+                  ))}
+                </ol>
+                <a class="stage-enter" href={st.href}>
+                  <span>{st.enterLabel ?? `进入${st.name}`}</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
+              {st.bank && st.bank.length > 0 && (
+                <div class="stage-zone stage-zone-bank">
+                  <div class="zone-head">
+                    <span class="zone-name">精讲题库</span>
+                    <span class="zone-hint">按单元刷题，与学习页分开</span>
+                  </div>
+                  <div class="bank-list">
+                    {st.bank.map((b) => (
+                      <a class="bank-row" href={b.href}>
+                        <span class="u-no">{b.unit}</span>
+                        <span class="u-title">{b.label}</span>
                         <span class="u-arrow" aria-hidden="true">→</span>
                       </a>
-                    )}
-                  </li>
-                ))}
-              </ol>
-              {st.extra && st.extra.length > 0 && (
-                <div class="stage-extra">
-                  {st.extra.map((x) => (
-                    <a class="unit-row extra-row" href={x.href}>
-                      <span class="u-no">题库</span>
-                      <span class="u-title">{x.label}</span>
-                      <span class="u-arrow" aria-hidden="true">→</span>
-                    </a>
-                  ))}
+                    ))}
+                  </div>
                 </div>
               )}
-              <a class="stage-enter" href={st.href}>
-                <span>进入{st.name}</span>
-                <span aria-hidden="true">→</span>
-              </a>
             </section>
           ))}
           {s.soonStageCards.map((st) => (
@@ -227,7 +239,12 @@ const methodSteps = [
 .is-live{border-color:#d3ddec}
 .stage-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 16px 12px 18px;background:#f7f9fd;border-bottom:1px solid #cbd8eb}
 .stage-head h2{font-size:20px;font-weight:800;line-height:1.3;letter-spacing:-.01em}
-.unit-index{list-style:none;display:flex;flex-direction:column;gap:2px;padding:8px;flex:1}
+.stage-zone{display:flex;flex-direction:column}
+.stage-zone:first-child{flex:1}
+.zone-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:11px 18px 2px}
+.zone-name{font-size:12.5px;font-weight:850;color:var(--ink);letter-spacing:.04em}
+.zone-hint{font-size:12px;color:var(--muted);line-height:1.5;text-align:right}
+.unit-index{list-style:none;display:flex;flex-direction:column;gap:2px;padding:6px 8px 0;flex:1}
 .unit-row{display:grid;grid-template-columns:62px minmax(0,1fr) auto;align-items:center;column-gap:10px;padding:8px 10px;border-radius:9px;color:var(--ink-2);font-size:14.5px;line-height:1.35;transition:background .14s,color .14s}
 .unit-row:hover{background:var(--primary-50);text-decoration:none;color:var(--ink)}
 .unit-row:hover .u-arrow{color:var(--primary-600);transform:translateX(2px)}
@@ -238,10 +255,13 @@ const methodSteps = [
 .u-no{font-family:var(--font-mono);font-size:12px;font-weight:800;color:var(--primary-600);white-space:nowrap}
 .u-title{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .u-arrow{color:#b6c4dc;font-weight:800;font-size:14px;line-height:1;transition:color .14s,transform .14s}
-.stage-extra{display:flex;flex-direction:column;gap:2px;padding:0 8px 8px}
-.stage-extra .extra-row{background:#f2f7ff;border:1px solid #d9e6fb}
-.stage-extra .extra-row:hover{background:var(--primary-50)}
-.stage-extra .extra-row .u-no{color:#1d4ed8}
+.stage-zone-bank{margin-top:8px;padding-bottom:12px;border-top:1px solid #dbe4f2;background:#f7faff;border-radius:0 0 16px 16px}
+.stage-zone-bank .zone-head{padding-top:12px}
+.stage-zone-bank .zone-name{color:#1d4ed8}
+.bank-list{display:flex;flex-direction:column;gap:6px;padding:8px 12px 0}
+.bank-row{display:grid;grid-template-columns:62px minmax(0,1fr) auto;align-items:center;column-gap:10px;padding:9px 12px;border:1px solid #d9e6fb;border-radius:10px;background:var(--surface);color:var(--ink-2);font-size:14.5px;line-height:1.35;transition:background .14s,border-color .14s,color .14s}
+.bank-row:hover{background:var(--primary-50);border-color:#bcd3f7;color:var(--ink);text-decoration:none}
+.bank-row:hover .u-arrow{color:var(--primary-600);transform:translateX(2px)}
 .stage-enter{margin:0 14px 14px;padding:9px 14px;border-radius:10px;background:var(--primary);color:#fff;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:8px;transition:background .16s}
 .stage-enter:hover{background:var(--primary-600);text-decoration:none}
 

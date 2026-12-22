@@ -9,8 +9,9 @@ export interface StageUnit {
   status?: 'live' | 'soon';
 }
 
-export interface StageExtraLink {
-  /** 首页学段卡片底部的额外入口标签（不显示题量等统计数字） */
+export interface StageBankLink {
+  /** 题库分区条目：单元号 + 单元名 */
+  unit: string;
   label: string;
   href: string;
 }
@@ -25,8 +26,10 @@ export interface StageMeta {
   href: string;
   /** 已上线学段的单元列表；筹备中为空数组 */
   units: StageUnit[];
-  /** 学段卡片底部的额外入口（如单元题库）；缺省不显示 */
-  extra?: StageExtraLink[];
+  /** 基础学习区的补充入口文案（缺省为“进入{name}”） */
+  enterLabel?: string;
+  /** 精讲题库分区（如六下按单元拆分的精讲题库） */
+  bank?: StageBankLink[];
 }
 
 export interface SubjectMeta {
@@ -61,14 +64,15 @@ export const subjects: SubjectMeta[] = [
         status: 'live',
         brief: '',
         href: '/g6b/basic/',
+        enterLabel: '全部 14 课总目录',
         units: [
           { id: '01', title: '比例', short: '比例' },
           { id: '02', title: '扇形统计图', short: '统计' },
           { id: '03', title: '圆柱与圆锥', short: '圆柱圆锥' },
         ],
-        extra: [
-          { label: '第一单元 比和比例关系题库', href: '/g6b/u1/' },
-          { label: '第三单元 圆柱和圆锥题库', href: '/g6b/u3/' },
+        bank: [
+          { unit: '第一单元', label: '比和比例关系', href: '/g6b/u1/' },
+          { unit: '第三单元', label: '圆柱和圆锥', href: '/g6b/u3/' },
         ],
       },
       {
