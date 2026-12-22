@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>比的意义与比值 · 学习｜六年级下册数学基础课</title>
+<meta name="description" content="六年级下册数学第 1 单元第 1 课 比的意义与比值（p1–3）：动手演示、核心必记、典型例题、易错点，学完直接做对应题。">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --bg: #f6f7fb;
+    --card: #ffffff;
+    --ink: #2b2f38;
+    --muted: #6b7280;
+    --flour: #d99a4e;
+    --flour-light: #fbe8d3;
+    --water: #4f8fd9;
+    --water-light: #ddeafa;
+    --accent: #e05a3a;
+    --line: #e4e7ee;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { max-width: 100%; overflow-x: hidden; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    padding: 24px 16px 48px;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; }
+
+  header { text-align: center; margin-bottom: 24px; }
+  header h1 { font-size: 28px; letter-spacing: 1px; }
+  header h1 .colon { color: var(--accent); }
+  header p { color: var(--muted); font-size: 15px; margin-top: 6px; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 20px;
+  }
+  .card h2 { font-size: 18px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  .card h2 .tag {
+    font-size: 12px; font-weight: normal; color: #fff;
+    background: var(--water); border-radius: 999px; padding: 2px 10px;
+  }
+
+  /* 主交互区 */
+  .slider-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .slider-row label { font-size: 15px; white-space: nowrap; }
+  input[type="range"] {
+    flex: 1; min-width: 180px; height: 8px; -webkit-appearance: none;
+    background: linear-gradient(90deg, var(--flour) 0%, var(--flour) 10%, #e4e7ee 10%);
+    border-radius: 4px; outline: none;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%;
+    background: var(--flour); border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.25);
+    cursor: pointer;
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--flour); border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.25);
+    cursor: pointer;
+  }
+  .flour-value { font-weight: bold; color: var(--flour); min-width: 90px; font-variant-numeric: tabular-nums; }
+
+  .stage { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 18px; align-items: stretch; }
+
+  /* 杯子 */
+  .cups { display: flex; gap: 28px; align-items: flex-end; flex: 1; min-width: 240px; justify-content: center; }
+  .cup-block { text-align: center; }
+  .cup {
+    width: 110px; height: 160px; border: 3px solid #9aa2af; border-top-width: 2px;
+    border-radius: 0 0 14px 14px; position: relative; overflow: hidden;
+    background: #fafbfc; margin: 0 auto;
+  }
+  .cup .liquid {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    transition: height .45s cubic-bezier(.4,0,.2,1);
+  }
+  .cup.flour-cup .liquid { background: var(--flour-light); border-top: 3px solid var(--flour); }
+  .cup.water-cup .liquid { background: var(--water-light); border-top: 3px solid var(--water); }
+  .cup .ticks { position: absolute; inset: 0; }
+  .cup .ticks i { position: absolute; left: 0; width: 10px; height: 1px; background: #c6ccd6; }
+  .cup-label { margin-top: 8px; font-size: 14px; }
+  .cup-label b { font-variant-numeric: tabular-nums; }
+  .cup-label .f { color: var(--flour); }
+  .cup-label .w { color: var(--water); }
+
+  /* 比例条 */
+  .bars { flex: 1; min-width: 240px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+  .bar-row { display: flex; align-items: center; gap: 10px; }
+  .bar-row .name { width: 44px; font-size: 14px; text-align: right; white-space: nowrap; }
+  .bar-track { flex: 1; height: 26px; background: #eef0f4; border-radius: 6px; overflow: hidden; }
+  .bar-fill { height: 100%; transition: width .45s cubic-bezier(.4,0,.2,1); border-radius: 6px 0 0 6px; }
+  .bar-fill.f { background: var(--flour); }
+  .bar-fill.w { background: var(--water); }
+  .bar-row .num { width: 80px; font-size: 14px; font-variant-numeric: tabular-nums; color: var(--muted); }
+
+  .relation {
+    margin-top: 16px; text-align: center; font-size: 20px; font-weight: bold;
+    padding: 12px; border-radius: 10px; background: #fdf3ef; border: 1px dashed var(--accent);
+  }
+  .relation .r { color: var(--accent); }
+  .relation .part-labels { font-size: 13px; font-weight: normal; color: var(--muted); margin-top: 6px; }
+  .relation .part-labels .lbl { color: var(--ink); }
+  .relation .part-labels .q { background: #fbe3db; border-radius: 4px; padding: 1px 6px; }
+  .relation .part-labels b { color: var(--ink); }
+
+  .narration {
+    margin-top: 12px; text-align: center; color: var(--muted); font-size: 14px;
+    min-height: 22px; transition: opacity .3s;
+  }
+  .narration.flash { color: var(--accent); }
+
+  /* 概念解释区 */
+  .concept-grid { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+  .ratio-parts { display: flex; align-items: flex-end; gap: 6px; font-size: 40px; font-weight: bold; font-family: Georgia, serif; }
+  .ratio-parts .part { text-align: center; }
+  .ratio-parts .part small { display: block; font-size: 13px; font-weight: normal; color: var(--muted); font-family: inherit; }
+  .ratio-parts .p1 { color: var(--flour); }
+  .ratio-parts .p2 { color: var(--muted); }
+  .ratio-parts .p3 { color: var(--water); }
+  .formula { font-size: 18px; text-align: center; }
+  .formula .frac { display: inline-block; text-align: center; vertical-align: middle; }
+  .formula .frac span { display: block; padding: 0 6px; }
+  .formula .frac span:first-child { border-bottom: 2px solid var(--ink); }
+  .note { color: var(--muted); font-size: 14px; margin-top: 10px; text-align: center; }
+
+  /* 演示按钮 */
+  .demo-row { text-align: center; }
+  .btn {
+    display: inline-block; border: none; cursor: pointer; font-size: 16px;
+    padding: 10px 28px; border-radius: 999px; color: #fff;
+    background: var(--accent); box-shadow: 0 2px 6px rgba(224,90,58,.35);
+    transition: transform .15s, opacity .2s;
+    font-family: inherit;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn:disabled { opacity: .55; cursor: default; transform: none; }
+  .demo-result { margin-top: 12px; font-size: 15px; color: var(--ink); min-height: 24px; }
+  .demo-result b { color: var(--accent); }
+
+  /* 练习区 */
+  .quiz-item {
+    padding: 12px 14px; border-radius: 10px; background: #f4f6fa;
+    margin-bottom: 12px; font-size: 15px;
+  }
+  .quiz-item .ans-btn {
+    border: none; background: var(--water); color: #fff; border-radius: 6px;
+    padding: 4px 14px; cursor: pointer; margin-left: 10px; font-size: 13px; font-family: inherit;
+  }
+  .quiz-item .answer {
+    display: inline-block; margin-left: 10px; color: var(--accent); font-weight: bold;
+    opacity: 0; transition: opacity .3s;
+  }
+  .quiz-item .answer.show { opacity: 1; }
+
+  footer { text-align: center; color: #aab0bb; font-size: 12px; margin-top: 8px; }
+
+  @media (max-width: 640px) {
+    body { padding: 16px 10px 36px; }
+    header h1 { font-size: 22px; }
+    .card { padding: 16px 14px; }
+    .ratio-parts { font-size: 32px; }
+    .relation { font-size: 17px; }
+    .cups { gap: 16px; }
+    .cup { width: 90px; height: 130px; }
+  }
+  @media (max-width: 480px) {
+    input[type="range"] { min-width: 120px; }
+    .flour-value { min-width: 64px; font-size: 14px; }
+    .stage { gap: 14px; }
+    .bars { min-width: 0; }
+    .bar-row .num { width: 64px; }
+    .relation { padding: 10px 6px; }
+    .relation .part-labels { font-size: 12px; line-height: 1.7; }
+    .relation .part-labels .q { padding: 0 4px; }
+  }
+
+
+  /* ===== 学习页外壳与合并区块（由 build_g6b_basic_learn.mjs 注入） ===== */
+  .learn-topbar { position:sticky; top:0; z-index:30; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:10px 20px; background:rgba(255,255,255,.96); border-bottom:1px solid var(--line); backdrop-filter:blur(8px); font-size:14px; }
+  .learn-topbar .lt-left { display:flex; align-items:center; gap:8px; flex-wrap:wrap; color:var(--muted); }
+  .learn-topbar a { color:var(--water); text-decoration:none; font-weight:600; }
+  .learn-topbar a:hover { text-decoration:underline; }
+  .learn-topbar .sep { color:#c3c9d4; }
+  .learn-topbar .cur { color:var(--ink); font-weight:600; }
+  .learn-topbar .lt-badge { font-size:12px; font-weight:700; color:#fff; background:var(--water); border-radius:999px; padding:3px 12px; letter-spacing:.08em; }
+
+  .learn-steps { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:0 0 20px; }
+  .learn-steps a { display:inline-flex; align-items:center; gap:6px; text-decoration:none; font-size:13.5px; font-weight:600; color:#334155; background:#fff; border:1px solid var(--line); border-radius:999px; padding:6px 13px; transition:.15s; }
+  .learn-steps a:hover { border-color:var(--water); color:var(--water); }
+  .learn-steps a i { font-style:normal; width:18px; height:18px; border-radius:50%; background:#e8eef7; color:var(--water); font-size:11.5px; font-weight:700; display:inline-flex; align-items:center; justify-content:center; }
+
+  .card { scroll-margin-top:64px; }
+  .must-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:9px; }
+  .must-list li { display:flex; gap:10px; align-items:flex-start; padding:10px 12px; background:#f8fafc; border:1px solid #eef2f7; border-radius:10px; font-size:15px; line-height:1.75; }
+  .must-list .idx { flex:0 0 24px; width:24px; height:24px; border-radius:50%; background:var(--water); color:#fff; font-size:13px; font-weight:700; display:inline-flex; align-items:center; justify-content:center; margin-top:3px; }
+
+  .example { border:1px solid var(--line); border-radius:10px; padding:14px 16px; background:#fff; margin-bottom:12px; }
+  .example:last-child { margin-bottom:0; }
+  .example .ex-head { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:6px; }
+  .example .ex-no { font-weight:700; color:#1d4ed8; font-size:14.5px; }
+  .example .ex-src { font-size:12px; color:var(--muted); background:#f3f4f6; border-radius:5px; padding:1px 8px; }
+  .example .ex-q { margin:0; font-size:15px; line-height:1.8; color:var(--ink); }
+  .example details { margin-top:10px; }
+  .example summary { cursor:pointer; color:var(--water); font-weight:600; font-size:14px; user-select:none; width:fit-content; }
+  .example .ex-sol { margin-top:10px; padding:10px 12px 10px 14px; background:#f8fafc; border-left:3px solid #93c5fd; border-radius:6px; font-size:15px; line-height:1.85; color:#334155; }
+
+  .trap-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:9px; }
+  .trap-list li { padding:10px 12px; background:#f8fafc; border:1px solid #eef2f7; border-radius:10px; font-size:14.5px; line-height:1.75; }
+  .trap-list .row { display:flex; gap:8px; align-items:flex-start; }
+  .trap-list .row + .row { margin-top:5px; }
+  .trap-list .mark { flex:0 0 20px; width:20px; height:20px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; margin-top:3px; }
+  .trap-list .bad .mark { background:#fee2e2; color:#b91c1c; }
+  .trap-list .good .mark { background:#dcfce7; color:#166534; }
+  .trap-list .bad .txt { color:#7f1d1d; }
+  .trap-list .good .txt { color:#14532d; }
+
+  .practice-card { background:linear-gradient(135deg,#eff6ff,#ffffff 70%); border-color:#bfdbfe; }
+  .practice-desc { margin:0 0 14px; font-size:15px; color:#334155; line-height:1.8; }
+  .practice-desc b { color:#1e3a8a; }
+  .cta-row { display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; }
+  .cta-btn { display:inline-flex; align-items:center; gap:6px; background:var(--water); color:#fff; text-decoration:none; font-weight:700; font-size:16px; padding:11px 22px; border-radius:10px; box-shadow:0 2px 8px rgba(79,143,217,.30); transition:transform .15s, background .15s; }
+  .cta-btn:hover { background:#3d7cc4; transform:translateY(-1px); }
+  .cta-note { font-size:13px; color:var(--muted); }
+
+  .learn-footer { text-align:center; color:#9aa2ae; font-size:12.5px; margin:8px 0 0; }
+  .learn-footer a { color:var(--water); text-decoration:none; }
+
+  @media (max-width: 640px) {
+    .learn-topbar { padding:8px 12px; font-size:13px; gap:6px; }
+    .learn-topbar .lt-badge { display:none; }
+    .learn-steps { gap:6px; margin-bottom:16px; }
+    .learn-steps a { font-size:12.5px; padding:5px 10px; }
+    .must-list li, .example .ex-q, .example .ex-sol { font-size:14.5px; }
+  }
+</style>
+</head>
+<body>
+<div class="learn-topbar">
+  <div class="lt-left">
+    <a href="/g6b/basic/">← 六下基础课</a><span class="sep">/</span><a href="/g6b/basic/unit-01/">第 1 单元 比和比例关系</a><span class="sep">/</span><span class="cur">第 1 课 比的意义与比值（p1–3 · 约 10 分钟）</span>
+  </div>
+  <span class="lt-badge">学 习</span>
+</div>
+
+<div class="wrap">
+
+  <header>
+    <h1>比的意义：2<span class="colon"> : </span>1 配比实验</h1>
+    <p>六年级下册 · 比和比例关系</p>
+  </header>
+  <nav class="learn-steps" aria-label="学习步骤">
+    <a href="#demo"><i>1</i>动手玩</a>
+    <a href="#must"><i>2</i>记核心</a>
+    <a href="#ex"><i>3</i>看例题</a>
+    <a href="#trap"><i>4</i>避易错</a>
+    <a href="#practice"><i>5</i>去练题</a>
+  </nav>
+
+  <!-- 主交互区 -->
+  <section class="card" id="demo">
+    <h2>配比实验 <span class="tag">拖动滑块试试</span></h2>
+    <div class="slider-row">
+      <label for="flourSlider">面粉质量</label>
+      <input type="range" id="flourSlider" min="0" max="500" step="10" value="100">
+      <span class="flour-value" id="flourValue">100 g</span>
+    </div>
+
+    <div class="stage">
+      <div class="cups">
+        <div class="cup-block">
+          <div class="cup flour-cup">
+            <div class="liquid" id="flourLiquid"></div>
+            <div class="ticks">
+              <i style="bottom:25%"></i><i style="bottom:50%"></i><i style="bottom:75%"></i>
+            </div>
+          </div>
+          <div class="cup-label">面粉 <b class="f" id="flourNum">100</b> g</div>
+        </div>
+        <div class="cup-block">
+          <div class="cup water-cup">
+            <div class="liquid" id="waterLiquid"></div>
+            <div class="ticks">
+              <i style="bottom:25%"></i><i style="bottom:50%"></i><i style="bottom:75%"></i>
+            </div>
+          </div>
+          <div class="cup-label">水 <b class="w" id="waterNum">50</b> g</div>
+        </div>
+      </div>
+
+      <div class="bars">
+        <div class="bar-row">
+          <span class="name">面粉</span>
+          <div class="bar-track"><div class="bar-fill f" id="flourBar"></div></div>
+          <span class="num" id="flourBarNum">100 g</span>
+        </div>
+        <div class="bar-row">
+          <span class="name">水</span>
+          <div class="bar-track"><div class="bar-fill w" id="waterBar"></div></div>
+          <span class="num" id="waterBarNum">50 g</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="relation">
+      面粉 : 水 = <span class="r" id="ratioText">2 : 1</span>&nbsp;&nbsp;&nbsp;比值 = <span class="r" id="ratioValue">2</span>
+      <div class="part-labels">面粉的质量 <b>2</b> 是<span class="lbl q">前项</span> · <b>:</b> 是<span class="lbl q">比号</span> · 水的质量 <b>1</b> 是<span class="lbl q">后项</span></div>
+    </div>
+    <div class="narration" id="narration">面粉增加，水也按同样倍数增加，比值始终是 2。</div>
+  </section>
+
+  <!-- 概念解释区 -->
+  <section class="card">
+    <h2>认识比的各部分</h2>
+    <div class="concept-grid">
+      <div class="ratio-parts">
+        <div class="part p1">2<small>前项</small></div>
+        <div class="part p2">:<small>比号</small></div>
+        <div class="part p3">1<small>后项</small></div>
+      </div>
+      <div class="formula">
+        2 ÷ 1 = 2
+        <div class="note">比的前项除以后项所得的商，叫做<b>比值</b>。</div>
+      </div>
+      <div class="formula">
+        a : b = a ÷ b = a/b（b ≠ 0）
+        <div class="note">用字母表示：前项÷后项=比值。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 一键演示 -->
+  <section class="card">
+    <h2>自动演示 <span class="tag">观察比值不变</span></h2>
+    <div class="demo-row">
+      <button class="btn" id="demoBtn">▶ 自动演示</button>
+      <div class="demo-result" id="demoResult"></div>
+    </div>
+  </section>
+
+  <!-- 小练习 -->
+  <section class="card">
+    <h2>小练习 <span class="tag">先想一想，再对答案</span></h2>
+    <div class="quiz-item">
+      按面粉和水的质量比 2:1 配制一杯配比液，面粉 300 g，水应该是多少克？
+      <button class="ans-btn" onclick="showAns(this,'150 g（300÷2=150）')">显示答案</button>
+      <span class="answer">150 g（300÷2=150）</span>
+    </div>
+    <div class="quiz-item">
+      面粉 600 g，水 300 g，面粉和水的比是（&nbsp;&nbsp;），比值是（&nbsp;&nbsp;）。
+      <button class="ans-btn" onclick="showAns(this,'2 : 1，比值是 2')">显示答案</button>
+      <span class="answer">2 : 1，比值是 2</span>
+    </div>
+  </section>
+
+  
+  <!-- ===== 合并补充区块：必记 / 例题 / 易错 / 练题 ===== -->
+  <section class="card" id="must">
+    <h2>本课必记 <span class="tag">5 条，先记牢</span></h2>
+    <ol class="must-list">
+        <li><span class="idx">1</span><span><b>比的意义</b>：两个数相除又叫做两个数的比。2:1 读作“2 比 1”，也可以写成分数形式 2/1，仍读作“2 比 1”。</span></li>
+        <li><span class="idx">2</span><span><b>比的各部分</b>：比号“:”前面的数叫前项，后面的数叫后项。面粉、水和酵母的质量比可以写成连比 100:50:1。</span></li>
+        <li><span class="idx">3</span><span><b>比值</b>：前项除以后项所得的商，叫做比值。2:1 的比值是 2÷1=2，表示面粉的质量是水的质量的 2 倍；国旗长和高的比是 3:2，比值是 3/2，表示国旗长是高的 3/2。</span></li>
+        <li><span class="idx">4</span><span><b>字母表示</b>：a:b = a÷b = a/b（b≠0）。后项不能为 0。</span></li>
+        <li><span class="idx">5</span><span><b>两类比</b>：同类量的比表示两个数量之间的关系；不同类量的比会产生新的量，如 路程:时间=速度，总价:数量=单价。</span></li>
+    </ol>
+  </section>
+
+  <section class="card" id="ex">
+    <h2>典型例题 <span class="tag">先想，再点看解答</span></h2>
+        <div class="example">
+          <div class="ex-head"><span class="ex-no">例 1</span><span class="ex-src">教材 p3 例 1</span></div>
+          <p class="ex-q">王叔叔身高 1.75 m，体重 83 kg。BMI = 体重 ÷ 身高²，成年人正常范围是 18.5～23.9（低于 18.5 偏瘦，高于 23.9 偏胖）。他的体重指数（BMI）是多少（得数保留一位小数）？对照标准判断他的体重情况。</p>
+          <details>
+            <summary>看解答</summary>
+            <div class="ex-sol">BMI = 体重 ÷ 身高² = 83 ÷ 1.75² = 83 ÷ 3.0625 ≈ 27.1（kg/m²）。<br>27.1 &gt; 23.9，王叔叔体重偏胖，应加强锻炼。</div>
+          </details>
+        </div>
+        <div class="example">
+          <div class="ex-head"><span class="ex-no">例 2</span><span class="ex-src">教材 p1、p3</span></div>
+          <p class="ex-q">求下面各比的比值，并说一说比值的实际含义。<br>（1）面粉和水的质量比 2:1；<br>（2）国旗的长和高的比是 3:2；<br>（3）爸爸用 50 元买了 5 kg 苹果，总价与数量的比 50:5。</p>
+          <details>
+            <summary>看解答</summary>
+            <div class="ex-sol">（1）2÷1=2，比值是 2，表示面粉的质量是水的质量的 2 倍。<br>（2）3÷2=3/2（=1.5），比值是 3/2，表示国旗长是高的 3/2。<br>（3）50÷5=10，比值是 10，表示苹果的单价是 10 元/kg。</div>
+          </details>
+        </div>
+  </section>
+
+  <section class="card" id="trap">
+    <h2>易错点 <span class="tag">做题前扫一眼</span></h2>
+    <ul class="trap-list">
+        <li>
+          <div class="row bad"><span class="mark">✗</span><span class="txt">把比和比值混为一谈。</span></div>
+          <div class="row good"><span class="mark">✓</span><span class="txt">3:2 是比，比值是 3÷2=3/2；2/1 是比的分数形式，仍读作“2 比 1”。</span></div>
+        </li>
+        <li>
+          <div class="row bad"><span class="mark">✗</span><span class="txt">前项、后项顺序说反：把 2:1 说成“水是面粉的 2 倍”。</span></div>
+          <div class="row good"><span class="mark">✓</span><span class="txt">2:1 表示面粉的质量是水的质量的 2 倍；不同类量的比要说清产生的新量，如 50:5 的比值 10 元/kg 是单价。</span></div>
+        </li>
+        <li>
+          <div class="row bad"><span class="mark">✗</span><span class="txt">以为后项可以是 0，或算 BMI 时除以身高。</span></div>
+          <div class="row good"><span class="mark">✓</span><span class="txt">a:b = a÷b = a/b 中 b≠0，2:0 没有意义；BMI = 体重 ÷ 身高²，除的是身高的平方（1.75²）。</span></div>
+        </li>
+    </ul>
+  </section>
+
+  <section class="card practice-card" id="practice">
+    <h2>学完就练 <span class="tag">趁热做题</span></h2>
+    <p class="practice-desc">这一课对应的题在 <b>第一单元题库</b> 的「比的意义与连比」知识点里，共 <b>3 道</b>。进入题库后点一下「比的意义与连比」筛选，做完这组再学下一课。</p>
+    <div class="cta-row">
+      <a class="cta-btn" href="/g6b/u1/">去第一单元题库练这 3 题 →</a>
+      <span class="cta-note">做完题，这一课才算学完</span>
+    </div>
+  </section>
+
+  <footer class="learn-footer">六年级下册数学 · 第 1 单元 比和比例关系 · 第 1 课 比的意义与比值 · <a href="/g6b/basic/unit-01/">返回单元目录</a></footer>
+</div>
+<script>
+(function () {
+  var slider = document.getElementById('flourSlider');
+  var flourValue = document.getElementById('flourValue');
+  var flourNum = document.getElementById('flourNum');
+  var waterNum = document.getElementById('waterNum');
+  var flourLiquid = document.getElementById('flourLiquid');
+  var waterLiquid = document.getElementById('waterLiquid');
+  var flourBar = document.getElementById('flourBar');
+  var waterBar = document.getElementById('waterBar');
+  var flourBarNum = document.getElementById('flourBarNum');
+  var waterBarNum = document.getElementById('waterBarNum');
+  var ratioText = document.getElementById('ratioText');
+  var ratioValue = document.getElementById('ratioValue');
+  var narration = document.getElementById('narration');
+  var demoBtn = document.getElementById('demoBtn');
+  var demoResult = document.getElementById('demoResult');
+
+  var FLOUR_MAX = 500;
+  var CUP_MAX = 500;       // 杯子刻度上限（g）
+  var BAR_MAX = 600;       // 比例条上限（g）
+  var narrateTimer = null;
+
+  // 更新滑块轨道填充色
+  function paintTrack(val) {
+    var pct = (val / FLOUR_MAX) * 100;
+    slider.style.background =
+      'linear-gradient(90deg, #d99a4e 0%, #d99a4e ' + pct + '%, #e4e7ee ' + pct + '%)';
+  }
+
+  function render(flour) {
+    // 保证数值安全：非数字一律按 0 处理，面粉最多 500 g、水最多 250 g
+    if (!isFinite(flour)) flour = 0;
+    flour = Math.min(FLOUR_MAX, Math.max(0, flour));
+    var water = flour / 2; // 面粉:水 = 2:1
+
+    var fPct = (flour / CUP_MAX) * 100;
+    var wPct = (water / CUP_MAX) * 100;
+    flourLiquid.style.height = fPct + '%';
+    waterLiquid.style.height = wPct + '%';
+
+    flourBar.style.width = (flour / BAR_MAX * 100) + '%';
+    waterBar.style.width = (water / BAR_MAX * 100) + '%';
+
+    flourValue.textContent = Math.round(flour) + ' g';
+    flourNum.textContent = Math.round(flour);
+    waterNum.textContent = Math.round(water);
+    flourBarNum.textContent = Math.round(flour) + ' g';
+    waterBarNum.textContent = Math.round(water) + ' g';
+
+    if (flour === 0) {
+      ratioText.textContent = '— : —';
+      ratioValue.textContent = '—';
+    } else {
+      ratioText.textContent = '2 : 1';
+      ratioValue.textContent = '2';
+    }
+    paintTrack(flour);
+  }
+
+  function narrate(msg) {
+    narration.textContent = msg;
+    narration.classList.add('flash');
+    clearTimeout(narrateTimer);
+    narrateTimer = setTimeout(function () {
+      narration.classList.remove('flash');
+    }, 1200);
+  }
+
+  slider.addEventListener('input', function () {
+    stopDemo();
+    var v = parseFloat(slider.value);
+    render(v);
+    if (v === 0) narrate('面粉是 0 g，配比液还没有配成。');
+    else narrate('面粉增加，水也按同样倍数增加，比值始终是 2。');
+  });
+
+  // 练习答案
+  window.showAns = function (btn, text) {
+    var span = btn.parentElement.querySelector('.answer');
+    span.textContent = text;
+    span.classList.add('show');
+    btn.disabled = true;
+    btn.textContent = '已显示';
+  };
+
+  // 自动演示：100g → 500g，同步动画
+  var demoRAF = null;
+  function stopDemo() {
+    if (demoRAF) { cancelAnimationFrame(demoRAF); demoRAF = null; }
+    demoBtn.disabled = false;
+    demoBtn.textContent = '▶ 自动演示';
+  }
+  demoBtn.addEventListener('click', function () {
+    var start = 100, end = 500, dur = 3000;
+    var t0 = performance.now();
+    demoBtn.disabled = true;
+    demoBtn.textContent = '演示中…';
+    demoResult.innerHTML = '';
+
+    function step(now) {
+      var t = Math.min(1, (now - t0) / dur);
+      var ease = 0.5 - 0.5 * Math.cos(Math.PI * t); // 缓入缓出
+      var flour = start + (end - start) * ease;
+      slider.value = Math.round(flour / 10) * 10;
+      render(Math.round(flour / 10) * 10);
+      if (t < 1) {
+        demoRAF = requestAnimationFrame(step);
+      } else {
+        slider.value = 500;
+        render(500);
+        demoResult.innerHTML = '面粉 <b>500 g</b>，水 <b>250 g</b> —— 面粉 : 水 = <b>2 : 1</b>，比值始终是 <b>2</b>';
+        demoBtn.disabled = false;
+        demoBtn.textContent = '▶ 再看一遍';
+        demoRAF = null;
+      }
+    }
+    demoRAF = requestAnimationFrame(step);
+  });
+
+  render(100);
+})();
+</script>
+</body>
+</html>

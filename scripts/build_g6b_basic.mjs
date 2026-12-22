@@ -15,7 +15,7 @@ const units = [
     title: '比例',
     desc: '从比到比例、正比例与比例尺，把“关系”写成式子，再用来解决实际问题。',
     lessons: [
-      { code: 'U1-01', title: '比的意义与比值', anim: '比的意义.html', plan: 'U1-01_比的意义与比值_final.md', brief: '认识比、前项后项与比值，会说清比表示什么关系。' },
+      { code: 'U1-01', title: '比的意义与比值', anim: '比的意义.html', plan: 'U1-01_比的意义与比值_final.md', brief: '认识比、前项后项与比值，会说清比表示什么关系。', learn: true },
       { code: 'U1-02', title: '比的基本性质与化简比', anim: 'U1-02_比的基本性质.html', plan: 'U1-02_比的基本性质与化简比_final.md', brief: '比的基本性质，化成最简整数比。' },
       { code: 'U1-03', title: '比例的意义和基本性质', anim: 'U1-03_比例的意义和基本性质.html', plan: 'U1-03_比例的意义和基本性质_final.md', brief: '判断两个比能否组成比例，认识内项与外项。' },
       { code: 'U1-04', title: '解比例', anim: 'U1-04_解比例.html', plan: 'U1-04_解比例_final.md', brief: '根据比例的基本性质求未知项。' },
@@ -292,6 +292,12 @@ const rowHtml = (unit, l) => {
   const pages = planPages.get(l.code) || '';
   const animHref = `/g6b/basic/animations/unit-${unit.id}/${encodeURIComponent(l.code + '_' + l.title)}.html`;
   const planHref = `/g6b/basic/lesson-plans/unit-${unit.id}/${encodeURIComponent(l.code + '_' + l.title)}.html`;
+  const learnHref = `/g6b/basic/learn/unit-${unit.id}/${encodeURIComponent(l.code + '_' + l.title)}.html`;
+  // 已合并成「学习」页的课只显示一个「学习」按钮；其余课在批量迁移前保持原样
+  const btns = l.learn
+    ? `<a class="btn btn-primary" href="${learnHref}">学习</a>`
+    : `<a class="btn btn-primary" href="${animHref}">看动画</a>
+        <a class="btn btn-ghost" href="${planHref}">看教案</a>`;
   return `<div class="lesson">
       <div class="code">第 ${l.seq} 课</div>
       <div class="info">
@@ -300,8 +306,7 @@ const rowHtml = (unit, l) => {
         ${pages ? `<span class="pages">${esc(pages)}</span>` : ''}
       </div>
       <div class="btns">
-        <a class="btn btn-primary" href="${animHref}">看动画</a>
-        <a class="btn btn-ghost" href="${planHref}">看教案</a>
+        ${btns}
       </div>
     </div>`;
 };
