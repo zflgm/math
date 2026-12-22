@@ -46,10 +46,18 @@ for(const f of files){
     if(!['经典题','难题'].includes(q.tier)) throw new Error(`bad tier ${ctx}: ${q.tier}`);
     if(!Array.isArray(q.steps) || q.steps.length < 2) throw new Error(`bad steps ${ctx}`);
     if(!KP_META[q.kp]) throw new Error(`bad kp ${ctx}: ${q.kp}`);
+    let stemImage = '', stemImageAlt = '';
+    if(q.figure){
+      const figPath = path.join(ROOT, 'public', 'images', 'questions', q.figure.file);
+      if(!fs.existsSync(figPath)) throw new Error(`missing figure ${ctx}: ${q.figure.file}`);
+      if(!q.figure.alt) throw new Error(`missing figure alt ${ctx}`);
+      stemImage = `/images/questions/${q.figure.file}`;
+      stemImageAlt = q.figure.alt;
+    }
     u2.push({
       id: q.id, unit:'02', order: q.order, kind:'lecture', tier: q.tier,
       title: q.title, source: q.source, kp: KP_META[q.kp], testPoint: q.testPoint,
-      stemHtml: body(q.stem, ctx), answerHtml: body(q.answer, ctx), clueHtml: body(q.clue, ctx),
+      stemHtml: body(q.stem, ctx), stemImage, stemImageAlt, answerHtml: body(q.answer, ctx), clueHtml: body(q.clue, ctx),
       steps: q.steps.map((s,i)=>({titleHtml: inline(s.title || `第 ${i+1} 步`, ctx), bodyHtml: body(s.body, ctx)})),
       summaryHtml: body(q.summary, ctx), pitfallHtml: body(q.pitfall, ctx),
       variantHtml: q.variant ? body(q.variant, ctx) : '', variantAnswerHtml: q.variantAnswer ? body(q.variantAnswer, ctx) : ''

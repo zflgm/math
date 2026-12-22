@@ -8,7 +8,7 @@ type Step = { titleHtml: string; bodyHtml: string };
 type Question = {
   id: string; unit: string; order: number; kind: 'lecture' | 'homework'; tier?: string; title: string;
   source: string; kp: { id: string; name: string }; testPoint: string;
-  stemHtml: string; answerHtml: string; clueHtml: string; steps: Step[];
+  stemHtml: string; stemImage?: string; stemImageAlt?: string; answerHtml: string; clueHtml: string; steps: Step[];
   summaryHtml: string; pitfallHtml: string; variantHtml: string; variantAnswerHtml: string;
 };
 export function getStaticPaths() {
@@ -60,6 +60,11 @@ const href3d = get3dHref(q.id);
             </div>
           </div>
           <div class="prose stem" set:html={q.stemHtml} />
+          {q.stemImage && (
+            <figure class="stem-figure">
+              <img src={q.stemImage} alt={q.stemImageAlt || '题目配图'} loading="eager" decoding="sync" />
+            </figure>
+          )}
           <div class="stem-meta">
             <span>来源：{q.source}</span>
             <span>知识点：{q.kp.name}</span>
@@ -152,6 +157,8 @@ const href3d = get3dHref(q.id);
 .stem-tags .badge{font-size:12px;padding:3px 8px}
 .stem{font-size:19.5px;line-height:1.95;color:var(--ink);font-weight:500;letter-spacing:.005em}
 .stem-meta{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:16px;padding-top:12px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--muted);line-height:1.6}
+.stem-figure{margin:16px 0 2px;border:0;background:transparent;padding:0;overflow-x:auto}
+.stem-figure img{display:block;width:100%;max-width:820px;height:auto;margin:0 auto;border-radius:16px}
 .clue-block{background:linear-gradient(180deg,#f5f8ff,#fff);border-color:#d5e2fb}
 .clue-block .prose{font-size:17.5px;line-height:1.9;color:var(--ink);font-weight:500}
 .answer-box{display:flex;gap:10px;align-items:flex-start;padding:13px 15px;margin-bottom:16px;border:1px solid #d7e3ff;border-radius:12px;background:#f5f8ff}
