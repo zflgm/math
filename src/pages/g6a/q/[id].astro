@@ -26,6 +26,7 @@ import InvariantPartsPlayer from '../../../components/InvariantPartsPlayer.astro
 import TapeDiagram from '../../../components/TapeDiagram.astro';
 import { renderInline, renderRich, extractPitfall } from '../../../lib/render';
 import { unitMap } from '../../../data/units';
+import { unit03CategoryById } from '../../../data/unit03Categories';
 import { conclusions } from '../../../data/conclusions';
 import readGuidesData from '../../../data/read-guides.json';
 
@@ -44,6 +45,7 @@ const conclusionForHost = conclusions.find((c) => c.hostId === q.id);
 const unit = unitMap[q.unit];
 const published = q.status === 'published';
 const readGuide = readGuides[q.id];
+const category = unit03CategoryById.get(q.id);
 const guideItems = readGuide
   ? [
       ['题目在求什么', readGuide.ask],
@@ -138,6 +140,7 @@ const siblings = q.variantOf
                 <div class="block-label">题目</div>
                 <div class="stem-tags">
                   <LevelBadge level={q.level} compact />
+                  {category && <span class="badge badge-gray">{category.name}</span>}
                   {q.animModel && <span class="badge badge-green">分步动画</span>}
                 </div>
               </div>

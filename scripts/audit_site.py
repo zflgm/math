@@ -74,6 +74,22 @@ def main():
     if len(arc) != 88:
         err(f"归档题数 {len(arc)} != 88")
 
+    # 1b. 单元03题型分类：64 道不重不漏，共 10 类
+    raw_cats = json.loads((SRC / "unit03_categories.json").read_text(encoding="utf-8"))["categories"]
+    if len(raw_cats) != 10:
+        err(f"单元03分类数 {len(raw_cats)} != 10")
+    unit03_ids = [q["id"] for q in qs if q["unit"] == "03"]
+    cat_ids = []
+    cat_name_of = {}
+    for c in raw_cats:
+        for qid in c["ids"]:
+            cat_ids.append(qid)
+            cat_name_of[qid] = c["name"]
+    if len(cat_ids) != len(set(cat_ids)):
+        err("单元03分类存在重复题目")
+    if set(cat_ids) != set(unit03_ids):
+        err(f"单元03分类与在册题目不一致：多 {sorted(set(cat_ids) - set(unit03_ids))}，缺 {sorted(set(unit03_ids) - set(cat_ids))}")
+
     # 2. 单题页检查
     for q in qs:
         p = DIST / "g6a" / "q" / q["id"].lower() / "index.html"
@@ -89,6 +105,8 @@ def main():
             err(f"{q['id']} 未见作答/答案文本")
         if q.get("stemImage") and not (DIST / q["stemImage"].lstrip("/")).exists():
             err(f"{q['id']} 题图缺失：{q['stemImage']}")
+        if q["unit"] == "03" and cat_name_of.get(q["id"], "") not in h:
+            err(f"{q['id']} 详情页缺少题型标签：{cat_name_of.get(q['id'], '')}")
         ids = re.findall(r'\sid="([^"]+)"', h)
         dups = sorted({x for x in ids if ids.count(x) > 1})
         if dups:
@@ -112,6 +130,14 @@ def main():
         ls = set(re.findall(r'href="(/g6a/q/[a-z0-9-]+/)"', hu))
         if len(ls) != c:
             err(f"unit-{u} 题链 {len(ls)} != {c}")
+    hu03 = (DIST / "g6a" / "unit-03" / "index.html").read_text(encoding="utf-8")
+    if len(re.findall(r'class="qcard[^"]*"[^>]*data-cat="[^"]+"', hu03)) != 64:
+        err("unit-03 卡片分类标记不是 64 道")
+    for c in raw_cats:
+        if f'data-filter="{c["id"]}"' not in hu03:
+            err(f"unit-03 缺少分类筛选按钮：{c['name']}")
+        if c["name"] not in hu03:
+            err(f"unit-03 缺少分类名称：{c['name']}")
     ha = (DIST / "archive" / "index.html").read_text(encoding="utf-8")
     cards = len(re.findall(r'<article class="arc-card', ha))
     if cards != len(arc):

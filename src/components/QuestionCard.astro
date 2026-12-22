@@ -7,12 +7,14 @@ interface Props {
   };
   showStatus?: boolean;
   index?: number;
+  categoryId?: string;
+  categoryName?: string;
 }
-const { q, index } = Astro.props;
+const { q, index, categoryId, categoryName } = Astro.props;
 const published = q.status === 'published';
 const href = `/g6a/q/${q.id.toLowerCase()}/`;
 ---
-<a class="qcard" href={href}>
+<a class="qcard" href={href} data-cat={categoryId}>
   <div class="qcard-top">
     <div class="qcard-left">
       {index != null && <span class="qnum">第 {index} 题</span>}
@@ -25,9 +27,11 @@ const href = `/g6a/q/${q.id.toLowerCase()}/`;
     </div>
   </div>
   <h3 class="qtitle">{q.title}</h3>
+  {categoryName && <span class="qcat">{categoryName}</span>}
 </a>
 <style>
 .qcard{display:flex;flex-direction:column;gap:10px;padding:16px 16px 15px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);color:inherit;transition:border-color .16s,box-shadow .16s,transform .16s}
+.qcard[hidden]{display:none}
 .qcard:hover{text-decoration:none;border-color:#c7d7fb;box-shadow:var(--shadow-2);transform:translateY(-1px)}
 .qcard-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .qcard-left{display:flex;align-items:center;gap:8px;min-width:0}
@@ -35,4 +39,5 @@ const href = `/g6a/q/${q.id.toLowerCase()}/`;
 .qcard-flags{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
 .qcard-top .badge{font-size:11.5px;padding:1px 7px}
 .qtitle{font-size:16.5px;font-weight:750;line-height:1.45;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.qcat{align-self:flex-start;display:inline-block;margin-top:auto;font-size:12px;font-weight:700;line-height:1.3;color:#475569;background:#f1f5f9;border:1px solid #e2e8f0;padding:3px 9px;border-radius:999px;white-space:nowrap}
 </style>
