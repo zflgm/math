@@ -49,10 +49,6 @@ const LESSONS = [
       { q: '按面粉和水的质量比 2:1 配制一杯配比液，面粉 300 g，水应该是多少克？', a: '150 g（300÷2=150）' },
       { q: '面粉 600 g，水 300 g，面粉和水的比是（　　），比值是（　　）。', a: '2 : 1，比值是 2' },
     ],
-    practice: {
-      href: '/g6b/u1/',
-      label: '去第一单元题库做本课练习 →',
-    },
   },
 ];
 
@@ -91,9 +87,6 @@ const EXTRA_CSS = `
   .quiz-item { margin-bottom: 10px; font-size: 15px; line-height: 1.85; }
   .quiz-item:last-child { margin-bottom: 0; }
 
-  .go-bank { text-align: center; margin: 26px 0 20px; }
-  .go-btn { display: inline-block; background: var(--water); color: #fff; text-decoration: none; font-weight: 700; font-size: 16px; padding: 12px 28px; border-radius: 10px; box-shadow: 0 2px 8px rgba(79,143,217,.28); transition: background .15s, transform .15s; }
-  .go-btn:hover { background: #3d7cc4; transform: translateY(-1px); }
   footer a { color: var(--water); text-decoration: none; }
 `;
 
@@ -145,10 +138,6 @@ function buildLesson(l) {
       ${quizHtml}
   </section>`;
 
-  const goBank = l.practice
-    ? `<div class="go-bank"><a class="go-btn" href="${esc(l.practice.href)}">${esc(l.practice.label)}</a></div>`
-    : '';
-
   const html = `<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -175,8 +164,6 @@ ${EXTRA_CSS}</style>
   ${coreHtml}
 
   ${exampleSection}
-
-  ${goBank}
 
   <footer>六年级下册数学 · 第 ${unitNo} 单元 ${esc(l.unitTitle)} · 第 ${l.seq} 课 ${esc(l.title)} · <a href="${unitHref}">返回单元目录</a></footer>
 </div>
