@@ -74,10 +74,10 @@ def main():
     if len(arc) != 88:
         err(f"归档题数 {len(arc)} != 88")
 
-    # 1b. 单元03题型分类：64 道不重不漏，共 10 类
+    # 1b. 单元03题型分类：64 道不重不漏，共 7 类
     raw_cats = json.loads((SRC / "unit03_categories.json").read_text(encoding="utf-8"))["categories"]
-    if len(raw_cats) != 10:
-        err(f"单元03分类数 {len(raw_cats)} != 10")
+    if len(raw_cats) != 7:
+        err(f"单元03分类数 {len(raw_cats)} != 7")
     unit03_ids = [q["id"] for q in qs if q["unit"] == "03"]
     cat_ids = []
     cat_name_of = {}

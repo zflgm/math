@@ -37,7 +37,7 @@ const cards = list.map((q, i) => ({
   index: i + 1,
   cat: categoryOf?.get(q.data.id),
 }));
-const defaultCatDesc = '共 10 类，点标签筛选；题号与原顺序保持不变。';
+const defaultCatDesc = `共 ${unit03Categories.length} 类，点标签筛选；题号与原顺序保持不变。`;
 ---
 <BaseLayout title={`${unit.title}｜六年级上册｜培优题库`} description={unit.description}>
   <div class="container">
