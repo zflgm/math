@@ -169,41 +169,44 @@
     .relation .part-labels { font-size: 12px; line-height: 1.7; }
     .relation .part-labels .q { padding: 0 4px; }
   }
-
-
-  /* ===== 学习页外壳：统一、简洁（由 build_g6b_basic_learn.mjs 注入） ===== */
-  body { padding: 28px 20px 56px; background: #f7f8fb; }
-  .wrap { max-width: 860px; }
-  .crumb { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14px; color: var(--muted); margin-bottom: 18px; }
-  .crumb a { color: var(--muted); text-decoration: none; }
-  .crumb a:hover { color: var(--water); }
+</style>
+<style>
+  /* ===== 学习页外壳与合并区块（由 build_g6b_basic_learn.mjs 注入） ===== */
+  [hidden] { display: none !important; }
+  body { padding: 28px 20px 56px !important; background: #f7f8fb !important; }
+  .wrap { max-width: 860px !important; }
+  .card h2 .tag { display: none !important; }
+  .crumb { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14px; color: #6b7280; margin-bottom: 16px; font-weight: normal; }
+  .crumb a { color: #6b7280; text-decoration: none; font-weight: normal; }
+  .crumb a:hover { color: #4f8fd9; }
   .crumb .sep { color: #c3c9d4; }
-  .page-head { text-align: left; margin-bottom: 22px; }
-  .page-head h1 { font-size: 26px; letter-spacing: 0; }
-  .page-head p { font-size: 14px; margin-top: 6px; }
-  .card { padding: 22px 24px; margin-bottom: 16px; border-radius: 12px; }
-  .card h2 { font-size: 18px; margin-bottom: 14px; }
+  .page-head { text-align: left !important; margin: 0 0 20px !important; }
+  .page-head h1 { font-size: 26px !important; letter-spacing: 0 !important; line-height: 1.3 !important; }
+  .page-head p { color: #6b7280 !important; font-size: 14px !important; margin-top: 6px !important; }
+  .card { padding: 22px 24px !important; margin-bottom: 16px !important; border-radius: 12px !important; background: #fff; border: 1px solid #e4e7ee; }
+  .card h2 { font-size: 18px !important; margin-bottom: 14px !important; }
 
   .core-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 11px; }
   .core-list li { position: relative; padding-left: 16px; font-size: 15.5px; line-height: 1.85; }
-  .core-list li::before { content: ""; position: absolute; left: 0; top: .72em; width: 5px; height: 5px; border-radius: 50%; background: var(--water); }
-  .core-list b { color: var(--ink); }
+  .core-list li::before { content: ""; position: absolute; left: 0; top: .72em; width: 5px; height: 5px; border-radius: 50%; background: #4f8fd9; }
+  .core-list b { color: #2b2f38; }
 
-  .example { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; background: #fff; margin-bottom: 12px; }
+  .example { border: 1px solid #e4e7ee; border-radius: 10px; padding: 14px 16px; background: #fff; margin-bottom: 12px; }
   .example .ex-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 6px; }
   .example .ex-no { font-weight: 700; font-size: 15px; color: #1d4ed8; }
-  .example .ex-src { font-size: 12px; color: var(--muted); }
-  .example .ex-q { margin: 0; font-size: 15px; line-height: 1.8; color: var(--ink); }
+  .example .ex-src { font-size: 12px; color: #6b7280; }
+  .example .ex-q { margin: 0; font-size: 15px; line-height: 1.8; color: #2b2f38; }
   .example .ex-tip { margin: 8px 0 0; padding: 8px 10px; background: #fff7ed; border-radius: 6px; font-size: 13.5px; line-height: 1.7; color: #9a3412; }
   .example details { margin-top: 8px; }
-  .example summary { cursor: pointer; color: var(--water); font-weight: 600; font-size: 14px; user-select: none; width: fit-content; }
+  .example summary { cursor: pointer; color: #4f8fd9; font-weight: 600; font-size: 14px; user-select: none; width: fit-content; }
   .example .ex-sol { margin-top: 10px; padding: 10px 12px 10px 14px; background: #f7f9fc; border-left: 3px solid #93c5fd; border-radius: 6px; font-size: 15px; line-height: 1.85; color: #334155; }
 
-  .sub-h { font-size: 15px; font-weight: 700; margin: 18px 0 10px; color: var(--ink); }
+  .sub-h { font-size: 15px; font-weight: 700; margin: 18px 0 10px; color: #2b2f38; }
   .quiz-item { margin-bottom: 10px; font-size: 15px; line-height: 1.85; }
   .quiz-item:last-child { margin-bottom: 0; }
 
-  footer a { color: var(--water); text-decoration: none; }
+  .learn-footer { text-align: center; color: #9aa2ae; font-size: 12.5px; margin: 8px 0 0; font-weight: normal; }
+  .learn-footer a { color: #4f8fd9; text-decoration: none; }
 </style>
 </head>
 <body>
@@ -216,7 +219,10 @@
     <p>第 1 课 · 教材 p1–3 · 约 10 分钟</p>
   </header>
 
-  <section class="card" id="demo">
+  
+
+  <!-- 主交互区 -->
+  <section class="card">
     <h2>配比实验 <span class="hint">拖动滑块，1 个小方格 = 50 g</span></h2>
     <div class="slider-row">
       <label for="flourSlider">面粉质量</label>
@@ -267,6 +273,45 @@
     <div class="narration" id="narration">面粉增加，水也按同样倍数增加，比值始终是 2。</div>
   </section>
 
+  <!-- 概念解释区 -->
+  <section hidden class="card">
+    <h2>认识比的各部分</h2>
+    <div class="concept-grid">
+      <div class="ratio-parts">
+        <div class="part p1">2<small>前项</small></div>
+        <div class="part p2">:<small>比号</small></div>
+        <div class="part p3">1<small>后项</small></div>
+      </div>
+      <div class="formula">
+        2 ÷ 1 = 2
+        <div class="note">比的前项除以后项所得的商，叫做<b>比值</b>。</div>
+      </div>
+      <div class="formula">
+        a : b = a ÷ b = a/b（b ≠ 0）
+        <div class="note">用字母表示：前项÷后项=比值。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 一键演示按钮已并入上方配比实验卡片，和动画同屏 -->
+
+  <!-- 小练习 -->
+  <section hidden class="card">
+    <h2>小练习</h2>
+    <div class="quiz-item">
+      按面粉和水的质量比 2:1 配制一杯配比液，面粉 300 g，水应该是多少克？
+      <button class="ans-btn" onclick="showAns(this,'150 g（300÷2=150）')">显示答案</button>
+      <span class="answer">150 g（300÷2=150）</span>
+    </div>
+    <div class="quiz-item">
+      面粉 600 g，水 300 g，面粉和水的比是（&nbsp;&nbsp;），比值是（&nbsp;&nbsp;）。
+      <button class="ans-btn" onclick="showAns(this,'2 : 1，比值是 2')">显示答案</button>
+      <span class="answer">2 : 1，比值是 2</span>
+    </div>
+  </section>
+
+  
+
   <section class="card" id="core">
     <h2>核心要点</h2>
     <ul class="core-list">
@@ -301,8 +346,12 @@
       <div class="quiz-item">面粉 600 g，水 300 g，面粉和水的比是（　　），比值是（　　）。 <button class="ans-btn" onclick="showAns(this,'2 : 1，比值是 2')">显示答案</button><span class="answer"></span></div>
   </section>
 
-  <footer>六年级下册数学 · 第 1 单元 比和比例关系 · 第 1 课 比的意义与比值 · <a href="/g6b/basic/unit-01/">返回单元目录</a></footer>
+  <footer class="learn-footer">六年级下册数学 · 第 1 单元 比和比例关系 · 第 1 课 比的意义与比值 · <a href="/g6b/basic/unit-01/">返回单元目录</a></footer>
 </div>
+
+
+<!-- self-check: 滑块0–500g（步长100g，保证水为50g整倍数），1格=50g，面粉10格、水5格；默认100g/50g = 面粉2格/水1格；500g时水250g = 10格/5格，杯子满/半杯；无自动演示按钮；无NaN。 -->
+
 <script>
 (function () {
   var slider = document.getElementById('flourSlider');

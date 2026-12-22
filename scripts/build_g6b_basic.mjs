@@ -12,17 +12,17 @@ const OUT = path.join(ROOT, 'public', 'g6b', 'basic');
 const units = [
   {
     id: '01',
-    title: '比例',
+    title: '比和比例关系',
     desc: '从比到比例、正比例与比例尺，把“关系”写成式子，再用来解决实际问题。',
     lessons: [
       { code: 'U1-01', title: '比的意义与比值', anim: '比的意义.html', plan: 'U1-01_比的意义与比值_final.md', brief: '认识比、前项后项与比值，会说清比表示什么关系。', learn: true },
-      { code: 'U1-02', title: '比的基本性质与化简比', anim: 'U1-02_比的基本性质.html', plan: 'U1-02_比的基本性质与化简比_final.md', brief: '比的基本性质，化成最简整数比。' },
-      { code: 'U1-03', title: '比例的意义和基本性质', anim: 'U1-03_比例的意义和基本性质.html', plan: 'U1-03_比例的意义和基本性质_final.md', brief: '判断两个比能否组成比例，认识内项与外项。' },
-      { code: 'U1-04', title: '解比例', anim: 'U1-04_解比例.html', plan: 'U1-04_解比例_final.md', brief: '根据比例的基本性质求未知项。' },
-      { code: 'U1-05', title: '正比例', anim: 'U1-05_正比例.html', plan: 'U1-05_正比例_final.md', brief: '正比例的意义、判断方法与图像。' },
-      { code: 'U1-06', title: '比例尺', anim: 'U1-06_比例尺.html', plan: 'U1-06_比例尺_final.md', brief: '数值比例尺、线段比例尺与图上距离。' },
-      { code: 'U1-07', title: '图形的放大与缩小', anim: 'U1-07_图形的放大与缩小.html', plan: 'U1-07_图形的放大与缩小_final.md', brief: '按指定比放大或缩小图形，形状不变、大小改变。' },
-      { code: 'U1-08', title: '用比和比例解决实际问题', anim: 'U1-08_用比和比例解决实际问题.html', plan: 'U1-08_用比和比例解决实际问题_final.md', brief: '按比例分配与正比例应用，第一单元整理复习。' },
+      { code: 'U1-02', title: '比的基本性质与化简比', anim: 'U1-02_比的基本性质.html', plan: 'U1-02_比的基本性质与化简比_final.md', brief: '比的基本性质，化成最简整数比。', learn: true },
+      { code: 'U1-03', title: '比例的意义和基本性质', anim: 'U1-03_比例的意义和基本性质.html', plan: 'U1-03_比例的意义和基本性质_final.md', brief: '判断两个比能否组成比例，认识内项与外项。', learn: true },
+      { code: 'U1-04', title: '解比例', anim: 'U1-04_解比例.html', plan: 'U1-04_解比例_final.md', brief: '根据比例的基本性质求未知项。', learn: true },
+      { code: 'U1-05', title: '正比例', anim: 'U1-05_正比例.html', plan: 'U1-05_正比例_final.md', brief: '正比例的意义、判断方法与图像。', learn: true },
+      { code: 'U1-06', title: '比例尺', anim: 'U1-06_比例尺.html', plan: 'U1-06_比例尺_final.md', brief: '数值比例尺、线段比例尺与图上距离。', learn: true },
+      { code: 'U1-07', title: '图形的放大与缩小', anim: 'U1-07_图形的放大与缩小.html', plan: 'U1-07_图形的放大与缩小_final.md', brief: '按指定比放大或缩小图形，形状不变、大小改变。', learn: true },
+      { code: 'U1-08', title: '用比和比例解决实际问题', anim: 'U1-08_用比和比例解决实际问题.html', plan: 'U1-08_用比和比例解决实际问题_final.md', brief: '按比例分配与正比例应用，第一单元整理复习。', learn: true },
     ],
   },
   {
@@ -30,19 +30,19 @@ const units = [
     title: '扇形统计图',
     desc: '读懂扇形统计图，知道部分与整体的关系，并能根据问题选择合适的统计图。',
     lessons: [
-      { code: 'U2-01', title: '扇形统计图的认识与计算', anim: 'U2-01_扇形统计图的认识与计算.html', plan: 'U2-01_扇形统计图的认识与计算_final.md', brief: '扇形表示部分占整体的百分比，会读图、会算数量。' },
-      { code: 'U2-02', title: '统计图的选择与整理复习', anim: 'U2-02_统计图的选择与整理复习.html', plan: 'U2-02_统计图的选择与整理复习_final.md', brief: '条形、折线、扇形统计图的特点与选择。' },
+      { code: 'U2-01', title: '扇形统计图的认识与计算', anim: 'U2-01_扇形统计图的认识与计算.html', plan: 'U2-01_扇形统计图的认识与计算_final.md', brief: '扇形表示部分占整体的百分比，会读图、会算数量。', learn: true },
+      { code: 'U2-02', title: '统计图的选择与整理复习', anim: 'U2-02_统计图的选择与整理复习.html', plan: 'U2-02_统计图的选择与整理复习_final.md', brief: '条形、折线、扇形统计图的特点与选择。', learn: true },
     ],
   },
   {
     id: '03',
-    title: '圆柱与圆锥',
+    title: '圆柱和圆锥',
     desc: '用可旋转、可暂停的 3D 动画看展开图、切拼与倒水实验，理解公式是怎么来的。',
     lessons: [
-      { code: 'U3-01', title: '圆柱的认识与表面积', anim: 'U3-01_圆柱的认识与表面积.html', plan: 'U3-01_圆柱的认识与表面积_final.md', brief: '侧面展开图、底面周长与高，推导表面积。' },
-      { code: 'U3-02', title: '圆柱的体积', anim: 'U3-02_圆柱的体积_3D样板.html', plan: 'U3-02_圆柱的体积_final.md', brief: '把圆柱切拼成近似长方体，理解 V=Sh。' },
-      { code: 'U3-03', title: '圆锥的认识与体积', anim: 'U3-03_圆锥的认识与体积.html', plan: 'U3-03_圆锥的认识与体积_final.md', brief: '等底等高倒水实验，理解 V=1/3Sh。' },
-      { code: 'U3-04', title: '圆柱和圆锥整理与复习', anim: 'U3-04_圆柱和圆锥整理与复习.html', plan: 'U3-04_圆柱和圆锥整理与复习_final.md', brief: '表面积与体积综合对比、整理与复习。' },
+      { code: 'U3-01', title: '圆柱的认识与表面积', anim: 'U3-01_圆柱的认识与表面积.html', plan: 'U3-01_圆柱的认识与表面积_final.md', brief: '侧面展开图、底面周长与高，推导表面积。', learn: true },
+      { code: 'U3-02', title: '圆柱的体积', anim: 'U3-02_圆柱的体积_3D样板.html', plan: 'U3-02_圆柱的体积_final.md', brief: '把圆柱切拼成近似长方体，理解 V=Sh。', learn: true },
+      { code: 'U3-03', title: '圆锥的认识与体积', anim: 'U3-03_圆锥的认识与体积.html', plan: 'U3-03_圆锥的认识与体积_final.md', brief: '等底等高倒水实验，理解 V=1/3Sh。', learn: true },
+      { code: 'U3-04', title: '圆柱和圆锥整理与复习', anim: 'U3-04_圆柱和圆锥整理与复习.html', plan: 'U3-04_圆柱和圆锥整理与复习_final.md', brief: '表面积与体积综合对比、整理与复习。', learn: true },
     ],
   },
 ];
@@ -323,20 +323,20 @@ for (const unit of units) {
   <span class="kicker">六年级下册 · 数学基础课</span>
   <h1>第 ${Number(unit.id)} 单元　${esc(unit.title)}</h1>
   <p>${esc(unit.desc)}</p>
-  <div class="hero-meta"><span class="pill">${unit.lessons.length} 课</span><span class="pill">每课含教案 + 交互动画</span></div>
+  <div class="hero-meta"><span class="pill">${unit.lessons.length} 课</span><span class="pill">学习页：动手理解 + 核心要点 + 例题</span></div>
 </div></header>
 <main class="wrap">
   <div class="crumb"><a href="/g6b/basic/">← 六下数学基础课</a>　/　第 ${Number(unit.id)} 单元</div>
   <div class="unit-nav">
     ${units.map((u) => `<a class="${u.id === unit.id ? 'active' : ''}" href="/g6b/basic/unit-${u.id}/">第 ${Number(u.id)} 单元 ${esc(u.title)}</a>`).join('')}
   </div>
-  ${unit.id === '03' ? BANK_ENTRY + '\n  ' : ''}<section class="unit-block" style="margin-top:22px">
+  <section class="unit-block" style="margin-top:22px">
     <div class="lesson-list">${unit.lessons.map((l) => rowHtml(unit, l)).join('\n')}</div>
   </section>
 </main>`;
   fs.writeFileSync(path.join(dir, 'index.html'), pageShell({
     title: `第 ${Number(unit.id)} 单元 ${unit.title}｜六年级下册数学基础课`,
-    desc: `六年级下册数学基础课第 ${Number(unit.id)} 单元 ${unit.title}，共 ${unit.lessons.length} 课，每课含教案与交互动画。`,
+    desc: `六年级下册数学基础课第 ${Number(unit.id)} 单元 ${unit.title}，共 ${unit.lessons.length} 课，每课一个学习页。`,
     body,
   }), 'utf8');
 }
@@ -345,8 +345,8 @@ for (const unit of units) {
 const indexBody = `<header class="hero"><div class="wrap">
   <span class="kicker">六年级下册 · 数学</span>
   <h1>六下数学基础课</h1>
-  <p>寒假入门课：按 2027 春人教版新教材前三单元逐课推进，每课一份教案配一个可交互演示动画。先把概念、公式和最基础的题型讲清楚，再进入题库精讲。</p>
-  <div class="hero-meta"><span class="pill">3 个单元</span><span class="pill">${totalLessons} 课</span><span class="pill">教案 + 动画</span><span class="pill">新教材 2027 春</span></div>
+  <p>按 2027 春人教版新教材前三单元逐课推进：每课一个学习页，动手理解、核心要点、例题与练一练，帮学生快速通过基础期。</p>
+  <div class="hero-meta"><span class="pill">3 个单元</span><span class="pill">${totalLessons} 课</span><span class="pill">新教材 2027 春</span></div>
 </div></header>
 <main class="wrap">
   <div class="crumb"><a href="/">← 返回六年级培优题库</a>　/　数学六年级下册</div>
@@ -363,17 +363,15 @@ const indexBody = `<header class="hero"><div class="wrap">
       <span class="no">第 ${Number(u.id)} 单元</span><h2>${esc(u.title)}</h2>
       <p>${esc(u.desc)}</p>
     </div>
-    ${u.id === '03' ? BANK_ENTRY : ''}
     <div class="lesson-list">${u.lessons.map((l) => rowHtml(u, l)).join('\n')}</div>
   </section>`).join('\n')}
   <div class="note">
-    <strong>使用说明：</strong>点“看动画”进入课堂演示（第三单元支持鼠标拖动旋转、滚轮缩放、上一步/下一步与重播）；点“看教案”查看该课教案，可直接用浏览器打印。<br>
-    六下的题库与网页精讲会按六年级上册的模式继续搭建，完成后在首页「数学 · 六年级下册」同步更新。
+    <strong>使用说明：</strong>每课点「学习」进入学习页：先动手理解，再看核心要点和例题，最后做练一练；学习页与精讲题库各自独立。
   </div>
 </main>`;
 fs.writeFileSync(path.join(OUT, 'index.html'), pageShell({
-  title: '六下数学基础课｜六年级下册 · 寒假入门课',
-  desc: '2027 春人教版六年级下册数学基础课，前三单元共 14 课，每课含教案与交互动画。',
+  title: '六下数学基础课｜六年级下册',
+  desc: '2027 春人教版六年级下册数学基础课，前三单元共 14 课，每课一个学习页。',
   body: indexBody,
 }), 'utf8');
 

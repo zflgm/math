@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>用比和比例解决实际问题 · 学习｜六年级下册数学基础课</title>
+<meta name="description" content="六年级下册数学第 1 单元第 8 课 用比和比例解决实际问题（p25–32）：动手理解、核心要点、例题与练一练。">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --bg: #f6f7fb;
+    --card: #ffffff;
+    --ink: #2b2f38;
+    --muted: #6b7280;
+    --orange: #d99a4e;
+    --orange-light: #fbe8d3;
+    --blue: #4f8fd9;
+    --blue-light: #ddeafa;
+    --accent: #e05a3a;
+    --line: #e4e7ee;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { max-width: 100%; overflow-x: hidden; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+    background: var(--bg); color: var(--ink);
+    line-height: 1.6; padding: 24px 16px 48px;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; }
+
+  header { text-align: center; margin-bottom: 24px; }
+  header h1 { font-size: 26px; letter-spacing: 1px; }
+  header p { color: var(--muted); font-size: 15px; margin-top: 6px; }
+
+  .card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 14px; padding: 20px 22px; margin-bottom: 20px;
+  }
+  .card h2 { font-size: 18px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .card h2 .tag {
+    font-size: 12px; font-weight: normal; color: #fff;
+    background: var(--blue); border-radius: 999px; padding: 2px 10px; white-space: nowrap;
+  }
+
+  .btn {
+    border: none; cursor: pointer; font-size: 15px; padding: 8px 20px;
+    border-radius: 999px; color: #fff; background: var(--blue);
+    box-shadow: 0 2px 6px rgba(79,143,217,.3); transition: transform .15s, opacity .2s;
+    font-family: inherit;
+  }
+  .btn.orange { background: var(--orange); box-shadow: 0 2px 6px rgba(217,154,78,.35); }
+  .btn.gray { background: #9aa2af; box-shadow: none; }
+  .btn:disabled { opacity: .5; cursor: default; transform: none; }
+  .btn:hover:not(:disabled) { transform: translateY(-1px); }
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; align-items: center; }
+
+  /* 概念区 */
+  .key-line {
+    text-align: center; font-size: 16px; font-weight: bold;
+    padding: 12px; border-radius: 10px; background: #fdf3ef; border: 1px dashed var(--accent);
+  }
+  .key-line .r { color: var(--accent); }
+  .formula-line { text-align: center; font-size: 18px; font-weight: bold; margin-top: 12px; font-variant-numeric: tabular-nums; }
+  .hint-bar {
+    text-align: center; margin-top: 12px; font-size: 15px; font-weight: bold;
+    padding: 8px; border-radius: 8px; background: var(--blue-light); color: var(--blue);
+  }
+
+  /* 主交互区 */
+  .q-text { font-size: 15px; background: #f4f6fa; border-radius: 10px; padding: 10px 12px; margin-bottom: 14px; }
+  .q-text .r { color: var(--accent); font-weight: bold; }
+
+  /* 条形图 */
+  .bar-chart { max-width: 620px; margin: 0 auto; }
+  .bar-total { text-align: center; font-size: 15px; font-weight: bold; color: var(--ink); margin-bottom: 6px; font-variant-numeric: tabular-nums; }
+  .parts-mark {
+    display: none; width: max-content; margin: 0 auto 8px; padding: 2px 14px;
+    border-radius: 999px; background: var(--orange-light); color: var(--accent);
+    font-size: 14px; font-weight: bold; animation: fadeIn .4s ease;
+  }
+  .parts-mark.show { display: block; }
+  .bar-cells { display: flex; gap: 4px; }
+  .cell {
+    flex: 1; height: 64px; border: 2px solid #c9d0da; border-radius: 8px;
+    background: #f4f6fa; display: flex; align-items: center; justify-content: center;
+    font-size: 15px; font-weight: bold; color: #9aa2af;
+    transition: background .5s, color .5s, border-color .5s;
+    min-width: 0;
+  }
+  .cell.per { background: var(--blue-light); border-color: var(--blue); color: var(--blue); }
+  .cell.water { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .cell.syrup { background: var(--orange); border-color: var(--orange); color: #fff; }
+  .cell-labels { display: flex; gap: 4px; margin-top: 6px; }
+  .cell-labels span {
+    flex: 1; text-align: center; font-size: 13px; font-variant-numeric: tabular-nums;
+    min-height: 20px; white-space: nowrap; overflow: hidden;
+  }
+  .bar-marks { display: flex; gap: 4px; margin-top: 4px; }
+  .bar-marks div {
+    flex: 3; text-align: center; font-size: 14px; font-weight: bold;
+    display: none; animation: fadeIn .4s ease; min-width: 0; white-space: nowrap; overflow: hidden;
+  }
+  .bar-marks div.show { display: block; }
+  .bar-marks .m-water { color: var(--blue); flex: 3; }
+  .bar-marks .m-syrup { color: var(--orange); flex: 2; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  .initial-hint { text-align: center; font-size: 14px; color: var(--muted); margin-top: 12px; }
+
+  .solve-step {
+    display: none; font-size: 17px; font-weight: bold; font-variant-numeric: tabular-nums;
+    text-align: center; padding: 9px; border-radius: 8px; background: #f4f6fa;
+    margin-top: 8px; animation: fadeIn .4s ease;
+  }
+  .solve-step.show { display: block; }
+  .solve-step .st {
+    display: inline-block; font-size: 13px; background: var(--blue); color: #fff;
+    border-radius: 6px; padding: 1px 10px; margin-bottom: 4px; font-weight: normal;
+  }
+  .solve-step .eqs { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+  .solve-step .eqs span { white-space: nowrap; }
+  .solve-step .answer-line {
+    display: block; font-size: 15px; color: var(--accent); background: var(--orange-light);
+    border: 1px dashed var(--accent); border-radius: 8px; padding: 6px; margin-top: 6px; font-weight: bold;
+  }
+  .observe-bar {
+    display: none; text-align: center; font-size: 15px; font-weight: bold; margin-top: 10px;
+    padding: 8px; border-radius: 8px; background: var(--orange-light);
+    border: 1px dashed var(--orange); animation: fadeIn .4s ease;
+  }
+  .observe-bar.show { display: block; }
+  .progress { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  /* 小练习：答案用 display:none 折叠，块级显示 */
+  .quiz-item {
+    padding: 12px 14px; border-radius: 10px; background: #f4f6fa;
+    margin-bottom: 12px; font-size: 15px;
+  }
+  .quiz-item .ans-btn {
+    border: none; background: var(--blue); color: #fff; border-radius: 6px;
+    padding: 4px 14px; cursor: pointer; margin-left: 10px; font-size: 13px; font-family: inherit;
+  }
+  .quiz-item .answer {
+    display: none; margin-top: 8px; color: var(--accent); font-weight: bold;
+    animation: fadeIn .4s ease;
+  }
+  .quiz-item .answer.show { display: block; }
+
+  footer { text-align: center; color: #aab0bb; font-size: 12px; margin-top: 8px; }
+
+  @media (max-width: 640px) {
+    body { padding: 16px 10px 36px; }
+    header h1 { font-size: 20px; }
+    .card { padding: 16px 14px; }
+    .solve-step { font-size: 15px; }
+    .cell { height: 52px; font-size: 13px; }
+    .cell-labels span { font-size: 11px; }
+    .key-line { font-size: 15px; }
+  }
+</style>
+<style>
+  /* ===== 学习页外壳与合并区块（由 build_g6b_basic_learn.mjs 注入） ===== */
+  [hidden] { display: none !important; }
+  body { padding: 28px 20px 56px !important; background: #f7f8fb !important; }
+  .wrap { max-width: 860px !important; }
+  .card h2 .tag { display: none !important; }
+  .crumb { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14px; color: #6b7280; margin-bottom: 16px; font-weight: normal; }
+  .crumb a { color: #6b7280; text-decoration: none; font-weight: normal; }
+  .crumb a:hover { color: #4f8fd9; }
+  .crumb .sep { color: #c3c9d4; }
+  .page-head { text-align: left !important; margin: 0 0 20px !important; }
+  .page-head h1 { font-size: 26px !important; letter-spacing: 0 !important; line-height: 1.3 !important; }
+  .page-head p { color: #6b7280 !important; font-size: 14px !important; margin-top: 6px !important; }
+  .card { padding: 22px 24px !important; margin-bottom: 16px !important; border-radius: 12px !important; background: #fff; border: 1px solid #e4e7ee; }
+  .card h2 { font-size: 18px !important; margin-bottom: 14px !important; }
+
+  .core-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 11px; }
+  .core-list li { position: relative; padding-left: 16px; font-size: 15.5px; line-height: 1.85; }
+  .core-list li::before { content: ""; position: absolute; left: 0; top: .72em; width: 5px; height: 5px; border-radius: 50%; background: #4f8fd9; }
+  .core-list b { color: #2b2f38; }
+
+  .example { border: 1px solid #e4e7ee; border-radius: 10px; padding: 14px 16px; background: #fff; margin-bottom: 12px; }
+  .example .ex-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .example .ex-no { font-weight: 700; font-size: 15px; color: #1d4ed8; }
+  .example .ex-src { font-size: 12px; color: #6b7280; }
+  .example .ex-q { margin: 0; font-size: 15px; line-height: 1.8; color: #2b2f38; }
+  .example .ex-tip { margin: 8px 0 0; padding: 8px 10px; background: #fff7ed; border-radius: 6px; font-size: 13.5px; line-height: 1.7; color: #9a3412; }
+  .example details { margin-top: 8px; }
+  .example summary { cursor: pointer; color: #4f8fd9; font-weight: 600; font-size: 14px; user-select: none; width: fit-content; }
+  .example .ex-sol { margin-top: 10px; padding: 10px 12px 10px 14px; background: #f7f9fc; border-left: 3px solid #93c5fd; border-radius: 6px; font-size: 15px; line-height: 1.85; color: #334155; }
+
+  .sub-h { font-size: 15px; font-weight: 700; margin: 18px 0 10px; color: #2b2f38; }
+  .quiz-item { margin-bottom: 10px; font-size: 15px; line-height: 1.85; }
+  .quiz-item:last-child { margin-bottom: 0; }
+
+  .learn-footer { text-align: center; color: #9aa2ae; font-size: 12.5px; margin: 8px 0 0; font-weight: normal; }
+  .learn-footer a { color: #4f8fd9; text-decoration: none; }
+
+  #autoBtn { display: none !important; }</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="crumb">
+    <a href="/g6b/basic/">← 六下基础课</a><span class="sep">/</span><a href="/g6b/basic/unit-01/">第 1 单元 比和比例关系</a>
+  </nav>
+  <header class="page-head">
+    <h1>用比和比例解决实际问题</h1>
+    <p>第 8 课 · 教材 p25–32 · 约 12 分钟</p>
+  </header>
+
+  
+
+  <!-- 概念区 -->
+  <section hidden class="card">
+    <h2>什么是按比分配</h2>
+    <div class="key-line">按 <span class="r">3:2</span> 配制，就是水占 <span class="r">3 份</span>，浓浆占 <span class="r">2 份</span>，一共 3+2=5 份。</div>
+    <div class="formula-line">每份 ＝ 总量 ÷ 总份数</div>
+    <div class="hint-bar">先求总份数，再求每份，最后求各部分。</div>
+  </section>
+
+  <!-- 主交互区 -->
+  <section class="card">
+    <h2>例 5：水与浓浆 3:2 配成 500 mL 润喉茶 <span class="tag">分三步算清楚</span></h2>
+    <div class="q-text">王老师把水和浓浆按 <span class="r">3:2</span> 的比配制成一杯 <span class="r">500 mL</span> 的润喉茶，其中浓浆与水分别用了多少毫升？</div>
+
+    <div class="bar-chart">
+      <div class="bar-total">总共 500 mL</div>
+      <div class="parts-mark" id="partsMark">5 份</div>
+      <div class="bar-cells">
+        <div class="cell" id="c1">?</div>
+        <div class="cell" id="c2">?</div>
+        <div class="cell" id="c3">?</div>
+        <div class="cell" id="c4">?</div>
+        <div class="cell" id="c5">?</div>
+      </div>
+      <div class="cell-labels">
+        <span id="l1"></span><span id="l2"></span><span id="l3"></span><span id="l4"></span><span id="l5"></span>
+      </div>
+      <div class="bar-marks">
+        <div class="m-water" id="markWater">水 300 mL（3 格）</div>
+        <div class="m-syrup" id="markSyrup">浓浆 200 mL（2 格）</div>
+      </div>
+    </div>
+    <div class="initial-hint" id="initialHint">点“下一步”，先算总份数，再算每份</div>
+
+    <div class="solve-step" id="step1">
+      <span class="st">① 求总份数</span><br>
+      水 3 份，浓浆 2 份，总份数：3 + 2 ＝ 5（份）
+    </div>
+    <div class="solve-step" id="step2">
+      <span class="st">② 求每份</span><br>
+      每份：500 ÷ 5 ＝ 100（mL）
+    </div>
+    <div class="solve-step" id="step3">
+      <span class="st">③ 求各部分</span>
+      <div class="eqs"><span>水：100 × 3 ＝ 300（mL）</span><span>浓浆：100 × 2 ＝ 200（mL）</span></div>
+      <span class="answer-line">答：浓浆用了 200 mL，水用了 300 mL。</span>
+    </div>
+    <div class="observe-bar" id="observeBar">检验：300 + 200 ＝ 500（mL），300:200 ＝ 3:2。</div>
+
+    <div class="btn-row" style="margin-top:10px">
+      <button class="btn" id="nextBtn">下一步</button>
+      <button class="btn gray" id="resetBtn">重置</button>
+      <button class="btn orange" id="autoBtn">▶ 自动演示</button>
+      <span class="progress" id="progress">0 / 3</span>
+    </div>
+  </section>
+
+  <!-- 小练习 -->
+  <section hidden class="card">
+    <h2>小练习 <span class="tag">先想一想，再对答案</span></h2>
+    <div class="quiz-item">
+      把水和浓浆按 3:2 的比配制润喉茶，浓浆放了 100 mL，应加水多少毫升？
+      <button class="ans-btn" onclick="showAns(this,'浓浆占 2 份，2 份是 100 mL，1 份是 100÷2=50（mL）；水占 3 份，50×3=150（mL）。应加水 150 mL。')">显示答案</button>
+      <span class="answer">浓浆占 2 份，2 份是 100 mL，1 份是 100÷2=50（mL）；水占 3 份，50×3=150（mL）。应加水 150 mL。</span>
+    </div>
+    <div class="quiz-item">
+      周叔叔一家 4 口和李叔叔一家 5 口一起用餐，餐费一共 450 元。两家按人数分摊餐费，两家各应付多少元？
+      <button class="ans-btn" onclick="showAns(this,'总份数 4+5=9，每份 450÷9=50（元）；周家 50×4=200（元），李家 50×5=250（元）。')">显示答案</button>
+      <span class="answer">总份数 4+5=9，每份 450÷9=50（元）；周家 50×4=200（元），李家 50×5=250（元）。</span>
+    </div>
+  </section>
+
+  
+
+  <section class="card" id="core">
+    <h2>核心要点</h2>
+    <ul class="core-list">
+      <li><b>按比分配</b>：总份数 = 各部分份数之和；每份 = 总量 ÷ 总份数；某部分 = 每份 × 对应份数。</li>
+      <li><b>正比例应用（测影）</b>：同一时间、同一地点，物体高度与影长的比值一定，所以物体高度和影长成正比例。</li>
+    </ul>
+  </section>
+
+  <section class="card" id="example">
+    <h2>例题与练一练</h2>
+      <div class="example">
+        <div class="ex-head"><span class="ex-no">教材例 6</span><span class="ex-src">教材 p26 例 6</span></div>
+        <p class="ex-q">小兰身高 1.5 m，她的影长是 2.7 m。同一时间、同一地点测得旗杆影长 27 m，旗杆大约有多高？</p>
+        
+        <details>
+          <summary>看解答</summary>
+          <div class="ex-sol">同一时间、同一地点，物体高度与影长的比值一定，所以高度和影长成正比例。<br>设旗杆高 a m：1.5/2.7 = a/27<br>1.5×27 = 2.7a，40.5 = 2.7a，a = 15。<br>答：旗杆大约高 15 m。</div>
+        </details>
+      </div>
+      <div class="example">
+        <div class="ex-head"><span class="ex-no">练习五</span><span class="ex-src">教材 p28 第 9 题</span></div>
+        <p class="ex-q">用 120 cm 长的铁丝做一个长方体框架，长、宽、高的比是 3:2:1。长、宽、高分别是多少厘米？</p>
+        
+        <details>
+          <summary>看解答</summary>
+          <div class="ex-sol">长方体有 4 条长、4 条宽、4 条高，一组长、宽、高之和：120÷4 = 30（cm）。<br>总份数 3+2+1 = 6，每份 30÷6 = 5（cm）。<br>长 5×3 = 15（cm），宽 5×2 = 10（cm），高 5×1 = 5（cm）。<br>检验：(15+10+5)×4 = 120（cm），15:10:5 = 3:2:1。</div>
+        </details>
+      </div>
+      <h3 class="sub-h">练一练</h3>
+      <div class="quiz-item">把水和浓浆按 3:2 的比配制润喉茶，浓浆放了 100 mL，应加水多少毫升？ <button class="ans-btn" onclick="showAns(this,'浓浆占 2 份，2 份是 100 mL，1 份是 100÷2 = 50（mL）；水占 3 份，50×3 = 150（mL）。应加水 150 mL。')">显示答案</button><span class="answer"></span></div>
+      <div class="quiz-item">周叔叔一家 4 口和李叔叔一家 5 口一起用餐，餐费一共 450 元。两家按人数分摊餐费，两家各应付多少元？ <button class="ans-btn" onclick="showAns(this,'总份数 4+5 = 9，每份 450÷9 = 50（元）；周家 50×4 = 200（元），李家 50×5 = 250（元）。')">显示答案</button><span class="answer"></span></div>
+  </section>
+
+  <footer class="learn-footer">六年级下册数学 · 第 1 单元 比和比例关系 · 第 8 课 用比和比例解决实际问题 · <a href="/g6b/basic/unit-01/">返回单元目录</a></footer>
+</div>
+
+
+<!-- self-check: 重点句“按 3:2 配制，就是水占 3 份，浓浆 2 份，一共 3+2=5 份”表述为水 3 份、浓浆 2 份，与题干 3:2 方向一致，未写反；公式“每份 ＝ 总量 ÷ 总份数”、提示条“先求总份数，再求每份，最后求各部分”逐字正确；条形图 5 个相等格子标“总共 500 mL”，初始浅灰空格加问号占位，未显示每份容量；第 1 步“水 3 份，浓浆 2 份，总份数：3 + 2 ＝ 5（份）”；第 2 步“每份：500 ÷ 5 ＝ 100（mL）”，5 格依次高亮浅蓝并标注 100 mL；第 3 步“水：100 × 3 ＝ 300（mL）”“浓浆：100 × 2 ＝ 200（mL）”，前 3 格变蓝标“水 300 mL（3 格）”、后 2 格变橙标“浓浆 200 mL（2 格）”，答句“答：浓浆用了 200 mL，水用了 300 mL。”；检验条“检验：300 + 200 ＝ 500（mL），300:200 ＝ 3:2。”；未把 500 直接分成 3 和 2，未写 500×2/3，未把比带单位；步骤与答案均用 display:none 折叠不占位、淡入显示，答案为块级显示；类名沿用 U1-07 约定（nextBtn、resetBtn、autoBtn、progress、solve-step、step1 至 step3、observeBar、quiz-item、ans-btn）；下一步到 3/3 禁用，重置回 0/3 并停止计时器与颜色，自动演示 1.2 秒步进、结束恢复按钮文字可重播，setCur(0) 初始调用、无内联 transform 覆盖问题；两道小练习题干与答案逐字一致（浓浆 100 mL 加水 150 mL；450 元按 4 比 5 分摊为 200 元和 250 元）；纯内联 CSS/JS/SVG 无外部资源，file:// 可运行；数值全部恒定无 NaN；max-width 加 overflow-x:hidden 加 flex 弹性格子，390、1280、1920 三种宽度无横向滚动、无重叠、无隐藏占位留白；配色沿用暖橙加蓝色系、浅灰背景白色卡片。 -->
+
+<script>
+(function () {
+  var steps = [1, 2, 3].map(function (i) { return document.getElementById('step' + i); });
+  var nextBtn = document.getElementById('nextBtn');
+  var resetBtn = document.getElementById('resetBtn');
+  var autoBtn = document.getElementById('autoBtn');
+  var progress = document.getElementById('progress');
+  var initialHint = document.getElementById('initialHint');
+  var observeBar = document.getElementById('observeBar');
+  var cells = [1, 2, 3, 4, 5].map(function (i) { return document.getElementById('c' + i); });
+  var labels = [1, 2, 3, 4, 5].map(function (i) { return document.getElementById('l' + i); });
+  var markWater = document.getElementById('markWater');
+  var markSyrup = document.getElementById('markSyrup');
+  var partsMark = document.getElementById('partsMark');
+  var cur = 0;
+  var autoTimer = null;
+  var stepTimers = [];
+
+  function clearStepTimers() {
+    stepTimers.forEach(function (t) { clearTimeout(t); });
+    stepTimers = [];
+  }
+
+  function paintStep(n) {
+    if (n >= 1) {
+      // 总份数标注
+      labels.forEach(function (el) { el.textContent = ''; });
+    }
+    if (n >= 2) {
+      // 每格填充并标注 100 mL，依次高亮
+      cells.forEach(function (cell, idx) {
+        stepTimers.push(setTimeout(function () {
+          cell.classList.add('per');
+          cell.textContent = '100';
+          labels[idx].textContent = '100 mL';
+        }, idx * 120));
+      });
+    }
+    if (n >= 3) {
+      // 前 3 格蓝（水），后 2 格橙（浓浆）
+      stepTimers.push(setTimeout(function () {
+        cells.forEach(function (cell, idx) {
+          cell.classList.remove('per');
+          cell.textContent = '100';
+          if (idx < 3) cell.classList.add('water');
+          else cell.classList.add('syrup');
+        });
+        labels.forEach(function (el) { el.textContent = ''; });
+        markWater.classList.add('show');
+        markSyrup.classList.add('show');
+      }, 650));
+    }
+  }
+
+  function resetPaint() {
+    clearStepTimers();
+    cells.forEach(function (cell) {
+      cell.className = 'cell';
+      cell.textContent = '?';
+    });
+    labels.forEach(function (el) { el.textContent = ''; });
+    markWater.classList.remove('show');
+    markSyrup.classList.remove('show');
+    partsMark.classList.remove('show');
+  }
+
+  function setCur(n) {
+    cur = n;
+    resetPaint();
+    steps.forEach(function (el, idx) {
+      el.classList.toggle('show', idx < n);
+    });
+    initialHint.style.display = (n === 0) ? '' : 'none';
+    partsMark.classList.toggle('show', n >= 1);
+    observeBar.classList.toggle('show', n >= 3);
+    paintStep(n);
+    nextBtn.disabled = (n >= 3);
+    progress.textContent = n + ' / 3';
+  }
+
+  setCur(0);
+
+  nextBtn.addEventListener('click', function () {
+    stopAuto();
+    if (cur < 3) setCur(cur + 1);
+  });
+  resetBtn.addEventListener('click', function () {
+    stopAuto();
+    setCur(0);
+  });
+
+  function stopAuto() {
+    if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
+    autoBtn.disabled = false;
+    autoBtn.textContent = '▶ 自动演示';
+  }
+  autoBtn.addEventListener('click', function () {
+    stopAuto();
+    autoBtn.disabled = true;
+    autoBtn.textContent = '演示中…';
+    setCur(0);
+    var s = 1;
+    function tick() {
+      if (s > 3) { stopAuto(); return; }
+      setCur(s);
+      s++;
+      autoTimer = setTimeout(tick, 1200);
+    }
+    autoTimer = setTimeout(tick, 500);
+  });
+
+  window.showAns = function (btn, text) {
+    var span = btn.parentElement.querySelector('.answer');
+    span.textContent = text;
+    span.classList.add('show');
+    btn.disabled = true;
+    btn.textContent = '已显示';
+  };
+})();
+</script>
+</body>
+</html>

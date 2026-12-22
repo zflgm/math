@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>正比例 · 学习｜六年级下册数学基础课</title>
+<meta name="description" content="六年级下册数学第 1 单元第 5 课 正比例（p12–16）：动手理解、核心要点、例题与练一练。">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --bg: #f6f7fb;
+    --card: #ffffff;
+    --ink: #2b2f38;
+    --muted: #6b7280;
+    --orange: #d99a4e;
+    --orange-light: #fbe8d3;
+    --blue: #4f8fd9;
+    --blue-light: #ddeafa;
+    --accent: #e05a3a;
+    --line: #e4e7ee;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { max-width: 100%; overflow-x: hidden; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+    background: var(--bg); color: var(--ink);
+    line-height: 1.6; padding: 24px 16px 48px;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; }
+
+  header { text-align: center; margin-bottom: 24px; }
+  header h1 { font-size: 27px; letter-spacing: 1px; }
+  header p { color: var(--muted); font-size: 15px; margin-top: 6px; }
+
+  .card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 14px; padding: 20px 22px; margin-bottom: 20px;
+  }
+  .card h2 { font-size: 18px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .card h2 .tag {
+    font-size: 12px; font-weight: normal; color: #fff;
+    background: var(--blue); border-radius: 999px; padding: 2px 10px; white-space: nowrap;
+  }
+
+  .btn {
+    border: none; cursor: pointer; font-size: 15px; padding: 8px 20px;
+    border-radius: 999px; color: #fff; background: var(--blue);
+    box-shadow: 0 2px 6px rgba(79,143,217,.3); transition: transform .15s, opacity .2s;
+    font-family: inherit;
+  }
+  .btn.orange { background: var(--orange); box-shadow: 0 2px 6px rgba(217,154,78,.35); }
+  .btn.gray { background: #9aa2af; box-shadow: none; }
+  .btn:disabled { opacity: .5; cursor: default; transform: none; }
+  .btn:hover:not(:disabled) { transform: translateY(-1px); }
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+
+  /* ── 概念区 ── */
+  .definition {
+    font-size: 15px; padding: 12px; border-radius: 10px;
+    background: #fdf3ef; border: 1px dashed var(--accent);
+  }
+  .definition b { color: var(--accent); }
+  .abc-formula {
+    text-align: center; font-size: 19px; font-weight: bold; margin-top: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  .abc-formula .k { color: var(--accent); }
+  .steps { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 14px; }
+  .step-chip {
+    background: var(--blue-light); border: 1px solid var(--blue); border-radius: 999px;
+    padding: 6px 16px; font-size: 14px; font-weight: bold; white-space: nowrap;
+  }
+  .step-arrow { align-self: center; color: var(--muted); font-size: 14px; }
+
+  /* ── 对比区 ── */
+  .compare { display: flex; gap: 16px; flex-wrap: wrap; }
+  .c-card { flex: 1; min-width: 280px; background: #f4f6fa; border-radius: 12px; padding: 14px; }
+  .c-card h3 { font-size: 16px; margin-bottom: 8px; text-align: center; }
+  .c-card table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .c-card th, .c-card td { border: 1px solid var(--line); padding: 4px 6px; text-align: center; }
+  .c-card th { background: #eef0f4; font-weight: normal; color: var(--muted); }
+  .c-card .verdict {
+    text-align: center; margin-top: 10px; font-size: 16px; font-weight: bold;
+    padding: 6px; border-radius: 8px;
+  }
+  .c-card .verdict.no { background: #fdeeee; color: #c0392b; }
+  .c-card .verdict.yes { background: #eef7ee; color: #2e8b57; }
+  .c-card .why { font-size: 13px; color: var(--muted); text-align: center; margin-top: 6px; }
+
+  /* ── 主交互区 ── */
+  .data-table { width: 100%; max-width: 560px; margin: 0 auto 14px; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+  .data-table th, .data-table td { border: 1px solid var(--line); padding: 7px 6px; text-align: center; }
+  .data-table th { background: #eef0f4; color: var(--muted); font-weight: normal; }
+  .data-table td.hl { background: var(--orange-light); color: var(--accent); font-weight: bold; }
+  .time-btns { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 12px; }
+  .tbtn {
+    border: none; cursor: pointer; font-size: 15px; padding: 8px 16px; border-radius: 10px;
+    background: var(--blue-light); color: var(--blue); font-weight: bold; font-family: inherit;
+    transition: transform .15s, background .2s;
+  }
+  .tbtn:hover { transform: translateY(-1px); }
+  .tbtn.done { background: var(--blue); color: #fff; }
+  .result-line {
+    text-align: center; font-size: 18px; font-weight: bold; font-variant-numeric: tabular-nums;
+    min-height: 30px; color: var(--ink);
+  }
+  .result-line .r { color: var(--accent); }
+  .final-conclusion {
+    display: none;
+    text-align: center; font-size: 16px; margin-top: 10px; padding: 10px;
+    border-radius: 10px; background: var(--orange-light); border: 1px dashed var(--accent);
+  }
+  .final-conclusion.show { display: block; animation: fadeUp .35s ease; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .final-conclusion .r { color: var(--accent); font-weight: bold; }
+  .progress-note { text-align: center; font-size: 13px; color: var(--muted); margin-top: 6px; }
+
+  /* ── 图象区 ── */
+  .chart-wrap { max-width: 560px; margin: 0 auto; }
+  svg { display: block; width: 100%; height: auto; max-width: 100%; }
+  .chart-note { text-align: center; font-size: 13px; color: var(--muted); margin-top: 6px; }
+  .chart-conclusion {
+    display: none;
+    text-align: center; font-size: 16px; font-weight: bold; margin-top: 10px;
+    padding: 10px; border-radius: 10px; background: var(--orange-light); border: 1px dashed var(--accent);
+  }
+  .chart-conclusion.show { display: block; animation: fadeUp .35s ease; }
+  .chart-conclusion .r { color: var(--accent); }
+  .read-outs { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 10px; }
+  .read-item {
+    background: #f4f6fa; border-radius: 10px; padding: 8px 12px; font-size: 14px;
+    text-align: center;
+  }
+  .read-item .ans-btn {
+    border: none; background: var(--blue); color: #fff; border-radius: 6px;
+    padding: 3px 12px; cursor: pointer; margin-left: 8px; font-size: 12px; font-family: inherit;
+  }
+  .read-item .answer { display: none; margin-top: 6px; color: var(--accent); font-weight: bold; }
+  .read-item .answer.show { display: block; }
+
+  /* ── 练习区 ── */
+  .quiz-item {
+    padding: 12px 14px; border-radius: 10px; background: #f4f6fa;
+    margin-bottom: 12px; font-size: 15px;
+  }
+  .quiz-item .ans-btn {
+    border: none; background: var(--blue); color: #fff; border-radius: 6px;
+    padding: 4px 14px; cursor: pointer; margin-left: 10px; font-size: 13px; font-family: inherit;
+  }
+  .quiz-item .answer {
+    display: none; margin: 8px 0 0; color: var(--accent); font-weight: bold;
+  }
+  .quiz-item .answer.show { display: block; }
+
+  footer { text-align: center; color: #aab0bb; font-size: 12px; margin-top: 8px; }
+
+  @media (max-width: 640px) {
+    body { padding: 16px 10px 36px; }
+    header h1 { font-size: 21px; }
+    .card { padding: 16px 14px; }
+    .c-card { min-width: 100%; }
+    .data-table { font-size: 13px; }
+    .result-line { font-size: 15px; }
+    .step-chip { padding: 5px 12px; font-size: 13px; }
+    .time-btns { gap: 5px; }
+    .tbtn { padding: 7px 11px; font-size: 14px; }
+    svg text { font-size: 21px; }
+  }
+</style>
+<style>
+  /* ===== 学习页外壳与合并区块（由 build_g6b_basic_learn.mjs 注入） ===== */
+  [hidden] { display: none !important; }
+  body { padding: 28px 20px 56px !important; background: #f7f8fb !important; }
+  .wrap { max-width: 860px !important; }
+  .card h2 .tag { display: none !important; }
+  .crumb { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14px; color: #6b7280; margin-bottom: 16px; font-weight: normal; }
+  .crumb a { color: #6b7280; text-decoration: none; font-weight: normal; }
+  .crumb a:hover { color: #4f8fd9; }
+  .crumb .sep { color: #c3c9d4; }
+  .page-head { text-align: left !important; margin: 0 0 20px !important; }
+  .page-head h1 { font-size: 26px !important; letter-spacing: 0 !important; line-height: 1.3 !important; }
+  .page-head p { color: #6b7280 !important; font-size: 14px !important; margin-top: 6px !important; }
+  .card { padding: 22px 24px !important; margin-bottom: 16px !important; border-radius: 12px !important; background: #fff; border: 1px solid #e4e7ee; }
+  .card h2 { font-size: 18px !important; margin-bottom: 14px !important; }
+
+  .core-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 11px; }
+  .core-list li { position: relative; padding-left: 16px; font-size: 15.5px; line-height: 1.85; }
+  .core-list li::before { content: ""; position: absolute; left: 0; top: .72em; width: 5px; height: 5px; border-radius: 50%; background: #4f8fd9; }
+  .core-list b { color: #2b2f38; }
+
+  .example { border: 1px solid #e4e7ee; border-radius: 10px; padding: 14px 16px; background: #fff; margin-bottom: 12px; }
+  .example .ex-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .example .ex-no { font-weight: 700; font-size: 15px; color: #1d4ed8; }
+  .example .ex-src { font-size: 12px; color: #6b7280; }
+  .example .ex-q { margin: 0; font-size: 15px; line-height: 1.8; color: #2b2f38; }
+  .example .ex-tip { margin: 8px 0 0; padding: 8px 10px; background: #fff7ed; border-radius: 6px; font-size: 13.5px; line-height: 1.7; color: #9a3412; }
+  .example details { margin-top: 8px; }
+  .example summary { cursor: pointer; color: #4f8fd9; font-weight: 600; font-size: 14px; user-select: none; width: fit-content; }
+  .example .ex-sol { margin-top: 10px; padding: 10px 12px 10px 14px; background: #f7f9fc; border-left: 3px solid #93c5fd; border-radius: 6px; font-size: 15px; line-height: 1.85; color: #334155; }
+
+  .sub-h { font-size: 15px; font-weight: 700; margin: 18px 0 10px; color: #2b2f38; }
+  .quiz-item { margin-bottom: 10px; font-size: 15px; line-height: 1.85; }
+  .quiz-item:last-child { margin-bottom: 0; }
+
+  .learn-footer { text-align: center; color: #9aa2ae; font-size: 12.5px; margin: 8px 0 0; font-weight: normal; }
+  .learn-footer a { color: #4f8fd9; text-decoration: none; }
+
+  #carAutoBtn,.read-outs { display: none !important; }</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="crumb">
+    <a href="/g6b/basic/">← 六下基础课</a><span class="sep">/</span><a href="/g6b/basic/unit-01/">第 1 单元 比和比例关系</a>
+  </nav>
+  <header class="page-head">
+    <h1>正比例</h1>
+    <p>第 5 课 · 教材 p12–16 · 约 12 分钟</p>
+  </header>
+
+  
+
+  <!-- 概念区 -->
+  <section hidden class="card">
+    <h2>什么是正比例</h2>
+    <div class="definition">
+      两个相关联的量，一个量变化，另一个量也随着变化，如果这两个量中相对应的两个数的<b>比值一定</b>，这两个量就叫作<b>成正比例的量</b>，它们的关系叫作<b>正比例关系</b>。
+    </div>
+    <div class="abc-formula">y/x = <span class="k">k</span>　或　y = <span class="k">k</span>x（<span class="k">k</span> 一定，k≠0）</div>
+    <div class="steps">
+      <span class="step-chip">① 两个量相关联</span><span class="step-arrow">→</span>
+      <span class="step-chip">② 写出比值</span><span class="step-arrow">→</span>
+      <span class="step-chip">③ 比值一定</span>
+    </div>
+  </section>
+
+  <!-- 对比区 -->
+  <section hidden class="card">
+    <h2>相关联的量，谁成正比例？<span class="tag">关键看比值是否一定</span></h2>
+    <div class="compare">
+      <div class="c-card">
+        <h3>蜡烛燃烧</h3>
+        <table>
+          <tr><th>燃烧时间/分</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+          <tr><th>蜡烛长度/cm</th><td>6</td><td>5.7</td><td>5.4</td><td>5.1</td><td>4.8</td><td>4.5</td></tr>
+        </table>
+        <div class="why">长度÷时间 ＝ 6、2.85、1.8……比值不固定</div>
+        <div class="verdict no">✘ 不成正比例</div>
+      </div>
+      <div class="c-card">
+        <h3>水的高度与体积</h3>
+        <table>
+          <tr><th>水的高度/cm</th><td>2</td><td>4</td><td>6</td><td>8</td><td>10</td><td>12</td></tr>
+          <tr><th>水的体积/cm³</th><td>50</td><td>100</td><td>150</td><td>200</td><td>250</td><td>300</td></tr>
+        </table>
+        <div class="why">体积÷高度 ＝ 25、25、25……比值都是 25（一定）</div>
+        <div class="verdict yes">✔ 成正比例</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 主交互区 -->
+  <section class="card">
+    <h2>例：新能源汽车 <span class="tag">点时间按钮，算比值</span></h2>
+    <table class="data-table">
+      <tr><th>行驶时间/时</th><td id="t1">1</td><td id="t2">2</td><td id="t3">3</td><td id="t4">4</td><td id="t5">5</td><td id="t6">6</td></tr>
+      <tr><th>行驶路程/km</th><td id="d1">60</td><td id="d2">120</td><td id="d3">180</td><td id="d4">240</td><td id="d5">300</td><td id="d6">360</td></tr>
+    </table>
+    <div class="time-btns">
+      <button class="tbtn" data-t="1">1 时</button>
+      <button class="tbtn" data-t="2">2 时</button>
+      <button class="tbtn" data-t="3">3 时</button>
+      <button class="tbtn" data-t="4">4 时</button>
+      <button class="tbtn" data-t="5">5 时</button>
+      <button class="tbtn" data-t="6">6 时</button>
+    </div>
+    <div class="btn-row" style="margin-bottom:10px">
+      <button class="btn gray" id="carResetBtn">重置</button>
+      <button class="btn orange" id="carAutoBtn">▶ 自动演示</button>
+    </div>
+    <div class="result-line" id="carResult">点击一个时间按钮试试</div>
+    <div class="progress-note" id="carProgress"></div>
+    <div class="final-conclusion" id="carConclusion">
+      <span class="r">60/1 ＝ 120/2 ＝ 180/3 ＝ 240/4 ＝ 300/5 ＝ 360/6 ＝ 60（千米/时）</span><br>
+      比值 60 千米/时就是汽车的速度，速度一定，所以路程与时间成正比例。
+    </div>
+  </section>
+
+  <!-- 图象区 -->
+  <section class="card">
+    <h2>正比例图象：一条经过原点的直线</h2>
+    <div class="chart-wrap">
+      <svg viewBox="0 0 560 400" role="img" aria-label="正比例图象：时间与路程">
+        <!-- 网格 -->
+        <g stroke="#e4e7ee" stroke-width="1">
+          <!-- 竖线：每 1 时一格，0..8，左边距 60，每格 55 -->
+          <line x1="60" y1="30" x2="60" y2="340"/><line x1="115" y1="30" x2="115" y2="340"/>
+          <line x1="170" y1="30" x2="170" y2="340"/><line x1="225" y1="30" x2="225" y2="340"/>
+          <line x1="280" y1="30" x2="280" y2="340"/><line x1="335" y1="30" x2="335" y2="340"/>
+          <line x1="390" y1="30" x2="390" y2="340"/><line x1="445" y1="30" x2="445" y2="340"/>
+          <line x1="500" y1="30" x2="500" y2="340"/>
+          <!-- 横线：每 60 km 一格，0..8 格，底 340，每格 ~38.75 -->
+          <line x1="60" y1="340" x2="500" y2="340"/><line x1="60" y1="301.25" x2="500" y2="301.25"/>
+          <line x1="60" y1="262.5" x2="500" y2="262.5"/><line x1="60" y1="223.75" x2="500" y2="223.75"/>
+          <line x1="60" y1="185" x2="500" y2="185"/><line x1="60" y1="146.25" x2="500" y2="146.25"/>
+          <line x1="60" y1="107.5" x2="500" y2="107.5"/><line x1="60" y1="68.75" x2="500" y2="68.75"/>
+          <line x1="60" y1="30" x2="500" y2="30"/>
+        </g>
+        <!-- 坐标轴 -->
+        <line x1="60" y1="30" x2="60" y2="340" stroke="#8b93a1" stroke-width="2"/>
+        <line x1="60" y1="340" x2="520" y2="340" stroke="#8b93a1" stroke-width="2"/>
+        <polygon points="520,336 520,344 528,340" fill="#8b93a1"/>
+        <polygon points="56,30 64,30 60,22" fill="#8b93a1"/>
+        <!-- 横轴刻度 0,2,4,6,8 -->
+        <g font-size="13" fill="#6b7280" text-anchor="middle">
+          <text x="60" y="358">0</text><text x="170" y="358">2</text>
+          <text x="280" y="358">4</text><text x="390" y="358">6</text><text x="500" y="358">8</text>
+        </g>
+        <!-- 纵轴刻度 0,120,240,360,480 -->
+        <g font-size="13" fill="#6b7280" text-anchor="end">
+          <text x="52" y="345">0</text><text x="52" y="267">120</text>
+          <text x="52" y="189">240</text><text x="52" y="112">360</text><text x="52" y="34">480</text>
+        </g>
+        <text x="470" y="385" font-size="14" fill="#4f8fd9" font-weight="bold">时间/时</text>
+        <text x="20" y="16" font-size="14" fill="#d99a4e" font-weight="bold">路程/km</text>
+        <!-- 直线（先隐藏） -->
+        <line id="theLine" x1="60" y1="340" x2="500" y2="30" stroke="#e05a3a" stroke-width="3" opacity="0"/>
+        <!-- 7 个点（先隐藏） -->
+        <g id="dots" opacity="0">
+          <circle cx="60"  cy="340"   r="6" fill="#d99a4e" stroke="#fff" stroke-width="2"/>
+          <circle cx="115" cy="301.25" r="6" fill="#d99a4e" stroke="#fff" stroke-width="2"/>
+          <circle cx="170" cy="262.5" r="6" fill="#d99a4e" stroke="#fff" stroke-width="2"/>
+          <circle cx="225" cy="223.75" r="6" fill="#d99a4e" stroke="#fff" stroke-width="2"/>
+          <circle cx="280" cy="185"   r="6" fill="#d99a4e" stroke="#fff" stroke-width="2"/>
+          <circle cx="335" cy="146.25" r="6" fill="#d99a4e" stroke="#fff" stroke-width="2"/>
+          <circle cx="390" cy="107.5" r="6" fill="#d99a4e" stroke="#fff" stroke-width="2"/>
+        </g>
+      </svg>
+    </div>
+    <div class="chart-note">横轴每 1 时一格，纵轴每 60 km 一格；描点 (0,0)、(1,60)、(2,120)、(3,180)、(4,240)、(5,300)、(6,360)</div>
+    <div class="btn-row" style="margin-top:10px">
+      <button class="btn" id="plotBtn">① 描点</button>
+      <button class="btn orange" id="lineBtn" disabled>② 连线</button>
+      <button class="btn gray" id="chartResetBtn">重置</button>
+    </div>
+    <div class="chart-conclusion" id="chartConclusion">
+      正比例的图象是一条<span class="r">经过原点的直线</span>（图中画出的是从原点向右上方延伸的射线）。
+    </div>
+    <div class="read-outs">
+      <div class="read-item">不计算，5.5 小时约行多少千米？
+        <button class="ans-btn" onclick="showReadAns(this,'约行 330 km')">显示答案</button>
+        <span class="answer">约行 330 km</span>
+      </div>
+      <div class="read-item">行驶 210 km 约需多少小时？
+        <button class="ans-btn" onclick="showReadAns(this,'约需 3.5 小时')">显示答案</button>
+        <span class="answer">约需 3.5 小时</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 小练习 -->
+  <section hidden class="card">
+    <h2>小练习 <span class="tag">先想一想，再对答案</span></h2>
+    <div class="quiz-item">
+      判断：小麦每公顷产量一定，小麦的总产量与种植面积成正比例吗？为什么？
+      <button class="ans-btn" onclick="showAns(this,'成正比例。因为 总产量÷种植面积=每公顷产量（一定），比值一定。')">显示答案</button>
+      <span class="answer">成正比例。因为 总产量÷种植面积=每公顷产量（一定），比值一定。</span>
+    </div>
+    <div class="quiz-item">
+      已知 y 与 x 成正比例，当 x=2 时 y=5。当 x=6 时，y 是多少？
+      <button class="ans-btn" onclick="showAns(this,'y/x=5÷2=2.5，y=2.5×6=15。')">显示答案</button>
+      <span class="answer">y/x=5÷2=2.5，y=2.5×6=15。</span>
+    </div>
+  </section>
+
+  
+
+  <section class="card" id="core">
+    <h2>核心要点</h2>
+    <ul class="core-list">
+      <li><b>正比例的意义</b>：两个相关联的量，一个量变化，另一个量也随着变化；如果相对应的两个数的比值一定，这两个量就叫作成正比例的量，它们的关系叫作正比例关系。</li>
+      <li><b>字母表示</b>：y/x = k 或 y = kx（k 一定，k≠0）。</li>
+      <li><b>正比例图象</b>：是一条经过原点的直线。</li>
+    </ul>
+  </section>
+
+  <section class="card" id="example">
+    <h2>例题与练一练</h2>
+      <div class="example">
+        <div class="ex-head"><span class="ex-no">做一做</span><span class="ex-src">教材 p14</span></div>
+        <p class="ex-q">森林面积与对应的可供氧人数如下：森林面积 2、3、4、5 公顷，可供氧人数 2000、3000、4000、5000 人。<br>（1）写出森林面积与可供氧人数的比，并求比值；（2）说明比值的实际意义；（3）成正比例吗？为什么？（4）8 公顷森林大约可供氧多少人？</p>
+        
+        <details>
+          <summary>看解答</summary>
+          <div class="ex-sol">（1）2:2000 = 3:3000 = 4:4000 = 5:5000 = 1:1000，比值都是 1/1000。<br>（2）每公顷森林大约可供氧 1000 人（或每供氧 1 人约需 1/1000 公顷森林）。<br>（3）成正比例。因为 森林面积÷可供氧人数 = 1/1000（一定），比值一定。<br>（4）8×1000 = 8000（人），8 公顷森林大约可供氧 8000 人。</div>
+        </details>
+      </div>
+      <div class="example">
+        <div class="ex-head"><span class="ex-no">练习三</span><span class="ex-src">教材 p15 第 2 题</span></div>
+        <p class="ex-q">判断下面各题中的两个量是否成正比例，并说明理由。<br>（1）正方体的表面积与它的棱长；（2）一个人的身高与他的年龄。</p>
+        
+        <details>
+          <summary>看解答</summary>
+          <div class="ex-sol">（1）不成正比例。表面积÷棱长 = 6×棱长，比值随棱长变化（棱长 1 cm 时比值 6，棱长 2 cm 时比值 12）。<br>（2）不成正比例。身高与年龄的比值不一定（如 8 岁时身高 1.3 m、30 岁时身高 1.75 m，比值不同）。</div>
+        </details>
+      </div>
+      <h3 class="sub-h">练一练</h3>
+      <div class="quiz-item">判断：小麦每公顷产量一定，小麦的总产量与种植面积成正比例吗？为什么？ <button class="ans-btn" onclick="showAns(this,'成正比例。因为 总产量÷种植面积 = 每公顷产量（一定），比值一定。')">显示答案</button><span class="answer"></span></div>
+      <div class="quiz-item">已知 y 与 x 成正比例，当 x=2 时 y=5。当 x=6 时，y 是多少？ <button class="ans-btn" onclick="showAns(this,'y/x = 5÷2 = 2.5，y = 2.5×6 = 15。')">显示答案</button><span class="answer"></span></div>
+      <div class="quiz-item">看本页上面的正比例图象（不计算，直接读图）：行驶 5.5 小时约行多少千米？行驶 210 km 约需多少小时？ <button class="ans-btn" onclick="showAns(this,'先描点连线：5.5 小时对应图上约 330 km；210 km 对应图上约 3.5 小时。')">显示答案</button><span class="answer"></span></div>
+  </section>
+
+  <footer class="learn-footer">六年级下册数学 · 第 1 单元 比和比例关系 · 第 5 课 正比例 · <a href="/g6b/basic/unit-01/">返回单元目录</a></footer>
+</div>
+
+
+<!-- self-check: 定义、字母式 y÷x=k 或 y=kx（k一定，k≠0）、判断三步条逐字正确；蜡烛卡比值 6、2.85、1.8……不固定→不成正比例，水卡体积÷高度=25一定→成正比例；新能源汽车 6 个结果均为“路程÷时间＝60÷t＝60（千米/时）”，无反向比值，结论“60/1＝120/2＝180/3＝240/4＝300/5＝360/6＝60（千米/时），比值 60 千米/时就是汽车的速度，速度一定，所以路程与时间成正比例”在 6 个全点后显示；SVG viewBox 等比缩放，7 点坐标 (0,0)(1,60)(2,120)(3,180)(4,240)(5,300)(6,360) 按 55px/时、38.75px/60km 精确落点，直线 x1=60,y1=340(原点) 到 x2=500,y2=30 即 (8,480)，经过原点；连线后结论与读图答案 330 km、3.5 小时正确；描点前连线禁用，重置全部恢复；时间按钮/重置/自动演示（0.7s步进、结束恢复按钮文字、重置停止计时器）/显示答案均有效，数值全部来自固定 DATA 表，无 NaN；两道小练习题干与答案逐字一致；纯内联 CSS/JS+内联 SVG 无外部资源，file:// 可运行；390/1280/1920 无横向滚动与重叠；配色沿用 U1-01~04 暖橙+蓝+浅灰底白卡片。 -->
+
+<script>
+(function () {
+  /* ── 主交互区 ── */
+  var DATA = { 1: 60, 2: 120, 3: 180, 4: 240, 5: 300, 6: 360 };
+  var tbtns = document.querySelectorAll('.tbtn');
+  var carResult = document.getElementById('carResult');
+  var carProgress = document.getElementById('carProgress');
+  var carConclusion = document.getElementById('carConclusion');
+  var carResetBtn = document.getElementById('carResetBtn');
+  var carAutoBtn = document.getElementById('carAutoBtn');
+  var clicked = {};
+  var carTimer = null;
+
+  function carClick(t) {
+    clicked[t] = true;
+    document.getElementById('t' + t).classList.add('hl');
+    document.getElementById('d' + t).classList.add('hl');
+    var btn = document.querySelector('.tbtn[data-t="' + t + '"]');
+    if (btn) btn.classList.add('done');
+    carResult.innerHTML = '路程 ÷ 时间 ＝ <span class="r">' + DATA[t] + ' ÷ ' + t + ' ＝ 60</span>（千米/时）';
+    var n = Object.keys(clicked).length;
+    carProgress.textContent = '已算 ' + n + ' / 6 个比值';
+    if (n === 6) {
+      carConclusion.classList.add('show');
+      carProgress.textContent = '全部比值都是 60，速度一定！';
+    }
+  }
+
+  tbtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      stopCarAuto();
+      carClick(parseInt(b.dataset.t, 10));
+    });
+  });
+
+  function carReset() {
+    clicked = {};
+    for (var i = 1; i <= 6; i++) {
+      document.getElementById('t' + i).classList.remove('hl');
+      document.getElementById('d' + i).classList.remove('hl');
+    }
+    tbtns.forEach(function (b) { b.classList.remove('done'); });
+    carResult.textContent = '点击一个时间按钮试试';
+    carProgress.textContent = '';
+    carConclusion.classList.remove('show');
+  }
+  carResetBtn.addEventListener('click', function () { stopCarAuto(); carReset(); });
+
+  function stopCarAuto() {
+    if (carTimer) { clearTimeout(carTimer); carTimer = null; }
+    carAutoBtn.disabled = false;
+    carAutoBtn.textContent = '▶ 自动演示';
+  }
+  carAutoBtn.addEventListener('click', function () {
+    stopCarAuto();
+    carAutoBtn.disabled = true;
+    carAutoBtn.textContent = '演示中…';
+    carReset();
+    var t = 1;
+    function tick() {
+      if (t > 6) {
+        stopCarAuto();
+        carAutoBtn.disabled = false;
+        carAutoBtn.textContent = '▶ 自动演示';
+        return;
+      }
+      carClick(t);
+      t++;
+      carTimer = setTimeout(tick, 700);
+    }
+    carTimer = setTimeout(tick, 400);
+  });
+
+  /* ── 图象区 ── */
+  var plotBtn = document.getElementById('plotBtn');
+  var lineBtn = document.getElementById('lineBtn');
+  var chartResetBtn = document.getElementById('chartResetBtn');
+  var dots = document.getElementById('dots');
+  var theLine = document.getElementById('theLine');
+  var chartConclusion = document.getElementById('chartConclusion');
+  var plotted = false, lined = false;
+  var chartTimer = null;
+
+  plotBtn.addEventListener('click', function () {
+    stopChartAuto();
+    dots.style.opacity = '1';
+    plotted = true;
+    lineBtn.disabled = false;
+    plotBtn.disabled = true;
+  });
+  lineBtn.addEventListener('click', function () {
+    stopChartAuto();
+    theLine.style.opacity = '1';
+    lined = true;
+    chartConclusion.classList.add('show');
+    lineBtn.disabled = true;
+  });
+  chartResetBtn.addEventListener('click', function () {
+    stopChartAuto();
+    dots.style.opacity = '0';
+    theLine.style.opacity = '0';
+    plotted = false; lined = false;
+    plotBtn.disabled = false;
+    lineBtn.disabled = true;
+    chartConclusion.classList.remove('show');
+  });
+
+  function stopChartAuto() {
+    if (chartTimer) { clearTimeout(chartTimer); chartTimer = null; }
+  }
+
+  /* ── 显示答案 ── */
+  window.showAns = function (btn, text) {
+    var span = btn.parentElement.querySelector('.answer');
+    span.textContent = text;
+    span.classList.add('show');
+    btn.disabled = true;
+    btn.textContent = '已显示';
+  };
+  window.showReadAns = window.showAns;
+})();
+</script>
+</body>
+</html>

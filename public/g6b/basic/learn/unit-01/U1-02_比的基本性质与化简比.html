@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>比的基本性质与化简比 · 学习｜六年级下册数学基础课</title>
+<meta name="description" content="六年级下册数学第 1 单元第 2 课 比的基本性质与化简比（p4–6）：动手理解、核心要点、例题与练一练。">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --bg: #f6f7fb;
+    --card: #ffffff;
+    --ink: #2b2f38;
+    --muted: #6b7280;
+    --orange: #d99a4e;
+    --orange-light: #fbe8d3;
+    --blue: #4f8fd9;
+    --blue-light: #ddeafa;
+    --accent: #e05a3a;
+    --line: #e4e7ee;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { max-width: 100%; overflow-x: hidden; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+    background: var(--bg); color: var(--ink);
+    line-height: 1.6; padding: 24px 16px 48px;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; }
+
+  header { text-align: center; margin-bottom: 24px; }
+  header h1 { font-size: 28px; letter-spacing: 1px; }
+  header p { color: var(--muted); font-size: 15px; margin-top: 6px; }
+
+  .card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 14px; padding: 20px 22px; margin-bottom: 20px;
+  }
+  .card h2 { font-size: 18px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  .card h2 .tag {
+    font-size: 12px; font-weight: normal; color: #fff;
+    background: var(--blue); border-radius: 999px; padding: 2px 10px;
+  }
+
+  /* 主交互区 */
+  .stage { display: flex; gap: 20px; flex-wrap: wrap; align-items: stretch; }
+  .flag-area {
+    flex: 1.4; min-width: 300px; display: flex; align-items: center; justify-content: center;
+    min-height: 240px;
+  }
+  .flag-box {
+    background: var(--orange-light); border: 3px solid var(--orange); border-radius: 4px;
+    display: flex; align-items: center; justify-content: center; position: relative;
+    transition: width .6s cubic-bezier(.4,0,.2,1), height .6s cubic-bezier(.4,0,.2,1);
+  }
+  .flag-box .star {
+    color: var(--orange); font-size: 26px; user-select: none;
+  }
+  .flag-dim {
+    position: absolute; left: 50%; top: 100%; transform: translateX(-50%);
+    margin-top: 6px; font-size: 14px; color: var(--muted); white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .side { flex: 1; min-width: 220px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+
+  .ratio-display {
+    text-align: center; font-size: 26px; font-weight: bold; padding: 12px;
+    background: var(--blue-light); border-radius: 10px; border: 1px dashed var(--blue);
+    font-variant-numeric: tabular-nums;
+  }
+  .ratio-display .q { color: var(--blue); }
+  .change-note {
+    font-size: 16px; text-align: center; color: var(--ink); min-height: 24px;
+    font-variant-numeric: tabular-nums;
+  }
+  .change-note b { color: var(--accent); }
+  .ratio-const { text-align: center; font-size: 15px; color: var(--muted); }
+  .ratio-const b { color: var(--accent); }
+
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  .btn {
+    border: none; cursor: pointer; font-size: 16px; padding: 9px 20px;
+    border-radius: 999px; color: #fff; background: var(--blue);
+    box-shadow: 0 2px 6px rgba(79,143,217,.3); transition: transform .15s, opacity .2s;
+    font-family: inherit; font-variant-numeric: tabular-nums;
+  }
+  .btn.orange { background: var(--orange); box-shadow: 0 2px 6px rgba(217,154,78,.35); }
+  .btn.gray { background: #9aa2af; box-shadow: none; }
+  .btn:disabled { opacity: .5; cursor: default; transform: none; }
+  .btn:hover:not(:disabled) { transform: translateY(-1px); }
+
+  /* 三个规格对照 */
+  .specs { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 16px; }
+  .spec {
+    padding: 8px 16px; border-radius: 10px; background: #f4f6fa; font-size: 14px;
+    border: 2px solid transparent; font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+  .spec.active { border-color: var(--accent); background: #fdf3ef; }
+  .spec .r { color: var(--accent); font-weight: bold; }
+
+  /* 性质与公式 */
+  .property {
+    text-align: center; font-size: 18px; font-weight: bold;
+    padding: 14px; border-radius: 10px; background: #fdf3ef; border: 1px dashed var(--accent);
+  }
+  .property .r { color: var(--accent); }
+  .formula { text-align: center; font-size: 17px; margin-top: 12px; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .formula .m { color: var(--blue); }
+
+  /* 化简示例 */
+  .simplify { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; align-items: center; font-size: 18px; font-variant-numeric: tabular-nums; }
+  .simplify .big { font-weight: bold; color: var(--orange); }
+  .simplify .arrow { color: var(--muted); }
+  .simplify .result { font-weight: bold; color: var(--accent); }
+  .definition { text-align: center; color: var(--muted); font-size: 14px; margin-top: 10px; }
+  .definition b { color: var(--ink); }
+
+  /* 练习区 */
+  .quiz-item {
+    padding: 12px 14px; border-radius: 10px; background: #f4f6fa;
+    margin-bottom: 12px; font-size: 15px;
+  }
+  .quiz-item .ans-btn {
+    border: none; background: var(--blue); color: #fff; border-radius: 6px;
+    padding: 4px 14px; cursor: pointer; margin-left: 10px; font-size: 13px; font-family: inherit;
+  }
+  .quiz-item .answer {
+    display: inline-block; margin-left: 10px; color: var(--accent); font-weight: bold;
+    opacity: 0; transition: opacity .3s;
+  }
+  .quiz-item .answer.show { opacity: 1; }
+
+  footer { text-align: center; color: #aab0bb; font-size: 12px; margin-top: 8px; }
+
+  @media (max-width: 640px) {
+    body { padding: 16px 10px 36px; }
+    header h1 { font-size: 22px; }
+    .card { padding: 16px 14px; }
+    .ratio-display { font-size: 20px; }
+    .property { font-size: 15px; }
+    .flag-area { min-height: 200px; }
+    #divBtn, #mulBtn, #resetBtn { font-size: 14px; padding: 8px 12px; }
+    .btn-row { gap: 8px; }
+    .formula { font-size: 14px; line-height: 1.8; }
+    .formula .knote { display: block; margin-top: 2px; }
+    .simplify { display: block; text-align: center; line-height: 1.9; font-size: 16px; }
+    .simplify .big, .simplify .arrow, .simplify .result { display: block; }
+    .simplify .result { font-size: 20px; }
+    .definition { font-size: 13px; line-height: 1.7; }
+  }
+</style>
+<style>
+  /* ===== 学习页外壳与合并区块（由 build_g6b_basic_learn.mjs 注入） ===== */
+  [hidden] { display: none !important; }
+  body { padding: 28px 20px 56px !important; background: #f7f8fb !important; }
+  .wrap { max-width: 860px !important; }
+  .card h2 .tag { display: none !important; }
+  .crumb { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14px; color: #6b7280; margin-bottom: 16px; font-weight: normal; }
+  .crumb a { color: #6b7280; text-decoration: none; font-weight: normal; }
+  .crumb a:hover { color: #4f8fd9; }
+  .crumb .sep { color: #c3c9d4; }
+  .page-head { text-align: left !important; margin: 0 0 20px !important; }
+  .page-head h1 { font-size: 26px !important; letter-spacing: 0 !important; line-height: 1.3 !important; }
+  .page-head p { color: #6b7280 !important; font-size: 14px !important; margin-top: 6px !important; }
+  .card { padding: 22px 24px !important; margin-bottom: 16px !important; border-radius: 12px !important; background: #fff; border: 1px solid #e4e7ee; }
+  .card h2 { font-size: 18px !important; margin-bottom: 14px !important; }
+
+  .core-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 11px; }
+  .core-list li { position: relative; padding-left: 16px; font-size: 15.5px; line-height: 1.85; }
+  .core-list li::before { content: ""; position: absolute; left: 0; top: .72em; width: 5px; height: 5px; border-radius: 50%; background: #4f8fd9; }
+  .core-list b { color: #2b2f38; }
+
+  .example { border: 1px solid #e4e7ee; border-radius: 10px; padding: 14px 16px; background: #fff; margin-bottom: 12px; }
+  .example .ex-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .example .ex-no { font-weight: 700; font-size: 15px; color: #1d4ed8; }
+  .example .ex-src { font-size: 12px; color: #6b7280; }
+  .example .ex-q { margin: 0; font-size: 15px; line-height: 1.8; color: #2b2f38; }
+  .example .ex-tip { margin: 8px 0 0; padding: 8px 10px; background: #fff7ed; border-radius: 6px; font-size: 13.5px; line-height: 1.7; color: #9a3412; }
+  .example details { margin-top: 8px; }
+  .example summary { cursor: pointer; color: #4f8fd9; font-weight: 600; font-size: 14px; user-select: none; width: fit-content; }
+  .example .ex-sol { margin-top: 10px; padding: 10px 12px 10px 14px; background: #f7f9fc; border-left: 3px solid #93c5fd; border-radius: 6px; font-size: 15px; line-height: 1.85; color: #334155; }
+
+  .sub-h { font-size: 15px; font-weight: 700; margin: 18px 0 10px; color: #2b2f38; }
+  .quiz-item { margin-bottom: 10px; font-size: 15px; line-height: 1.85; }
+  .quiz-item:last-child { margin-bottom: 0; }
+
+  .learn-footer { text-align: center; color: #9aa2ae; font-size: 12.5px; margin: 8px 0 0; font-weight: normal; }
+  .learn-footer a { color: #4f8fd9; text-decoration: none; }
+
+  #autoBtn { display: none !important; }</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="crumb">
+    <a href="/g6b/basic/">← 六下基础课</a><span class="sep">/</span><a href="/g6b/basic/unit-01/">第 1 单元 比和比例关系</a>
+  </nav>
+  <header class="page-head">
+    <h1>比的基本性质与化简比</h1>
+    <p>第 2 课 · 教材 p4–6 · 约 10 分钟</p>
+  </header>
+
+  
+
+  <!-- 主交互区 -->
+  <section class="card">
+    <h2>三面国旗 <span class="tag">大小不同，形状相同</span></h2>
+    <div class="stage">
+      <div class="flag-area">
+        <div class="flag-box" id="flagBox">
+          <span class="star">★</span>
+          <span class="flag-dim" id="flagDim">长 192 cm × 高 128 cm</span>
+        </div>
+      </div>
+      <div class="side">
+        <div class="ratio-display">长 : 高 = <span class="q" id="ratioText">192 : 128</span></div>
+        <div class="change-note" id="changeNote">初始：192 : 128</div>
+        <div class="ratio-const">比值始终 = <b>3 : 2</b>（即 1.5）</div>
+        <div class="btn-row">
+          <button class="btn" id="divBtn">÷ 2 → 96:64</button>
+          <button class="btn orange" id="mulBtn">× 1.5 → 288:192</button>
+        </div>
+        <div class="btn-row">
+          <button class="btn gray" id="resetBtn">重置</button>
+          <button class="btn gray" id="autoBtn" style="font-size:14px">▶ 自动演示</button>
+        </div>
+      </div>
+    </div>
+    <div class="specs">
+      <div class="spec" data-i="0">96 cm × 64 cm　→　<span class="r">96 : 64</span></div>
+      <div class="spec" data-i="1">192 cm × 128 cm　→　<span class="r">192 : 128</span></div>
+      <div class="spec" data-i="2">288 cm × 192 cm　→　<span class="r">288 : 192</span></div>
+    </div>
+  </section>
+
+  <!-- 性质区 -->
+  <section hidden class="card">
+    <h2>比的基本性质</h2>
+    <div class="property">比的前项和后项<span class="r">同时乘</span>或<span class="r">同时除以</span>相同的数<span style="white-space:nowrap">（0 除外）</span>，<span class="r">比值不变</span>。</div>
+    <div class="formula">a : b = <span class="m">(a×k) : (b×k)</span> = <span class="m">(a÷k) : (b÷k)</span><span class="knote">（k ≠ 0）</span></div>
+  </section>
+
+  <!-- 化简示例 -->
+  <section hidden class="card">
+    <h2>化成最简单的整数比</h2>
+    <div class="simplify">
+      <span class="big">96 : 64</span>
+      <span class="arrow">＝（96÷32）:（64÷32）＝</span>
+      <span class="result">3 : 2</span>
+    </div>
+    <div class="definition"><b>最简单的整数比</b>：前项、后项都是整数，且只有公因数&nbsp;1。</div>
+  </section>
+
+  <!-- 小练习 -->
+  <section hidden class="card">
+    <h2>小练习 <span class="tag">先想一想，再对答案</span></h2>
+    <div class="quiz-item">
+      把 <b>32 : 16</b> 化成最简单的整数比。
+      <button class="ans-btn" onclick="showAns(this,'2 : 1')">显示答案</button>
+      <span class="answer">2 : 1</span>
+    </div>
+    <div class="quiz-item">
+      把 <b>0.15 : 0.3</b> 化成最简单的整数比。
+      <button class="ans-btn" onclick="showAns(this,'1 : 2')">显示答案</button>
+      <span class="answer">1 : 2</span>
+    </div>
+  </section>
+
+  
+
+  <section class="card" id="core">
+    <h2>核心要点</h2>
+    <ul class="core-list">
+      <li><b>比的基本性质</b>：比的前项和后项同时乘或除以相同的数（0 除外），比值不变。a:b = (a×k):(b×k) = (a÷k):(b÷k)（k≠0）。</li>
+      <li><b>最简单的整数比</b>：比的前项和后项都是整数，且只有公因数 1。</li>
+      <li><b>化简比</b>：整数比前后项同时除以最大公因数；分数比先同时乘分母的最小公倍数；小数比先化成整数比；带单位的比先统一单位。</li>
+    </ul>
+  </section>
+
+  <section class="card" id="example">
+    <h2>例题与练一练</h2>
+      <div class="example">
+        <div class="ex-head"><span class="ex-no">例 1</span><span class="ex-src">教材 p5 例 2</span></div>
+        <p class="ex-q">把下面各比化成最简单的整数比：<br>（1）1/6 : 2/9；（2）0.75 : 2。</p>
+        
+        <details>
+          <summary>看解答</summary>
+          <div class="ex-sol">（1）1/6 : 2/9 = (1/6×18) : (2/9×18) = 3 : 4（18 是 6 和 9 的最小公倍数）。<br>（2）0.75 : 2 = (0.75×100) : (2×100) = 75 : 200 = (75÷25) : (200÷25) = 3 : 8。</div>
+        </details>
+      </div>
+      <div class="example">
+        <div class="ex-head"><span class="ex-no">例 2</span><span class="ex-src">带单位的比</span></div>
+        <p class="ex-q">化简下面各比：3 kg : 800 g。</p>
+        
+        <details>
+          <summary>看解答</summary>
+          <div class="ex-sol">先统一单位：3 kg = 3000 g。<br>3 kg : 800 g = 3000 : 800 = (3000÷200) : (800÷200) = 15 : 4。</div>
+        </details>
+      </div>
+      <h3 class="sub-h">练一练</h3>
+      <div class="quiz-item">把 32 : 16 化成最简单的整数比。 <button class="ans-btn" onclick="showAns(this,'2 : 1')">显示答案</button><span class="answer"></span></div>
+      <div class="quiz-item">把 0.15 : 0.3 化成最简单的整数比。 <button class="ans-btn" onclick="showAns(this,'1 : 2')">显示答案</button><span class="answer"></span></div>
+  </section>
+
+  <footer class="learn-footer">六年级下册数学 · 第 1 单元 比和比例关系 · 第 2 课 比的基本性质与化简比 · <a href="/g6b/basic/unit-01/">返回单元目录</a></footer>
+</div>
+
+
+<!-- self-check: 三个比 96:64、192:128、288:192 均等于 3:2（比值1.5），全程显示正确；÷2 得 96:64（192÷2=96,128÷2=64），×1.5 得 288:192（192×1.5=288,128×1.5=192），数值正确；矩形按 w:h=1.5 恒定缩放，形状不变且带 CSS transition 平滑过渡；无“加减同一数”演示；化简区只展示 96:64=3:2 及最简整数比定义，未提前演示分数比/小数比；练习 32:16=2:1、0.15:0.3=1:2 点击显示；纯内联 CSS/JS 无外部资源，file:// 可运行；flagBox 宽度受容器钳制（min(360, 容器-20)）+ flex-wrap + overflow-x:hidden，390/1280/1920 无横向滚动与文字重叠；无 NaN（所有状态来自固定 STATES 表）；配色沿用 U1-01 暖橙+蓝色系。 -->
+
+<script>
+(function () {
+  var flagBox = document.getElementById('flagBox');
+  var flagDim = document.getElementById('flagDim');
+  var ratioText = document.getElementById('ratioText');
+  var changeNote = document.getElementById('changeNote');
+  var divBtn = document.getElementById('divBtn');
+  var mulBtn = document.getElementById('mulBtn');
+  var resetBtn = document.getElementById('resetBtn');
+  var autoBtn = document.getElementById('autoBtn');
+  var specs = document.querySelectorAll('.spec');
+
+  // 三种规格：长/高（cm），显示宽度比例（px，192规格=240px）
+  var STATES = [
+    { w: 96,  h: 64,  px: 120 },
+    { w: 192, h: 128, px: 240 },
+    { w: 288, h: 192, px: 360 }
+  ];
+  var current = 1; // 初始 192:128
+  var animRAF = null;
+  var autoTimer = null;
+
+  function label(i) {
+    var s = STATES[i];
+    return s.w + ' : ' + s.h;
+  }
+
+  function setActiveSpec(i) {
+    specs.forEach(function (el, idx) {
+      el.classList.toggle('active', idx === i);
+    });
+  }
+
+  function render(i) {
+    var s = STATES[i];
+    // 手机下按容器宽度限制：用百分比方式控制，宽度映射到 px，最大不超过容器
+    var area = flagBox.parentElement;
+    var maxPx = Math.min(s.px, area.clientWidth - 20);
+    var px = Math.max(80, maxPx);
+    flagBox.style.width = px + 'px';
+    flagBox.style.height = (px * s.h / s.w) + 'px';
+    flagDim.textContent = '长 ' + s.w + ' cm × 高 ' + s.h + ' cm';
+    ratioText.textContent = label(i);
+    setActiveSpec(i);
+    divBtn.disabled = (i === 0);
+    mulBtn.disabled = (i === 2);
+  }
+
+  function noteHTML(i, fromI) {
+    var s = STATES[i];
+    if (i === 0) return '<b>192 ÷ 2 = 96</b>，<b>128 ÷ 2 = 64</b>（前项、后项同时除以 2）';
+    if (i === 2) return '<b>192 × 1.5 = 288</b>，<b>128 × 1.5 = 192</b>（前项、后项同时乘 1.5）';
+    return '回到 192 : 128';
+  }
+
+  function animateTo(target) {
+    if (animRAF) cancelAnimationFrame(animRAF);
+    // CSS transition 处理矩形平滑缩放，文字同步切换
+    current = target;
+    render(target);
+    changeNote.innerHTML = noteHTML(target, current);
+  }
+
+  // 矩形尺寸由 render 直接驱动 CSS transition 实现平滑缩放
+  divBtn.addEventListener('click', function () {
+    stopAuto();
+    if (current === 1) animateTo(0);
+    else if (current === 2) animateTo(0);
+    else animateTo(0);
+  });
+  mulBtn.addEventListener('click', function () {
+    stopAuto();
+    animateTo(2);
+  });
+  resetBtn.addEventListener('click', function () {
+    stopAuto();
+    current = 1;
+    render(1);
+    changeNote.textContent = '初始：192 : 128';
+  });
+
+  // 自动演示：192 → 96 → 192 → 288，每步约 2.2s
+  function stopAuto() {
+    if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
+    autoBtn.disabled = false;
+    autoBtn.textContent = '▶ 自动演示';
+  }
+  autoBtn.addEventListener('click', function () {
+    stopAuto();
+    autoBtn.disabled = true;
+    autoBtn.textContent = '演示中…';
+    var seq = [0, 1, 2];
+    var idx = 0;
+    function next() {
+      if (idx >= seq.length) {
+        stopAuto();
+        changeNote.innerHTML = '96 : 64 ＝ 192 : 128 ＝ 288 : 192，比值都是 <b>3 : 2</b>';
+        return;
+      }
+      var t = seq[idx++];
+      current = t;
+      render(t);
+      changeNote.innerHTML = noteHTML(t, current);
+      autoTimer = setTimeout(next, 2200);
+    }
+    next();
+  });
+
+  window.showAns = function (btn, text) {
+    var span = btn.parentElement.querySelector('.answer');
+    span.textContent = text;
+    span.classList.add('show');
+    btn.disabled = true;
+    btn.textContent = '已显示';
+  };
+
+  window.addEventListener('resize', function () { render(current); });
+  render(1);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>统计图的选择与整理复习 · 学习｜六年级下册数学基础课</title>
+<meta name="description" content="六年级下册数学第 2 单元第 2 课 统计图的选择与整理复习（p49–52）：动手理解、核心要点、例题与练一练。">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --bg: #f6f7fb;
+    --card: #ffffff;
+    --ink: #2b2f38;
+    --muted: #6b7280;
+    --orange: #d99a4e;
+    --orange-light: #fbe8d3;
+    --blue: #4f8fd9;
+    --blue-light: #ddeafa;
+    --green: #5aa864;
+    --teal: #7fc8e8;
+    --gray: #9aa2af;
+    --accent: #e05a3a;
+    --line: #e4e7ee;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { max-width: 100%; overflow-x: hidden; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+    background: var(--bg); color: var(--ink);
+    line-height: 1.6; padding: 24px 16px 48px;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; }
+
+  header { text-align: center; margin-bottom: 24px; }
+  header h1 { font-size: 27px; letter-spacing: 1px; }
+  header p { color: var(--muted); font-size: 15px; margin-top: 6px; }
+
+  .card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 14px; padding: 20px 22px; margin-bottom: 20px;
+  }
+  .card h2 { font-size: 18px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .card h2 .tag {
+    font-size: 12px; font-weight: normal; color: #fff;
+    background: var(--blue); border-radius: 999px; padding: 2px 10px; white-space: nowrap;
+  }
+
+  .btn {
+    border: none; cursor: pointer; font-size: 15px; padding: 8px 20px;
+    border-radius: 999px; color: #fff; background: var(--blue);
+    box-shadow: 0 2px 6px rgba(79,143,217,.3); transition: transform .15s, opacity .2s;
+    font-family: inherit;
+  }
+  .btn.orange { background: var(--orange); box-shadow: 0 2px 6px rgba(217,154,78,.35); }
+  .btn.gray { background: #9aa2af; box-shadow: none; }
+  .btn:disabled { opacity: .5; cursor: default; transform: none; }
+  .btn:hover:not(:disabled) { transform: translateY(-1px); }
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; align-items: center; }
+
+  /* 概念区 */
+  .key-line {
+    text-align: center; font-size: 16px; font-weight: bold;
+    padding: 12px; border-radius: 10px; background: #fdf3ef; border: 1px dashed var(--accent);
+  }
+  .key-line .r { color: var(--accent); }
+  .motto-line { text-align: center; font-size: 19px; font-weight: bold; margin-top: 12px; letter-spacing: 2px; }
+  .motto-line .m1 { color: var(--blue); }
+  .motto-line .m2 { color: var(--green); }
+  .motto-line .m3 { color: var(--orange); }
+  .hint-bar {
+    text-align: center; margin-top: 12px; font-size: 15px; font-weight: bold;
+    padding: 8px; border-radius: 8px; background: var(--blue-light); color: var(--blue);
+  }
+
+  /* 主交互区 */
+  .q-text { font-size: 15px; background: #f4f6fa; border-radius: 10px; padding: 10px 12px; margin-bottom: 14px; }
+  .q-text .r { color: var(--accent); font-weight: bold; }
+
+  .data-cards { display: flex; gap: 14px; flex-wrap: wrap; }
+  .d-card { flex: 1; min-width: 240px; background: #f4f6fa; border-radius: 12px; padding: 12px 14px; border: 2px solid transparent; transition: border-color .4s; }
+  .d-card h3 { font-size: 15px; margin-bottom: 6px; }
+  .d-card h3 .mk { display: inline-block; width: 22px; height: 22px; line-height: 22px; text-align: center; border-radius: 50%; color: #fff; font-size: 13px; margin-right: 6px; background: var(--blue); }
+  .d-card .data { font-size: 14px; font-variant-numeric: tabular-nums; }
+  .d-card .ask { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .d-card .look { display: none; font-size: 13px; margin-top: 6px; color: var(--blue); font-weight: bold; animation: fadeIn .4s ease; }
+  .d-card .look.show { display: block; }
+  .d-card .verdict {
+    display: none; margin-top: 8px; font-size: 14px; font-weight: bold;
+    padding: 6px 8px; border-radius: 8px; background: var(--orange-light);
+    color: var(--accent); animation: fadeIn .4s ease;
+  }
+  .d-card .verdict.show { display: block; }
+  .d-card.lit { border-color: var(--blue); }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  .charts { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+  .chart-box { flex: 1; min-width: 240px; max-width: 320px; text-align: center; background: #f4f6fa; border-radius: 12px; padding: 10px 8px 6px; }
+  .chart-box h4 { font-size: 14px; color: var(--ink); margin-bottom: 4px; }
+  .chart-box svg { max-width: 100%; height: auto; }
+  .charts-note { text-align: center; font-size: 13px; color: var(--muted); margin-top: 6px; }
+
+  .solve-step {
+    display: none; font-size: 16px; font-weight: bold; font-variant-numeric: tabular-nums;
+    text-align: center; padding: 9px; border-radius: 8px; background: #f4f6fa;
+    margin-top: 8px; animation: fadeIn .4s ease;
+  }
+  .solve-step.show { display: block; }
+  .solve-step .st {
+    display: inline-block; font-size: 13px; background: var(--blue); color: #fff;
+    border-radius: 6px; padding: 1px 10px; margin-bottom: 4px; font-weight: normal;
+  }
+  .solve-step .answer-line {
+    display: block; font-size: 15px; color: var(--accent); background: var(--orange-light);
+    border: 1px dashed var(--accent); border-radius: 8px; padding: 6px; margin-top: 6px; font-weight: bold;
+  }
+  .observe-bar {
+    display: none; text-align: center; font-size: 15px; font-weight: bold; margin-top: 10px;
+    padding: 8px; border-radius: 8px; background: var(--orange-light);
+    border: 1px dashed var(--orange); animation: fadeIn .4s ease;
+  }
+  .observe-bar.show { display: block; }
+  .progress { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .initial-hint { text-align: center; font-size: 14px; color: var(--muted); margin-top: 10px; }
+
+  /* 小图组：display 切换 + 淡入 */
+  #chartGroup { display: none; }
+  #chartGroup.show { display: flex; }
+
+  /* 小练习 */
+  .quiz-item {
+    padding: 12px 14px; border-radius: 10px; background: #f4f6fa;
+    margin-bottom: 12px; font-size: 15px;
+  }
+  .quiz-item .ans-btn {
+    border: none; background: var(--blue); color: #fff; border-radius: 6px;
+    padding: 4px 14px; cursor: pointer; margin-left: 10px; font-size: 13px; font-family: inherit;
+  }
+  .quiz-item .answer {
+    display: none; margin-top: 8px; color: var(--accent); font-weight: bold;
+    animation: fadeIn .4s ease;
+  }
+  .quiz-item .answer.show { display: block; }
+
+  footer { text-align: center; color: #aab0bb; font-size: 12px; margin-top: 8px; }
+
+  @media (max-width: 640px) {
+    body { padding: 16px 10px 36px; }
+    header h1 { font-size: 21px; }
+    .card { padding: 16px 14px; }
+    .solve-step { font-size: 15px; }
+    .key-line { font-size: 15px; }
+    .d-card { min-width: 100%; }
+    .chart-box { min-width: 100%; }
+  }
+</style>
+<style>
+  /* ===== 学习页外壳与合并区块（由 build_g6b_basic_learn.mjs 注入） ===== */
+  [hidden] { display: none !important; }
+  body { padding: 28px 20px 56px !important; background: #f7f8fb !important; }
+  .wrap { max-width: 860px !important; }
+  .card h2 .tag { display: none !important; }
+  .crumb { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14px; color: #6b7280; margin-bottom: 16px; font-weight: normal; }
+  .crumb a { color: #6b7280; text-decoration: none; font-weight: normal; }
+  .crumb a:hover { color: #4f8fd9; }
+  .crumb .sep { color: #c3c9d4; }
+  .page-head { text-align: left !important; margin: 0 0 20px !important; }
+  .page-head h1 { font-size: 26px !important; letter-spacing: 0 !important; line-height: 1.3 !important; }
+  .page-head p { color: #6b7280 !important; font-size: 14px !important; margin-top: 6px !important; }
+  .card { padding: 22px 24px !important; margin-bottom: 16px !important; border-radius: 12px !important; background: #fff; border: 1px solid #e4e7ee; }
+  .card h2 { font-size: 18px !important; margin-bottom: 14px !important; }
+
+  .core-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 11px; }
+  .core-list li { position: relative; padding-left: 16px; font-size: 15.5px; line-height: 1.85; }
+  .core-list li::before { content: ""; position: absolute; left: 0; top: .72em; width: 5px; height: 5px; border-radius: 50%; background: #4f8fd9; }
+  .core-list b { color: #2b2f38; }
+
+  .example { border: 1px solid #e4e7ee; border-radius: 10px; padding: 14px 16px; background: #fff; margin-bottom: 12px; }
+  .example .ex-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .example .ex-no { font-weight: 700; font-size: 15px; color: #1d4ed8; }
+  .example .ex-src { font-size: 12px; color: #6b7280; }
+  .example .ex-q { margin: 0; font-size: 15px; line-height: 1.8; color: #2b2f38; }
+  .example .ex-tip { margin: 8px 0 0; padding: 8px 10px; background: #fff7ed; border-radius: 6px; font-size: 13.5px; line-height: 1.7; color: #9a3412; }
+  .example details { margin-top: 8px; }
+  .example summary { cursor: pointer; color: #4f8fd9; font-weight: 600; font-size: 14px; user-select: none; width: fit-content; }
+  .example .ex-sol { margin-top: 10px; padding: 10px 12px 10px 14px; background: #f7f9fc; border-left: 3px solid #93c5fd; border-radius: 6px; font-size: 15px; line-height: 1.85; color: #334155; }
+
+  .sub-h { font-size: 15px; font-weight: 700; margin: 18px 0 10px; color: #2b2f38; }
+  .quiz-item { margin-bottom: 10px; font-size: 15px; line-height: 1.85; }
+  .quiz-item:last-child { margin-bottom: 0; }
+
+  .learn-footer { text-align: center; color: #9aa2ae; font-size: 12.5px; margin: 8px 0 0; font-weight: normal; }
+  .learn-footer a { color: #4f8fd9; text-decoration: none; }
+
+  #autoBtn { display: none !important; }</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="crumb">
+    <a href="/g6b/basic/">← 六下基础课</a><span class="sep">/</span><a href="/g6b/basic/unit-02/">第 2 单元 扇形统计图</a>
+  </nav>
+  <header class="page-head">
+    <h1>统计图的选择与整理复习</h1>
+    <p>第 2 课 · 教材 p49–52 · 约 10 分钟</p>
+  </header>
+
+  
+
+  <!-- 概念区 -->
+  <section hidden class="card">
+    <h2>怎么选统计图</h2>
+    <div class="key-line">选择统计图，要看<span class="r">数据的特点</span>和<span class="r">要回答的问题</span>。</div>
+    <div class="motto-line"><span class="m1">条形看多少</span>，<span class="m2">折线看趋势</span>，<span class="m3">扇形看占比</span></div>
+    <div class="hint-bar">条形看数量多少，折线看变化趋势，扇形看部分与整体的百分比。</div>
+  </section>
+
+  <!-- 主交互区 -->
+  <section class="card">
+    <h2>例：某校图书角调查 <span class="tag">三组数据怎么选图</span></h2>
+    <div class="q-text">某校图书角调查了三组数据，分别选择<span class="r">哪种统计图</span>更合适？</div>
+
+    <div class="data-cards">
+      <div class="d-card" id="cardA">
+        <h3><span class="mk">A</span>图书总量变化</h3>
+        <div class="data">2019—2023 年图书总量：300、360、420、500、600 本</div>
+        <div class="ask">要表示逐年变化趋势</div>
+        <div class="look" id="lookA">总量随时间变化，要看趋势</div>
+        <div class="verdict" id="vA">A 选折线统计图（看变化趋势）</div>
+      </div>
+      <div class="d-card" id="cardB">
+        <h3><span class="mk" style="background:var(--orange)">B</span>各类图书占比</h3>
+        <div class="data">2023 年各类图书占比：故事书 40%、科技书 25%、文艺书 20%、其他 15%</div>
+        <div class="ask">要表示各类占总量百分比</div>
+        <div class="look" id="lookB">各类占比，要看百分比关系</div>
+        <div class="verdict" id="vB">B 选扇形统计图（看占比）</div>
+      </div>
+      <div class="d-card" id="cardC">
+        <h3><span class="mk" style="background:var(--green)">C</span>各类图书数量</h3>
+        <div class="data">2023 年各类图书数量：故事书 240 本、科技书 150 本、文艺书 120 本、其他 90 本</div>
+        <div class="ask">要表示各类具体本数</div>
+        <div class="look" id="lookC">各类具体本数，要看数量多少</div>
+        <div class="verdict" id="vC">C 选条形统计图（看具体数量）</div>
+      </div>
+    </div>
+    <div class="initial-hint" id="initialHint">点“下一步”，先看数据特点，再选统计图</div>
+
+    <div class="solve-step" id="step1">
+      <span class="st">① 看数据、想问题</span><br>
+      A 总量随时间变化，要看趋势；B 各类占比，要看百分比关系；C 各类具体本数，要看数量多少。
+    </div>
+    <div class="solve-step" id="step2">
+      <span class="st">② 选统计图</span><br>
+      A 选折线统计图（看变化趋势）；B 选扇形统计图（看占比）；C 选条形统计图（看具体数量）。
+    </div>
+    <div class="solve-step" id="step3">
+      <span class="st">③ 画图与读图</span><br>
+      三幅图对照数据画一画、读一读。
+      <span class="answer-line">条形统计图看数量多少，折线统计图看变化趋势，扇形统计图看部分与整体的百分比。</span>
+    </div>
+
+    <div id="chartGroup">
+      <div class="charts">
+        <!-- 折线图：300 360 420 500 600 -->
+        <div class="chart-box">
+          <h4>A 折线统计图：图书总量变化</h4>
+          <svg viewBox="0 0 280 200" width="280" role="img" aria-label="折线统计图">
+            <line x1="30" y1="170" x2="270" y2="170" stroke="#8b93a1" stroke-width="2"/>
+            <line x1="30" y1="20" x2="30" y2="170" stroke="#8b93a1" stroke-width="2"/>
+            <g font-size="10" fill="#6b7280" text-anchor="middle">
+              <text x="30" y="184">2019</text><text x="85" y="184">2020</text>
+              <text x="140" y="184">2021</text><text x="195" y="184">2022</text><text x="250" y="184">2023</text>
+            </g>
+            <polyline points="30,105 85,92 140,79 195,61.7 250,40" fill="none" stroke="#5aa864" stroke-width="3"/>
+            <g fill="#5aa864" stroke="#fff" stroke-width="2">
+              <circle cx="30" cy="105" r="5"/><circle cx="85" cy="92" r="5"/>
+              <circle cx="140" cy="79" r="5"/><circle cx="195" cy="61.7" r="5"/>
+              <circle cx="250" cy="40" r="5"/>
+            </g>
+            <g font-size="10" fill="#2b2f38" font-weight="bold" text-anchor="middle">
+              <text x="30" y="98">300</text><text x="85" y="85">360</text>
+              <text x="140" y="72">420</text><text x="195" y="55">500</text><text x="250" y="33">600</text>
+            </g>
+            <text x="150" y="198" font-size="10" fill="#6b7280" text-anchor="middle">图书总量/本</text>
+          </svg>
+        </div>
+        <!-- 扇形图：144 / 90 / 72 / 54 度 -->
+        <div class="chart-box">
+          <h4>B 扇形统计图：各类占比</h4>
+          <svg viewBox="0 0 200 200" width="200" role="img" aria-label="扇形统计图">
+            <path d="M100,100 L100,25 A75,75 0 0,1 144.08,160.68 Z" fill="#d99a4e"/>
+            <path d="M100,100 L144.08,160.68 A75,75 0 0,1 39.32,144.08 Z" fill="#4f8fd9"/>
+            <path d="M100,100 L39.32,144.08 A75,75 0 0,1 39.32,55.92 Z" fill="#5aa864"/>
+            <path d="M100,100 L39.32,55.92 A75,75 0 0,1 100,25 Z" fill="#9aa2af"/>
+            <g font-size="11" fill="#fff" font-weight="bold" text-anchor="middle">
+              <text x="124" y="84">40%</text>
+              <text x="94" y="134">25%</text>
+            </g>
+            <g font-size="10" fill="#fff" font-weight="bold" text-anchor="middle">
+              <text x="62" y="102">20%</text>
+              <text x="80" y="62">15%</text>
+            </g>
+            <circle cx="100" cy="100" r="75" fill="none" stroke="#fff" stroke-width="1.5"/>
+          </svg>
+          <div class="charts-note">故事书 40%（144 度）、科技书 25%（90 度）、文艺书 20%（72 度）、其他 15%（54 度）</div>
+        </div>
+        <!-- 条形图：240 150 120 90，高度比 8:5:4:3 -->
+        <div class="chart-box">
+          <h4>C 条形统计图：各类数量</h4>
+          <svg viewBox="0 0 280 200" width="280" role="img" aria-label="条形统计图">
+            <line x1="24" y1="170" x2="270" y2="170" stroke="#8b93a1" stroke-width="2"/>
+            <g>
+              <rect x="44" y="35" width="34" height="135" fill="#4f8fd9" rx="3"/>
+              <rect x="104" y="85.625" width="34" height="84.375" fill="#5aa864" rx="3"/>
+              <rect x="164" y="102.5" width="34" height="67.5" fill="#7fc8e8" rx="3"/>
+              <rect x="224" y="119.375" width="34" height="50.625" fill="#d99a4e" rx="3"/>
+            </g>
+            <g font-size="11" fill="#2b2f38" font-weight="bold" text-anchor="middle">
+              <text x="61" y="28">240</text><text x="121" y="79">150</text>
+              <text x="181" y="96">120</text><text x="241" y="113">90</text>
+            </g>
+            <g font-size="10" fill="#6b7280" text-anchor="middle">
+              <text x="61" y="184">故事书</text><text x="121" y="184">科技书</text>
+              <text x="181" y="184">文艺书</text><text x="241" y="184">其他</text>
+            </g>
+            <text x="150" y="198" font-size="10" fill="#6b7280" text-anchor="middle">数量/本</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="observe-bar" id="observeBar">扇形统计图能看出占比，但不能直接看出具体本数。</div>
+
+    <div class="btn-row" style="margin-top:10px">
+      <button class="btn" id="nextBtn">下一步</button>
+      <button class="btn gray" id="resetBtn">重置</button>
+      <button class="btn orange" id="autoBtn">▶ 自动演示</button>
+      <span class="progress" id="progress">0 / 3</span>
+    </div>
+  </section>
+
+  <!-- 小练习 -->
+  <section hidden class="card">
+    <h2>小练习 <span class="tag">先想一想，再对答案</span></h2>
+    <div class="quiz-item">
+      要表示某地区一周内每天最高气温的变化情况，选择哪种统计图最合适？
+      <button class="ans-btn" onclick="showAns(this,'折线统计图最合适，因为折线统计图能直观表示数量的增减变化趋势。')">显示答案</button>
+      <span class="answer">折线统计图最合适，因为折线统计图能直观表示数量的增减变化趋势。</span>
+    </div>
+    <div class="quiz-item">
+      六（1）班有 40 名学生，平均每星期阅读 4～6 小时的有 15 人。要表示各阅读时间段人数占全班人数的百分比，选择哪种统计图最合适？这 15 人占全班的百分之几？
+      <button class="ans-btn" onclick="showAns(this,'扇形统计图最合适，因为要表示各部分人数与全班总人数的百分比关系。15 ÷ 40 = 37.5%。答：这 15 人占全班的 37.5%。')">显示答案</button>
+      <span class="answer">扇形统计图最合适，因为要表示各部分人数与全班总人数的百分比关系。15 ÷ 40 = 37.5%。答：这 15 人占全班的 37.5%。</span>
+    </div>
+  </section>
+
+  
+
+  <section class="card" id="core">
+    <h2>核心要点</h2>
+    <ul class="core-list">
+      <li><b>三种统计图</b>：条形统计图看数量多少，折线统计图看增减变化趋势，扇形统计图看部分与整体的百分比关系；选择时看数据特点和要回答的问题。</li>
+    </ul>
+  </section>
+
+  <section class="card" id="example">
+    <h2>例题与练一练</h2>
+      <div class="example">
+        <div class="ex-head"><span class="ex-no">练习八</span><span class="ex-src">教材 p51 第 2 题</span></div>
+        <p class="ex-q">我国陆地领土面积约 960 万平方千米，山地占 33%、高原占 26%、盆地占 19%、平原占 12%、丘陵占 10%。各种地形的面积分别是多少万平方千米？合计多少？</p>
+        
+        <details>
+          <summary>看解答</summary>
+          <div class="ex-sol">山地 960×33% = 316.8（万平方千米）；高原 960×26% = 249.6（万平方千米）；盆地 960×19% = 182.4（万平方千米）；平原 960×12% = 115.2（万平方千米）；丘陵 960×10% = 96（万平方千米）。<br>合计 316.8+249.6+182.4+115.2+96 = 960（万平方千米）。</div>
+        </details>
+      </div>
+      <div class="example">
+        <div class="ex-head"><span class="ex-no">练习八</span><span class="ex-src">教材 p51 第 1 题</span></div>
+        <p class="ex-q">空气主要成分的体积所占百分比：氮气 78%、氧气 21%、其他 1%。<br>（1）100 L 空气中含氧气多少升？（2）一间教室约 150 m³，合多少升？其中氧气大约有多少升？</p>
+        
+        <details>
+          <summary>看解答</summary>
+          <div class="ex-sol">（1）100×21% = 21（L）。<br>（2）150 m³ = 150000 L，150000×21% = 31500（L）。<br>答：100 L 空气中含氧气 21 L；150 m³ 合 150000 L，其中氧气大约有 31500 L。</div>
+        </details>
+      </div>
+      <h3 class="sub-h">练一练</h3>
+      <div class="quiz-item">要表示某地区一周内每天最高气温的变化情况，选择哪种统计图最合适？ <button class="ans-btn" onclick="showAns(this,'折线统计图最合适，因为折线统计图能直观表示数量的增减变化趋势。')">显示答案</button><span class="answer"></span></div>
+      <div class="quiz-item">六（1）班有 40 名学生，平均每星期阅读 4～6 小时的有 15 人。要表示各阅读时间段人数占全班人数的百分比，选择哪种统计图最合适？这 15 人占全班的百分之几？ <button class="ans-btn" onclick="showAns(this,'扇形统计图最合适，因为要表示各部分人数与全班总人数的百分比关系。15÷40 = 37.5%。答：这 15 人占全班的 37.5%。')">显示答案</button><span class="answer"></span></div>
+  </section>
+
+  <footer class="learn-footer">六年级下册数学 · 第 2 单元 扇形统计图 · 第 2 课 统计图的选择与整理复习 · <a href="/g6b/basic/unit-02/">返回单元目录</a></footer>
+</div>
+
+
+<!-- self-check: 重点句“选择统计图，要看数据的特点和要回答的问题”、口诀“条形看多少，折线看趋势，扇形看占比”、提示条“条形看数量多少，折线看变化趋势，扇形看部分与整体的百分比”逐字正确；三组数据与结论一一对应：A（300、360、420、500、600 本，看趋势）选折线、B（40%、25%、20%、15%，看占比）选扇形、C（240、150、120、90 本，看具体数量）选条形；折线图 5 个点 300、360、420、500、600 依次升高并标数值；扇形图 4 个圆心角严格为 144 度、90 度、72 度、54 度（非等分），起点 12 点方向顺时针为故事书 40%、科技书 25%、文艺书 20%、其他 15%，标签与图注一致；条形图 4 根直条高度 135、84.375、67.5、50.625 像素，比例 240:150:120:90 严格为 8:5:4:3（每本 0.5625 像素，四条一致），顶部标 240、150、120、90，高度不等；未把四扇形画成等分、未把折线对应占比或扇形对应数量；B 与 C 满足 240÷600=40%、150÷600=25%、120÷600=20%、90÷600=15%；检验条“扇形统计图能看出占比，但不能直接看出具体本数。”；步骤、卡片点亮、结论、小图组均用 display:none 折叠不占位、淡入显示，答案块级显示；类名沿用约定（nextBtn、resetBtn、autoBtn、progress、solve-step、step1 至 step3、observeBar、quiz-item、ans-btn），初始调用 setCur(0)，无内联 transform 覆盖类，定时器统一清理避免快速连点缺内容；下一步到 3/3 禁用，重置回 0/3 并停止计时器、卡片与小图全部隐藏，自动演示 1.2 秒步进、结束恢复按钮文字可重播；两道小练习题干与答案逐字一致（气温变化选折线；扇形图加 15÷40=37.5%）；纯内联 CSS/JS/SVG 无外部资源，file:// 可运行；数值全部恒定无 NaN；max-width 加 overflow-x:hidden 加 flex-wrap，390 宽三图上下排列，1280、1920 无横向滚动、无重叠、无隐藏占位留白；配色沿用暖橙加蓝色系、浅灰背景白色卡片。 -->
+
+<script>
+(function () {
+  var steps = [1, 2, 3].map(function (i) { return document.getElementById('step' + i); });
+  var nextBtn = document.getElementById('nextBtn');
+  var resetBtn = document.getElementById('resetBtn');
+  var autoBtn = document.getElementById('autoBtn');
+  var progress = document.getElementById('progress');
+  var initialHint = document.getElementById('initialHint');
+  var observeBar = document.getElementById('observeBar');
+  var chartGroup = document.getElementById('chartGroup');
+  var cards = { A: document.getElementById('cardA'), B: document.getElementById('cardB'), C: document.getElementById('cardC') };
+  var looks = { A: document.getElementById('lookA'), B: document.getElementById('lookB'), C: document.getElementById('lookC') };
+  var verdicts = { A: document.getElementById('vA'), B: document.getElementById('vB'), C: document.getElementById('vC') };
+  var cur = 0;
+  var autoTimer = null;
+  var stepTimers = [];
+
+  function clearStepTimers() {
+    stepTimers.forEach(function (t) { clearTimeout(t); });
+    stepTimers = [];
+  }
+
+  function paintStep(n) {
+    if (n >= 1) {
+      var keys1 = ['A', 'B', 'C'];
+      keys1.forEach(function (k, idx) {
+        stepTimers.push(setTimeout(function () {
+          cards[k].classList.add('lit');
+          looks[k].classList.add('show');
+        }, idx * 200));
+      });
+    }
+    if (n >= 2) {
+      stepTimers.push(setTimeout(function () {
+        ['A', 'B', 'C'].forEach(function (k) { verdicts[k].classList.add('show'); });
+      }, 200));
+    }
+    if (n >= 3) {
+      chartGroup.classList.add('show');
+    }
+  }
+
+  function resetPaint() {
+    clearStepTimers();
+    ['A', 'B', 'C'].forEach(function (k) {
+      cards[k].classList.remove('lit');
+      looks[k].classList.remove('show');
+      verdicts[k].classList.remove('show');
+    });
+    chartGroup.classList.remove('show');
+  }
+
+  function setCur(n) {
+    cur = n;
+    resetPaint();
+    steps.forEach(function (el, idx) {
+      el.classList.toggle('show', idx < n);
+    });
+    initialHint.style.display = (n === 0) ? '' : 'none';
+    observeBar.classList.toggle('show', n >= 3);
+    paintStep(n);
+    nextBtn.disabled = (n >= 3);
+    progress.textContent = n + ' / 3';
+  }
+
+  nextBtn.addEventListener('click', function () {
+    stopAuto();
+    if (cur < 3) setCur(cur + 1);
+  });
+  resetBtn.addEventListener('click', function () {
+    stopAuto();
+    setCur(0);
+  });
+
+  function stopAuto() {
+    if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
+    autoBtn.disabled = false;
+    autoBtn.textContent = '▶ 自动演示';
+  }
+  autoBtn.addEventListener('click', function () {
+    stopAuto();
+    autoBtn.disabled = true;
+    autoBtn.textContent = '演示中…';
+    setCur(0);
+    var s = 1;
+    function tick() {
+      if (s > 3) { stopAuto(); return; }
+      setCur(s);
+      s++;
+      autoTimer = setTimeout(tick, 1200);
+    }
+    autoTimer = setTimeout(tick, 500);
+  });
+
+  window.showAns = function (btn, text) {
+    var span = btn.parentElement.querySelector('.answer');
+    span.textContent = text;
+    span.classList.add('show');
+    btn.disabled = true;
+    btn.textContent = '已显示';
+  };
+
+  setCur(0);
+})();
+</script>
+</body>
+</html>

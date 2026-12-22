@@ -692,28 +692,18 @@ const BANK_CSS = `  .bank-entry { display:flex; flex-wrap:wrap; align-items:cent
 const BANK_HTML = `<div class="bank-entry"><span><b>第一单元题库</b>　40 道：精讲 24 题 ＋ 作业·变式 16 题，支持按知识点筛选、答案折叠。</span><a class="btn btn-primary" href="/g6b/u1/">进入第一单元题库 →</a></div>`;
 
 function patchBasicPages() {
+  // 学习页/基础课入口与精讲题库分离：不再往基础课页面注入题库入口，并清理旧横幅
   const results = [];
-  const patch = (file, inject) => {
-    if (!fs.existsSync(file)) { results.push(`${path.relative(ROOT, file)} 不存在，跳过`); return; }
+  for (const file of [path.join(BASIC, 'unit-01', 'index.html'), path.join(BASIC, 'index.html')]) {
+    if (!fs.existsSync(file)) continue;
     let html = fs.readFileSync(file, 'utf8');
-    if (html.includes('href="/g6b/u1/"')) { results.push(`${path.relative(ROOT, file)} 已有入口`); return; }
-    if (!html.includes('.bank-entry {')) html = html.replace('</style>', `${BANK_CSS}</style>`);
     const before = html;
-    html = inject(html);
-    if (html === before || !html.includes('href="/g6b/u1/"')) throw new Error(`基础课入口注入失败：${file}`);
-    fs.writeFileSync(file, html, 'utf8');
-    results.push(`${path.relative(ROOT, file)} 已加入口`);
-  };
-  patch(path.join(BASIC, 'unit-01', 'index.html'), (html) => {
-    const anchor = '  <section class="unit-block" style="margin-top:22px">';
-    if (!html.includes(anchor)) throw new Error('unit-01 页未找到 unit-block 锚点');
-    return html.replace(anchor, `${BANK_HTML}\n${anchor}`);
-  });
-  patch(path.join(BASIC, 'index.html'), (html) => {
-    const re = /(<section class="unit-block" id="unit-01">\s*<div class="unit-head">[\s\S]*?<\/div>\s*)/;
-    if (!re.test(html)) throw new Error('基础课总目录页未找到 unit-01 锚点');
-    return html.replace(re, `$1    ${BANK_HTML}\n    `);
-  });
+    html = html.replace(/\s*<div class="bank-entry">[\s\S]*?<\/div>/g, '');
+    if (html !== before) {
+      fs.writeFileSync(file, html, 'utf8');
+      results.push(`${path.relative(ROOT, file)} 已移除题库横幅`);
+    }
+  }
   return results;
 }
 

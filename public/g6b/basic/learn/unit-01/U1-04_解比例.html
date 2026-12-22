@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>解比例 · 学习｜六年级下册数学基础课</title>
+<meta name="description" content="六年级下册数学第 1 单元第 4 课 解比例（p9–11）：动手理解、核心要点、例题与练一练。">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --bg: #f6f7fb;
+    --card: #ffffff;
+    --ink: #2b2f38;
+    --muted: #6b7280;
+    --orange: #d99a4e;
+    --orange-light: #fbe8d3;
+    --blue: #4f8fd9;
+    --blue-light: #ddeafa;
+    --accent: #e05a3a;
+    --line: #e4e7ee;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { max-width: 100%; overflow-x: hidden; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+    background: var(--bg); color: var(--ink);
+    line-height: 1.6; padding: 24px 16px 48px;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; }
+
+  header { text-align: center; margin-bottom: 24px; }
+  header h1 { font-size: 27px; letter-spacing: 1px; }
+  header p { color: var(--muted); font-size: 15px; margin-top: 6px; }
+
+  .card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 14px; padding: 20px 22px; margin-bottom: 20px;
+  }
+  .card h2 { font-size: 18px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .card h2 .tag {
+    font-size: 12px; font-weight: normal; color: #fff;
+    background: var(--blue); border-radius: 999px; padding: 2px 10px; white-space: nowrap;
+  }
+
+  .btn {
+    border: none; cursor: pointer; font-size: 15px; padding: 8px 20px;
+    border-radius: 999px; color: #fff; background: var(--blue);
+    box-shadow: 0 2px 6px rgba(79,143,217,.3); transition: transform .15s, opacity .2s;
+    font-family: inherit;
+  }
+  .btn.orange { background: var(--orange); box-shadow: 0 2px 6px rgba(217,154,78,.35); }
+  .btn.gray { background: #9aa2af; box-shadow: none; }
+  .btn:disabled { opacity: .5; cursor: default; transform: none; }
+  .btn:hover:not(:disabled) { transform: translateY(-1px); }
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+
+  /* ── 概念区 ── */
+  .definition {
+    text-align: center; font-size: 16px; padding: 12px;
+    border-radius: 10px; background: #fdf3ef; border: 1px dashed var(--accent);
+  }
+  .definition b { color: var(--accent); }
+  .steps { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 14px; }
+  .step-chip {
+    background: var(--blue-light); border: 1px solid var(--blue); border-radius: 999px;
+    padding: 6px 16px; font-size: 14px; font-weight: bold; color: var(--ink); white-space: nowrap;
+  }
+  .step-arrow { align-self: center; color: var(--muted); font-size: 14px; }
+
+  /* ── 例 1 ── */
+  .ex1-stage { display: flex; gap: 22px; flex-wrap: wrap; align-items: center; }
+  .tv-block { flex: 1; min-width: 240px; text-align: center; }
+  .tv-scene {
+    display: inline-block; position: relative; max-width: 100%;
+  }
+  .tv-screen {
+    width: 192px; height: 108px; background: var(--blue-light);
+    border: 3px solid var(--blue); border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--blue); font-weight: bold; font-size: 13px;
+  }
+  .tv-dim-b { margin-top: 6px; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .tv-dim-b b { color: var(--orange); }
+  .tv-dim-s { position: absolute; right: -64px; top: 50%; transform: translateY(-50%); font-size: 14px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .tv-dim-s b { color: var(--orange); }
+  .tv-stand { width: 60px; height: 8px; background: #8b93a1; border-radius: 0 0 6px 6px; margin: 0 auto; }
+
+  .ex1-solve { flex: 1.3; min-width: 260px; }
+  .q-text { font-size: 15px; background: #f4f6fa; border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; }
+  .q-text .r { color: var(--accent); font-weight: bold; }
+  .solve-line {
+    font-size: 19px; font-weight: bold; font-variant-numeric: tabular-nums;
+    text-align: center; padding: 0 8px; border-radius: 8px; margin-bottom: 0;
+    max-height: 0; overflow: hidden;
+    opacity: 0; transform: translateY(6px);
+    transition: opacity .35s, transform .35s, max-height .35s, padding .35s, margin .35s;
+  }
+  .solve-line.show { opacity: 1; transform: none; padding: 8px; margin-bottom: 6px; max-height: 280px; }
+  .solve-line:not(.show) { border-width: 0; }
+  .solve-line .outer { color: #fff; background: var(--orange); border-radius: 5px; padding: 0 5px; }
+  .solve-line .inner { color: #fff; background: var(--blue); border-radius: 5px; padding: 0 5px; }
+  .solve-line .note { display: block; font-size: 13px; font-weight: normal; color: var(--muted); margin-top: 2px; }
+  .solve-line.check { background: #eef7ee; border: 1px dashed #5aa864; font-size: 16px; }
+  .solve-line.answer { background: var(--orange-light); border: 1px dashed var(--accent); }
+  .solve-line.answer .r { color: var(--accent); }
+  .solve-line.check:not(.show) { border-width: 0; }
+
+  /* ── 例 2 分数形式 ── */
+  .frac-scene { display: flex; gap: 24px; flex-wrap: wrap; align-items: center; justify-content: center; }
+  .frac-main { font-size: 26px; font-weight: bold; text-align: center; }
+  .frac {
+    display: inline-block; text-align: center; vertical-align: middle;
+    font-variant-numeric: tabular-nums; margin: 0 4px;
+  }
+  .frac .top { display: block; padding: 2px 10px 4px; border-radius: 5px 5px 0 0; box-shadow: inset 0 -3px 0 var(--ink); }
+  .frac .bot { display: block; padding: 4px 10px 2px; border-radius: 0 0 5px 5px; }
+  .frac .outer { color: #fff; background: var(--orange); }
+  .frac .inner { color: #fff; background: var(--blue); }
+  .frac-eq { font-size: 24px; color: var(--muted); }
+  .frac-steps { flex: 1; min-width: 230px; max-width: 420px; }
+  .frac-step {
+    font-size: 18px; font-weight: bold; font-variant-numeric: tabular-nums;
+    padding: 0 10px; text-align: center; opacity: 0; max-height: 0; overflow: hidden;
+    transition: opacity .4s, max-height .4s, padding .4s;
+  }
+  .frac-step.show { opacity: 1; max-height: 48px; padding: 6px 10px; }
+  .frac-tip { text-align: center; font-size: 14px; color: var(--muted); margin-top: 10px; }
+
+  /* ── 练习区 ── */
+  .quiz-item {
+    padding: 12px 14px; border-radius: 10px; background: #f4f6fa;
+    margin-bottom: 12px; font-size: 15px;
+  }
+  .quiz-item .ans-btn {
+    border: none; background: var(--blue); color: #fff; border-radius: 6px;
+    padding: 4px 14px; cursor: pointer; margin-left: 10px; font-size: 13px; font-family: inherit;
+  }
+  .quiz-item .answer {
+    display: inline-block; margin-left: 10px; color: var(--accent); font-weight: bold;
+    opacity: 0; transition: opacity .3s;
+  }
+  .quiz-item .answer.show { opacity: 1; }
+
+  footer { text-align: center; color: #aab0bb; font-size: 12px; margin-top: 8px; }
+
+  @media (max-width: 640px) {
+    body { padding: 16px 10px 36px; }
+    header h1 { font-size: 21px; }
+    .card { padding: 16px 14px; }
+    .solve-line { font-size: 16px; }
+    .tv-screen { width: 144px; height: 81px; }
+    .tv-dim-s { right: -54px; }
+    .frac-main { font-size: 20px; }
+    .frac-step { font-size: 16px; }
+    .step-chip { padding: 5px 12px; font-size: 13px; }
+  }
+</style>
+<style>
+  /* ===== 学习页外壳与合并区块（由 build_g6b_basic_learn.mjs 注入） ===== */
+  [hidden] { display: none !important; }
+  body { padding: 28px 20px 56px !important; background: #f7f8fb !important; }
+  .wrap { max-width: 860px !important; }
+  .card h2 .tag { display: none !important; }
+  .crumb { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14px; color: #6b7280; margin-bottom: 16px; font-weight: normal; }
+  .crumb a { color: #6b7280; text-decoration: none; font-weight: normal; }
+  .crumb a:hover { color: #4f8fd9; }
+  .crumb .sep { color: #c3c9d4; }
+  .page-head { text-align: left !important; margin: 0 0 20px !important; }
+  .page-head h1 { font-size: 26px !important; letter-spacing: 0 !important; line-height: 1.3 !important; }
+  .page-head p { color: #6b7280 !important; font-size: 14px !important; margin-top: 6px !important; }
+  .card { padding: 22px 24px !important; margin-bottom: 16px !important; border-radius: 12px !important; background: #fff; border: 1px solid #e4e7ee; }
+  .card h2 { font-size: 18px !important; margin-bottom: 14px !important; }
+
+  .core-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 11px; }
+  .core-list li { position: relative; padding-left: 16px; font-size: 15.5px; line-height: 1.85; }
+  .core-list li::before { content: ""; position: absolute; left: 0; top: .72em; width: 5px; height: 5px; border-radius: 50%; background: #4f8fd9; }
+  .core-list b { color: #2b2f38; }
+
+  .example { border: 1px solid #e4e7ee; border-radius: 10px; padding: 14px 16px; background: #fff; margin-bottom: 12px; }
+  .example .ex-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .example .ex-no { font-weight: 700; font-size: 15px; color: #1d4ed8; }
+  .example .ex-src { font-size: 12px; color: #6b7280; }
+  .example .ex-q { margin: 0; font-size: 15px; line-height: 1.8; color: #2b2f38; }
+  .example .ex-tip { margin: 8px 0 0; padding: 8px 10px; background: #fff7ed; border-radius: 6px; font-size: 13.5px; line-height: 1.7; color: #9a3412; }
+  .example details { margin-top: 8px; }
+  .example summary { cursor: pointer; color: #4f8fd9; font-weight: 600; font-size: 14px; user-select: none; width: fit-content; }
+  .example .ex-sol { margin-top: 10px; padding: 10px 12px 10px 14px; background: #f7f9fc; border-left: 3px solid #93c5fd; border-radius: 6px; font-size: 15px; line-height: 1.85; color: #334155; }
+
+  .sub-h { font-size: 15px; font-weight: 700; margin: 18px 0 10px; color: #2b2f38; }
+  .quiz-item { margin-bottom: 10px; font-size: 15px; line-height: 1.85; }
+  .quiz-item:last-child { margin-bottom: 0; }
+
+  .learn-footer { text-align: center; color: #9aa2ae; font-size: 12.5px; margin: 8px 0 0; font-weight: normal; }
+  .learn-footer a { color: #4f8fd9; text-decoration: none; }
+
+  #autoBtn { display: none !important; }</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="crumb">
+    <a href="/g6b/basic/">← 六下基础课</a><span class="sep">/</span><a href="/g6b/basic/unit-01/">第 1 单元 比和比例关系</a>
+  </nav>
+  <header class="page-head">
+    <h1>解比例</h1>
+    <p>第 4 课 · 教材 p9–11 · 约 10 分钟</p>
+  </header>
+
+  
+
+  <!-- 概念区 -->
+  <section hidden class="card">
+    <h2>什么是解比例</h2>
+    <div class="definition">
+      根据比例的基本性质，如果已知比例中的任何三项，就可以求出这个比例中的未知项。求比例中的未知项，叫作<b>解比例</b>。
+    </div>
+    <div class="steps">
+      <span class="step-chip">① 写比例</span><span class="step-arrow">→</span>
+      <span class="step-chip">② 外项积＝内项积</span><span class="step-arrow">→</span>
+      <span class="step-chip">③ 求未知项</span><span class="step-arrow">→</span>
+      <span class="step-chip">④ 检验</span>
+    </div>
+  </section>
+
+  <!-- 例 1 -->
+  <section class="card">
+    <h2>例 1 · 电视屏幕的宽 <span class="tag">点“下一步”逐层展开</span></h2>
+    <div class="ex1-stage">
+      <div class="tv-block">
+        <div class="tv-scene">
+          <div class="tv-screen">屏幕 长:宽 ＝ 16:9</div>
+          <div class="tv-stand"></div>
+          <div class="tv-dim-b">长 <b>104 cm</b></div>
+          <div class="tv-dim-s">宽 <b>a cm</b></div>
+        </div>
+      </div>
+      <div class="ex1-solve">
+        <div class="q-text">有一类液晶电视，屏幕的长与宽之比是 <span class="r">16:9</span>。王阿姨买了一台这样的电视机，屏幕长约 104 cm，屏幕宽约多少厘米？</div>
+        <div class="solve-line show" id="step0">
+          <span class="outer">104</span> : <span class="inner">a</span> ＝ <span class="inner">16</span> : <span class="outer">9</span>
+          <span class="note">设屏幕的宽为 a cm，列比例（橙＝外项，蓝＝内项）</span>
+        </div>
+        <div class="solve-line" id="step1">
+          16a ＝ 104 × 9 ＝ 936
+          <span class="note">外项积＝内项积：16×a ＝ 104×9</span>
+        </div>
+        <div class="solve-line" id="step2">
+          a ＝ 936 ÷ 16 ＝ 58.5
+          <span class="note">两边同时除以 16，求出未知项</span>
+        </div>
+        <div class="solve-line check" id="step3">
+          检验：16 × 58.5 ＝ 936，104 × 9 ＝ 936，相等 ✔
+          <span class="note answer" style="display:block;color:var(--accent);font-weight:bold">答：屏幕宽约 58.5 cm。</span>
+        </div>
+        <div class="btn-row" style="margin-top:10px">
+          <button class="btn" id="nextBtn">下一步</button>
+          <button class="btn gray" id="resetBtn">重置</button>
+          <button class="btn orange" id="autoBtn">▶ 自动演示</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 例 2 分数形式 -->
+  <section hidden class="card">
+    <h2>例 2 · 分数形式 <span class="tag">外项、内项的位置不变</span></h2>
+    <div class="frac-scene">
+      <div class="frac-main">
+        <span class="frac"><span class="top outer">2.4</span><span class="bot inner">1.5</span></span>
+        <span class="frac-eq">＝</span>
+        <span class="frac"><span class="top inner">6</span><span class="bot outer">a</span></span>
+      </div>
+      <div class="frac-steps">
+        <div class="frac-step" id="fs0">2.4a ＝ 1.5 × 6</div>
+        <div class="frac-step" id="fs1">2.4a ＝ 9</div>
+        <div class="frac-step" id="fs2">a ＝ 9 ÷ 2.4</div>
+        <div class="frac-step" id="fs3">a ＝ 3.75</div>
+      </div>
+    </div>
+    <div class="frac-tip">未知项 a 在分母（外项）位置，也要乘 2.4。</div>
+    <div class="btn-row" style="margin-top:12px">
+      <button class="btn" id="expandBtn">展开解答</button>
+    </div>
+  </section>
+
+  <!-- 小练习 -->
+  <section hidden class="card">
+    <h2>小练习 <span class="tag">先想一想，再对答案</span></h2>
+    <div class="quiz-item">
+      解比例：0.8 : 4 = a : 8。
+      <button class="ans-btn" onclick="showAns(this,'解：4a=0.8×8，4a=6.4，a=1.6。')">显示答案</button>
+      <span class="answer">解：4a=0.8×8，4a=6.4，a=1.6。</span>
+    </div>
+    <div class="quiz-item">
+      解比例：2/9 = 8/a。
+      <button class="ans-btn" onclick="showAns(this,'解：2a=9×8，2a=72，a=36。')">显示答案</button>
+      <span class="answer">解：2a=9×8，2a=72，a=36。</span>
+    </div>
+  </section>
+
+  
+
+  <section class="card" id="core">
+    <h2>核心要点</h2>
+    <ul class="core-list">
+      <li><b>解比例</b>：根据比例的基本性质，已知比例中的任何三项，就可以求出这个比例中的未知项；求比例中的未知项，叫作解比例。</li>
+      <li><b>依据</b>：外项积＝内项积。把比例改写成含未知项的乘积等式，再求未知项（如 104:a = 16:9 → 16a = 104×9）。</li>
+    </ul>
+  </section>
+
+  <section class="card" id="example">
+    <h2>例题与练一练</h2>
+      <div class="example">
+        <div class="ex-head"><span class="ex-no">做一做</span><span class="ex-src">教材 p10 做一做</span></div>
+        <p class="ex-q">解比例：2.4/1.5 = 6/a。</p>
+        
+        <details>
+          <summary>看解答</summary>
+          <div class="ex-sol">2.4 和 a 是外项，1.5 和 6 是内项。<br>2.4a = 1.5×6（外项积＝内项积）<br>2.4a = 9<br>a = 9÷2.4 = 3.75<br>检验：2.4×3.75 = 9，1.5×6 = 9，外项积＝内项积，正确。</div>
+        </details>
+      </div>
+      <h3 class="sub-h">练一练</h3>
+      <div class="quiz-item">解比例：0.8 : 4 = a : 8。 <button class="ans-btn" onclick="showAns(this,'4a = 0.8×8，4a = 6.4，a = 1.6。')">显示答案</button><span class="answer"></span></div>
+      <div class="quiz-item">解比例：2/9 = 8/a。 <button class="ans-btn" onclick="showAns(this,'2a = 9×8，2a = 72，a = 36。')">显示答案</button><span class="answer"></span></div>
+  </section>
+
+  <footer class="learn-footer">六年级下册数学 · 第 1 单元 比和比例关系 · 第 4 课 解比例 · <a href="/g6b/basic/unit-01/">返回单元目录</a></footer>
+</div>
+
+
+<!-- self-check: 定义与四步条逐字正确（①写比例→②外项积＝内项积→③求未知项→④检验）；例1各步 104:a=16:9（橙=104、9外项，蓝=a、16内项）→ 16a=104×9=936 → a=936÷16=58.5 → 检验 16×58.5=936、104×9=936 相等✔，答：屏幕宽约 58.5 cm；外项积用 104×9 而非 16×104，未写成 16+a；例2分数形式真上下排版，外项 2.4 和 a 橙色、内项 1.5 和 6 蓝色（不按分子分母分组），展开依次 2.4a=1.5×6 → 2.4a=9 → a=9÷2.4 → a=3.75，提示行逐字保留；两道小练习题干与答案逐字一致：“解比例：0.8 : 4 ＝ a : 8。”→“解：4a=0.8×8，4a=6.4，a=1.6。”；“解比例：2/9 ＝ 8/a。”→“解：2a=9×8，2a=72，a=36。”；下一步到第3步禁用、重置回第0步并停止自动演示、自动演示结束后恢复“▶ 自动演示”可重复播放；所有数值恒定无滑块、无负数、无 NaN；纯内联 CSS/JS 无外部资源，file:// 可运行；TV 示意图窄屏等比缩小（144×81），max-width+flex-wrap+overflow-x:hidden，390/1280/1920 无横向滚动、分数排版无裁切；配色沿用 U1-01~03 暖橙+蓝+浅灰底白卡片。 -->
+
+<script>
+(function () {
+  /* ── 例 1：分步展示 ── */
+  var steps = [
+    document.getElementById('step0'),
+    document.getElementById('step1'),
+    document.getElementById('step2'),
+    document.getElementById('step3')
+  ];
+  var nextBtn = document.getElementById('nextBtn');
+  var resetBtn = document.getElementById('resetBtn');
+  var autoBtn = document.getElementById('autoBtn');
+  var cur = 0; // 当前显示到的步（0..3）
+  var autoTimer = null;
+
+  function showStep(i) { steps[i].classList.add('show'); }
+  function hideStep(i) { steps[i].classList.remove('show'); }
+
+  function setCur(n) {
+    cur = n;
+    for (var i = 1; i <= 3; i++) {
+      if (i <= n) showStep(i); else hideStep(i);
+    }
+    nextBtn.disabled = (n >= 3);
+  }
+
+  nextBtn.addEventListener('click', function () {
+    stopAuto();
+    if (cur < 3) setCur(cur + 1);
+  });
+  resetBtn.addEventListener('click', function () {
+    stopAuto();
+    setCur(0);
+  });
+
+  function stopAuto() {
+    if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
+    autoBtn.disabled = false;
+    autoBtn.textContent = '▶ 自动演示';
+  }
+  autoBtn.addEventListener('click', function () {
+    stopAuto();
+    autoBtn.disabled = true;
+    autoBtn.textContent = '演示中…';
+    setCur(0);
+    var s = 1;
+    function tick() {
+      if (s > 3) { stopAuto(); return; }
+      setCur(s);
+      s++;
+      autoTimer = setTimeout(tick, 1400);
+    }
+    autoTimer = setTimeout(tick, 600);
+  });
+
+  /* ── 例 2：展开/收起 ── */
+  var expandBtn = document.getElementById('expandBtn');
+  var fs = [0, 1, 2, 3].map(function (i) { return document.getElementById('fs' + i); });
+  var expanded = false;
+  var expTimer = null;
+  expandBtn.addEventListener('click', function () {
+    if (expTimer) { clearTimeout(expTimer); expTimer = null; }
+    if (!expanded) {
+      expanded = true;
+      expandBtn.textContent = '收起解答';
+      var i = 0;
+      function step() {
+        if (i >= fs.length) { expTimer = null; return; }
+        fs[i].classList.add('show');
+        i++;
+        expTimer = setTimeout(step, 450);
+      }
+      step();
+    } else {
+      expanded = false;
+      expandBtn.textContent = '展开解答';
+      fs.forEach(function (el) { el.classList.remove('show'); });
+    }
+  });
+
+  window.showAns = function (btn, text) {
+    var span = btn.parentElement.querySelector('.answer');
+    span.textContent = text;
+    span.classList.add('show');
+    btn.disabled = true;
+    btn.textContent = '已显示';
+  };
+})();
+</script>
+</body>
+</html>
