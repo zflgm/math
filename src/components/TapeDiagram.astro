@@ -93,7 +93,6 @@ const svgHeight = cursorY - ROW_GAP + 10;
     </svg>
   </div>
   {spec.note && <p class="diagram-note">{spec.note}</p>}
-  <p class="diagram-mobile-hint">左右滑动可查看完整图形 →</p>
   </figure>
 </details>
 
@@ -113,10 +112,8 @@ const svgHeight = cursorY - ROW_GAP + 10;
 .diagram-canvas{max-width:100%;overflow-x:auto;overflow-y:hidden;padding-bottom:2px}
 .diagram-canvas svg{display:block;width:100%;min-width:560px;height:auto}
 .diagram-note{margin-top:8px;font-size:12.5px;line-height:1.7;color:var(--muted);border-top:1px dashed #d5def0;padding-top:8px}
-.diagram-mobile-hint{display:none;font-size:11px;color:var(--muted);text-align:right;margin-top:4px}
 @media (max-width:640px){
   .diagram{padding:12px 12px 10px}
   .diagram-canvas svg{min-width:540px}
-  .diagram-mobile-hint{display:block}
 }
 </style>

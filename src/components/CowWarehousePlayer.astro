@@ -89,10 +89,10 @@
   <p class="wh-caption" data-caption aria-live="polite"></p>
 
   <div class="player-controls">
-    <button class="btn btn-sm" type="button" data-prev disabled>← 上一步</button>
+    <button class="btn btn-sm btn-primary" type="button" data-prev disabled>← 上一步</button>
     <button class="btn btn-sm btn-primary" type="button" data-play>▶ 播放</button>
-    <button class="btn btn-sm" type="button" data-next>下一步 →</button>
-    <button class="btn btn-sm btn-ghost" type="button" data-reset>重置</button>
+    <button class="btn btn-sm btn-primary" type="button" data-next>下一步 →</button>
+    <button class="btn btn-sm btn-primary" type="button" data-reset>重置</button>
     <span class="player-progress" data-progress>第 1 步 / 共 3 步</span>
     <span class="player-dots" data-dots></span>
   </div>
@@ -106,8 +106,8 @@
 .wh-player[data-theme="all"]{--acc:#2563eb;--acc-dark:#1d4ed8;--acc-soft:#eff6ff;--acc-line:#cbd5e1}
 .wh-player:focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:12px}
 .wh-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:8px}
-.wh-tab{appearance:none;border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:7px 6px;font-family:var(--font-sans);font-size:13px;font-weight:700;color:var(--ink-2);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;transition:background .15s ease,border-color .15s ease,color .15s ease;white-space:nowrap}
-.wh-tab:hover{border-color:var(--muted)}
+.wh-tab{appearance:none;border:1px solid #c2d0e3;background:var(--surface);border-radius:9px;padding:7px 6px;font-family:var(--font-sans);font-size:13px;font-weight:700;color:var(--ink-2);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;transition:background .15s ease,border-color .15s ease,color .15s ease;white-space:nowrap}
+.wh-tab:hover{border-color:#9db7f5;color:var(--primary-600)}
 .wh-tab.active{background:var(--acc-soft);border-color:var(--acc);color:var(--acc-dark);box-shadow:inset 0 0 0 1px var(--acc)}
 .wh-tab-dot{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none}
 .d0{background:#2563eb}.d1{background:#16a34a}.d2{background:#9333ea}.d3{background:#ea580c}.d4{background:linear-gradient(135deg,#2563eb 0 25%,#16a34a 25% 50%,#9333ea 50% 75%,#ea580c 75%)}
@@ -151,7 +151,6 @@
 .wh-mark-label{font-family:var(--font-sans);font-size:12.5px;font-weight:800;fill:var(--acc-dark);opacity:0;transition:opacity .2s ease;paint-order:stroke;stroke:#f8fbff;stroke-width:4px}
 .wh-caption{font-size:14px;line-height:1.75;color:var(--ink-2);margin-top:12px;min-height:50px}
 .wh-caption strong{color:var(--acc-dark)}
-.wh-player .btn-primary{background:var(--acc);border-color:var(--acc)}
 .wh-player .player-dot[aria-current="true"]{background:var(--acc)}
 .wh-player[data-mode="all"] .player-controls{display:none}
 @media (max-width:760px){.wh-tabs{grid-template-columns:repeat(3,1fr)}.wh-player .player-dots{display:none}}

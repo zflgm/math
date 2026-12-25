@@ -1,0 +1,296 @@
+---
+const A = [380, 78], B = [212, 330], C = [380, 330], H = [263.69, 252.46];
+const semi1 = 'M380 78 A126 126 0 0 0 380 330 Z';
+const semi2 = 'M212 330 A84 84 0 0 1 380 330 Z';
+const bow1 = 'M380 78 A126 126 0 0 0 263.69 252.46 Z';
+const bow2 = 'M212 330 A84 84 0 0 1 263.69 252.46 Z';
+const lens = 'M263.69 252.46 A126 126 0 0 0 380 330 A84 84 0 0 0 263.69 252.46 Z';
+const tri = 'M380 78 L212 330 L380 330 Z';
+const triAHC = 'M380 78 L263.69 252.46 L380 330 Z';
+const triBHC = 'M212 330 L263.69 252.46 L380 330 Z';
+---
+<div class="rts-player" data-rts-player tabindex="0" aria-label="直角三角形里两个半圆涂色面积分步动画：容斥相减">
+  <div class="rts-head">
+    <div class="rts-stat"><span>半圆①（AC=6，r=3）</span><strong data-s1>—</strong></div>
+    <div class="rts-stat"><span>半圆②（BC=4，r=2）</span><strong data-s2>—</strong></div>
+    <div class="rts-stat"><span>△ABC 面积</span><strong data-s3>—</strong></div>
+    <div class="rts-stat rts-stat-accent"><span>涂色面积</span><strong data-st>—</strong></div>
+  </div>
+
+  <div class="rts-body">
+    <div class="rts-stage">
+      <svg viewBox="120 36 340 366" role="img" aria-label="直角三角形ABC，AC=6dm，BC=4dm，以AC和BC为直径的两个半圆，涂色为两半圆面积和减三角形面积">
+        <path d={semi1} fill="#2563eb" fill-opacity="0.2" data-fill-s1/>
+        <path d={semi2} fill="#16a34a" fill-opacity="0.22" data-fill-s2/>
+        <path d={tri} fill="#ffffff" data-mask/>
+        <path d={triAHC} fill="#3b82f6" fill-opacity="0.18" data-cover-a/>
+        <path d={triBHC} fill="#22c55e" fill-opacity="0.2" data-cover-b/>
+
+        <g data-g-shade>
+          <path d={bow1} fill="#f59e0b" fill-opacity="0.72" data-sh-b1/>
+          <path d={bow2} fill="#f59e0b" fill-opacity="0.72" data-sh-b2/>
+          <path d={lens} fill="#f59e0b" fill-opacity="0.72" data-sh-lens/>
+        </g>
+
+        <path d="M380 78 A126 126 0 0 0 380 330" class="rts-arc rts-arc1" data-arc1/>
+        <path d="M212 330 A84 84 0 0 1 380 330" class="rts-arc rts-arc2" data-arc2/>
+        <path d={tri} class="rts-tri-line"/>
+
+        <path d="M380 330 L263.69 252.46" class="rts-ch" data-ch-line/>
+        <path d="M272.56 239.15 L285.87 248.03 L276.99 261.34" class="rts-h-mark" data-h-mark/>
+        <path d={triAHC} fill="none" stroke="#2563eb" stroke-width="2.4" data-cover-line-a/>
+        <path d={triBHC} fill="none" stroke="#16a34a" stroke-width="2.4" data-cover-line-b/>
+
+        <path d="M362 330 L362 312 L380 312" class="rts-c-mark"/>
+
+        <g data-g-nums opacity="1">
+          <circle cx="298" cy="150" r="12" fill="#ea580c"/><text x="298" y="155" class="rts-num">1</text>
+          <circle cx="230" cy="287" r="12" fill="#ea580c"/><text x="230" y="292" class="rts-num">2</text>
+          <circle cx="326" cy="285" r="12" fill="#ea580c"/><text x="326" y="290" class="rts-num">3</text>
+        </g>
+
+        <circle cx="380" cy="330" r="4" fill="#172033"/>
+        <circle cx="380" cy="204" r="3.5" fill="#2563eb" data-o1-dot/>
+        <circle cx="296" cy="330" r="3.5" fill="#16a34a" data-o2-dot/>
+        <text class="rts-letter" x="390" y="74">A</text>
+        <text class="rts-letter" x="190" y="336">B</text>
+        <text class="rts-letter" x="390" y="352">C</text>
+        <text class="rts-letter rts-c-purple" x="240" y="242" data-h-text>H</text>
+        <text class="rts-o-label" x="390" y="208" data-o1-text>O₁</text>
+        <text class="rts-o-label" x="296" y="352" text-anchor="middle" data-o2-text>O₂</text>
+
+        <line class="rts-dim" x1="416" y1="78" x2="416" y2="330"/>
+        <path class="rts-dim" d="M411 78 L421 78 M411 330 L421 330"/>
+        <text class="rts-dim-t" x="426" y="210">6 dm</text>
+        <line class="rts-dim" x1="212" y1="374" x2="380" y2="374"/>
+        <path class="rts-dim" d="M212 369 L212 379 M380 369 L380 379"/>
+        <text class="rts-dim-t" x="296" y="394" text-anchor="middle">4 dm</text>
+
+        <g data-g-rads opacity="0">
+          <text x="389" y="146" class="rts-r-lab">r₁=3</text>
+          <text x="330" y="346" class="rts-r-lab">r₂=2</text>
+        </g>
+      </svg>
+    </div>
+
+    <aside class="rts-board" aria-label="容斥拆解看板">
+      <div class="rts-board-title">面积关系拆解</div>
+      <div class="rts-item" data-i="1">
+        <span class="rts-k">两个半圆面积和</span>
+        <b>14.13 ＋ 6.28 ＝ <em>20.41 dm²</em></b>
+      </div>
+      <div class="rts-item" data-i="2">
+        <span class="rts-k">关键事实（CH ⊥ AB）</span>
+        <p>两个半圆<strong>刚好盖满</strong> △ABC，没有缺口。</p>
+      </div>
+      <div class="rts-item" data-i="3">
+        <span class="rts-k">比三角形多出来的部分</span>
+        <p><span class="rts-dot-o"></span>外面鼓出的两块 <b>①＋②</b><br><span class="rts-dot-o"></span>里面重叠的叶形 <b>③</b>（被算了 2 次）</p>
+      </div>
+      <div class="rts-item" data-i="4">
+        <span class="rts-k">所以涂色（①＋②＋③）就是</span>
+        <b class="rts-eq">两个半圆和 − △ABC</b>
+      </div>
+      <div class="rts-final" data-final-box>
+        <span>20.41 − 12</span>
+        <strong>＝ 8.41 dm²</strong>
+      </div>
+    </aside>
+  </div>
+
+  <p class="rts-caption" data-caption aria-live="polite"></p>
+
+  <div class="player-controls">
+    <button class="btn btn-sm btn-primary" type="button" data-prev disabled>← 上一步</button>
+    <button class="btn btn-sm btn-primary" type="button" data-play>▶ 播放</button>
+    <button class="btn btn-sm btn-primary" type="button" data-next>下一步 →</button>
+    <button class="btn btn-sm btn-primary" type="button" data-reset>重置</button>
+    <span class="player-progress" data-progress>第 1 步 / 共 6 步</span>
+    <span class="player-dots" data-dots></span>
+  </div>
+</div>
+
+<style>
+.rts-player{margin-top:6px;outline:none}
+.rts-player:focus-visible{outline:2px solid var(--primary);outline-offset:4px;border-radius:12px}
+.rts-head{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.rts-stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:1px;min-width:0}
+.rts-stat span{font-size:11px;color:var(--muted);font-weight:650}
+.rts-stat strong{font-size:15px;font-weight:800;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.rts-stat-accent{background:var(--primary-50);border-color:var(--primary-100)}
+.rts-stat-accent strong{color:var(--primary-600)}
+.rts-body{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(240px,1fr);gap:14px;align-items:stretch}
+.rts-stage{background:linear-gradient(180deg,#fbfdff,#f6f9ff);border:1px solid var(--line);border-radius:14px;padding:4px 8px;overflow:hidden;display:flex;align-items:center}
+.rts-stage svg{display:block;width:100%;height:auto;max-height:430px;margin:0 auto}
+.rts-arc{fill:none;stroke-width:3.2;stroke-linecap:round}
+.rts-arc1{stroke:#2563eb}
+.rts-arc2{stroke:#16a34a}
+.rts-tri-line{fill:none;stroke:#334155;stroke-width:2.8;stroke-linejoin:round}
+.rts-ch{stroke:#7c3aed;stroke-width:2.8;stroke-dasharray:8 6;fill:none}
+.rts-h-mark{fill:none;stroke:#7c3aed;stroke-width:2}
+.rts-c-mark{fill:none;stroke:#475569;stroke-width:1.8}
+.rts-num{font-family:var(--font-sans);font-size:12px;font-weight:800;fill:#fff;text-anchor:middle}
+.rts-letter{font-family:var(--font-sans);font-size:15px;font-weight:800;fill:#172033;paint-order:stroke;stroke:#fff;stroke-width:4px}
+.rts-c-purple{fill:#6d28d9}
+.rts-o-label{font-family:var(--font-sans);font-size:12px;font-weight:800;fill:#1e40af;paint-order:stroke;stroke:#fff;stroke-width:3px}
+.rts-dim{stroke:#64748b;stroke-width:1.6}
+.rts-dim-t{font-family:var(--font-sans);font-size:12.5px;font-weight:750;fill:#475569}
+.rts-r-lab{font-family:var(--font-sans);font-size:11.5px;font-weight:800;fill:#1d4ed8;paint-order:stroke;stroke:#fff;stroke-width:3px}
+.rts-board{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.rts-board-title{font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.06em}
+.rts-item{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fbfcfe;opacity:.4;transition:all .25s}
+.rts-item.is-on{opacity:1;background:#fff;border-color:#bfdbfe}
+.rts-k{display:block;font-size:11.5px;font-weight:750;color:var(--muted);margin-bottom:3px}
+.rts-item b{font-size:13.5px;color:var(--ink-2)}
+.rts-item b em{font-style:normal;color:var(--primary-600)}
+.rts-item p{margin:0;font-size:12.5px;line-height:1.65;color:var(--ink-2)}
+.rts-eq{color:var(--primary-600)!important;font-size:14px!important}
+.rts-dot-o{display:inline-block;width:9px;height:9px;border-radius:50%;background:#f59e0b;margin-right:5px}
+.rts-final{margin-top:auto;border-radius:11px;padding:10px 12px;background:#f1f5f9;color:var(--muted);opacity:.4;transition:all .3s}
+.rts-final.is-on{opacity:1;background:var(--primary-50);border:1px solid #bfdbfe;color:var(--primary-600)}
+.rts-final span{font-size:12px;font-weight:700}
+.rts-final strong{display:block;font-size:21px;font-weight:850;margin-top:2px;font-variant-numeric:tabular-nums}
+.rts-caption{font-size:14px;line-height:1.75;color:var(--ink-2);margin-top:12px;min-height:50px}
+.rts-caption strong{color:var(--primary-600)}
+@media (max-width:900px){.rts-body{grid-template-columns:1fr}.rts-head{grid-template-columns:repeat(2,1fr)}.player-dots{display:none}}
+</style>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector('[data-rts-player]');
+    if (!root) return;
+    const $ = (sel) => root.querySelector(sel);
+    const $$ = (sel) => [...root.querySelectorAll(sel)];
+    const base = { s1: 0, s2: 0, mask: 0, cover: 0, arc1: 0.25, arc2: 0.25, ch: 0, nums: 1, rads: 0, shadeOp: 1, shb: 0.72 };
+    const steps = [
+      { ...base, s1: 0.85, s2: 0.85, html: '<strong>第 1 步 · 原图看涂色</strong>：∠C＝90°，AC＝6 dm、BC＝4 dm。涂色散在三处：三角形外的两块 ①② 和中间重叠的叶形 ③。分别算太碎，试试整体容斥。' },
+      { ...base, s1: 1, s2: 0, mask: 0.45, arc1: 1, arc2: 0.2, rads: 0.5, shadeOp: 0.35, s1v: '14.13 dm²', html: '<strong>第 2 步 · 半圆①（蓝）</strong>：以 AC＝6 dm 为直径，半径 r₁＝3 dm。面积 3.14×3²÷2＝<strong>14.13 dm²</strong>。' },
+      { ...base, s1: 1, s2: 1, mask: 0, arc1: 1, arc2: 1, rads: 1, shadeOp: 0.25, s1v: '14.13 dm²', s2v: '6.28 dm²', html: '<strong>第 3 步 · 半圆②（绿）与面积和</strong>：以 BC＝4 dm 为直径，半径 r₂＝2 dm，面积 6.28 dm²。两个半圆面积和＝<strong>20.41 dm²</strong>。' },
+      { ...base, s1: 1, s2: 1, mask: 0, cover: 1, arc1: 1, arc2: 1, ch: 1, rads: 1, shadeOp: 0.2, s1v: '14.13 dm²', s2v: '6.28 dm²', s3v: '12 dm²', html: '<strong>第 4 步 · 连 CH ⊥ AB（关键辅助线）</strong>：交点 H 既在以 AC 为直径的圆上、又在以 BC 为直径的圆上，所以落在斜边 AB 上。△AHC（蓝框）全在半圆①里，△BHC（绿框）全在半圆②里——<strong>两个半圆刚好盖满整个 △ABC</strong>！S△ABC＝6×4÷2＝<strong>12 dm²</strong>。' },
+      { ...base, s1: 1, s2: 1, mask: 0.68, cover: 0, arc1: 0.9, arc2: 0.9, ch: 0.7, nums: 1, shadeOp: 1, s1v: '14.13 dm²', s2v: '6.28 dm²', s3v: '12 dm²', html: '<strong>第 5 步 · 减掉三角形，多出来的正是涂色</strong>：半圆①＋半圆②把 △ABC 盖满后，里面重叠的叶形③多算了 1 次，外面还多出两块 ①②。所以「两个半圆和 − △ABC」正好等于 ①＋②＋③！' },
+      { ...base, s1: 0, s2: 0, mask: 1, cover: 0, arc1: 1, arc2: 1, ch: 0, nums: 1, shadeOp: 1, s1v: '14.13 dm²', s2v: '6.28 dm²', s3v: '12 dm²', stv: '8.41 dm²', html: '<strong>第 6 步 · 容斥求答案</strong>：S涂色＝两半圆面积和 − △ABC＝20.41 − 12＝<strong>8.41 dm²</strong>。涂色三块各自是多少根本不用分别求！' },
+    ];
+    const keys = ['s1', 's2', 'mask', 'cover', 'arc1', 'arc2', 'ch', 'nums', 'rads', 'shadeOp'];
+    const init = {};
+    keys.forEach((k) => { init[k] = base[k]; });
+    let cur = { ...init }, step = 0, raf = null, playTimer = null, playing = false, lastAnimMs = 0;
+    const totalSteps = steps.length;
+
+    const dots = $('[data-dots]');
+    steps.forEach((_, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'player-dot'; b.setAttribute('aria-label', `第 ${i + 1} 步`);
+      b.addEventListener('click', () => { stopPlay(); go(i); });
+      dots.appendChild(b);
+    });
+    const dotEls = [...dots.children];
+
+    function render(s) {
+      $('[data-fill-s1]').style.opacity = String(0.2 * s.s1);
+      $('[data-fill-s2]').style.opacity = String(0.22 * s.s2);
+      $('[data-mask]').style.opacity = s.mask;
+      $('[data-cover-a]').style.opacity = s.cover;
+      $('[data-cover-b]').style.opacity = s.cover;
+      $('[data-cover-line-a]').style.opacity = s.cover;
+      $('[data-cover-line-b]').style.opacity = s.cover;
+      $('[data-arc1]').style.opacity = s.arc1;
+      $('[data-arc2]').style.opacity = s.arc2;
+      $('[data-ch-line]').style.opacity = s.ch;
+      $('[data-h-mark]').style.opacity = s.ch;
+      $('[data-h-text]').style.opacity = s.ch;
+      $('[data-g-nums]').style.opacity = s.nums;
+      $('[data-g-rads]').style.opacity = s.rads;
+      $('[data-o1-dot]').style.opacity = s.s1;
+      $('[data-o2-dot]').style.opacity = s.s2;
+      $('[data-o1-text]').style.opacity = s.s1;
+      $('[data-o2-text]').style.opacity = s.s2;
+      const sh = $('[data-g-shade]');
+      sh.style.opacity = s.shadeOp;
+      const lift = s.mask > 0.5 || s.shadeOp > 0.6;
+      ['[data-sh-b1]', '[data-sh-b2]', '[data-sh-lens]'].forEach((sel) => { $(sel).setAttribute('fill', lift ? '#f59e0b' : '#fbbf24'); });
+    }
+
+    function cancelAnim() { if (raf) { cancelAnimationFrame(raf); raf = null; } }
+    function animateTo(target, duration) {
+      cancelAnim();
+      const from = { ...cur };
+      let same = true;
+      keys.forEach((k) => { if (Math.abs(target[k] - from[k]) > 0.001) same = false; });
+      if (duration <= 0 || same) { cur = { ...target }; render(cur); lastAnimMs = 0; return; }
+      const start = performance.now();
+      lastAnimMs = duration;
+      function frame(now) {
+        const t = Math.min(1, (now - start) / duration);
+        const e = t * t * (3 - 2 * t);
+        const next = {};
+        keys.forEach((k) => { next[k] = from[k] + (target[k] - from[k]) * e; });
+        cur = next;
+        render(cur);
+        if (t < 1) raf = requestAnimationFrame(frame);
+        else { raf = null; cur = { ...target }; render(cur); }
+      }
+      raf = requestAnimationFrame(frame);
+    }
+
+    function paintStep() {
+      const s = steps[step];
+      $('[data-caption]').innerHTML = s.html;
+      $('[data-s1]').textContent = s.s1v || '—';
+      $('[data-s2]').textContent = s.s2v || '—';
+      $('[data-s3]').textContent = s.s3v || '—';
+      $('[data-st]').textContent = s.stv || '—';
+      $('[data-i="1"]').classList.toggle('is-on', step >= 2);
+      $('[data-i="2"]').classList.toggle('is-on', step >= 3);
+      $('[data-i="3"]').classList.toggle('is-on', step >= 4);
+      $('[data-i="4"]').classList.toggle('is-on', step >= 4);
+      $('[data-final-box]').classList.toggle('is-on', step === totalSteps - 1);
+      $('[data-progress]').textContent = `第 ${step + 1} 步 / 共 ${totalSteps} 步`;
+      $('[data-prev]').disabled = step === 0;
+      $('[data-next]').disabled = step === totalSteps - 1;
+      $('[data-next]').textContent = step === totalSteps - 1 ? '已讲完' : '下一步 →';
+      dotEls.forEach((d, i) => d.setAttribute('aria-current', i === step ? 'true' : 'false'));
+    }
+
+    function go(n) {
+      step = Math.max(0, Math.min(totalSteps - 1, n));
+      paintStep();
+      const s = steps[step];
+      const target = {};
+      keys.forEach((k) => { target[k] = s[k]; });
+      const dur = Math.abs(target.mask - cur.mask) > 0.2 ? 1500 : 1100;
+      animateTo(target, dur);
+      if (playing && step === totalSteps - 1) {
+        setTimeout(() => { if (playing && step === totalSteps - 1) stopPlay(); }, dur + 1200);
+      }
+    }
+    function stopPlay() {
+      playing = false;
+      if (playTimer) { clearTimeout(playTimer); playTimer = null; }
+      $('[data-play]').textContent = '▶ 播放';
+    }
+    function playNext() {
+      if (!playing) return;
+      if (step >= totalSteps - 1) { stopPlay(); return; }
+      go(step + 1);
+      playTimer = setTimeout(playNext, lastAnimMs + 1700);
+    }
+    function togglePlay() {
+      if (playing) { stopPlay(); return; }
+      if (step === totalSteps - 1) { cancelAnim(); cur = { ...init }; step = 0; paintStep(); render(cur); }
+      playing = true;
+      $('[data-play]').textContent = '❚❚ 暂停';
+      playNext();
+    }
+    $('[data-next]').addEventListener('click', () => { stopPlay(); go(step + 1); });
+    $('[data-prev]').addEventListener('click', () => { stopPlay(); go(step - 1); });
+    $('[data-play]').addEventListener('click', togglePlay);
+    $('[data-reset]').addEventListener('click', () => { stopPlay(); cancelAnim(); step = 0; cur = { ...init }; paintStep(); render(cur); });
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); stopPlay(); go(step + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); stopPlay(); go(step - 1); }
+      if (e.key === ' ') { e.preventDefault(); togglePlay(); }
+    });
+    paintStep();
+    render(cur);
+  })();
+</script>

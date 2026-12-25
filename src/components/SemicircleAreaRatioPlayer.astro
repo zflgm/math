@@ -1,0 +1,318 @@
+---
+const O = [360, 330], A = [210, 330], B = [510, 330], C = [360, 180];
+const semi = 'M210 330 A150 150 0 0 1 510 330 Z';
+const tri = 'M210 330 L360 180 L510 330 Z';
+const segL = 'M210 330 A150 150 0 0 1 360 180 Z';
+const segR = 'M360 180 A150 150 0 0 1 510 330 Z';
+// 6 个同高小三角形（L1、R1 是四边形外的 2 份；其余 4 份合成 CDOE）
+const u1 = 'M210 330 L260 280 L360 330 Z';
+const u2 = 'M260 280 L310 230 L360 330 Z';
+const u3 = 'M310 230 L360 180 L360 330 Z';
+const u4 = 'M360 180 L410 230 L360 330 Z';
+const u5 = 'M410 230 L460 280 L360 330 Z';
+const u6 = 'M460 280 L510 330 L360 330 Z';
+const quad = 'M360 180 L260 280 L360 330 L460 280 Z';
+---
+<div class="sar-player" data-sar-player tabindex="0" aria-label="等腰直角三角形与半圆涂色面积附加题分步动画：连OC把大三角形分成6等份反求r方">
+  <div class="sar-head">
+    <div class="sar-stat"><span>四边形 CDOE 占 △ABC</span><strong data-p1>—</strong></div>
+    <div class="sar-stat"><span>S△ABC ＝ r²</span><strong data-p2>—</strong></div>
+    <div class="sar-stat"><span>半圆面积（r²=31.5）</span><strong data-p3>—</strong></div>
+    <div class="sar-stat sar-stat-accent"><span>涂色面积</span><strong data-pt>—</strong></div>
+  </div>
+
+  <div class="sar-body">
+    <div class="sar-stage">
+      <svg viewBox="70 -22 580 446" role="img" aria-label="以AB为直径的半圆，等腰直角三角形ABC顶点C在半圆上，O为圆心，D和E按三等分点分割，用四边形CDOE面积21反求r的平方">
+        <!-- 半圆与两侧涂色 -->
+        <path d={semi} fill="#dbeafe" opacity="0.55"/>
+        <path d={segL} fill="#3b82f6" fill-opacity="0.45" data-sh-l/>
+        <path d={segR} fill="#3b82f6" fill-opacity="0.45" data-sh-r/>
+        <path d={semi} fill="none" stroke="#334155" stroke-width="2.8" stroke-linejoin="round"/>
+
+        <!-- 被拎出的大三角形 ABC（内含 6 个等面积小块） -->
+        <g data-tri-g transform="translate(0 0)">
+          <path d={tri} fill="#ffffff"/>
+
+          <g data-g-two opacity="0">
+            <path d={u1} fill="#dbeafe" stroke="#60a5fa" stroke-width="1.4"/>
+            <path d={u6} fill="#dbeafe" stroke="#60a5fa" stroke-width="1.4"/>
+          </g>
+          <g data-g-four opacity="0">
+            <path d={u2} fill="#fdba74" stroke="#f97316" stroke-width="1.4"/>
+            <path d={u3} fill="#fdba74" stroke="#f97316" stroke-width="1.4"/>
+            <path d={u4} fill="#fdba74" stroke="#f97316" stroke-width="1.4"/>
+            <path d={u5} fill="#fdba74" stroke="#f97316" stroke-width="1.4"/>
+          </g>
+
+          <!-- 内部分割线：OD、OP2、OQ、OE 与中线 OC -->
+          <g data-g-units opacity="0">
+            <line x1="360" y1="330" x2="260" y2="280" stroke="#9a3412" stroke-width="1.8"/>
+            <line x1="360" y1="330" x2="310" y2="230" stroke="#9a3412" stroke-width="1.8" stroke-dasharray="5 4"/>
+            <line x1="360" y1="330" x2="410" y2="230" stroke="#9a3412" stroke-width="1.8" stroke-dasharray="5 4"/>
+            <line x1="360" y1="330" x2="460" y2="280" stroke="#9a3412" stroke-width="1.8"/>
+          </g>
+
+          <!-- 四边形轮廓加亮 -->
+          <path d={quad} fill="none" stroke="#ea580c" stroke-width="2.8" stroke-linejoin="round" data-quad-line opacity="0"/>
+
+          <!-- 原图已给的 DO、OE 线 -->
+          <path d="M260 280 L360 330 L460 280" fill="none" stroke="#334155" stroke-width="2" data-doe-line/>
+
+          <!-- 中线 OC -->
+          <line x1="360" y1="330" x2="360" y2="180" stroke="#7c3aed" stroke-width="2.8" stroke-dasharray="8 5" data-oc-line opacity="0"/>
+          <path d="M360 312 L378 312 L378 330" fill="none" stroke="#7c3aed" stroke-width="2" data-oc-mark opacity="0"/>
+
+          <path d={tri} fill="none" stroke="#334155" stroke-width="2.8" stroke-linejoin="round"/>
+
+          <!-- 直角在 C 标记 -->
+          <path d="M349.4 190.6 L360 201.2 L370.6 190.6" fill="none" stroke="#475569" stroke-width="1.8"/>
+
+          <!-- 份数 / 面积小标签 -->
+          <g data-g-u-labels opacity="0" class="sar-u-label">
+            <text x="276" y="318" text-anchor="middle" data-ul="1">1份</text>
+            <text x="308" y="282" text-anchor="middle" data-ul="2">2份</text>
+            <text x="412" y="282" text-anchor="middle" data-ul="3">2份</text>
+            <text x="444" y="318" text-anchor="middle" data-ul="4">1份</text>
+          </g>
+
+          <text x="360" y="274" text-anchor="middle" class="sar-tri-area" data-tri-area opacity="0">31.5</text>
+          <text x="360" y="164" text-anchor="middle" class="sar-letter">C</text>
+          <text x="242" y="272" text-anchor="middle" class="sar-letter" data-de-letter>D</text>
+          <text x="480" y="272" text-anchor="middle" class="sar-letter" data-de-letter>E</text>
+        </g>
+
+        <circle cx="360" cy="330" r="4.5" fill="#172033"/>
+        <text class="sar-letter" x="352" y="358">O</text>
+        <text class="sar-letter" x="190" y="338">A</text>
+        <text class="sar-letter" x="526" y="338">B</text>
+
+        <g data-g-r-label opacity="0">
+          <text x="370" y="248" class="sar-r-text">r</text>
+          <text x="300" y="394" text-anchor="middle" class="sar-dim-t">AB = 2r（O 是中点）</text>
+        </g>
+
+        <!-- 四边形 21 cm² 标注 -->
+        <g data-g-q21 opacity="0">
+          <rect x="514" y="176" width="126" height="44" rx="9" fill="#fff7ed" stroke="#fb923c"/>
+          <text x="577" y="195" text-anchor="middle" class="q21-t1">四边形 CDOE</text>
+          <text x="577" y="213" text-anchor="middle" class="q21-t2">＝ 21 cm²</text>
+        </g>
+      </svg>
+    </div>
+
+    <aside class="sar-board" aria-label="份数法拆解看板">
+      <div class="sar-board-title">为什么能反求 r²</div>
+      <div class="sar-item" data-i="1">
+        <span class="sar-k">① 直角在 C，OC 是斜边上的高</span>
+        <p>OA＝OB＝OC＝r 且 OC⊥AB：<br><b>S△ABC ＝ 2r×r÷2 ＝ r²</b>（求涂色只需 r²，不用开根号）。</p>
+      </div>
+      <div class="sar-item" data-i="2">
+        <span class="sar-k">② 按已知比分段，切成 6 等份</span>
+        <p>AD＝½CD → AD:DC＝1:2；BC＝3BE → BE:EC＝1:2。D、E 加上另外两个三等分点把两边各分 3 段，连到 O 后：<strong>6 个小三角形等底同高，面积相等</strong>。</p>
+      </div>
+      <div class="sar-item" data-i="3">
+        <span class="sar-k">③ 数份数，由 21 反推</span>
+        <p>橙色四边形占左边 2 份＋右边 2 份＝<strong>4 份</strong>，对应 21 cm²：<br>每份 21÷4＝<b>5.25</b>，6 份＝<b>31.5 cm²</b>＝r²。</p>
+      </div>
+      <div class="sar-item" data-i="4">
+        <span class="sar-k">④ 半圆减三角形</span>
+        <p>S半圆＝3.14×31.5÷2＝<b>49.455 cm²</b><br>涂色＝半圆 − △ABC。</p>
+      </div>
+      <div class="sar-final" data-final-box>
+        <span>S涂色 ＝ 49.455 − 31.5</span>
+        <strong>＝ 17.955 cm²</strong>
+      </div>
+    </aside>
+  </div>
+
+  <p class="sar-caption" data-caption aria-live="polite"></p>
+
+  <div class="player-controls">
+    <button class="btn btn-sm btn-primary" type="button" data-prev disabled>← 上一步</button>
+    <button class="btn btn-sm btn-primary" type="button" data-play>▶ 播放</button>
+    <button class="btn btn-sm btn-primary" type="button" data-next>下一步 →</button>
+    <button class="btn btn-sm btn-primary" type="button" data-reset>重置</button>
+    <span class="player-progress" data-progress>第 1 步 / 共 6 步</span>
+    <span class="player-dots" data-dots></span>
+  </div>
+</div>
+
+<style>
+.sar-player{margin-top:6px;outline:none}
+.sar-player:focus-visible{outline:2px solid var(--primary);outline-offset:4px;border-radius:12px}
+.sar-head{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.sar-stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:1px;min-width:0}
+.sar-stat span{font-size:11px;color:var(--muted);font-weight:650}
+.sar-stat strong{font-size:15px;font-weight:800;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.sar-stat-accent{background:var(--primary-50);border-color:var(--primary-100)}
+.sar-stat-accent strong{color:var(--primary-600)}
+.sar-body{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(255px,1fr);gap:14px;align-items:stretch}
+.sar-stage{background:linear-gradient(180deg,#fbfdff,#f6f9ff);border:1px solid var(--line);border-radius:14px;padding:4px 8px;overflow:hidden;display:flex;align-items:center}
+.sar-stage svg{display:block;width:100%;height:auto;max-height:440px;margin:0 auto}
+.sar-letter{font-family:var(--font-sans);font-size:14.5px;font-weight:800;fill:#172033;paint-order:stroke;stroke:#fff;stroke-width:4px}
+.sar-r-text{font-family:var(--font-sans);font-size:14px;font-weight:850;fill:#6d28d9;paint-order:stroke;stroke:#fff;stroke-width:3px}
+.sar-dim-t{font-family:var(--font-sans);font-size:12.5px;font-weight:750;fill:#475569}
+.sar-u-label text{font-family:var(--font-sans);font-size:13px;font-weight:850;fill:#7c2d12;paint-order:stroke;stroke:#fff7ed;stroke-width:4px}
+.sar-tri-area{font-family:var(--font-sans);font-size:20px;font-weight:850;fill:#92400e}
+.q21-t1{font-family:var(--font-sans);font-size:11.5px;font-weight:800;fill:#9a3412}
+.q21-t2{font-family:var(--font-sans);font-size:12.5px;font-weight:850;fill:#ea580c}
+.sar-board{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:11px;display:flex;flex-direction:column;gap:7px}
+.sar-board-title{font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.06em}
+.sar-item{border:1px solid var(--line);border-radius:10px;padding:7px 9px;background:#fbfcfe;opacity:.4;transition:all .25s}
+.sar-item.is-on{opacity:1;background:#fff;border-color:#bfdbfe}
+.sar-k{display:block;font-size:11.5px;font-weight:800;color:var(--muted);margin-bottom:2px}
+.sar-item p{margin:0;font-size:12px;line-height:1.55;color:var(--ink-2)}
+.sar-item b{color:var(--primary-600)}
+.sar-final{margin-top:auto;border-radius:11px;padding:9px 11px;background:#f1f5f9;color:var(--muted);opacity:.4;transition:all .3s}
+.sar-final.is-on{opacity:1;background:var(--primary-50);border:1px solid #bfdbfe;color:var(--primary-600)}
+.sar-final span{font-size:11.5px;font-weight:700}
+.sar-final strong{display:block;font-size:19px;font-weight:850;margin-top:2px;font-variant-numeric:tabular-nums}
+.sar-caption{font-size:14px;line-height:1.75;color:var(--ink-2);margin-top:12px;min-height:50px}
+.sar-caption strong{color:var(--primary-600)}
+@media (max-width:960px){.sar-body{grid-template-columns:1fr}.sar-head{grid-template-columns:repeat(2,1fr)}.player-dots{display:none}}
+</style>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector('[data-sar-player]');
+    if (!root) return;
+    const $ = (sel) => root.querySelector(sel);
+    const $$ = (sel) => [...root.querySelectorAll(sel)];
+    const base = { oc: 0, rLab: 0, units: 0, twoOp: 0, fourOp: 0, uLabels: 0, quadLine: 0, q21: 0.8, lift: 0, triArea: 0, shadeOp: 0.35, deLetters: 1 };
+    const steps = [
+      { ...base, html: '<strong>第 1 步 · 原题信息</strong>：AB 是半圆直径（长 2r），O 是圆心；C 在半圆弧上，△ABC 是等腰直角三角形（直角就在 C）。D 在 AC 上且 AD＝½CD，E 在 BC 上且 BC＝3BE，四边形 CDOE 面积＝21 cm²。' },
+      { ...base, oc: 1, rLab: 1, shadeOp: 0.6, html: '<strong>第 2 步 · 连 OC，写出 r² 的意义</strong>：O 是斜边 AB 中点，等腰直角三角形斜边上的中线 OC⊥AB 且 OC＝r。所以 S△ABC＝AB×OC÷2＝2r×r÷2＝<strong>r²</strong>。涂色＝半圆 − △ABC，而求半圆也只需要 r²，<strong>不必算出 r 是多少</strong>！' },
+      { ...base, oc: 1, rLab: 1, units: 1, twoOp: 0.7, fourOp: 0.55, deLetters: 1, html: '<strong>第 3 步 · 把大三角形切成 6 个一样大的小块</strong>：AD:DC＝1:2，所以 D 是 AC 的三等分点；BC＝3BE → BE:EC＝1:2，E 也是 BC 的三等分点。再找出另两个三等分点，全部连向圆心 O：这些三角形共用顶点 O，底在同一直线上且<strong>底边相等、高相同，面积全相等</strong>！左半边 3 份、右半边 3 份，一共 <strong>6 份</strong>。' },
+      { ...base, oc: 0.5, rLab: 0, units: 1, twoOp: 1, fourOp: 1, uLabels: 1, quadLine: 1, q21: 1, deLetters: 1, p1v: '2/3（4份）', html: '<strong>第 4 步 · 四边形 CDOE 占了 4 份</strong>：左边 △CDO 盖住左边 3 份中的 <strong>2 份</strong>，右边 △CEO 也盖住右边 3 份中的 <strong>2 份</strong>（橙色部分），剩下靠 A、B 的两小块各占 1 份（蓝色）。四边形 CDOE＝4 份＝大三角形的 4/6＝<strong>2/3</strong>，它的面积是 21 cm²。' },
+      { ...base, oc: 0.4, units: 1, twoOp: 0.85, fourOp: 1, uLabels: 2, quadLine: 1, q21: 1, deLetters: 0.7, p1v: '2/3（4份）', p2v: '31.5 cm²', html: '<strong>第 5 步 · 由 4 份＝21 反推 6 份（r²）</strong>：4 份是 21 cm² → 1 份＝21÷4＝5.25 cm²，2 份就是 10.5 cm²（图上两组橙色各标了 10.5）。整个 △ABC 共 6 份：S△ABC＝21÷4×6＝<strong>31.5 cm²</strong>（也就是 21÷2/3＝31.5）。因此 <strong>r²＝31.5</strong>！' },
+      { ...base, oc: 0, units: 0, twoOp: 0, fourOp: 0, uLabels: 0, quadLine: 0, q21: 0, lift: 1, triArea: 1, shadeOp: 1, deLetters: 0, p1v: '2/3（4份）', p2v: '31.5 cm²', p3v: '49.455 cm²', ptv: '17.955 cm²', html: '<strong>第 6 步 · 挖去 △ABC，求半圆减三角形</strong>：半圆面积＝3.14×r²÷2＝3.14×31.5÷2＝<strong>49.455 cm²</strong>。把面积为 31.5 的 △ABC 拿走后，两侧涂色＝49.455 − 31.5＝<strong>17.955 cm²</strong>。' },
+    ];
+    const keys = ['oc', 'rLab', 'units', 'twoOp', 'fourOp', 'uLabels', 'quadLine', 'q21', 'lift', 'triArea', 'shadeOp', 'deLetters'];
+    const init = {};
+    keys.forEach((k) => { init[k] = base[k]; });
+    let cur = { ...init }, step = 0, raf = null, playTimer = null, playing = false, lastAnimMs = 0;
+    const totalSteps = steps.length;
+
+    const dots = $('[data-dots]');
+    steps.forEach((_, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'player-dot'; b.setAttribute('aria-label', `第 ${i + 1} 步`);
+      b.addEventListener('click', () => { stopPlay(); go(i); });
+      dots.appendChild(b);
+    });
+    const dotEls = [...dots.children];
+
+    function render(s) {
+      $('[data-oc-line]').style.opacity = s.oc;
+      $('[data-oc-mark]').style.opacity = s.oc;
+      $('[data-g-r-label]').style.opacity = s.rLab;
+      $('[data-g-units]').style.opacity = s.units;
+      $('[data-g-two]').style.opacity = s.twoOp * s.units;
+      $('[data-g-four]').style.opacity = s.fourOp * s.units;
+      $('[data-g-u-labels]').style.opacity = s.uLabels > 0 ? 1 : 0;
+      $('[data-quad-line]').style.opacity = s.quadLine;
+      $('[data-g-q21]').style.opacity = s.q21;
+      $('[data-tri-g]').setAttribute('transform', `translate(0 ${-162 * s.lift})`);
+      $('[data-tri-area]').style.opacity = s.triArea;
+      $('[data-sh-l]').style.opacity = s.shadeOp;
+      $('[data-sh-r]').style.opacity = s.shadeOp;
+      $$('[data-de-letter]').forEach((el) => { el.style.opacity = s.deLetters; });
+    }
+
+    function cancelAnim() { if (raf) { cancelAnimationFrame(raf); raf = null; } }
+    function animateTo(target, duration) {
+      cancelAnim();
+      const from = { ...cur };
+      let same = true;
+      keys.forEach((k) => { if (Math.abs(target[k] - from[k]) > 0.001) same = false; });
+      if (duration <= 0 || same) { cur = { ...target }; render(cur); lastAnimMs = 0; return; }
+      const start = performance.now();
+      lastAnimMs = duration;
+      function frame(now) {
+        const t = Math.min(1, (now - start) / duration);
+        const e = t * t * (3 - 2 * t);
+        const next = {};
+        keys.forEach((k) => { next[k] = from[k] + (target[k] - from[k]) * e; });
+        cur = next;
+        render(cur);
+        if (t < 1) raf = requestAnimationFrame(frame);
+        else { raf = null; cur = { ...target }; render(cur); }
+      }
+      raf = requestAnimationFrame(frame);
+    }
+
+    function paintStep() {
+      const s = steps[step];
+      $('[data-caption]').innerHTML = s.html;
+      $('[data-p1]').textContent = s.p1v || '—';
+      $('[data-p2]').textContent = s.p2v || '—';
+      $('[data-p3]').textContent = s.p3v || '—';
+      $('[data-pt]').textContent = s.ptv || '—';
+      const ul = $('[data-g-u-labels]');
+      if (s.uLabels === 2) {
+        ul.querySelector('[data-ul="1"]').textContent = '5.25';
+        ul.querySelector('[data-ul="2"]').textContent = '10.5';
+        ul.querySelector('[data-ul="3"]').textContent = '10.5';
+        ul.querySelector('[data-ul="4"]').textContent = '5.25';
+      } else {
+        ul.querySelector('[data-ul="1"]').textContent = '1份';
+        ul.querySelector('[data-ul="2"]').textContent = '2份';
+        ul.querySelector('[data-ul="3"]').textContent = '2份';
+        ul.querySelector('[data-ul="4"]').textContent = '1份';
+      }
+      $('[data-i="1"]').classList.toggle('is-on', step >= 1);
+      $('[data-i="2"]').classList.toggle('is-on', step >= 2);
+      $('[data-i="3"]').classList.toggle('is-on', step >= 3);
+      $('[data-i="4"]').classList.toggle('is-on', step >= 4);
+      $('[data-final-box]').classList.toggle('is-on', step === totalSteps - 1);
+      $('[data-progress]').textContent = `第 ${step + 1} 步 / 共 ${totalSteps} 步`;
+      $('[data-prev]').disabled = step === 0;
+      $('[data-next]').disabled = step === totalSteps - 1;
+      $('[data-next]').textContent = step === totalSteps - 1 ? '已讲完' : '下一步 →';
+      dotEls.forEach((d, i) => d.setAttribute('aria-current', i === step ? 'true' : 'false'));
+    }
+
+    function go(n) {
+      step = Math.max(0, Math.min(totalSteps - 1, n));
+      paintStep();
+      const s = steps[step];
+      const target = {};
+      keys.forEach((k) => { target[k] = s[k]; });
+      const dur = Math.abs(target.lift - cur.lift) > 0.01 ? 2300 : 1250;
+      animateTo(target, dur);
+      if (playing && step === totalSteps - 1) {
+        setTimeout(() => { if (playing && step === totalSteps - 1) stopPlay(); }, dur + 1200);
+      }
+    }
+    function stopPlay() {
+      playing = false;
+      if (playTimer) { clearTimeout(playTimer); playTimer = null; }
+      $('[data-play]').textContent = '▶ 播放';
+    }
+    function playNext() {
+      if (!playing) return;
+      if (step >= totalSteps - 1) { stopPlay(); return; }
+      go(step + 1);
+      playTimer = setTimeout(playNext, lastAnimMs + 1800);
+    }
+    function togglePlay() {
+      if (playing) { stopPlay(); return; }
+      if (step === totalSteps - 1) { cancelAnim(); cur = { ...init }; step = 0; paintStep(); render(cur); }
+      playing = true;
+      $('[data-play]').textContent = '❚❚ 暂停';
+      playNext();
+    }
+    $('[data-next]').addEventListener('click', () => { stopPlay(); go(step + 1); });
+    $('[data-prev]').addEventListener('click', () => { stopPlay(); go(step - 1); });
+    $('[data-play]').addEventListener('click', togglePlay);
+    $('[data-reset]').addEventListener('click', () => { stopPlay(); cancelAnim(); step = 0; cur = { ...init }; paintStep(); render(cur); });
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); stopPlay(); go(step + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); stopPlay(); go(step - 1); }
+      if (e.key === ' ') { e.preventDefault(); togglePlay(); }
+    });
+    paintStep();
+    render(cur);
+  })();
+</script>

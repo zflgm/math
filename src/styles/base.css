@@ -47,16 +47,23 @@ img,svg{display:block;max-width:100%}
 .site-footer .container{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
 .site-footer a{color:var(--muted)}
 
-/* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-weight:700;font-size:14px;transition:all .16s ease;white-space:nowrap}
-.btn:hover{border-color:#cbd5e1;background:var(--surface-2);text-decoration:none}
+/* buttons：两级体系，同级按钮必须完全同级 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:8px 16px;border:1px solid #c2d0e3;border-radius:10px;background:var(--surface);color:var(--ink);font-weight:700;font-size:14px;box-shadow:0 1px 2px rgba(15,23,42,.04);transition:all .16s ease;white-space:nowrap}
+.btn:hover{border-color:#9db7f5;background:var(--primary-50);color:var(--primary-600);text-decoration:none}
 .btn:active{transform:translateY(1px)}
 .btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
 .btn-primary{background:var(--primary);border-color:var(--primary);color:#fff;box-shadow:0 6px 16px -8px rgba(36,87,214,.65)}
 .btn-primary:hover{background:var(--primary-600);border-color:var(--primary-600);color:#fff}
-.btn-ghost{border-color:transparent;background:transparent}
 .btn-sm{min-height:34px;padding:5px 11px;font-size:13px;border-radius:8px}
 .btn-icon{min-width:40px;padding:8px 12px}
+
+/* 筛选 / 状态切换组：未选中白底深描边，选中蓝底白字 */
+.chip{display:inline-flex;align-items:center;gap:5px;border:1px solid #c2d0e3;background:var(--surface);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700;color:var(--ink-2);min-height:34px;white-space:nowrap;box-shadow:0 1px 2px rgba(15,23,42,.04);transition:border-color .16s,background .16s,color .16s}
+.chip:hover{border-color:#9db7f5;background:var(--primary-50);color:var(--primary-600)}
+.chip b,.chip-n{font-weight:800;color:var(--muted);margin-left:2px;font-variant-numeric:tabular-nums}
+.chip.on{background:var(--primary);border-color:var(--primary);color:#fff}
+.chip.on:hover{background:var(--primary-600);border-color:var(--primary-600);color:#fff}
+.chip.on b,.chip.on .chip-n{color:rgba(255,255,255,.85)}
 
 /* badges */
 .badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:var(--r-pill);font-size:12px;font-weight:800;line-height:1.7;white-space:nowrap}

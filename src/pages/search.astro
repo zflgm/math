@@ -30,7 +30,7 @@ const index = all.map((q) => ({
     <div class="search-box card">
       <span class="search-ico" aria-hidden="true">⌕</span>
       <input id="q" type="search" placeholder="搜索题目…" autocomplete="off" aria-label="搜索题目" />
-      <button class="btn btn-sm btn-ghost" type="button" id="clear">清空</button>
+      <button class="btn btn-sm btn-primary" type="button" id="clear">清空</button>
     </div>
 
     <div class="filters">
@@ -62,8 +62,6 @@ const index = all.map((q) => ({
 .search-box input{flex:1;border:0;outline:0;background:transparent;font-size:16px;color:var(--ink);min-width:0;padding:8px 2px}
 .filters{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;flex-wrap:wrap}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
-.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700;color:var(--ink-2);min-height:34px}
-.chip.on{background:var(--primary);border-color:var(--primary);color:#fff}
 #unit{border:1px solid var(--line);border-radius:9px;background:var(--surface);padding:7px 10px;font-size:13px;color:var(--ink-2);font-weight:650;min-height:36px}
 .count{font-size:13px;margin:16px 0 10px}
 .results{display:flex;flex-direction:column;gap:8px}

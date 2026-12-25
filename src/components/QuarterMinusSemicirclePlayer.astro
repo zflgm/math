@@ -1,0 +1,264 @@
+---
+// 图（1）：大扇形 R=4 cm（136px），空白半圆直径=4 cm（半径 68px）
+const cres1 = 'M170 104 A136 136 0 0 0 34 240 A68 68 0 0 1 170 240 Z';
+const semi1 = 'M34 240 A68 68 0 0 1 170 240 Z';
+// 图（4）：正方形边长 8 cm（176px），大扇形 R=8 cm，空白半圆直径=8 cm（半径 88px）
+const cres4 = 'M20 240 A176 176 0 0 1 196 64 A88 88 0 0 0 196 240 Z';
+const semi4 = 'M196 64 A88 88 0 0 0 196 240 Z';
+---
+<div class="qms-player" data-qms-player tabindex="0" aria-label="四分之一圆挖去空白半圆分步动画：分别求图1和图4涂色面积">
+  <div class="qms-head">
+    <div class="qms-stat"><span>图（1）大扇形（R=4）</span><strong data-s1>—</strong></div>
+    <div class="qms-stat"><span>图（1）涂色面积</span><strong data-t1>—</strong></div>
+    <div class="qms-stat"><span>图（4）大扇形（R=8）</span><strong data-s4>—</strong></div>
+    <div class="qms-stat qms-stat-accent"><span>图（4）涂色面积</span><strong data-t4>—</strong></div>
+  </div>
+
+  <div class="qms-stage">
+    <svg viewBox="0 0 900 430" role="img" aria-label="左为图1半径4厘米四分之一圆挖去直径4厘米半圆，右为图4边长8厘米正方形内四分之一圆挖去直径8厘米半圆">
+      <!-- ============ 图（1） ============ -->
+      <g transform="translate(70 18)" data-f1-g>
+        <path d="M170 240 L170 104 A136 136 0 0 0 34 240 Z" fill="#eff6ff" data-f1-sec/>
+        <path d={semi1} fill="#ffffff" data-f1-hole/>
+        <path d={cres1} fill="#93c5fd" data-f1-cres/>
+        <path d={semi1} fill="none" stroke="#ea580c" stroke-width="2.4" stroke-dasharray="6 4" data-f1-holedash opacity="0"/>
+        <path d="M170 104 A136 136 0 0 0 34 240" fill="none" stroke="#334155" stroke-width="2.8"/>
+        <path d="M170 104 L170 240 L34 240" fill="none" stroke="#334155" stroke-width="2.8" stroke-linejoin="round"/>
+        <path d="M34 240 A68 68 0 0 1 170 240" fill="none" stroke="#334155" stroke-width="2.4"/>
+        <text x="30" y="42" class="qms-fig-tag">（1）</text>
+
+        <line x1="196" y1="104" x2="196" y2="240" class="qms-dim"/>
+        <path d="M191 104 L201 104 M191 240 L201 240" class="qms-dim"/>
+        <text x="206" y="176" class="qms-dim-t">4 cm</text>
+        <line x1="34" y1="278" x2="170" y2="278" class="qms-dim"/>
+        <path d="M34 273 L34 283 M170 273 L170 283" class="qms-dim"/>
+        <text x="102" y="300" text-anchor="middle" class="qms-dim-t">直径 4 cm</text>
+
+        <g data-f1-r-tag opacity="0">
+          <rect x="52" y="196" width="100" height="24" rx="7" fill="#fff7ed" stroke="#fdba74"/>
+          <text x="102" y="213" text-anchor="middle" class="qms-hole-t">半圆 r = 2 cm</text>
+        </g>
+        <g data-f1-res opacity="0">
+          <text x="102" y="326" text-anchor="middle" class="qms-res-under">S涂色 ＝ 6.28 cm²</text>
+        </g>
+      </g>
+
+      <!-- ============ 图（4） ============ -->
+      <g transform="translate(510 18)" data-f4-g>
+        <rect x="20" y="64" width="176" height="176" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+        <path d={cres4} fill="#eff6ff" data-f4-sec/>
+        <path d={semi4} fill="#ffffff" data-f4-hole/>
+        <path d={cres4} fill="#93c5fd" data-f4-cres/>
+        <path d={semi4} fill="none" stroke="#ea580c" stroke-width="2.4" stroke-dasharray="6 4" data-f4-holedash opacity="0"/>
+        <path d="M20 240 A176 176 0 0 1 196 64" fill="none" stroke="#334155" stroke-width="3"/>
+        <path d="M20 240 L196 240 L196 64" fill="none" stroke="#334155" stroke-width="2.8" stroke-linejoin="round"/>
+        <path d="M196 64 A88 88 0 0 0 196 240" fill="none" stroke="#334155" stroke-width="2.6"/>
+        <text x="20" y="42" class="qms-fig-tag">（4）</text>
+
+        <line x1="-12" y1="64" x2="-12" y2="240" class="qms-dim"/>
+        <path d="M-17 64 L-7 64 M-17 240 L-7 240" class="qms-dim"/>
+        <text x="-22" y="156" text-anchor="end" class="qms-dim-t">8 cm</text>
+        <line x1="20" y1="278" x2="196" y2="278" class="qms-dim"/>
+        <path d="M20 273 L20 283 M196 273 L196 283" class="qms-dim"/>
+        <text x="108" y="300" text-anchor="middle" class="qms-dim-t">边长 8 cm（半圆直径）</text>
+
+        <g data-f4-r-tag opacity="0">
+          <rect x="114" y="136" width="84" height="24" rx="7" fill="#fff7ed" stroke="#fdba74"/>
+          <text x="156" y="153" text-anchor="middle" class="qms-hole-t">r = 4 cm</text>
+        </g>
+        <g data-f4-res opacity="0">
+          <text x="108" y="326" text-anchor="middle" class="qms-res-under">S涂色 ＝ 25.12 cm²</text>
+        </g>
+      </g>
+
+      <text x="450" y="374" text-anchor="middle" class="qms-bottom-t" data-bottom-t>都是「四分之一圆 － 里面挖掉的空白半圆」</text>
+    </svg>
+  </div>
+
+  <div class="qms-board" aria-label="两图算式与规律看板">
+    <div class="qms-item" data-i="1">
+      <span class="qms-k">图（1）· 大扇形减半圆</span>
+      <p>大扇形 3.14×4²÷4＝12.56；半圆 r＝2，3.14×2²÷2＝6.28。</p>
+      <b>12.56 − 6.28 ＝ 6.28 cm²</b>
+    </div>
+    <div class="qms-item" data-i="2">
+      <span class="qms-k">图（4）· 大扇形减半圆</span>
+      <p>大扇形 3.14×8²÷4＝50.24；半圆 r＝4，3.14×4²÷2＝25.12。</p>
+      <b>50.24 − 25.12 ＝ 25.12 cm²</b>
+    </div>
+    <div class="qms-item qms-rule" data-i="3">
+      <span class="qms-k">两图共有的巧规律（验算神器）</span>
+      <p>空白半圆的<strong>直径</strong>恰好是大扇形的<strong>半径 R</strong>，所以半圆半径是 R÷2：</p>
+      <p class="qms-formula-line">S半圆 ＝ π(R÷2)²÷2 ＝ ⅛πR² ＝ <strong>½ S扇形</strong><br>空白和涂色一样大，涂色正好是大扇形的一半！</p>
+    </div>
+  </div>
+
+  <p class="qms-caption" data-caption aria-live="polite"></p>
+
+  <div class="player-controls">
+    <button class="btn btn-sm btn-primary" type="button" data-prev disabled>← 上一步</button>
+    <button class="btn btn-sm btn-primary" type="button" data-play>▶ 播放</button>
+    <button class="btn btn-sm btn-primary" type="button" data-next>下一步 →</button>
+    <button class="btn btn-sm btn-primary" type="button" data-reset>重置</button>
+    <span class="player-progress" data-progress>第 1 步 / 共 6 步</span>
+    <span class="player-dots" data-dots></span>
+  </div>
+</div>
+
+<style>
+.qms-player{margin-top:6px;outline:none}
+.qms-player:focus-visible{outline:2px solid var(--primary);outline-offset:4px;border-radius:12px}
+.qms-head{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.qms-stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:1px;min-width:0}
+.qms-stat span{font-size:11px;color:var(--muted);font-weight:650}
+.qms-stat strong{font-size:15px;font-weight:800;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.qms-stat-accent{background:var(--primary-50);border-color:var(--primary-100)}
+.qms-stat-accent strong{color:var(--primary-600)}
+.qms-stage{background:linear-gradient(180deg,#fbfdff,#f6f9ff);border:1px solid var(--line);border-radius:14px;padding:4px 8px;overflow:hidden}
+.qms-stage svg{display:block;width:100%;height:auto;max-height:420px;margin:0 auto}
+.qms-fig-tag{font-family:var(--font-sans);font-size:22px;font-weight:850;fill:#172033}
+.qms-dim{stroke:#64748b;stroke-width:1.6}
+.qms-dim-t{font-family:var(--font-sans);font-size:13px;font-weight:750;fill:#475569}
+.qms-hole-t{font-family:var(--font-sans);font-size:11.5px;font-weight:800;fill:#c2410c}
+.qms-res-under{font-family:var(--font-sans);font-size:14.5px;font-weight:850;fill:#1d4ed8}
+.qms-bottom-t{font-family:var(--font-sans);font-size:13px;font-weight:700;fill:#475569}
+.qms-board{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:10px;margin-top:12px}
+.qms-item{border:1px solid var(--line);border-radius:11px;padding:9px 11px;background:#fbfcfe;opacity:.38;transition:all .25s}
+.qms-item.is-on{opacity:1;background:#fff;border-color:#bfdbfe}
+.qms-k{display:block;font-size:11.5px;font-weight:800;color:var(--muted);margin-bottom:4px}
+.qms-item p{margin:0;font-size:12px;line-height:1.6;color:var(--ink-2)}
+.qms-item b{display:block;margin-top:5px;font-size:13.5px;color:var(--primary-600)}
+.qms-rule.is-on{background:#fffbeb;border-color:#fcd34d}
+.qms-formula-line{margin-top:4px!important;color:#92400e!important}
+.qms-formula-line strong{color:#b45309}
+.qms-caption{font-size:14px;line-height:1.75;color:var(--ink-2);margin-top:12px;min-height:50px}
+.qms-caption strong{color:var(--primary-600)}
+@media (max-width:900px){.qms-board{grid-template-columns:1fr}.qms-head{grid-template-columns:repeat(2,1fr)}.player-dots{display:none}}
+</style>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector('[data-qms-player]');
+    if (!root) return;
+    const $ = (sel) => root.querySelector(sel);
+    const base = { dim1: 1, dim4: 1, sec1: 0.35, cres1: 0.85, holeDash1: 0, rTag1: 0, res1: 0, sec4: 0.35, cres4: 0.85, holeDash4: 0, rTag4: 0, res4: 0 };
+    const steps = [
+      { ...base, html: '<strong>第 1 步 · 两图同一模型</strong>：图（1）和图（4）都是“四分之一圆里挖掉一个空白半圆”。关键是别认错半径：大扇形的半径是 R，空白半圆的半径是它的<strong>一半</strong>。' },
+      { ...base, dim4: 0.3, sec1: 1, cres1: 0.45, s1v: '12.56 cm²', html: '<strong>第 2 步 · 先攻图（1）的大扇形</strong>：大扇形半径 R＝4 cm，面积＝3.14×4²÷4＝<strong>12.56 cm²</strong>。注意空白半圆的直径是 4 cm，所以半圆半径只有 2 cm！' },
+      { ...base, dim4: 0.3, sec1: 1, cres1: 1, holeDash1: 1, rTag1: 1, res1: 1, s1v: '12.56 cm²', t1v: '6.28 cm²', html: '<strong>第 3 步 · 图（1）挖掉半圆</strong>：空白半圆 r＝4÷2＝2 cm，面积＝3.14×2²÷2＝6.28 cm²。涂色＝12.56 − 6.28＝<strong>6.28 cm²</strong>——咦，涂色和半圆一样大？记住这个巧合！' },
+      { ...base, dim1: 0.3, sec1: 0.5, cres1: 0.7, res1: 1, sec4: 1, cres4: 0.45, s1v: '12.56 cm²', t1v: '6.28 cm²', s4v: '50.24 cm²', html: '<strong>第 4 步 · 再看图（4）的大扇形</strong>：正方形边长 8 cm。大扇形以右下角为圆心、边长 8 cm 为半径，面积＝3.14×8²÷4＝<strong>50.24 cm²</strong>。' },
+      { ...base, dim1: 0.3, sec1: 0.5, cres1: 0.7, res1: 1, sec4: 1, cres4: 1, holeDash4: 1, rTag4: 1, res4: 1, s1v: '12.56 cm²', t1v: '6.28 cm²', s4v: '50.24 cm²', t4v: '25.12 cm²', html: '<strong>第 5 步 · 图（4）挖掉半圆</strong>：空白半圆以正方形右边 8 cm 为直径，半径 r＝4 cm，面积＝3.14×4²÷2＝25.12 cm²。涂色＝50.24 − 25.12＝<strong>25.12 cm²</strong>。' },
+      { ...base, dim1: 1, dim4: 1, sec1: 0.8, cres1: 1, res1: 1, sec4: 0.8, cres4: 1, res4: 1, s1v: '12.56 cm²', t1v: '6.28 cm²', s4v: '50.24 cm²', t4v: '25.12 cm²', html: '<strong>第 6 步 · 为什么会有“各占一半”的规律</strong>：两图里半圆直径都等于大扇形半径 R，半圆面积＝π(R÷2)²÷2＝⅛πR²，正好是大扇形（¼πR²）的一半！所以涂色必然是剩下的一半。答：图（1）<strong>6.28 cm²</strong>，图（4）<strong>25.12 cm²</strong>。' },
+    ];
+    const keys = ['dim1', 'dim4', 'sec1', 'cres1', 'holeDash1', 'rTag1', 'res1', 'sec4', 'cres4', 'holeDash4', 'rTag4', 'res4'];
+    const init = {};
+    keys.forEach((k) => { init[k] = base[k]; });
+    let cur = { ...init }, step = 0, raf = null, playTimer = null, playing = false, lastAnimMs = 0;
+    const totalSteps = steps.length;
+
+    const dots = $('[data-dots]');
+    steps.forEach((_, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'player-dot'; b.setAttribute('aria-label', `第 ${i + 1} 步`);
+      b.addEventListener('click', () => { stopPlay(); go(i); });
+      dots.appendChild(b);
+    });
+    const dotEls = [...dots.children];
+
+    function render(s) {
+      $('[data-f1-g]').style.opacity = s.dim1;
+      $('[data-f4-g]').style.opacity = s.dim4;
+      $('[data-f1-sec]').style.opacity = s.sec1;
+      $('[data-f1-cres]').style.opacity = s.cres1;
+      $('[data-f1-holedash]').style.opacity = s.holeDash1;
+      $('[data-f1-r-tag]').style.opacity = s.rTag1;
+      $('[data-f1-res]').style.opacity = s.res1;
+      $('[data-f4-sec]').style.opacity = s.sec4;
+      $('[data-f4-cres]').style.opacity = s.cres4;
+      $('[data-f4-holedash]').style.opacity = s.holeDash4;
+      $('[data-f4-r-tag]').style.opacity = s.rTag4;
+      $('[data-f4-res]').style.opacity = s.res4;
+    }
+
+    function cancelAnim() { if (raf) { cancelAnimationFrame(raf); raf = null; } }
+    function animateTo(target, duration) {
+      cancelAnim();
+      const from = { ...cur };
+      let same = true;
+      keys.forEach((k) => { if (Math.abs(target[k] - from[k]) > 0.001) same = false; });
+      if (duration <= 0 || same) { cur = { ...target }; render(cur); lastAnimMs = 0; return; }
+      const start = performance.now();
+      lastAnimMs = duration;
+      function frame(now) {
+        const t = Math.min(1, (now - start) / duration);
+        const e = t * t * (3 - 2 * t);
+        const next = {};
+        keys.forEach((k) => { next[k] = from[k] + (target[k] - from[k]) * e; });
+        cur = next;
+        render(cur);
+        if (t < 1) raf = requestAnimationFrame(frame);
+        else { raf = null; cur = { ...target }; render(cur); }
+      }
+      raf = requestAnimationFrame(frame);
+    }
+
+    function paintStep() {
+      const s = steps[step];
+      $('[data-caption]').innerHTML = s.html;
+      $('[data-s1]').textContent = s.s1v || '—';
+      $('[data-t1]').textContent = s.t1v || '—';
+      $('[data-s4]').textContent = s.s4v || '—';
+      $('[data-t4]').textContent = s.t4v || '—';
+      $('[data-i="1"]').classList.toggle('is-on', step >= 2);
+      $('[data-i="2"]').classList.toggle('is-on', step >= 4);
+      $('[data-i="3"]').classList.toggle('is-on', step >= 5);
+      $('[data-bottom-t]').textContent = step === totalSteps - 1 ? '涂色 ＝ 大扇形的一半（两图共同规律）' : '都是「四分之一圆 － 里面挖掉的空白半圆」';
+      $('[data-progress]').textContent = `第 ${step + 1} 步 / 共 ${totalSteps} 步`;
+      $('[data-prev]').disabled = step === 0;
+      $('[data-next]').disabled = step === totalSteps - 1;
+      $('[data-next]').textContent = step === totalSteps - 1 ? '已讲完' : '下一步 →';
+      dotEls.forEach((d, i) => d.setAttribute('aria-current', i === step ? 'true' : 'false'));
+    }
+
+    function go(n) {
+      step = Math.max(0, Math.min(totalSteps - 1, n));
+      paintStep();
+      const s = steps[step];
+      const target = {};
+      keys.forEach((k) => { target[k] = s[k]; });
+      animateTo(target, 1150);
+      if (playing && step === totalSteps - 1) {
+        setTimeout(() => { if (playing && step === totalSteps - 1) stopPlay(); }, lastAnimMs + 1200);
+      }
+    }
+    function stopPlay() {
+      playing = false;
+      if (playTimer) { clearTimeout(playTimer); playTimer = null; }
+      $('[data-play]').textContent = '▶ 播放';
+    }
+    function playNext() {
+      if (!playing) return;
+      if (step >= totalSteps - 1) { stopPlay(); return; }
+      go(step + 1);
+      playTimer = setTimeout(playNext, lastAnimMs + 1700);
+    }
+    function togglePlay() {
+      if (playing) { stopPlay(); return; }
+      if (step === totalSteps - 1) { cancelAnim(); cur = { ...init }; step = 0; paintStep(); render(cur); }
+      playing = true;
+      $('[data-play]').textContent = '❚❚ 暂停';
+      playNext();
+    }
+    $('[data-next]').addEventListener('click', () => { stopPlay(); go(step + 1); });
+    $('[data-prev]').addEventListener('click', () => { stopPlay(); go(step - 1); });
+    $('[data-play]').addEventListener('click', togglePlay);
+    $('[data-reset]').addEventListener('click', () => { stopPlay(); cancelAnim(); step = 0; cur = { ...init }; paintStep(); render(cur); });
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); stopPlay(); go(step + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); stopPlay(); go(step - 1); }
+      if (e.key === ' ') { e.preventDefault(); togglePlay(); }
+    });
+    paintStep();
+    render(cur);
+  })();
+</script>

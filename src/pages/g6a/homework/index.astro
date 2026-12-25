@@ -22,14 +22,11 @@ const totalQ = sets.reduce((n, s) => n + s.count, 0);
   <div class="container hw-index">
     <nav class="breadcrumb" aria-label="面包屑">
       <a href="/">首页</a><span class="sep">/</span>
-      <a href="/g6a/">六年级上册</a><span class="sep">/</span>
       <span class="current">作业打印</span>
     </nav>
 
     <header class="hw-head">
-      <h1>作业打印</h1>
-      <p class="hw-sub">按难点专题分成 {sets.length} 套，共 {totalQ} 道题。每套一张作业单，题号与课堂讲课顺序一致；可只打印题目、只打印答案，或题目与答案一起导出。</p>
-      <p class="hw-usage"><strong>用法：</strong>第 3 轮独立完成（做完再对照解析）；第 4 轮隔天重新打印同一套，遮住上次的作答重做。学生版只印题目，家长版可附答案与解析。</p>
+      <h1>全部作业打印</h1>
     </header>
 
     {groups.map((g) => (
@@ -56,9 +53,6 @@ const totalQ = sets.reduce((n, s) => n + s.count, 0);
 .hw-index{padding-bottom:12px}
 .hw-head{padding:8px 0 6px}
 .hw-head h1{font-size:var(--fs-h1);font-weight:850;letter-spacing:-.02em;line-height:1.25}
-.hw-sub{margin-top:8px;font-size:14.5px;color:var(--muted);line-height:1.7}
-.hw-usage{margin-top:6px;font-size:13.5px;color:var(--muted);line-height:1.7}
-.hw-usage strong{color:var(--ink-2)}
 .hw-group{margin-top:22px}
 .hw-group-title{display:flex;align-items:baseline;gap:10px;font-size:17px;font-weight:800;line-height:1.4;margin-bottom:10px}
 .hw-group-title span{font-family:var(--font-mono);font-size:12px;font-weight:800;color:var(--primary-600)}

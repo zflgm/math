@@ -1,0 +1,254 @@
+---
+const A = [160, 300], D = [400, 300], O = [280, 300], B = [352, 300], C = [352, 204];
+const semi = 'M160 300 A120 120 0 0 1 400 300 Z';
+const tri = 'M160 300 L352 300 L352 204 Z';
+---
+<div class="scab-player" data-scab-player tabindex="0" aria-label="半圆挖去直角三角形分步动画：半圆面积减三角形面积">
+  <div class="scab-head">
+    <div class="scab-stat"><span>半径 r（AD=10）</span><strong data-s1>—</strong></div>
+    <div class="scab-stat"><span>半圆面积</span><strong data-s2>—</strong></div>
+    <div class="scab-stat"><span>空白 △ABC 面积</span><strong data-s3>—</strong></div>
+    <div class="scab-stat scab-stat-accent"><span>涂色面积</span><strong data-st>—</strong></div>
+  </div>
+
+  <div class="scab-body">
+    <div class="scab-stage">
+      <svg viewBox="86 12 396 396" role="img" aria-label="半圆直径AD=10cm，圆心O，AB=8cm，BC垂直AD为4cm，涂色为半圆减去三角形ABC">
+        <path d={semi} fill="#93c5fd" data-semi-fill/>
+        <path d={semi} fill="none" stroke="#334155" stroke-width="2.8" stroke-linejoin="round"/>
+
+        <!-- 拎走后的原位虚线轮廓 -->
+        <path d={tri} fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-dasharray="7 6" data-ghost opacity="0"/>
+
+        <!-- 会动的三角形 ABC（白色底把半圆盖住，拎走后蓝底自然露出） -->
+        <g data-tri-g transform="translate(0 0)">
+          <path d={tri} fill="#ffffff"/>
+          <path d={tri} fill="#fef3c7" data-tri-warm opacity="0"/>
+          <path d={tri} fill="none" stroke="#d97706" stroke-width="2.6" data-tri-border opacity="0"/>
+          <text x="252" y="276" text-anchor="middle" class="scab-tri-lab" data-tri-lab opacity="0">16 cm²</text>
+        </g>
+        <path d={tri} fill="none" stroke="#334155" stroke-width="2.8" stroke-linejoin="round" data-tri-dark/>
+        <path d="M324 300 L324 272 L352 272" class="scab-mark"/>
+
+        <!-- 底 AB=8 高 BC=4 强调 -->
+        <line x1={A[0]} y1={A[1]} x2={B[0]} y2={B[1]} stroke="#2563eb" stroke-width="5" stroke-linecap="round" data-ab-hi opacity="0"/>
+        <line x1={C[0]} y1={C[1]} x2={B[0]} y2={B[1]} stroke="#ea580c" stroke-width="5" stroke-linecap="round" data-bc-hi opacity="0"/>
+
+        <!-- 3-4-5 验证辅助线 OC -->
+        <g data-g-oc opacity="0">
+          <line x1={O[0]} y1={O[1]} x2={C[0]} y2={C[1]} stroke="#7c3aed" stroke-width="2.8" stroke-dasharray="8 5"/>
+          <circle cx={C[0]} cy={C[1]} r="5.5" fill="#7c3aed" stroke="#fff" stroke-width="2"/>
+          <rect x="300" y="250" width="44" height="22" rx="6" fill="#f5f3ff" stroke="#c4b5fd"/>
+          <text x="322" y="265" class="scab-oc-t" text-anchor="middle">5 cm</text>
+          <rect x="298" y="306" width="46" height="22" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+          <text x="321" y="322" class="scab-ob-t" text-anchor="middle">3 cm</text>
+        </g>
+
+        <circle cx={O[0]} cy={O[1]} r="4.5" fill="#172033"/>
+        <text class="scab-letter" x="274" y="326">O</text>
+        <text class="scab-letter" x="138" y="306">A</text>
+        <text class="scab-letter" x="354" y="326">B</text>
+        <text class="scab-letter" x="346" y="192">C</text>
+        <text class="scab-letter" x="408" y="306">D</text>
+
+        <line class="scab-dim" x1="160" y1="360" x2="400" y2="360"/>
+        <path class="scab-dim" d="M160 355 L160 365 M400 355 L400 365"/>
+        <text class="scab-dim-t" x="280" y="384" text-anchor="middle">AD = 10 cm</text>
+        <line class="scab-dim" x1="424" y1="204" x2="424" y2="300"/><path class="scab-dim" d="M419 204 L429 204 M419 300 L429 300"/><text class="scab-dim-t" x="434" y="256">4 cm</text>
+        <text class="scab-dim-t" x="230" y="322" text-anchor="middle" data-ab-label>AB = 8 cm</text>
+      </svg>
+    </div>
+
+    <aside class="scab-board" aria-label="半圆减三角形拆解看板">
+      <div class="scab-board-title">步骤拆解</div>
+      <div class="scab-item" data-i="1">
+        <span class="scab-k">半径</span>
+        <p>AD＝10 cm 是直径，O 是中点：r＝10÷2＝<b>5 cm</b>。</p>
+      </div>
+      <div class="scab-item" data-i="2">
+        <span class="scab-k">半圆 − 空白三角形</span>
+        <p>半圆：3.14×5²÷2＝<b>39.25 cm²</b><br>三角形：底 AB＝8、高 BC＝4 → 8×4÷2＝<b>16 cm²</b></p>
+      </div>
+      <div class="scab-item" data-i="3">
+        <span class="scab-k">顺带验证 C 在弧上（连 OC）</span>
+        <p>OB＝8−5＝3 cm，BC＝4 cm，△OBC 是直角三角形：<br>OC＝√(3²＋4²)＝√25＝<b>5 cm＝半径</b>。</p>
+      </div>
+      <div class="scab-final" data-final-box>
+        <span>S涂色 ＝ 半圆 − △ABC</span>
+        <strong>39.25 − 16 ＝ 23.25 cm²</strong>
+      </div>
+    </aside>
+  </div>
+
+  <p class="scab-caption" data-caption aria-live="polite"></p>
+
+  <div class="player-controls">
+    <button class="btn btn-sm btn-primary" type="button" data-prev disabled>← 上一步</button>
+    <button class="btn btn-sm btn-primary" type="button" data-play>▶ 播放</button>
+    <button class="btn btn-sm btn-primary" type="button" data-next>下一步 →</button>
+    <button class="btn btn-sm btn-primary" type="button" data-reset>重置</button>
+    <span class="player-progress" data-progress>第 1 步 / 共 5 步</span>
+    <span class="player-dots" data-dots></span>
+  </div>
+</div>
+
+<style>
+.scab-player{margin-top:6px;outline:none}
+.scab-player:focus-visible{outline:2px solid var(--primary);outline-offset:4px;border-radius:12px}
+.scab-head{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.scab-stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:1px;min-width:0}
+.scab-stat span{font-size:11px;color:var(--muted);font-weight:650}
+.scab-stat strong{font-size:15px;font-weight:800;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.scab-stat-accent{background:var(--primary-50);border-color:var(--primary-100)}
+.scab-stat-accent strong{color:var(--primary-600)}
+.scab-body{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(240px,1fr);gap:14px;align-items:stretch}
+.scab-stage{background:linear-gradient(180deg,#fbfdff,#f6f9ff);border:1px solid var(--line);border-radius:14px;padding:4px 8px;overflow:hidden;display:flex;align-items:center}
+.scab-stage svg{display:block;width:100%;height:auto;max-height:420px;margin:0 auto}
+.scab-mark{fill:none;stroke:#475569;stroke-width:1.8}
+.scab-oc-t{font-family:var(--font-sans);font-size:11px;font-weight:800;fill:#6d28d9}
+.scab-ob-t{font-family:var(--font-sans);font-size:11px;font-weight:800;fill:#1d4ed8}
+.scab-letter{font-family:var(--font-sans);font-size:14.5px;font-weight:800;fill:#172033;paint-order:stroke;stroke:#fff;stroke-width:4px}
+.scab-dim{stroke:#64748b;stroke-width:1.6}
+.scab-dim-t{font-family:var(--font-sans);font-size:12px;font-weight:750;fill:#475569;paint-order:stroke;stroke:#fff;stroke-width:4px}
+.scab-tri-lab{font-family:var(--font-sans);font-size:14px;font-weight:850;fill:#92400e}
+.scab-board{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.scab-board-title{font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.06em}
+.scab-item{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fbfcfe;opacity:.4;transition:all .25s}
+.scab-item.is-on{opacity:1;background:#fff;border-color:#bfdbfe}
+.scab-k{display:block;font-size:11.5px;font-weight:750;color:var(--muted);margin-bottom:3px}
+.scab-item p{margin:0;font-size:12.5px;line-height:1.65;color:var(--ink-2)}
+.scab-item b{color:var(--primary-600)}
+.scab-final{margin-top:auto;border-radius:11px;padding:10px 12px;background:#f1f5f9;color:var(--muted);opacity:.4;transition:all .3s}
+.scab-final.is-on{opacity:1;background:var(--primary-50);border:1px solid #bfdbfe;color:var(--primary-600)}
+.scab-final span{font-size:11.5px;font-weight:700}
+.scab-final strong{display:block;font-size:18px;font-weight:850;margin-top:3px;font-variant-numeric:tabular-nums}
+.scab-caption{font-size:14px;line-height:1.75;color:var(--ink-2);margin-top:12px;min-height:50px}
+.scab-caption strong{color:var(--primary-600)}
+@media (max-width:900px){.scab-body{grid-template-columns:1fr}.scab-head{grid-template-columns:repeat(2,1fr)}.player-dots{display:none}}
+</style>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector('[data-scab-player]');
+    if (!root) return;
+    const $ = (sel) => root.querySelector(sel);
+    const base = { semiFill: 0.55, warm: 0, abHi: 0, bcHi: 0, oc: 0, lift: 0, ghost: 0, triLab: 0 };
+    const steps = [
+      { ...base, html: '<strong>第 1 步 · 原题信息</strong>：AD＝10 cm 是半圆直径，AB＝8 cm，BC＝4 cm 且 BC ⊥ AD。涂色就是半圆里挖去 △ABC 剩下的部分。' },
+      { ...base, s1v: '5 cm', s2v: '39.25 cm²', html: '<strong>第 2 步 · 半径与半圆面积</strong>：圆心 O 是 AD 中点，r＝10÷2＝<strong>5 cm</strong>。半圆面积＝3.14×5²÷2＝<strong>39.25 cm²</strong>。' },
+      { ...base, warm: 1, abHi: 1, bcHi: 1, triLab: 1, s1v: '5 cm', s2v: '39.25 cm²', s3v: '16 cm²', html: '<strong>第 3 步 · 空白三角形 ABC 的面积</strong>：底 AB＝8 cm 在直径上，高就是垂直于 AD 的 BC＝4 cm（不是斜边！）。面积＝8×4÷2＝<strong>16 cm²</strong>。' },
+      { ...base, warm: 1, triLab: 1, oc: 1, s1v: '5 cm', s2v: '39.25 cm²', s3v: '16 cm²', html: '<strong>第 4 步 · 连 OC 验证一下（选学检验）</strong>：OB＝AB − AO＝8 − 5＝3 cm，BC＝4 cm，在直角三角形 OBC 里 OC＝√(3²＋4²)＝5 cm，正好等于半径——所以 C 确实在半圆弧上，图上 3、4、5 完全吻合。' },
+      { ...base, warm: 1, oc: 0, lift: 1, ghost: 1, s1v: '5 cm', s2v: '39.25 cm²', s3v: '16 cm²', stv: '23.25 cm²', html: '<strong>第 5 步 · 挖去三角形</strong>：把 △ABC 拎出半圆，剩下的蓝色区域就是涂色。S涂色＝39.25 − 16＝<strong>23.25 cm²</strong>。' },
+    ];
+    const keys = ['semiFill', 'warm', 'abHi', 'bcHi', 'oc', 'lift', 'ghost', 'triLab'];
+    const init = {};
+    keys.forEach((k) => { init[k] = base[k]; });
+    let cur = { ...init }, step = 0, raf = null, playTimer = null, playing = false, lastAnimMs = 0;
+    const totalSteps = steps.length;
+
+    const dots = $('[data-dots]');
+    steps.forEach((_, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'player-dot'; b.setAttribute('aria-label', `第 ${i + 1} 步`);
+      b.addEventListener('click', () => { stopPlay(); go(i); });
+      dots.appendChild(b);
+    });
+    const dotEls = [...dots.children];
+
+    function render(s) {
+      $('[data-semi-fill]').style.opacity = s.semiFill;
+      $('[data-tri-warm]').style.opacity = String(s.warm * 0.95);
+      $('[data-tri-border]').style.opacity = String(Math.max(s.warm, s.lift));
+      $('[data-tri-dark]').style.opacity = String(1 - s.lift);
+      $('[data-ab-hi]').style.opacity = String(s.abHi * (1 - s.lift));
+      $('[data-bc-hi]').style.opacity = String(s.bcHi * (1 - s.lift));
+      $('[data-g-oc]').style.opacity = String(s.oc * (1 - s.lift));
+      $('[data-tri-lab]').style.opacity = String(s.triLab * (1 - s.lift * 0.2));
+      $('[data-tri-g]').setAttribute('transform', `translate(0 ${-152 * s.lift})`);
+      $('[data-ghost]').style.opacity = s.ghost;
+      $('[data-ab-label]').style.opacity = String(1 - s.lift);
+    }
+
+    function cancelAnim() { if (raf) { cancelAnimationFrame(raf); raf = null; } }
+    function animateTo(target, duration) {
+      cancelAnim();
+      const from = { ...cur };
+      let same = true;
+      keys.forEach((k) => { if (Math.abs(target[k] - from[k]) > 0.001) same = false; });
+      if (duration <= 0 || same) { cur = { ...target }; render(cur); lastAnimMs = 0; return; }
+      const start = performance.now();
+      lastAnimMs = duration;
+      function frame(now) {
+        const t = Math.min(1, (now - start) / duration);
+        const e = t * t * (3 - 2 * t);
+        const next = {};
+        keys.forEach((k) => { next[k] = from[k] + (target[k] - from[k]) * e; });
+        cur = next;
+        render(cur);
+        if (t < 1) raf = requestAnimationFrame(frame);
+        else { raf = null; cur = { ...target }; render(cur); }
+      }
+      raf = requestAnimationFrame(frame);
+    }
+
+    function paintStep() {
+      const s = steps[step];
+      $('[data-caption]').innerHTML = s.html;
+      $('[data-s1]').textContent = s.s1v || '—';
+      $('[data-s2]').textContent = s.s2v || '—';
+      $('[data-s3]').textContent = s.s3v || '—';
+      $('[data-st]').textContent = s.stv || '—';
+      $('[data-i="1"]').classList.toggle('is-on', step >= 1);
+      $('[data-i="2"]').classList.toggle('is-on', step >= 2);
+      $('[data-i="3"]').classList.toggle('is-on', step >= 3);
+      $('[data-final-box]').classList.toggle('is-on', step === totalSteps - 1);
+      $('[data-progress]').textContent = `第 ${step + 1} 步 / 共 ${totalSteps} 步`;
+      $('[data-prev]').disabled = step === 0;
+      $('[data-next]').disabled = step === totalSteps - 1;
+      $('[data-next]').textContent = step === totalSteps - 1 ? '已讲完' : '下一步 →';
+      dotEls.forEach((d, i) => d.setAttribute('aria-current', i === step ? 'true' : 'false'));
+    }
+
+    function go(n) {
+      step = Math.max(0, Math.min(totalSteps - 1, n));
+      paintStep();
+      const s = steps[step];
+      const target = {};
+      keys.forEach((k) => { target[k] = s[k]; });
+      const dur = Math.abs(target.lift - cur.lift) > 0.01 ? 2300 : 1100;
+      animateTo(target, dur);
+      if (playing && step === totalSteps - 1) {
+        setTimeout(() => { if (playing && step === totalSteps - 1) stopPlay(); }, dur + 1200);
+      }
+    }
+    function stopPlay() {
+      playing = false;
+      if (playTimer) { clearTimeout(playTimer); playTimer = null; }
+      $('[data-play]').textContent = '▶ 播放';
+    }
+    function playNext() {
+      if (!playing) return;
+      if (step >= totalSteps - 1) { stopPlay(); return; }
+      go(step + 1);
+      playTimer = setTimeout(playNext, lastAnimMs + 1700);
+    }
+    function togglePlay() {
+      if (playing) { stopPlay(); return; }
+      if (step === totalSteps - 1) { cancelAnim(); cur = { ...init }; step = 0; paintStep(); render(cur); }
+      playing = true;
+      $('[data-play]').textContent = '❚❚ 暂停';
+      playNext();
+    }
+    $('[data-next]').addEventListener('click', () => { stopPlay(); go(step + 1); });
+    $('[data-prev]').addEventListener('click', () => { stopPlay(); go(step - 1); });
+    $('[data-play]').addEventListener('click', togglePlay);
+    $('[data-reset]').addEventListener('click', () => { stopPlay(); cancelAnim(); step = 0; cur = { ...init }; paintStep(); render(cur); });
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); stopPlay(); go(step + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); stopPlay(); go(step - 1); }
+      if (e.key === ' ') { e.preventDefault(); togglePlay(); }
+    });
+    paintStep();
+    render(cur);
+  })();
+</script>

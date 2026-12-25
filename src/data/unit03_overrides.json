@@ -453,6 +453,7 @@
    "title": "圆面积＝长方形面积",
    "stem": "如图，圆的面积等于长方形的面积，圆的周长是 50.24 cm。求涂色部分的面积。",
    "stemImage": "/images/questions/u3-s10-11.svg",
+   "animModel": "circle-rect-quarter",
    "clue": "由圆的周长求半径和圆面积；长方形面积等于圆面积，长方形里的空白正好是 1/4 圆，涂色就是 3/4 圆。",
    "answer": "150.72 cm²",
    "steps": [
@@ -708,6 +709,7 @@
    "stemImage": "/images/questions/u3-s03-03.svg",
    "clue": "长方形和平行四边形夹在两条平行线之间，高相等；用面积差求高：(8－6)×高＝32，求出的高就是圆的直径。",
    "answer": "200.96 cm²",
+   "animModel": "parallelogram-diff",
    "steps": [
     {
      "title": "用高表示两个图形的面积",
@@ -906,6 +908,7 @@
    "title": "半圆里藏等腰直角三角形",
    "stem": "如图，半圆的直径在底边上，O 是圆心。半圆内有一个直角在 O 的三角形，一个锐角是 45°，一条直角边长 5 cm。三角形内部是空白的，其余部分涂色。求涂色部分的面积。",
    "stemImage": "/images/questions/u3-6a03-02.svg",
+   "animModel": "semicircle-center-tri",
    "clue": "三角形的两条直角边都是从圆心 O 连到圆周上的线段，它们都是半径；一条直角边是 5 cm，半径就是 5 cm。",
    "answer": "26.75 cm²",
    "steps": [
@@ -969,41 +972,38 @@
   },
   "S03-10": {
    "title": "半圆拼三角形与割补求面积",
-   "stem": "请计算下面图（1）和图（4）中涂色部分的面积。（图（1）单位 dm，图（4）单位 cm）",
-   "stemImage": "/images/questions/u3-s03-10.svg",
+   "stem": "请计算下面图（4）中涂色部分的面积。（单位：cm）",
+   "stemImage": "/images/questions/u3-s03-10-fig4.svg",
    "animModel": "semicircle-cut",
-   "clue": "图（1）是半圆和三角形拼在一起，直接相加；图（4）里两块弓形大小相等，一块多出来、一块缺进去，正好抵消。",
-   "answer": "（1）57.12 dm²；（4）35 cm²",
+   "clue": "左边涂色＝△TLB＋一片弓形，右边涂色＝△OBR－一片弓形；两片弓形半径都是 5 cm、圆心角都是 90°，一多一缺正好抵消，不用算出弓形面积。",
+   "answer": "35 cm²",
    "steps": [
     {
-     "title": "图（1）：求半圆面积",
-     "body": "半圆的直径是 $8$ dm，半径：\n\n$$r=8\\div2=4\\ (\\text{dm})$$\n\n半圆面积：\n\n$$3.14\\times4^2\\div2=3.14\\times16\\div2=25.12\\ (\\text{dm}^2)$$"
+     "title": "把两块涂色拆开看",
+     "body": "连 $TL$、连 $OB$（两条辅助线），把左边涂色拆成“三角形 $+$ 弓形”，右边涂色看成“三角形 $-$ 弓形”：\n\n- 左边涂色 $=\\triangle TLB +$ 弓形 $TL$；\n- 右边涂色 $=\\triangle OBR -$ 弓形 $OB$。\n\n其中 $\\triangle TLB$ 的底 $LB=5$ cm、高等于 $OL=5$ cm；$\\triangle OBR$ 的底 $BR=9$ cm、高为 $5$ cm。"
     },
     {
-     "title": "图（1）：求三角形面积并相加",
-     "body": "下方倒三角形的底是 $8$ dm，高也是 $8$ dm：\n\n$$8\\times8\\div2=32\\ (\\text{dm}^2)$$\n\n涂色部分＝半圆＋三角形：\n\n$$25.12+32=57.12\\ (\\text{dm}^2)$$"
+     "title": "证明两片弓形完全一样",
+     "body": "- 弓形 $TL$ 在扇形 $TOL$ 里：圆心是 $O$，$OT=OL=5$ cm，$\\angle TOL=90^\\circ$；\n- 弓形 $OB$ 在扇形 $LOB$ 里：圆心是 $L$，$LO=LB=5$ cm，$\\angle OLB=90^\\circ$。\n\n两个扇形的半径都是 $5$ cm、圆心角都是 $90^\\circ$，所以它们完全重合，里面挖掉的直角三角形也完全相同。因此：\n\n$$\\text{弓形 }TL = \\text{弓形 }OB$$\n\n**面积相等，连具体数值都不用算。**"
     },
     {
-     "title": "图（4）：认识两块相等的弓形",
-     "body": "看图（4）：$OT=OL=5$ cm，弧 $TL$ 是以 $O$ 为圆心、半径为 $5$ cm 的 $\\frac14$ 圆弧；弧 $OB$ 是以 $L$ 为圆心、半径为 $5$ cm 的 $\\frac14$ 圆弧。\n\n一块“弓形”＝四分之一圆－等腰直角三角形：\n\n$$3.14\\times5^2\\div4-5\\times5\\div2=19.625-12.5=7.125\\ (\\text{cm}^2)$$\n\n两块弓形都由半径 $5$ cm、圆心角 $90^\\circ$ 的扇形和直角边 $5$ cm 的等腰直角三角形组成，所以面积相等，都是 $7.125$ cm²。"
+     "title": "剪下左边的弓形，转 180° 补右边",
+     "body": "取 $OL$ 的中点 $M$。以 $M$ 为旋转中心把左边的弓形 $TL$ 旋转 $180^\\circ$：\n\n点 $T$ 落到点 $B$、点 $L$ 落到点 $O$，圆弧也正好落进右边缺掉的弓形空位，**严丝合缝地把 $\\triangle OBR$ 补满**！\n\n原来左边多出来的弓形被剪掉，剩下完整的 $\\triangle TLB$。"
     },
     {
-     "title": "图（4）：割补抵消，化成两个三角形",
-     "body": "左边涂色部分＝三角形 $TLB$＋弓形 $TL$：\n\n$$\\triangle TLB=5\\times5\\div2=12.5\\ (\\text{cm}^2)$$\n\n右边涂色部分＝三角形 $OBR$－弓形 $OB$：\n\n$$\\triangle OBR=9\\times5\\div2=22.5\\ (\\text{cm}^2)$$\n\n加和减的两块弓形面积相等，正好抵消：\n\n$$12.5+22.5=35\\ (\\text{cm}^2)$$"
-    },
-    {
-     "title": "检验并作答",
-     "body": "检验：两个三角形的底分别是 $5$ cm 和 $9$ cm，高都是 $5$ cm，面积和 $12.5+22.5=35$ cm²；图（1）中 $25.12+32=57.12$ dm²。\n\n**答：图（1）涂色部分的面积是 57.12 dm²；图（4）涂色部分的面积是 35 cm²。**"
+     "title": "只剩两个三角形，直接相加",
+     "body": "割补之后，涂色部分变成两个规规矩矩的直角三角形：$\\triangle TLB$ 和 $\\triangle OBR$。\n\n- $\\triangle TLB$：底 $5$ cm、高 $5$ cm，面积 $5\\times5\\div2=12.5\\ (\\text{cm}^2)$；\n- $\\triangle OBR$：底 $9$ cm、高 $5$ cm，面积 $9\\times5\\div2=22.5\\ (\\text{cm}^2)$。\n\n$$S_{\\text{涂色}}=12.5+22.5=35\\ (\\text{cm}^2)$$\n\n**答：图（4）涂色部分的面积是 35 cm²。**"
     }
    ],
    "order": 335,
-   "solution": "**图（1）：求半圆面积**\n\n半圆的直径是 $8$ dm，半径：\n\n$$r=8\\div2=4\\ (\\text{dm})$$\n\n半圆面积：\n\n$$3.14\\times4^2\\div2=3.14\\times16\\div2=25.12\\ (\\text{dm}^2)$$\n\n**图（1）：求三角形面积并相加**\n\n下方倒三角形的底是 $8$ dm，高也是 $8$ dm：\n\n$$8\\times8\\div2=32\\ (\\text{dm}^2)$$\n\n涂色部分＝半圆＋三角形：\n\n$$25.12+32=57.12\\ (\\text{dm}^2)$$\n\n**图（4）：认识两块相等的弓形**\n\n看图（4）：$OT=OL=5$ cm，弧 $TL$ 是以 $O$ 为圆心、半径为 $5$ cm 的 $\\frac14$ 圆弧；弧 $OB$ 是以 $L$ 为圆心、半径为 $5$ cm 的 $\\frac14$ 圆弧。\n\n一块“弓形”＝四分之一圆－等腰直角三角形：\n\n$$3.14\\times5^2\\div4-5\\times5\\div2=19.625-12.5=7.125\\ (\\text{cm}^2)$$\n\n两块弓形都由半径 $5$ cm、圆心角 $90^\\circ$ 的扇形和直角边 $5$ cm 的等腰直角三角形组成，所以面积相等，都是 $7.125$ cm²。\n\n**图（4）：割补抵消，化成两个三角形**\n\n左边涂色部分＝三角形 $TLB$＋弓形 $TL$：\n\n$$\\triangle TLB=5\\times5\\div2=12.5\\ (\\text{cm}^2)$$\n\n右边涂色部分＝三角形 $OBR$－弓形 $OB$：\n\n$$\\triangle OBR=9\\times5\\div2=22.5\\ (\\text{cm}^2)$$\n\n加和减的两块弓形面积相等，正好抵消：\n\n$$12.5+22.5=35\\ (\\text{cm}^2)$$\n\n**检验并作答**\n\n检验：两个三角形的底分别是 $5$ cm 和 $9$ cm，高都是 $5$ cm，面积和 $12.5+22.5=35$ cm²；图（1）中 $25.12+32=57.12$ dm²。\n\n**答：图（1）涂色部分的面积是 57.12 dm²；图（4）涂色部分的面积是 35 cm²。**",
+   "solution": "**把两块涂色拆开看**\n\n连 $TL$、连 $OB$（两条辅助线），把左边涂色拆成“三角形 $+$ 弓形”，右边涂色看成“三角形 $-$ 弓形”：\n\n- 左边涂色 $=\\triangle TLB +$ 弓形 $TL$；\n- 右边涂色 $=\\triangle OBR -$ 弓形 $OB$。\n\n其中 $\\triangle TLB$ 的底 $LB=5$ cm、高等于 $OL=5$ cm；$\\triangle OBR$ 的底 $BR=9$ cm、高为 $5$ cm。\n\n**证明两片弓形完全一样**\n\n- 弓形 $TL$ 在扇形 $TOL$ 里：圆心是 $O$，$OT=OL=5$ cm，$\\angle TOL=90^\\circ$；\n- 弓形 $OB$ 在扇形 $LOB$ 里：圆心是 $L$，$LO=LB=5$ cm，$\\angle OLB=90^\\circ$。\n\n两个扇形的半径都是 $5$ cm、圆心角都是 $90^\\circ$，所以它们完全重合，里面挖掉的直角三角形也完全相同。因此：\n\n$$\\text{弓形 }TL = \\text{弓形 }OB$$\n\n**面积相等，连具体数值都不用算。**\n\n**剪下左边的弓形，转 180° 补右边**\n\n取 $OL$ 的中点 $M$。以 $M$ 为旋转中心把左边的弓形 $TL$ 旋转 $180^\\circ$：\n\n点 $T$ 落到点 $B$、点 $L$ 落到点 $O$，圆弧也正好落进右边缺掉的弓形空位，**严丝合缝地把 $\\triangle OBR$ 补满**！\n\n原来左边多出来的弓形被剪掉，剩下完整的 $\\triangle TLB$。\n\n**只剩两个三角形，直接相加**\n\n割补之后，涂色部分变成两个规规矩矩的直角三角形：$\\triangle TLB$ 和 $\\triangle OBR$。\n\n- $\\triangle TLB$：底 $5$ cm、高 $5$ cm，面积 $5\\times5\\div2=12.5\\ (\\text{cm}^2)$；\n- $\\triangle OBR$：底 $9$ cm、高 $5$ cm，面积 $9\\times5\\div2=22.5\\ (\\text{cm}^2)$。\n\n$$S_{\\text{涂色}}=12.5+22.5=35\\ (\\text{cm}^2)$$\n\n**答：图（4）涂色部分的面积是 35 cm²。**",
    "status": "published"
   },
   "S03-19": {
    "title": "直角三角形里的两个半圆",
    "stem": "如图，三角形 ABC 是直角三角形，∠C=90°，AC=6 dm，BC=4 dm。求图中涂色部分的面积。",
    "stemImage": "/images/questions/u3-s03-19.svg",
+   "animModel": "right-tri-semis",
    "clue": "涂色部分正好是“两个半圆面积和”比“三角形面积”多出来的部分：三角形外的两块弓形，加上中间重叠的叶形。",
    "answer": "8.41 dm²",
    "steps": [
@@ -1036,6 +1036,7 @@
    "title": "大扇形里挖掉空白半圆",
    "stem": "请计算下面图（1）和图（4）中涂色部分的面积。（单位：cm）",
    "stemImage": "/images/questions/u3-s04-06.svg",
+   "animModel": "quarter-minus-semicircle",
    "clue": "两幅图都是“四分之一圆－空白半圆”；先分别找准大扇形和空白半圆的半径。",
    "answer": "（1）6.28 cm²；（4）25.12 cm²",
    "steps": [
@@ -1098,6 +1099,7 @@
    "stemImage": "/images/questions/u3-s04-19.svg",
    "clue": "图中的弧 DB 是以 C 为圆心、3 cm 为半径的四分之一圆弧。中间空白部分既属于三角形又属于扇形：三角形＝①＋空白，扇形＝②＋空白，所以①－②＝三角形－扇形。",
    "answer": "8.75 cm²",
+   "animModel": "sector-tri-diff",
    "steps": [
     {
      "title": "求四分之一圆的面积",
@@ -1181,6 +1183,7 @@
    "title": "等腰直角三角形里的两个扇形",
    "stem": "如图，三角形 ABC 是等腰直角三角形，直角边 AB=2 cm。以顶点 A 为圆心、AB 为半径作扇形 ABD，以顶点 C 为圆心、BC 为半径作扇形 CBE。求涂色部分的面积。",
    "stemImage": "/images/questions/u3-s10-14.svg",
+   "animModel": "two-45-sectors",
    "clue": "两个扇形半径都是 2 cm，圆心角都是 45°，合起来是四分之一圆；涂色部分是两个扇形重叠的部分，用“两扇形面积和－三角形面积”来求。",
    "answer": "π－2≈1.14 cm²（π 取 3.14）",
    "steps": [
@@ -1213,6 +1216,7 @@
    "title": "半圆里挖去直角三角形",
    "stem": "如图，AD 是半圆的直径，AD=10 cm，AB=8 cm，BC=4 cm。涂色部分的面积是多少平方厘米？",
    "stemImage": "/images/questions/u3-s12-21.svg",
+   "animModel": "semicircle-cut-ab",
    "clue": "涂色部分＝半圆面积－空白三角形 ABC 的面积；三角形的高 BC 与底 AB 互相垂直。",
    "answer": "23.25 cm²",
    "steps": [
@@ -1245,6 +1249,7 @@
    "title": "附加题：等腰直角三角形与半圆涂色面积",
    "stem": "如图，三角形 ABC 是等腰直角三角形，在以 AB 边为直径的半圆中，O 为圆心，AD＝½CD，BC＝3BE，四边形 CDOE 的面积是 21 cm²。涂色部分的面积是（　）cm²。",
    "stemImage": "/images/questions/u3-s12-24.svg",
+   "animModel": "semicircle-area-ratio",
    "clue": "先连 OC，把四边形 CDOE 分成两个三角形，用等高模型由面积 21 反推出三角形 ABC 的面积（也就是 r²）；再用“半圆－三角形 ABC”求涂色面积。",
    "answer": "17.955 cm²",
    "steps": [
@@ -1279,6 +1284,7 @@
    "stemImage": "/images/questions/u3-s06-21.svg",
    "clue": "以 AB 为直径的半圆半径是 20 cm。三角形比半圆多出的面积＝涂色②－涂色①＝28 cm²，先求出三角形面积，再反求 BC。",
    "answer": "32.8 cm",
+   "animModel": "semicircle-tri-rect",
    "steps": [
     {
      "title": "求半圆的面积",

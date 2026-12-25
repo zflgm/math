@@ -29,6 +29,10 @@ export const GET: APIRoute = async () => {
     '/archive/',
     '/g6a/conclusions/',
     ...units.map((u) => `/g6a/unit-${u.id}/`),
+    ...units.flatMap((u) => [
+      `/g6a/unit-${u.id}/homework/`,
+      `/g6a/unit-${u.id}/conclusions/`,
+    ]),
     ...all.map((q) => `/g6a/q/${q.data.id.toLowerCase()}/`),
     '/en/',
     '/en/g6a/',

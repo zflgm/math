@@ -1,0 +1,256 @@
+---
+const O = [300, 300];
+const tri = 'M300 300 L193.93 193.93 L406.07 193.93 Z';
+const semi = 'M150 300 A150 150 0 0 1 450 300 Z';
+---
+<div class="sct-player" data-sct-player tabindex="0" aria-label="半圆里藏等腰直角三角形分步动画：两条直角边都是半径，半圆减三角形">
+  <div class="sct-head">
+    <div class="sct-stat"><span>圆的半径 r</span><strong data-s1>—</strong></div>
+    <div class="sct-stat"><span>半圆面积</span><strong data-s2>—</strong></div>
+    <div class="sct-stat"><span>空白三角形面积</span><strong data-s3>—</strong></div>
+    <div class="sct-stat sct-stat-accent"><span>涂色面积</span><strong data-st>—</strong></div>
+  </div>
+
+  <div class="sct-body">
+    <div class="sct-stage">
+      <svg viewBox="70 -12 460 396" role="img" aria-label="半圆内直角顶点在圆心O的等腰直角三角形，两条直角边都是半径5厘米，涂色为半圆减三角形">
+        <!-- 半圆底与涂色 -->
+        <path d={semi} fill="#93c5fd" data-semi-fill/>
+        <path d={semi} fill="none" stroke="#334155" stroke-width="2.8" stroke-linejoin="round"/>
+
+        <!-- 拎出后的原位虚线框 -->
+        <path d={tri} fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-dasharray="7 6" data-ghost opacity="0"/>
+
+        <!-- 被拎出的三角形（白→暖黄交叉淡化） -->
+        <g data-lift-g transform="translate(0 0)">
+          <path d={tri} fill="#ffffff" data-tri-white/>
+          <path d={tri} fill="#fef3c7" data-tri-warm opacity="0"/>
+          <path d={tri} fill="none" stroke="#d97706" stroke-width="2.6" data-tri-border opacity="0"/>
+          <text x="300" y="222" text-anchor="middle" class="sct-tri-lab" data-tri-area opacity="0">12.5 cm²</text>
+        </g>
+
+        <!-- 原图深色三角线（未拎出时压着边线） -->
+        <path d={tri} fill="none" stroke="#334155" stroke-width="2.8" stroke-linejoin="round" data-tri-dark/>
+
+        <!-- 直角符号与 45° 角 -->
+        <path d="M285.86 285.86 L300 271.72 L314.14 285.86" class="sct-mark" data-rt-mark/>
+        <g data-g-45 opacity="1">
+          <text x="214" y="232" class="sct-ang">45°</text>
+          <text x="366" y="232" class="sct-ang" data-45-r opacity="0">45°</text>
+        </g>
+
+        <!-- 两条半径直角边强调 -->
+        <line x1={O[0]} y1={O[1]} x2="406.07" y2="193.93" stroke="#2563eb" stroke-width="5" stroke-linecap="round" data-leg-r opacity="0"/>
+        <line x1={O[0]} y1={O[1]} x2="193.93" y2="193.93" stroke="#2563eb" stroke-width="5" stroke-linecap="round" data-leg-l opacity="0"/>
+        <text x="384" y="278" text-anchor="middle" class="sct-leg-t" data-leg-rt opacity="0">r = 5 cm</text>
+        <text x="216" y="278" text-anchor="middle" class="sct-leg-t" data-leg-lt opacity="0">r = 5 cm</text>
+
+        <!-- 扫动的半径尺 -->
+        <g data-sweep-g transform="rotate(0 300 300)" opacity="0">
+          <line x1={O[0]} y1={O[1]} x2="450" y2="300" stroke="#ea580c" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="450" cy="300" r="6" fill="#ea580c" stroke="#fff" stroke-width="2"/>
+        </g>
+
+        <circle cx={O[0]} cy={O[1]} r="4.5" fill="#172033" data-o-dot/>
+        <text class="sct-letter" x="292" y="326" data-o-label>O</text>
+      </svg>
+    </div>
+
+    <aside class="sct-board" aria-label="半圆减三角形拆解看板">
+      <div class="sct-board-title">条件转化</div>
+      <div class="sct-item" data-i="1">
+        <span class="sct-k">直角顶点在圆心 O</span>
+        <p>两条直角边的端点都在圆弧上，所以<strong>两条直角边都是半径</strong>。</p>
+        <b>r ＝ 5 cm</b>
+      </div>
+      <div class="sct-item" data-i="2">
+        <span class="sct-k">半圆面积</span>
+        <p>3.14 × 5² ÷ 2 ＝ <b>39.25 cm²</b></p>
+      </div>
+      <div class="sct-item" data-i="3">
+        <span class="sct-k">挖去的等腰直角三角形</span>
+        <p>5 × 5 ÷ 2 ＝ <b>12.5 cm²</b></p>
+      </div>
+      <div class="sct-final" data-final-box>
+        <span>S涂色 ＝ 半圆 − 三角形</span>
+        <strong>39.25 − 12.5 ＝ 26.75 cm²</strong>
+      </div>
+    </aside>
+  </div>
+
+  <p class="sct-caption" data-caption aria-live="polite"></p>
+
+  <div class="player-controls">
+    <button class="btn btn-sm btn-primary" type="button" data-prev disabled>← 上一步</button>
+    <button class="btn btn-sm btn-primary" type="button" data-play>▶ 播放</button>
+    <button class="btn btn-sm btn-primary" type="button" data-next>下一步 →</button>
+    <button class="btn btn-sm btn-primary" type="button" data-reset>重置</button>
+    <span class="player-progress" data-progress>第 1 步 / 共 5 步</span>
+    <span class="player-dots" data-dots></span>
+  </div>
+</div>
+
+<style>
+.sct-player{margin-top:6px;outline:none}
+.sct-player:focus-visible{outline:2px solid var(--primary);outline-offset:4px;border-radius:12px}
+.sct-head{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.sct-stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:1px;min-width:0}
+.sct-stat span{font-size:11px;color:var(--muted);font-weight:650}
+.sct-stat strong{font-size:15px;font-weight:800;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.sct-stat-accent{background:var(--primary-50);border-color:var(--primary-100)}
+.sct-stat-accent strong{color:var(--primary-600)}
+.sct-body{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(240px,1fr);gap:14px;align-items:stretch}
+.sct-stage{background:linear-gradient(180deg,#fbfdff,#f6f9ff);border:1px solid var(--line);border-radius:14px;padding:4px 8px;overflow:hidden;display:flex;align-items:center}
+.sct-stage svg{display:block;width:100%;height:auto;max-height:420px;margin:0 auto}
+.sct-mark{fill:none;stroke:#334155;stroke-width:2}
+.sct-ang{font-family:var(--font-sans);font-size:13px;font-weight:800;fill:#c2410c;paint-order:stroke;stroke:#fff;stroke-width:3px}
+.sct-leg-t{font-family:var(--font-sans);font-size:12.5px;font-weight:850;fill:#1d4ed8;paint-order:stroke;stroke:#fff;stroke-width:4px}
+.sct-letter{font-family:var(--font-sans);font-size:15px;font-weight:800;fill:#172033}
+.sct-tri-lab{font-family:var(--font-sans);font-size:14px;font-weight:850;fill:#92400e}
+.sct-board{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.sct-board-title{font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.06em}
+.sct-item{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fbfcfe;opacity:.4;transition:all .25s}
+.sct-item.is-on{opacity:1;background:#fff;border-color:#bfdbfe}
+.sct-k{display:block;font-size:11.5px;font-weight:750;color:var(--muted);margin-bottom:3px}
+.sct-item p{margin:0;font-size:12.5px;line-height:1.6;color:var(--ink-2)}
+.sct-item b{color:var(--primary-600);font-size:13.5px}
+.sct-final{margin-top:auto;border-radius:11px;padding:10px 12px;background:#f1f5f9;color:var(--muted);opacity:.4;transition:all .3s}
+.sct-final.is-on{opacity:1;background:var(--primary-50);border:1px solid #bfdbfe;color:var(--primary-600)}
+.sct-final span{font-size:11.5px;font-weight:700}
+.sct-final strong{display:block;font-size:17px;font-weight:850;margin-top:3px;font-variant-numeric:tabular-nums}
+.sct-caption{font-size:14px;line-height:1.75;color:var(--ink-2);margin-top:12px;min-height:50px}
+.sct-caption strong{color:var(--primary-600)}
+@media (max-width:900px){.sct-body{grid-template-columns:1fr}.sct-head{grid-template-columns:repeat(2,1fr)}.player-dots{display:none}}
+</style>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector('[data-sct-player]');
+    if (!root) return;
+    const $ = (sel) => root.querySelector(sel);
+    const base = { semiFill: 0.5, lift: 0, ghost: 0, sweepAng: 0, sweepOp: 0, legL: 0, legR: 0, legLT: 0, legRT: 0, triWarm: 0, triArea: 0, r45: 0 };
+    const steps = [
+      { ...base, html: '<strong>第 1 步 · 原题看图</strong>：O 是半圆的圆心，三角形在圆心处是直角，一个锐角是 45°，一条直角边长 5 cm。三角形内部空白，其余部分涂色。' },
+      { ...base, semiFill: 0.4, sweepOp: 1, sweepAng: -45, legR: 1, legRT: 1, html: '<strong>第 2 步 · 一条直角边就是半径</strong>：直角顶点在圆心 O，直角边另一端在圆弧上——所以它本身就是一条半径！跟着橙色半径尺转过去：OQ＝r＝5 cm。' },
+      { ...base, semiFill: 0.4, sweepOp: 1, sweepAng: -135, legR: 1, legRT: 1, legL: 1, legLT: 1, r45: 1, html: '<strong>第 3 步 · 另一条也是半径，凑齐等腰直角</strong>：左边那条直角边同样连着圆心和圆周，也是半径 5 cm。两条直角边都是 5 cm、夹角 90°（两个锐角都是 45°）。' },
+      { ...base, semiFill: 1, legL: 0, legR: 0, legLT: 0, legRT: 0, r45: 1, triWarm: 1, triArea: 1, s1v: '5 cm', s2v: '39.25 cm²', s3v: '12.5 cm²', html: '<strong>第 4 步 · 分别算面积</strong>：半圆面积 3.14×5²÷2＝<strong>39.25 cm²</strong>；空白等腰直角三角形面积 5×5÷2＝<strong>12.5 cm²</strong>。' },
+      { ...base, semiFill: 1, r45: 1, triWarm: 1, triArea: 1, lift: 1, ghost: 1, s1v: '5 cm', s2v: '39.25 cm²', s3v: '12.5 cm²', stv: '26.75 cm²', html: '<strong>第 5 步 · 把三角形从半圆里挖出去</strong>：空白三角形拎走后，剩下的蓝色区域就是全部涂色。S涂色＝39.25 − 12.5＝<strong>26.75 cm²</strong>。' },
+    ];
+    const keys = ['semiFill', 'lift', 'ghost', 'sweepAng', 'sweepOp', 'legL', 'legR', 'legLT', 'legRT', 'triWarm', 'triArea', 'r45'];
+    const init = {};
+    keys.forEach((k) => { init[k] = base[k]; });
+    let cur = { ...init }, step = 0, raf = null, playTimer = null, playing = false, lastAnimMs = 0;
+    const totalSteps = steps.length;
+
+    const dots = $('[data-dots]');
+    steps.forEach((_, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'player-dot'; b.setAttribute('aria-label', `第 ${i + 1} 步`);
+      b.addEventListener('click', () => { stopPlay(); go(i); });
+      dots.appendChild(b);
+    });
+    const dotEls = [...dots.children];
+
+    function render(s) {
+      $('[data-semi-fill]').style.opacity = s.semiFill;
+      $('[data-lift-g]').setAttribute('transform', `translate(0 ${-155 * s.lift})`);
+      $('[data-ghost]').style.opacity = s.ghost;
+      $('[data-sweep-g]').setAttribute('transform', `rotate(${s.sweepAng} 300 300)`);
+      $('[data-sweep-g]').style.opacity = s.sweepOp * (1 - s.lift);
+      $('[data-leg-r]').style.opacity = s.legR * (1 - s.lift);
+      $('[data-leg-l]').style.opacity = s.legL * (1 - s.lift);
+      $('[data-leg-rt]').style.opacity = s.legRT * (1 - s.lift);
+      $('[data-leg-lt]').style.opacity = s.legLT * (1 - s.lift);
+      $('[data-tri-white]').style.opacity = String(1 - 0.85 * s.triWarm);
+      $('[data-tri-warm]').style.opacity = s.triWarm;
+      $('[data-tri-border]').style.opacity = Math.max(s.triWarm, s.lift);
+      $('[data-tri-dark]').style.opacity = String(1 - s.lift);
+      $('[data-tri-area]').style.opacity = s.triArea;
+      $('[data-45-r]').style.opacity = s.r45;
+    }
+
+    function cancelAnim() { if (raf) { cancelAnimationFrame(raf); raf = null; } }
+    function animateTo(target, duration) {
+      cancelAnim();
+      const from = { ...cur };
+      let same = true;
+      keys.forEach((k) => { if (Math.abs(target[k] - from[k]) > 0.001) same = false; });
+      if (duration <= 0 || same) { cur = { ...target }; render(cur); lastAnimMs = 0; return; }
+      const start = performance.now();
+      lastAnimMs = duration;
+      function frame(now) {
+        const t = Math.min(1, (now - start) / duration);
+        const e = t * t * (3 - 2 * t);
+        const next = {};
+        keys.forEach((k) => { next[k] = from[k] + (target[k] - from[k]) * e; });
+        cur = next;
+        render(cur);
+        if (t < 1) raf = requestAnimationFrame(frame);
+        else { raf = null; cur = { ...target }; render(cur); }
+      }
+      raf = requestAnimationFrame(frame);
+    }
+
+    function paintStep() {
+      const s = steps[step];
+      $('[data-caption]').innerHTML = s.html;
+      $('[data-s1]').textContent = s.s1v || '—';
+      $('[data-s2]').textContent = s.s2v || '—';
+      $('[data-s3]').textContent = s.s3v || '—';
+      $('[data-st]').textContent = s.stv || '—';
+      $('[data-i="1"]').classList.toggle('is-on', step >= 1);
+      $('[data-i="2"]').classList.toggle('is-on', step >= 3);
+      $('[data-i="3"]').classList.toggle('is-on', step >= 3);
+      $('[data-final-box]').classList.toggle('is-on', step === totalSteps - 1);
+      $('[data-progress]').textContent = `第 ${step + 1} 步 / 共 ${totalSteps} 步`;
+      $('[data-prev]').disabled = step === 0;
+      $('[data-next]').disabled = step === totalSteps - 1;
+      $('[data-next]').textContent = step === totalSteps - 1 ? '已讲完' : '下一步 →';
+      dotEls.forEach((d, i) => d.setAttribute('aria-current', i === step ? 'true' : 'false'));
+    }
+
+    function go(n) {
+      step = Math.max(0, Math.min(totalSteps - 1, n));
+      paintStep();
+      const s = steps[step];
+      const target = {};
+      keys.forEach((k) => { target[k] = s[k]; });
+      let dur = 1100;
+      if (Math.abs(target.sweepAng - cur.sweepAng) > 1) dur = 1900;
+      if (Math.abs(target.lift - cur.lift) > 0.01) dur = 2400;
+      animateTo(target, dur);
+      if (playing && step === totalSteps - 1) {
+        setTimeout(() => { if (playing && step === totalSteps - 1) stopPlay(); }, dur + 1200);
+      }
+    }
+    function stopPlay() {
+      playing = false;
+      if (playTimer) { clearTimeout(playTimer); playTimer = null; }
+      $('[data-play]').textContent = '▶ 播放';
+    }
+    function playNext() {
+      if (!playing) return;
+      if (step >= totalSteps - 1) { stopPlay(); return; }
+      go(step + 1);
+      playTimer = setTimeout(playNext, lastAnimMs + 1700);
+    }
+    function togglePlay() {
+      if (playing) { stopPlay(); return; }
+      if (step === totalSteps - 1) { cancelAnim(); cur = { ...init }; step = 0; paintStep(); render(cur); }
+      playing = true;
+      $('[data-play]').textContent = '❚❚ 暂停';
+      playNext();
+    }
+    $('[data-next]').addEventListener('click', () => { stopPlay(); go(step + 1); });
+    $('[data-prev]').addEventListener('click', () => { stopPlay(); go(step - 1); });
+    $('[data-play]').addEventListener('click', togglePlay);
+    $('[data-reset]').addEventListener('click', () => { stopPlay(); cancelAnim(); step = 0; cur = { ...init }; paintStep(); render(cur); });
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); stopPlay(); go(step + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); stopPlay(); go(step - 1); }
+      if (e.key === ' ') { e.preventDefault(); togglePlay(); }
+    });
+    paintStep();
+    render(cur);
+  })();
+</script>

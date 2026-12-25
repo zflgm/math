@@ -1,0 +1,254 @@
+---
+const tri = 'M220 130 L220 330 L420 330 Z';
+const secA = 'M220 130 L220 330 A200 200 0 0 0 361.42 271.42 Z';
+const secC = 'M420 330 L220 330 A200 200 0 0 1 278.58 188.58 Z';
+const overlap = 'M220 330 A200 200 0 0 0 361.42 271.42 L278.58 188.58 A200 200 0 0 0 220 330 Z';
+---
+<div class="tso-player" data-tso-player tabindex="0" aria-label="等腰直角三角形里两个45度扇形分步动画：涂色为两扇形面积和减三角形">
+  <div class="tso-head">
+    <div class="tso-stat"><span>扇形① ABD（45°）</span><strong data-s1>—</strong></div>
+    <div class="tso-stat"><span>扇形② CBE（45°）</span><strong data-s2>—</strong></div>
+    <div class="tso-stat"><span>△ABC 面积</span><strong data-s3>—</strong></div>
+    <div class="tso-stat tso-stat-accent"><span>重叠涂色面积</span><strong data-st>—</strong></div>
+  </div>
+
+  <div class="tso-body">
+    <div class="tso-stage">
+      <svg viewBox="120 84 360 312" role="img" aria-label="等腰直角三角形ABC，角B为90度，AB=BC=2cm，以A和C为圆心半径2cm画45度扇形，重叠部分为涂色">
+        <path d={tri} fill="#ffffff"/>
+
+        <g data-g-seca opacity="0.12">
+          <path d={secA} fill="#3b82f6" data-sec-a-fill/>
+          <path d="M220 130 L220 330 A200 200 0 0 0 361.42 271.42" fill="none" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round" data-sec-a-line/>
+        </g>
+        <g data-g-secc opacity="0">
+          <path d={secC} fill="#10b981" data-sec-c-fill/>
+          <path d="M420 330 L220 330 A200 200 0 0 1 278.58 188.58" fill="none" stroke="#16a34a" stroke-width="3.2" stroke-linecap="round" data-sec-c-line/>
+        </g>
+
+        <!-- 重叠涂色（初始示意 + 最终高亮） -->
+        <path d={overlap} fill="#fb923c" data-ov-fill opacity="0.78"/>
+        <path d={overlap} fill="none" stroke="#ea580c" stroke-width="2.4" stroke-dasharray="6 4" data-ov-dash opacity="0"/>
+
+        <path d={tri} fill="none" stroke="#334155" stroke-width="2.8" stroke-linejoin="round"/>
+        <path d="M220 310 L240 310 L240 330" class="tso-mark"/>
+
+        <!-- 45° 角标 -->
+        <g data-g-45 opacity="0.35">
+          <path d="M220 164 A34 34 0 0 0 244.04 154.04" fill="none" stroke="#d97706" stroke-width="2.4"/>
+          <text x="226" y="186" class="tso-ang">45°</text>
+          <path d="M386 330 A34 34 0 0 1 395.96 305.96" fill="none" stroke="#d97706" stroke-width="2.4"/>
+          <text x="364" y="313" class="tso-ang">45°</text>
+        </g>
+
+        <g data-g-arad opacity="0">
+          <text x="204" y="236" text-anchor="end" class="tso-rad-t">r = 2</text>
+          <text x="282" y="212" class="tso-rad-t">r = 2</text>
+        </g>
+        <g data-g-crad opacity="0">
+          <text x="316" y="350" text-anchor="middle" class="tso-rad-t">r = 2</text>
+          <text x="356" y="238" class="tso-rad-t">r = 2</text>
+        </g>
+
+        <text x="282" y="249" text-anchor="middle" class="tso-ov-t" data-ov-label opacity="0.85">涂色</text>
+        <text class="tso-letter" x="210" y="120">A</text>
+        <text class="tso-letter" x="198" y="346">B</text>
+        <text class="tso-letter" x="432" y="346">C</text>
+        <text class="tso-letter" x="288" y="180" data-e-letter opacity="0">E</text>
+        <text class="tso-letter" x="376" y="276" data-d-letter opacity="0">D</text>
+
+        <text x="320" y="378" text-anchor="middle" class="tso-cap">AB = BC = 2 cm，∠B = 90°</text>
+      </svg>
+    </div>
+
+    <aside class="tso-board" aria-label="扇形容斥拆解看板">
+      <div class="tso-board-title">容斥关系拆解</div>
+      <div class="tso-item" data-i="1">
+        <span class="tso-k">底角 45° 怎么用</span>
+        <p>45° 是 360° 的 1/8。每个扇形半径都是 2 cm、圆心角都是 45°。</p>
+        <b>S扇形 ＝ 3.14×2²÷8 ＝ 1.57 cm²</b>
+      </div>
+      <div class="tso-item" data-i="2">
+        <span class="tso-k">两个扇形合在一起</span>
+        <p>都在三角形内部，合起来<strong>刚好盖满整个 △ABC</strong>；中间重叠的涂色部分被<strong>算了两次</strong>。</p>
+      </div>
+      <div class="tso-item" data-i="3">
+        <span class="tso-k">移项消掉三角形</span>
+        <p>两扇形和 ＝ △ABC ＋ 涂色</p>
+        <b>S涂色 ＝ 两扇形和 − S△ABC</b>
+      </div>
+      <div class="tso-final" data-final-box>
+        <span>1.57 ＋ 1.57 − 2</span>
+        <strong>＝ 1.14 cm²</strong>
+      </div>
+    </aside>
+  </div>
+
+  <p class="tso-caption" data-caption aria-live="polite"></p>
+
+  <div class="player-controls">
+    <button class="btn btn-sm btn-primary" type="button" data-prev disabled>← 上一步</button>
+    <button class="btn btn-sm btn-primary" type="button" data-play>▶ 播放</button>
+    <button class="btn btn-sm btn-primary" type="button" data-next>下一步 →</button>
+    <button class="btn btn-sm btn-primary" type="button" data-reset>重置</button>
+    <span class="player-progress" data-progress>第 1 步 / 共 5 步</span>
+    <span class="player-dots" data-dots></span>
+  </div>
+</div>
+
+<style>
+.tso-player{margin-top:6px;outline:none}
+.tso-player:focus-visible{outline:2px solid var(--primary);outline-offset:4px;border-radius:12px}
+.tso-head{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.tso-stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:1px;min-width:0}
+.tso-stat span{font-size:11px;color:var(--muted);font-weight:650}
+.tso-stat strong{font-size:15px;font-weight:800;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.tso-stat-accent{background:var(--primary-50);border-color:var(--primary-100)}
+.tso-stat-accent strong{color:var(--primary-600)}
+.tso-body{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(240px,1fr);gap:14px;align-items:stretch}
+.tso-stage{background:linear-gradient(180deg,#fbfdff,#f6f9ff);border:1px solid var(--line);border-radius:14px;padding:4px 8px;overflow:hidden;display:flex;align-items:center}
+.tso-stage svg{display:block;width:100%;height:auto;max-height:420px;margin:0 auto}
+.tso-mark{fill:none;stroke:#475569;stroke-width:2}
+.tso-ang{font-family:var(--font-sans);font-size:12.5px;font-weight:800;fill:#b45309}
+.tso-rad-t{font-family:var(--font-sans);font-size:11.5px;font-weight:800;fill:#1d4ed8;paint-order:stroke;stroke:#fff;stroke-width:3px}
+.tso-ov-t{font-family:var(--font-sans);font-size:13px;font-weight:850;fill:#9a3412;paint-order:stroke;stroke:#ffedd5;stroke-width:4px}
+.tso-letter{font-family:var(--font-sans);font-size:14.5px;font-weight:800;fill:#172033;paint-order:stroke;stroke:#fff;stroke-width:4px}
+.tso-cap{font-family:var(--font-sans);font-size:12px;font-weight:700;fill:#475569}
+.tso-board{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.tso-board-title{font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.06em}
+.tso-item{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fbfcfe;opacity:.4;transition:all .25s}
+.tso-item.is-on{opacity:1;background:#fff;border-color:#bfdbfe}
+.tso-k{display:block;font-size:11.5px;font-weight:750;color:var(--muted);margin-bottom:3px}
+.tso-item p{margin:0;font-size:12.5px;line-height:1.65;color:var(--ink-2)}
+.tso-item b{display:block;margin-top:3px;font-size:12.5px;color:var(--primary-600)}
+.tso-final{margin-top:auto;border-radius:11px;padding:10px 12px;background:#f1f5f9;color:var(--muted);opacity:.4;transition:all .3s}
+.tso-final.is-on{opacity:1;background:var(--primary-50);border:1px solid #bfdbfe;color:var(--primary-600)}
+.tso-final span{font-size:12px;font-weight:700}
+.tso-final strong{display:block;font-size:21px;font-weight:850;margin-top:2px;font-variant-numeric:tabular-nums}
+.tso-caption{font-size:14px;line-height:1.75;color:var(--ink-2);margin-top:12px;min-height:50px}
+.tso-caption strong{color:var(--primary-600)}
+@media (max-width:900px){.tso-body{grid-template-columns:1fr}.tso-head{grid-template-columns:repeat(2,1fr)}.player-dots{display:none}}
+</style>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector('[data-tso-player]');
+    if (!root) return;
+    const $ = (sel) => root.querySelector(sel);
+    const base = { secA: 0.12, secC: 0, aRad: 0, cRad: 0, a45: 0.35, ovOp: 0.78, ovDash: 0, de: 0 };
+    const steps = [
+      { ...base, a45: 1, html: '<strong>第 1 步 · 原题看角度与半径</strong>：△ABC 中 ∠B＝90°，AB＝BC＝2 cm，所以两个锐角 ∠A、∠C 都是 <strong>45°</strong>。以 A 为圆心、AB 为半径作扇形 ABD；以 C 为圆心、BC 为半径作扇形 CBE。涂色就是两扇形的<strong>重叠部分</strong>。' },
+      { ...base, a45: 1, secA: 1, aRad: 1, de: 1, ovOp: 0.55, s1v: '1.57 cm²', html: '<strong>第 2 步 · 扇形① ABD（蓝色）</strong>：圆心 A，半径 AB＝AD＝2 cm，圆心角 ∠A＝45°。45° 是 360° 的 1/8，所以 S扇形①＝3.14×2²÷8＝<strong>1.57 cm²</strong>。' },
+      { ...base, a45: 1, secA: 1, aRad: 0.7, secC: 1, cRad: 1, de: 1, ovOp: 0.45, s1v: '1.57 cm²', s2v: '1.57 cm²', html: '<strong>第 3 步 · 扇形② CBE（绿色）</strong>：圆心 C，半径 CB＝CE＝2 cm，圆心角 ∠C＝45°，面积同样是 <strong>1.57 cm²</strong>。两个扇形面积和＝1.57＋1.57＝<strong>3.14 cm²</strong>。' },
+      { ...base, a45: 1, secA: 0.28, aRad: 0, secC: 0.28, cRad: 0, de: 1, ovOp: 0.92, ovDash: 1, s1v: '1.57 cm²', s2v: '1.57 cm²', s3v: '2 cm²', html: '<strong>第 4 步 · 盖满三角形、重叠多算一次</strong>：两个扇形都在三角形里面，合起来<strong>刚好铺满整个 △ABC</strong>（面积 2×2÷2＝2 cm²）；中间重叠的涂色区被算了两次，两边只覆盖一次的浅色区只算了一次。所以：<strong>两扇形面积和 ＝ 三角形面积 ＋ 涂色面积</strong>。' },
+      { ...base, a45: 0.7, secA: 0.12, secC: 0.12, de: 1, ovOp: 1, ovDash: 1, s1v: '1.57 cm²', s2v: '1.57 cm²', s3v: '2 cm²', stv: '1.14 cm²', html: '<strong>第 5 步 · 移项求涂色</strong>：S涂色＝两扇形面积和 − △ABC＝1.57＋1.57 − 2＝3.14 − 2＝<strong>1.14 cm²</strong>（也就是 π − 2 cm²）。' },
+    ];
+    const keys = ['secA', 'secC', 'aRad', 'cRad', 'a45', 'ovOp', 'ovDash', 'de'];
+    const init = {};
+    keys.forEach((k) => { init[k] = base[k]; });
+    let cur = { ...init }, step = 0, raf = null, playTimer = null, playing = false, lastAnimMs = 0;
+    const totalSteps = steps.length;
+
+    const dots = $('[data-dots]');
+    steps.forEach((_, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'player-dot'; b.setAttribute('aria-label', `第 ${i + 1} 步`);
+      b.addEventListener('click', () => { stopPlay(); go(i); });
+      dots.appendChild(b);
+    });
+    const dotEls = [...dots.children];
+
+    function render(s) {
+      $('[data-g-seca]').style.opacity = s.secA;
+      $('[data-g-secc]').style.opacity = s.secC;
+      $('[data-g-arad]').style.opacity = s.aRad;
+      $('[data-g-crad]').style.opacity = s.cRad;
+      $('[data-g-45]').style.opacity = s.a45;
+      $('[data-ov-fill]').style.opacity = s.ovOp;
+      $('[data-ov-dash]').style.opacity = s.ovDash;
+      $('[data-e-letter]').style.opacity = s.de;
+      $('[data-d-letter]').style.opacity = s.de;
+    }
+
+    function cancelAnim() { if (raf) { cancelAnimationFrame(raf); raf = null; } }
+    function animateTo(target, duration) {
+      cancelAnim();
+      const from = { ...cur };
+      let same = true;
+      keys.forEach((k) => { if (Math.abs(target[k] - from[k]) > 0.001) same = false; });
+      if (duration <= 0 || same) { cur = { ...target }; render(cur); lastAnimMs = 0; return; }
+      const start = performance.now();
+      lastAnimMs = duration;
+      function frame(now) {
+        const t = Math.min(1, (now - start) / duration);
+        const e = t * t * (3 - 2 * t);
+        const next = {};
+        keys.forEach((k) => { next[k] = from[k] + (target[k] - from[k]) * e; });
+        cur = next;
+        render(cur);
+        if (t < 1) raf = requestAnimationFrame(frame);
+        else { raf = null; cur = { ...target }; render(cur); }
+      }
+      raf = requestAnimationFrame(frame);
+    }
+
+    function paintStep() {
+      const s = steps[step];
+      $('[data-caption]').innerHTML = s.html;
+      $('[data-s1]').textContent = s.s1v || '—';
+      $('[data-s2]').textContent = s.s2v || '—';
+      $('[data-s3]').textContent = s.s3v || '—';
+      $('[data-st]').textContent = s.stv || '—';
+      $('[data-i="1"]').classList.toggle('is-on', step >= 1);
+      $('[data-i="2"]').classList.toggle('is-on', step >= 3);
+      $('[data-i="3"]').classList.toggle('is-on', step >= 4);
+      $('[data-final-box]').classList.toggle('is-on', step === totalSteps - 1);
+      $('[data-progress]').textContent = `第 ${step + 1} 步 / 共 ${totalSteps} 步`;
+      $('[data-prev]').disabled = step === 0;
+      $('[data-next]').disabled = step === totalSteps - 1;
+      $('[data-next]').textContent = step === totalSteps - 1 ? '已讲完' : '下一步 →';
+      dotEls.forEach((d, i) => d.setAttribute('aria-current', i === step ? 'true' : 'false'));
+    }
+
+    function go(n) {
+      step = Math.max(0, Math.min(totalSteps - 1, n));
+      paintStep();
+      const s = steps[step];
+      const target = {};
+      keys.forEach((k) => { target[k] = s[k]; });
+      animateTo(target, 1350);
+      if (playing && step === totalSteps - 1) {
+        setTimeout(() => { if (playing && step === totalSteps - 1) stopPlay(); }, lastAnimMs + 1200);
+      }
+    }
+    function stopPlay() {
+      playing = false;
+      if (playTimer) { clearTimeout(playTimer); playTimer = null; }
+      $('[data-play]').textContent = '▶ 播放';
+    }
+    function playNext() {
+      if (!playing) return;
+      if (step >= totalSteps - 1) { stopPlay(); return; }
+      go(step + 1);
+      playTimer = setTimeout(playNext, lastAnimMs + 1700);
+    }
+    function togglePlay() {
+      if (playing) { stopPlay(); return; }
+      if (step === totalSteps - 1) { cancelAnim(); cur = { ...init }; step = 0; paintStep(); render(cur); }
+      playing = true;
+      $('[data-play]').textContent = '❚❚ 暂停';
+      playNext();
+    }
+    $('[data-next]').addEventListener('click', () => { stopPlay(); go(step + 1); });
+    $('[data-prev]').addEventListener('click', () => { stopPlay(); go(step - 1); });
+    $('[data-play]').addEventListener('click', togglePlay);
+    $('[data-reset]').addEventListener('click', () => { stopPlay(); cancelAnim(); step = 0; cur = { ...init }; paintStep(); render(cur); });
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); stopPlay(); go(step + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); stopPlay(); go(step - 1); }
+      if (e.key === ' ') { e.preventDefault(); togglePlay(); }
+    });
+    paintStep();
+    render(cur);
+  })();
+</script>

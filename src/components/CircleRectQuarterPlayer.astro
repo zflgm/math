@@ -1,0 +1,246 @@
+---
+const O = [190, 150];
+const R = 120;
+const rectW = +(Math.PI * R).toFixed(2); // πr = 376.99
+const rectRight = O[0] + rectW;
+const q1 = 'M190 150 L310 150 A120 120 0 0 1 190 270 Z';
+const q2 = 'M190 270 A120 120 0 0 1 70 150 L190 150 Z';
+const q3 = 'M70 150 A120 120 0 0 1 190 30 L190 150 Z';
+const q4 = 'M190 30 A120 120 0 0 1 310 150 L190 150 Z';
+const P = [380, 448];
+const dx = P[0] - O[0], dy = P[1] - O[1];
+---
+<div class="crq-player" data-crq-player tabindex="0" aria-label="圆面积等于长方形面积分步动画：拿走四分之一圆，涂色等于四分之三圆">
+  <div class="crq-head">
+    <div class="crq-stat"><span>圆的半径 r</span><strong data-s1>—</strong></div>
+    <div class="crq-stat"><span>圆面积＝长方形面积</span><strong data-s2>—</strong></div>
+    <div class="crq-stat"><span>空白（1/4 圆）</span><strong data-s3>—</strong></div>
+    <div class="crq-stat crq-stat-accent"><span>涂色面积</span><strong data-st>—</strong></div>
+  </div>
+
+  <div class="crq-stage">
+    <svg viewBox="30 8 580 600" role="img" aria-label="圆心在长方形顶点的圆与等积长方形，长方形内空白是四分之一圆，涂色等于四分之三圆">
+      <defs>
+        <marker id="crqArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 Z" fill="#2563eb"/>
+        </marker>
+      </defs>
+
+      <!-- 长方形涂色底 -->
+      <rect x={O[0]} y={O[1]} width={rectW} height={R} fill="#93c5fd"/>
+      <path d={q1} fill="#ffffff"/>
+      <path d={`M${O[0]} ${O[1]} H${rectRight} V${O[1] + R} H${O[0]} Z`} fill="none" stroke="#334155" stroke-width="2.8" stroke-linejoin="round"/>
+      <path d="M310 150 A120 120 0 0 1 190 270" fill="none" stroke="#334155" stroke-width="2.8"/>
+
+      <!-- 圆内其余部分底色与整圆轮廓 -->
+      <g data-g-circ-fill opacity="0">
+        <path d={q2} fill="#dbeafe"/>
+        <path d={q3} fill="#dbeafe"/>
+        <path d={q4} fill="#dbeafe"/>
+      </g>
+      <circle cx={O[0]} cy={O[1]} r={R} fill="none" stroke="#334155" stroke-width="2.6"/>
+
+      <!-- 空白四分之一圆强调 -->
+      <path d={q1} fill="#fef3c7" stroke="#d97706" stroke-width="2.4" data-q1-hi opacity="0"/>
+
+      <!-- 被平移搬走的三块 1/4 圆扇形（Q2、Q3、Q4 同向纯平移，在下方拼成 3/4 圆） -->
+      <g data-move-g transform={`translate(0 0)`} opacity="0">
+        <path d={q2} fill="#3b82f6" fill-opacity="0.28" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d={q3} fill="#3b82f6" fill-opacity="0.28" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d={q4} fill="#3b82f6" fill-opacity="0.28" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round"/>
+      </g>
+
+      <!-- 拼盘中心处的“缺掉的 1/4 圆”虚线轮廓与辅助线 -->
+      <g data-g-ghost opacity="0">
+        <g transform={`translate(${dx} ${dy})`}>
+          <path d={q1} fill="#fffbeb" stroke="#94a3b8" stroke-width="2.2" stroke-dasharray="7 5"/>
+        </g>
+        <text x={P[0] + 62} y={P[1] + 66} text-anchor="middle" class="crq-ghost-t">拿走的</text>
+        <text x={P[0] + 62} y={P[1] + 84} text-anchor="middle" class="crq-ghost-t">1/4 圆</text>
+      </g>
+
+      <!-- 周长亮圈与半径线 -->
+      <circle cx={O[0]} cy={O[1]} r={R} fill="none" stroke="#ea580c" stroke-width="5" data-c-ring opacity="0"/>
+      <line x1={O[0]} y1={O[1]} x2="310" y2="150" class="crq-rad" data-rad-h opacity="0"/>
+      <line x1={O[0]} y1={O[1]} x2="190" y2="270" class="crq-rad" data-rad-v opacity="0"/>
+      <circle cx={O[0]} cy={O[1]} r="4.5" fill="#172033"/>
+
+      <text class="crq-letter" x="174" y="142">O</text>
+      <g data-g-rtext opacity="0">
+        <text x="252" y="140" text-anchor="middle" class="crq-r-text">r = 8 cm</text>
+        <text x="176" y="214" text-anchor="end" class="crq-r-text">r</text>
+      </g>
+
+      <text x="450" y="118" text-anchor="middle" class="crq-top-t">长方形的长 ＝ πr（面积等于整圆）</text>
+      <g data-g-blank-label opacity="0">
+        <rect x="202" y="186" width="76" height="44" rx="7" fill="#fffbeb" stroke="#fbbf24"/>
+        <text x="240" y="204" text-anchor="middle" class="crq-b-t">空白</text>
+        <text x="240" y="222" text-anchor="middle" class="crq-b-t">1/4 圆</text>
+      </g>
+      <text x="446" y="220" text-anchor="middle" class="crq-shade-t" data-shade-label>涂色部分</text>
+      <text x={P[0]} y={P[1] - 136} text-anchor="middle" class="crq-three-t" data-three-label opacity="0">平移拼出的 3/4 圆</text>
+    </svg>
+  </div>
+
+  <p class="crq-caption" data-caption aria-live="polite"></p>
+
+  <div class="player-controls">
+    <button class="btn btn-sm btn-primary" type="button" data-prev disabled>← 上一步</button>
+    <button class="btn btn-sm btn-primary" type="button" data-play>▶ 播放</button>
+    <button class="btn btn-sm btn-primary" type="button" data-next>下一步 →</button>
+    <button class="btn btn-sm btn-primary" type="button" data-reset>重置</button>
+    <span class="player-progress" data-progress>第 1 步 / 共 6 步</span>
+    <span class="player-dots" data-dots></span>
+  </div>
+</div>
+
+<style>
+.crq-player{margin-top:6px;outline:none}
+.crq-player:focus-visible{outline:2px solid var(--primary);outline-offset:4px;border-radius:12px}
+.crq-head{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.crq-stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:1px;min-width:0}
+.crq-stat span{font-size:11px;color:var(--muted);font-weight:650}
+.crq-stat strong{font-size:15px;font-weight:800;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.crq-stat-accent{background:var(--primary-50);border-color:var(--primary-100)}
+.crq-stat-accent strong{color:var(--primary-600)}
+.crq-stage{background:linear-gradient(180deg,#fbfdff,#f6f9ff);border:1px solid var(--line);border-radius:14px;padding:4px 8px;overflow:hidden}
+.crq-stage svg{display:block;width:100%;height:auto;max-height:520px;margin:0 auto}
+.crq-moved-lab{font-family:var(--font-sans);font-size:13px;font-weight:800;fill:#1d4ed8}
+.crq-ghost-t{font-family:var(--font-sans);font-size:11.5px;font-weight:750;fill:#64748b}
+.crq-rad{stroke:#ea580c;stroke-width:4;stroke-linecap:round;stroke-dasharray:8 6}
+.crq-letter{font-family:var(--font-sans);font-size:15px;font-weight:800;fill:#172033}
+.crq-r-text{font-family:var(--font-sans);font-size:12.5px;font-weight:800;fill:#c2410c;paint-order:stroke;stroke:#fff;stroke-width:4px}
+.crq-top-t{font-family:var(--font-sans);font-size:12.5px;font-weight:750;fill:#475569}
+.crq-b-t{font-family:var(--font-sans);font-size:11.5px;font-weight:800;fill:#92400e}
+.crq-shade-t{font-family:var(--font-sans);font-size:14px;font-weight:800;fill:#1e3a8a}
+.crq-three-t{font-family:var(--font-sans);font-size:18px;font-weight:850;fill:#1d4ed8}
+.crq-caption{font-size:14px;line-height:1.75;color:var(--ink-2);margin-top:12px;min-height:50px}
+.crq-caption strong{color:var(--primary-600)}
+@media (max-width:720px){.crq-head{grid-template-columns:repeat(2,1fr)}.player-dots{display:none}}
+</style>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector('[data-crq-player]');
+    if (!root) return;
+    const $ = (sel) => root.querySelector(sel);
+    const dx = 190, dy = 298;
+    const base = { circFill: 0, q1Hi: 0, moveOp: 0, moveT: 0, ghost: 0, cRing: 0, rad: 0, rText: 0, blankLab: 0, threeLab: 0 };
+    const steps = [
+      { ...base, html: '<strong>第 1 步 · 原题信息</strong>：圆的面积＝长方形的面积；长方形的左上角顶点就是圆心 O，两条边正好沿着半径，长＝πr。已知圆周长 50.24 cm，求涂色面积。' },
+      { ...base, cRing: 1, rad: 1, rText: 1, s1v: '8 cm', html: '<strong>第 2 步 · 由周长求半径</strong>：C＝2πr，所以 r＝50.24 ÷ 3.14 ÷ 2＝16 ÷ 2＝<strong>8 cm</strong>。' },
+      { ...base, circFill: 1, s1v: '8 cm', s2v: '200.96 cm²', html: '<strong>第 3 步 · 圆面积＝长方形面积</strong>：S圆＝3.14×8²＝<strong>200.96 cm²</strong>，所以长方形面积也是 <strong>200.96 cm²</strong>（长＝πr＝3.14×8＝25.12 cm，宽＝r＝8 cm，正好 25.12×8＝200.96）。' },
+      { ...base, circFill: 1, q1Hi: 1, rad: 0.5, rText: 1, blankLab: 1, s1v: '8 cm', s2v: '200.96 cm²', s3v: '50.24 cm²', html: '<strong>第 4 步 · 认出空白是 1/4 圆</strong>：长方形沿两条互相垂直的半径伸出去，它落在圆里的部分正好是一个半径 8 cm 的<strong>四分之一圆</strong>。空白面积＝200.96 ÷ 4＝<strong>50.24 cm²</strong>。' },
+      { ...base, circFill: 1, q1Hi: 1, moveOp: 1, moveT: 1, ghost: 1, rText: 1, blankLab: 1, threeLab: 1, s1v: '8 cm', s2v: '200.96 cm²', s3v: '50.24 cm²', html: '<strong>第 5 步 · 拿走 1/4，剩下 3/4 搬走拼盘</strong>：长方形里被挖走的是那 <strong>1/4 圆</strong>；把圆上剩下的 3 个 1/4 扇形<strong>不改方向、整体平移</strong>到下方，正好拼出一个 3/4 圆——它和长方形的涂色部分一样大！' },
+      { ...base, circFill: 0.6, q1Hi: 1, moveOp: 1, moveT: 1, ghost: 1, rText: 1, blankLab: 1, threeLab: 1, s1v: '8 cm', s2v: '200.96 cm²', s3v: '50.24 cm²', stv: '150.72 cm²', html: '<strong>第 6 步 · 等积转化得答案</strong>：S涂色＝长方形面积 − 1/4 圆＝圆面积 − 1/4 圆＝<strong>3/4 圆</strong>。200.96 × 3/4＝<strong>150.72 cm²</strong>（检验：200.96 − 50.24＝150.72）。' },
+    ];
+    const keys = ['circFill', 'q1Hi', 'moveOp', 'moveT', 'ghost', 'cRing', 'rad', 'rText', 'blankLab', 'threeLab'];
+    const init = {};
+    keys.forEach((k) => { init[k] = base[k]; });
+    let cur = { ...init }, step = 0, raf = null, playTimer = null, playing = false, lastAnimMs = 0;
+    const totalSteps = steps.length;
+
+    const dots = $('[data-dots]');
+    steps.forEach((_, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'player-dot'; b.setAttribute('aria-label', `第 ${i + 1} 步`);
+      b.addEventListener('click', () => { stopPlay(); go(i); });
+      dots.appendChild(b);
+    });
+    const dotEls = [...dots.children];
+
+    function render(s) {
+      $('[data-g-circ-fill]').style.opacity = s.circFill;
+      $('[data-q1-hi]').style.opacity = s.q1Hi;
+      const g = $('[data-move-g]');
+      g.style.opacity = s.moveOp;
+      g.setAttribute('transform', `translate(${dx * s.moveT} ${dy * s.moveT})`);
+      $('[data-g-ghost]').style.opacity = s.ghost;
+      $('[data-c-ring]').style.opacity = s.cRing;
+      $('[data-rad-h]').style.opacity = s.rad;
+      $('[data-rad-v]').style.opacity = s.rad;
+      $('[data-g-rtext]').style.opacity = s.rText;
+      $('[data-g-blank-label]').style.opacity = s.blankLab;
+      $('[data-three-label]').style.opacity = s.threeLab;
+      $('[data-shade-label]').style.opacity = String(1 - 0.25 * s.q1Hi);
+    }
+
+    function cancelAnim() { if (raf) { cancelAnimationFrame(raf); raf = null; } }
+    function animateTo(target, duration) {
+      cancelAnim();
+      const from = { ...cur };
+      let same = true;
+      keys.forEach((k) => { if (Math.abs(target[k] - from[k]) > 0.001) same = false; });
+      if (duration <= 0 || same) { cur = { ...target }; render(cur); lastAnimMs = 0; return; }
+      const start = performance.now();
+      lastAnimMs = duration;
+      function frame(now) {
+        const t = Math.min(1, (now - start) / duration);
+        const e = t * t * (3 - 2 * t);
+        const next = {};
+        keys.forEach((k) => { next[k] = from[k] + (target[k] - from[k]) * e; });
+        cur = next;
+        render(cur);
+        if (t < 1) raf = requestAnimationFrame(frame);
+        else { raf = null; cur = { ...target }; render(cur); }
+      }
+      raf = requestAnimationFrame(frame);
+    }
+
+    function paintStep() {
+      const s = steps[step];
+      $('[data-caption]').innerHTML = s.html;
+      $('[data-s1]').textContent = s.s1v || '—';
+      $('[data-s2]').textContent = s.s2v || '—';
+      $('[data-s3]').textContent = s.s3v || '—';
+      $('[data-st]').textContent = s.stv || '—';
+      $('[data-progress]').textContent = `第 ${step + 1} 步 / 共 ${totalSteps} 步`;
+      $('[data-prev]').disabled = step === 0;
+      $('[data-next]').disabled = step === totalSteps - 1;
+      $('[data-next]').textContent = step === totalSteps - 1 ? '已讲完' : '下一步 →';
+      dotEls.forEach((d, i) => d.setAttribute('aria-current', i === step ? 'true' : 'false'));
+    }
+
+    function go(n) {
+      step = Math.max(0, Math.min(totalSteps - 1, n));
+      paintStep();
+      const s = steps[step];
+      const target = {};
+      keys.forEach((k) => { target[k] = s[k]; });
+      const dur = Math.abs(target.moveT - cur.moveT) > 0.01 ? 2600 : 1200;
+      animateTo(target, dur);
+      if (playing && step === totalSteps - 1) {
+        setTimeout(() => { if (playing && step === totalSteps - 1) stopPlay(); }, dur + 1200);
+      }
+    }
+    function stopPlay() {
+      playing = false;
+      if (playTimer) { clearTimeout(playTimer); playTimer = null; }
+      $('[data-play]').textContent = '▶ 播放';
+    }
+    function playNext() {
+      if (!playing) return;
+      if (step >= totalSteps - 1) { stopPlay(); return; }
+      go(step + 1);
+      playTimer = setTimeout(playNext, lastAnimMs + 1700);
+    }
+    function togglePlay() {
+      if (playing) { stopPlay(); return; }
+      if (step === totalSteps - 1) { cancelAnim(); cur = { ...init }; step = 0; paintStep(); render(cur); }
+      playing = true;
+      $('[data-play]').textContent = '❚❚ 暂停';
+      playNext();
+    }
+    $('[data-next]').addEventListener('click', () => { stopPlay(); go(step + 1); });
+    $('[data-prev]').addEventListener('click', () => { stopPlay(); go(step - 1); });
+    $('[data-play]').addEventListener('click', togglePlay);
+    $('[data-reset]').addEventListener('click', () => { stopPlay(); cancelAnim(); step = 0; cur = { ...init }; paintStep(); render(cur); });
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); stopPlay(); go(step + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); stopPlay(); go(step - 1); }
+      if (e.key === ' ') { e.preventDefault(); togglePlay(); }
+    });
+    paintStep();
+    render(cur);
+  })();
+</script>

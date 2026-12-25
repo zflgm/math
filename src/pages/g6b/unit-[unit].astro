@@ -25,15 +25,13 @@ const otherN = list.length - classicN - hardN;
   <div class="container">
     <nav class="breadcrumb" aria-label="面包屑">
       <a href="/">首页</a><span class="sep">/</span>
-      <a href="/g6b/bank/">六年级下册</a><span class="sep">/</span>
-      <span class="current">{unit.title}</span>
+      <span class="current">第 {Number(unit.id)} 单元 {unit.title}</span>
     </nav>
 
     <header class="unit-hero">
       <div>
         <span class="unit-no">第 {Number(unit.id)} 单元</span>
         <h1>{unit.title}</h1>
-        <p>{unit.description}</p>
       </div>
       <div class="unit-stats card" aria-label="本单元概况">
         <div><strong>{list.length}</strong><span>道题</span></div>
@@ -53,7 +51,7 @@ const otherN = list.length - classicN - hardN;
 
     <nav class="pager" aria-label="单元切换">
       {prevUnit ? <a class="btn" href={`/g6b/unit-${prevUnit.id}/`}>← {prevUnit.title}</a> : <span></span>}
-      <a class="btn" href="/g6b/bank/">回到题库目录</a>
+      <a class="btn" href="/g6b/bank/">全部题目目录</a>
       {nextUnit ? <a class="btn" href={`/g6b/unit-${nextUnit.id}/`}>{nextUnit.title} →</a> : <span></span>}
     </nav>
   </div>

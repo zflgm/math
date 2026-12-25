@@ -30,8 +30,7 @@ const href3d = get3dHref(q.id);
   <div class="container">
     <nav class="breadcrumb detail-breadcrumb" aria-label="面包屑">
       <a href="/">首页</a><span class="sep">/</span>
-      <a href="/g6b/bank/">六年级下册</a><span class="sep">/</span>
-      <a href={`/g6b/unit-${q.unit}/`}>{unit.title}</a><span class="sep">/</span>
+      <a href={`/g6b/unit-${q.unit}/`}>第 {Number(q.unit)} 单元 {unit.title}</a><span class="sep">/</span>
       <span class="current">本单元第 {q.order} 题</span>
     </nav>
 
@@ -66,7 +65,6 @@ const href3d = get3dHref(q.id);
               <span class="d3d-icon">3D</span>
               <span class="d3d-text">
                 <strong>3D 精讲动画</strong>
-                <span>可旋转、暂停、逐步播放 · {info3d.pages} 页 · 点击展开，就在本页看</span>
               </span>
               <span class="d3d-toggle" aria-hidden="true"></span>
             </summary>
@@ -77,7 +75,7 @@ const href3d = get3dHref(q.id);
                 title={`${q.id} ${q.title} · 3D 精讲动画`}
                 loading="lazy"
                 allowfullscreen></iframe>
-              <p class="d3d-note">演示已内嵌在本页；如需全屏或单独打开：<a href={href3d} target="_blank" rel="noopener">在新窗口打开 3D 演示 ↗</a></p>
+              <p class="d3d-note"><a href={href3d} target="_blank" rel="noopener">在新窗口打开 3D 演示 ↗</a></p>
             </div>
           </details>
         )}
@@ -169,7 +167,6 @@ const href3d = get3dHref(q.id);
 .d3d-icon{flex:none;width:42px;height:42px;border-radius:11px;background:var(--primary);color:#fff;font-weight:900;font-size:15px;display:grid;place-items:center;letter-spacing:.02em}
 .d3d-text{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
 .d3d-text strong{font-size:16px;font-weight:800}
-.d3d-text span{font-size:13px;color:var(--muted)}
 .d3d-toggle{flex:none;width:26px;height:26px;border-radius:50%;background:#fff;border:1px solid #c7d7fb;display:grid;place-items:center;transition:transform .15s}
 .d3d-toggle::before{content:"▾";font-size:13px;line-height:1;color:var(--primary-600)}
 .d3d-card[open] .d3d-toggle::before{content:"▴"}

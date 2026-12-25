@@ -27,17 +27,15 @@ const mustCount = content.vocabGroups.find((g) => g.primary)?.list.length ?? 0;
           <button class="vt-btn" type="button" data-vocab-all="cn" aria-pressed="false">遮中文</button>
           <button class="vt-btn" type="button" data-vocab-all="en" aria-pressed="false">遮英文</button>
         </div>
-        <span class="vt-hint">右侧「中 / 英」单独遮一行</span>
       </div>
       <span class="vb-live" data-vocab-status aria-live="polite">全部显示</span>
-      <button class="btn btn-sm print-page-btn vb-print" type="button" data-print>打印</button>
+      <button class="btn btn-sm btn-primary print-page-btn vb-print" type="button" data-print>打印</button>
     </div>
 
     {groups.map((g) => (
       <section class:list={['vocab-group', { 'is-primary': g.primary }]} id={g.anchor}>
         <header class="vg-head">
           <h2>{g.title}<span class="vg-count">{g.count}</span></h2>
-          <p>{g.desc}</p>
         </header>
         <ul class="vocab-list">
           {g.list.map((v, i) => (

@@ -1,0 +1,324 @@
+---
+// 第 3 单元第 26 题 S03-03：长方形比平行四边形大 32 cm²，求圆面积（比例 20px = 1cm）
+const H = 160; // 高 h（代表 16 cm）
+const top = 110, bot = 270;
+const cx = 590, cy = 190, cr = 80; // 圆心、半径（直径 160 = h）
+---
+<div class="pd-player" data-pd-player tabindex="0" aria-label="长方形比平行四边形大32分步动画：剪补比差求高得圆直径">
+  <div class="pd-head">
+    <div class="pd-stat"><span>长方形比平行四边形大</span><strong data-s1>32 cm²</strong></div>
+    <div class="pd-stat"><span>多出的窄条宽（8−6）</span><strong data-s2>—</strong></div>
+    <div class="pd-stat"><span>共同的高 h（＝圆直径）</span><strong data-s3>—</strong></div>
+    <div class="pd-stat pd-stat-accent"><span>圆的面积</span><strong data-st>—</strong></div>
+  </div>
+
+  <div class="pd-body">
+    <div class="pd-stage">
+      <svg viewBox="0 40 735 332" role="img" aria-label="两条平行线之间放长方形宽8、平行四边形底6和相切圆，剪补平行四边形后平移对齐比较，多出的窄条宽2求高">
+        <defs>
+          <marker id="pdArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 Z" fill="#ea580c"/>
+          </marker>
+          <marker id="pdDimArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 Z" fill="#64748b"/>
+          </marker>
+        </defs>
+
+        <!-- 两条平行线 -->
+        <line x1="26" y1={top} x2="712" y2={top} class="pd-parallel"/>
+        <line x1="26" y1={bot} x2="712" y2={bot} class="pd-parallel"/>
+
+        <!-- 长方形 8 × h -->
+        <rect x="70" y={top} width="160" height={H} fill="#dbeafe"/>
+        <rect x="190" y={top} width="40" height={H} fill="#fb923c" data-strip opacity="0"/>
+        <rect x="70" y={top} width="160" height={H} fill="none" stroke="#334155" stroke-width="2.8"/>
+
+        <!-- 窄条顶部的宽 2 cm 标注与箭头 -->
+        <g data-strip-ui opacity="0">
+          <line x1="191" y1="127" x2="229" y2="127" stroke="#ea580c" stroke-width="2.4" marker-start="url(#pdArr)" marker-end="url(#pdArr)"/>
+          <rect x="171" y="70" width="78" height="25" rx="7" fill="#fff7ed" stroke="#fb923c"/>
+          <text x="210" y="88" text-anchor="middle" class="pd-mini-o">宽 2 cm</text>
+        </g>
+
+        <!-- 平行四边形：左三角形平移剪补 + 平移对齐（填充不描内边，外框由4条插值线绘制） -->
+        <g data-para-g>
+          <path d="M335 270 L410 270 L455 110 L335 110 Z" fill="#93c5fd" data-para-trap/>
+          <g data-cut-g>
+            <path d="M290 270 L335 110 L335 270 Z" fill="#93c5fd" data-cut-tri/>
+          </g>
+          <line x1="335" y1={top} x2="455" y2={top} stroke="#334155" stroke-width="2.8" stroke-linecap="round"/>
+          <line x1="290" y1={bot} x2="410" y2={bot} stroke="#334155" stroke-width="2.8" stroke-linecap="round" data-pb-bot/>
+          <line x1="290" y1={bot} x2="335" y2={top} stroke="#334155" stroke-width="2.8" stroke-linecap="round" data-pb-left/>
+          <line x1="410" y1={bot} x2="455" y2={top} stroke="#334155" stroke-width="2.8" stroke-linecap="round" data-pb-right/>
+          <line x1="335" y1={top} x2="335" y2={bot} class="pd-cutline" data-cut-line opacity="0"/>
+        </g>
+
+        <!-- 6 cm 底边标注（对齐平移前淡出） -->
+        <g data-para-dim>
+          <line x1="290" y1="292" x2="410" y2="292" class="pd-dim" marker-start="url(#pdDimArr)" marker-end="url(#pdDimArr)"/>
+          <text x="350" y="314" text-anchor="middle" class="pd-dim-t">6 cm</text>
+        </g>
+
+        <!-- 长方形底边标注 -->
+        <line x1="70" y1="292" x2="230" y2="292" class="pd-dim" marker-start="url(#pdDimArr)" marker-end="url(#pdDimArr)"/>
+        <text x="150" y="314" text-anchor="middle" class="pd-dim-t">8 cm</text>
+        <text x="120" y="196" text-anchor="middle" class="pd-cap-blue">8 × h</text>
+
+        <!-- 左侧高尺寸线 -->
+        <line x1="44" y1={top} x2="44" y2={bot} class="pd-dim" marker-start="url(#pdDimArr)" marker-end="url(#pdDimArr)"/>
+        <text x="44" y="96" text-anchor="middle" class="pd-dim-t" data-h-dim>高 h</text>
+
+        <!-- 圆与直径 -->
+        <circle cx={cx} cy={cy} r={cr} fill="#e0f2fe" stroke="#334155" stroke-width="2.8"/>
+        <path d="" fill="#3b82f6" fill-opacity="0.5" data-sweep/>
+        <g data-d-ui opacity="0">
+          <line x1={cx} y1={top} x2={cx} y2={bot} stroke="#ea580c" stroke-width="3.2"/>
+          <circle cx={cx} cy={top} r="4" fill="#ea580c"/>
+          <circle cx={cx} cy={bot} r="4" fill="#ea580c"/>
+          <text x={cx} y={cy + 5} text-anchor="middle" class="pd-dlab">d</text>
+          <text x={cx} y="314" text-anchor="middle" class="pd-dim-t-o">直径 d ＝ h ＝ 16 cm</text>
+        </g>
+        <line x1={cx} y1={cy} x2={cx} y2={top} stroke="#1d4ed8" stroke-width="3" data-r-line opacity="0"/>
+        <g data-r-lab opacity="0">
+          <text x={cx + 8} y={cy - 24} class="pd-rlab">r</text>
+        </g>
+
+        <text x="26" y="360" class="pd-note">三个图形夹在同样两条平行线之间，高相等</text>
+      </svg>
+    </div>
+
+    <aside class="pd-board" aria-label="面积差求高看板">
+      <div class="pd-board-title">面积差 → 高 → 圆半径</div>
+      <div class="pd-item" data-i="1">
+        <span class="pd-k">平行四边形剪补成长方形</span>
+        <p>沿高剪下左边三角形，平移到右边：面积变成 <b>6 × h</b>，高不变。</p>
+      </div>
+      <div class="pd-item" data-i="2">
+        <span class="pd-k">对齐比较，多出的就是窄条</span>
+        <p>把 6×h 长方形叠到 8×h 长方形左端，右端露出 <b>宽 2 cm、高 h</b> 的窄条。</p>
+      </div>
+      <div class="pd-item" data-i="3">
+        <span class="pd-k">由窄条面积 32 cm² 求高</span>
+        <b class="pd-eq">(8 − 6) × h ＝ 32 → h ＝ 16 cm</b>
+      </div>
+      <div class="pd-item" data-i="4">
+        <span class="pd-k">圆与两平行线相切</span>
+        <p>圆的直径＝高 h＝<b>16 cm</b>，半径 r＝16÷2＝<b>8 cm</b>。</p>
+      </div>
+      <div class="pd-final" data-final-box>
+        <span>S圆 ＝ 3.14 × 8²（检验 128 − 96 ＝ 32）</span>
+        <strong>＝ 200.96 cm²</strong>
+      </div>
+    </aside>
+  </div>
+
+  <p class="pd-caption" data-caption aria-live="polite"></p>
+
+  <div class="player-controls">
+    <button class="btn btn-sm btn-primary" type="button" data-prev disabled>← 上一步</button>
+    <button class="btn btn-sm btn-primary" type="button" data-play>▶ 播放</button>
+    <button class="btn btn-sm btn-primary" type="button" data-next>下一步 →</button>
+    <button class="btn btn-sm btn-primary" type="button" data-reset>重置</button>
+    <span class="player-progress" data-progress>第 1 步 / 共 6 步</span>
+    <span class="player-dots" data-dots></span>
+  </div>
+</div>
+
+<style>
+.pd-player{margin-top:6px;outline:none}
+.pd-player:focus-visible{outline:2px solid var(--primary);outline-offset:4px;border-radius:12px}
+.pd-head{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.pd-stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:1px;min-width:0}
+.pd-stat span{font-size:11px;color:var(--muted);font-weight:650}
+.pd-stat strong{font-size:15px;font-weight:800;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.pd-stat-accent{background:var(--primary-50);border-color:var(--primary-100)}
+.pd-stat-accent strong{color:var(--primary-600)}
+.pd-body{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(240px,1fr);gap:14px;align-items:stretch}
+.pd-stage{background:linear-gradient(180deg,#fbfdff,#f6f9ff);border:1px solid var(--line);border-radius:14px;padding:4px 8px;overflow:hidden;display:flex;align-items:center}
+.pd-stage svg{display:block;width:100%;height:auto;max-height:430px;margin:0 auto}
+.pd-parallel{stroke:#64748b;stroke-width:2;stroke-dasharray:9 7}
+.pd-cutline{stroke:#c2410c;stroke-width:2.6;stroke-dasharray:7 5}
+.pd-dim{stroke:#64748b;stroke-width:1.7}
+.pd-dim-t{font-family:var(--font-sans);font-size:13px;font-weight:800;fill:#334155}
+.pd-mini-o{font-family:var(--font-sans);font-size:12px;font-weight:800;fill:#c2410c}
+.pd-cap-blue{font-family:var(--font-sans);font-size:14px;font-weight:850;fill:#1e40af;paint-order:stroke;stroke:#fff;stroke-width:4px}
+.pd-dlab{font-family:var(--font-sans);font-size:14px;font-weight:850;fill:#c2410c;paint-order:stroke;stroke:#fff;stroke-width:4px}
+.pd-dim-t-o{font-family:var(--font-sans);font-size:13px;font-weight:850;fill:#c2410c}
+.pd-rlab{font-family:var(--font-sans);font-size:14px;font-weight:850;fill:#1d4ed8}
+.pd-note{font-family:var(--font-sans);font-size:12px;font-weight:650;fill:#64748b}
+.pd-board{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.pd-board-title{font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.06em}
+.pd-item{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fbfcfe;opacity:.4;transition:all .25s}
+.pd-item.is-on{opacity:1;background:#fff;border-color:#bfdbfe}
+.pd-k{display:block;font-size:11.5px;font-weight:750;color:var(--muted);margin-bottom:3px}
+.pd-item p{margin:0;font-size:12.5px;line-height:1.6;color:var(--ink-2)}
+.pd-item p b{color:var(--ink);font-weight:800}
+.pd-eq{color:var(--primary-600)!important;font-size:13.5px!important}
+.pd-final{margin-top:auto;border-radius:11px;padding:10px 12px;background:#f1f5f9;color:var(--muted);opacity:.4;transition:all .3s}
+.pd-final.is-on{opacity:1;background:var(--primary-50);border:1px solid #bfdbfe;color:var(--primary-600)}
+.pd-final span{display:block;font-size:11.5px;font-weight:700}
+.pd-final strong{display:block;font-size:20px;font-weight:850;margin-top:2px;font-variant-numeric:tabular-nums}
+.pd-caption{font-size:14px;line-height:1.75;color:var(--ink-2);margin-top:12px;min-height:50px}
+.pd-caption strong{color:var(--primary-600)}
+@media (max-width:900px){.pd-body{grid-template-columns:1fr}.pd-head{grid-template-columns:repeat(2,1fr)}.player-dots{display:none}}
+</style>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector('[data-pd-player]');
+    if (!root) return;
+    const $ = (sel) => root.querySelector(sel);
+    const base = { cut: 0, cutLine: 0, align: 0, strip: 0, dUi: 0, sweep: 0, rLine: 0, paraOp: 1 };
+    const steps = [
+      { ...base, s2v: '', html: '<strong>第 1 步 · 原题看条件</strong>：长方形宽 8 cm，平行四边形底 6 cm，夹在同样两条平行线之间——高相同，设为 $h$ cm。圆与两条平行线都相切，所以<b>圆的直径正好是高 h</b>。长方形面积比平行四边形大 32 cm²。' },
+      { ...base, cut: 1, cutLine: 1, s2v: '', html: '<strong>第 2 步 · 把平行四边形剪补成长方形</strong>：沿高剪下左边多出的三角形，<strong>向右平移</strong>补到右边——平行四边形变成长 <strong>6 cm</strong>、高仍是 <strong>h</strong> 的长方形，面积＝6×h。' },
+      { ...base, cut: 1, cutLine: 0, align: 1, strip: 1, s2v: '2 cm', html: '<strong>第 3 步 · 平移过去对齐，找出多出来的部分</strong>：把这个 6×h 长方形叠到大长方形左端对齐。左边 6 cm 宽完全重合，大长方形右端<strong>刚好露出一条宽 8−6＝2 cm、高 h 的窄条</strong>——它的面积就是那 32 cm²！' },
+      { ...base, cut: 1, cutLine: 0, align: 1, strip: 1, s2v: '2 cm', s3v: '16 cm', html: '<strong>第 4 步 · 用窄条面积反求高 h</strong>：窄条是长方形，宽 2 cm、高 h、面积 32 cm²，所以 $h=32\\div2=16$ cm。高求出来了，圆的直径也就是 16 cm。' },
+      { ...base, cut: 1, cutLine: 0, align: 0, strip: 0, paraOp: 0.75, dUi: 1, rLine: 1, s2v: '2 cm', s3v: '16 cm', html: '<strong>第 5 步 · 高就是圆的直径</strong>：把高 h＝16 cm 移到右边圆上看——圆与两条平行线相切，所以圆的直径 $d=h=16$ cm，半径 $r=16\\div2=8$ cm。' },
+      { ...base, cut: 1, cutLine: 0, align: 0, strip: 0, paraOp: 0.75, dUi: 1, rLine: 1, sweep: 360, s2v: '2 cm', s3v: '16 cm', stv: '200.96 cm²', html: '<strong>第 6 步 · 求圆的面积并检验</strong>：S圆＝3.14×8²＝<strong>200.96 cm²</strong>。检验：长方形 8×16＝128 cm²，平行四边形 6×16＝96 cm²，差正好是 32 cm²。' },
+    ];
+    const keys = ['cut', 'cutLine', 'align', 'strip', 'dUi', 'sweep', 'rLine', 'paraOp'];
+    const init = { cut: 0, cutLine: 0, align: 0, strip: 0, dUi: 0, sweep: 0, rLine: 0, paraOp: 1 };
+    let cur = { ...init }, step = 0, raf = null, playTimer = null, playing = false, lastAnimMs = 0;
+    const totalSteps = steps.length;
+
+    const dots = $('[data-dots]');
+    steps.forEach((_, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'player-dot'; b.setAttribute('aria-label', `第 ${i + 1} 步`);
+      b.addEventListener('click', () => { stopPlay(); go(i); });
+      dots.appendChild(b);
+    });
+    const dotEls = [...dots.children];
+
+    function sectorD(cx, cy, r, deg) {
+      if (deg <= 0.01) return '';
+      if (deg >= 359.99) return `M${cx} ${cy - r} A${r} ${r} 0 1 1 ${cx} ${cy + r} A${r} ${r} 0 1 1 ${cx} ${cy - r} Z`;
+      const a0 = -Math.PI / 2, a1 = a0 + (deg * Math.PI / 180);
+      const x0 = cx + r * Math.cos(a0), y0 = cy + r * Math.sin(a0);
+      const x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1);
+      const large = deg > 180 ? 1 : 0;
+      return `M${cx} ${cy} L${x0.toFixed(2)} ${y0.toFixed(2)} A${r} ${r} 0 ${large} 1 ${x1.toFixed(2)} ${y1.toFixed(2)} Z`;
+    }
+
+    function render(s) {
+      const c = s.cut;
+      // 平行四边形外框 4 条边随剪补进度插值：左斜边→左竖边，右斜边→右竖边，底边左右端点同步移动
+      const leftX0 = 290 + 45 * c, rightX0 = 410 + 45 * c;
+      const lL = $('[data-pb-left]'), lR = $('[data-pb-right]'), lB = $('[data-pb-bot]');
+      lL.setAttribute('x1', leftX0.toFixed(2)); lL.setAttribute('y1', 270);
+      lL.setAttribute('x2', 335); lL.setAttribute('y2', 110);
+      lR.setAttribute('x1', rightX0.toFixed(2)); lR.setAttribute('y1', 270);
+      lR.setAttribute('x2', 455); lR.setAttribute('y2', 110);
+      lB.setAttribute('x1', leftX0.toFixed(2)); lB.setAttribute('x2', rightX0.toFixed(2));
+      $('[data-cut-g]').setAttribute('transform', `translate(${(120 * c).toFixed(2)} 0)`);
+      $('[data-cut-line]').style.opacity = String(s.cutLine * (c > 0.98 ? 0.55 : 1));
+
+      $('[data-para-g]').setAttribute('transform', `translate(${(-265 * s.align).toFixed(2)} 0)`);
+      $('[data-para-g]').style.opacity = String(s.paraOp == null ? 1 : s.paraOp);
+      $('[data-para-dim]').style.opacity = String(Math.max(0, 1 - s.align * 4));
+      $('[data-strip]').style.opacity = String(s.strip * 0.85);
+      $('[data-strip-ui]').style.opacity = String(s.strip);
+
+      $('[data-d-ui]').style.opacity = String(s.dUi);
+      $('[data-sweep]').setAttribute('d', sectorD(590, 190, 80, s.sweep));
+      const rad = (-90 + s.sweep) * Math.PI / 180;
+      $('[data-r-line]').setAttribute('x2', (590 + 80 * Math.cos(rad)).toFixed(2));
+      $('[data-r-line]').setAttribute('y2', (190 + 80 * Math.sin(rad)).toFixed(2));
+      $('[data-r-line]').style.opacity = String(s.rLine * (s.sweep > 0.01 && s.sweep < 359.99 ? 1 : 1));
+      $('[data-r-lab]').style.opacity = String(s.rLine * (1 - s.sweep / 360));
+    }
+
+    function cancelAnim() { if (raf) { cancelAnimationFrame(raf); raf = null; } }
+    function animateTo(target, duration) {
+      cancelAnim();
+      const from = { ...cur };
+      let same = true;
+      keys.forEach((k) => { if (Math.abs(target[k] - from[k]) > 0.001) same = false; });
+      if (duration <= 0 || same) { cur = { ...target }; render(cur); lastAnimMs = 0; return; }
+      const start = performance.now();
+      lastAnimMs = duration;
+      function frame(now) {
+        const t = Math.min(1, (now - start) / duration);
+        const e = t * t * (3 - 2 * t);
+        const next = {};
+        keys.forEach((k) => { next[k] = from[k] + (target[k] - from[k]) * e; });
+        cur = next;
+        render(cur);
+        if (t < 1) raf = requestAnimationFrame(frame);
+        else { raf = null; cur = { ...target }; render(cur); }
+      }
+      raf = requestAnimationFrame(frame);
+    }
+
+    function fmtHtml(h) {
+      return h
+        .replace(/\$([^$]+)\$/g, (_, m) => m.replace(/\\times/g, '×').replace(/\\div/g, '÷').replace(/\\/g, ''))
+        .replace(/<b>/g, '<strong>').replace(/<\/b>/g, '</strong>');
+    }
+    function paintStep() {
+      const s = steps[step];
+      $('[data-caption]').innerHTML = fmtHtml(s.html);
+      $('[data-s2]').textContent = s.s2v || '—';
+      $('[data-s3]').textContent = s.s3v || '—';
+      $('[data-h-dim]').textContent = s.s3v ? 'h = 16 cm' : '高 h';
+      $('[data-h-dim]').textContent = s.s3v ? 'h = 16 cm' : '高 h';
+      $('[data-st]').textContent = s.stv || '—';
+      $('[data-i="1"]').classList.toggle('is-on', step >= 1);
+      $('[data-i="2"]').classList.toggle('is-on', step >= 2);
+      $('[data-i="3"]').classList.toggle('is-on', step >= 3);
+      $('[data-i="4"]').classList.toggle('is-on', step >= 4);
+      $('[data-final-box]').classList.toggle('is-on', step === totalSteps - 1);
+      $('[data-progress]').textContent = `第 ${step + 1} 步 / 共 ${totalSteps} 步`;
+      $('[data-prev]').disabled = step === 0;
+      $('[data-next]').disabled = step === totalSteps - 1;
+      $('[data-next]').textContent = step === totalSteps - 1 ? '已讲完' : '下一步 →';
+      dotEls.forEach((d, i) => d.setAttribute('aria-current', i === step ? 'true' : 'false'));
+    }
+
+    function go(n) {
+      step = Math.max(0, Math.min(totalSteps - 1, n));
+      paintStep();
+      const s = steps[step];
+      const target = {};
+      keys.forEach((k) => { target[k] = s[k] != null ? s[k] : init[k]; });
+      let dur = 1400;
+      if (Math.abs(target.cut - cur.cut) > 0.01) dur = 2200;
+      if (Math.abs(target.align - cur.align) > 0.01) dur = 2400;
+      if (target.sweep > 0 && Math.abs(target.sweep - cur.sweep) > 0.01) dur = 2600;
+      animateTo(target, dur);
+      if (playing && step === totalSteps - 1) {
+        setTimeout(() => { if (playing && step === totalSteps - 1) stopPlay(); }, dur + 1200);
+      }
+    }
+    function stopPlay() {
+      playing = false;
+      if (playTimer) { clearTimeout(playTimer); playTimer = null; }
+      $('[data-play]').textContent = '▶ 播放';
+    }
+    function playNext() {
+      if (!playing) return;
+      if (step >= totalSteps - 1) { stopPlay(); return; }
+      go(step + 1);
+      playTimer = setTimeout(playNext, lastAnimMs + 1700);
+    }
+    function togglePlay() {
+      if (playing) { stopPlay(); return; }
+      if (step === totalSteps - 1) { cancelAnim(); cur = { ...init }; step = 0; paintStep(); render(cur); }
+      playing = true;
+      $('[data-play]').textContent = '❚❚ 暂停';
+      playNext();
+    }
+    $('[data-next]').addEventListener('click', () => { stopPlay(); go(step + 1); });
+    $('[data-prev]').addEventListener('click', () => { stopPlay(); go(step - 1); });
+    $('[data-play]').addEventListener('click', togglePlay);
+    $('[data-reset]').addEventListener('click', () => { stopPlay(); cancelAnim(); step = 0; cur = { ...init }; paintStep(); render(cur); });
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); stopPlay(); go(step + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); stopPlay(); go(step - 1); }
+      if (e.key === ' ') { e.preventDefault(); togglePlay(); }
+    });
+    paintStep();
+    render(cur);
+  })();
+</script>

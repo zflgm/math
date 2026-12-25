@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ConclusionsView from '../../../components/ConclusionsView.astro';
+import { units, unitMap } from '../../../data/units';
+
+export function getStaticPaths() {
+  return units.map((u) => ({ params: { unit: u.id } }));
+}
+const unitId = Astro.params.unit!;
+const unit = unitMap[unitId];
+---
+<BaseLayout
+  title={`第 ${Number(unitId)} 单元 · 二级结论速查｜${unit.title}｜培优题库`}
+  description={`第 ${Number(unitId)} 单元《${unit.title}》二级结论速查，逐条说明适用条件、推导来源，并配 3–4 道例题，答案与思路默认折叠。`}
+>
+  <ConclusionsView unitId={unitId} unitTitle={unit.title} />
+</BaseLayout>

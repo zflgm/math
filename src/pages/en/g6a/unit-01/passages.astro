@@ -45,19 +45,17 @@ const groups = [
     <header class="page-intro">
       <div>
         <h2>课文 · 8 篇全背 · 逐句解析</h2>
-        <p>8 篇教材原文全部整理，不分必背和熟读，全部要背。全文共 {totalSents} 句，每句都配了翻译和考点解析，默认折叠：先自己读、自己译，再点开那一句对照。</p>
       </div>
       <div class="page-actions">
-        <button class="btn btn-sm print-page-btn no-print" type="button" data-print>打印本页</button>
+        <button class="btn btn-sm btn-primary print-page-btn no-print" type="button" data-print>打印本页</button>
       </div>
     </header>
 
     <div class="analysis-toolbar no-print">
-      <p><strong>用法：</strong>点任意一句即可展开该句解析。打印默认只印原文和译文；要连解析一起打印，先点“展开全部解析”再打印。</p>
       <div class="at-actions">
         <span class="at-status" data-analysis-status aria-live="polite">已展开 0 / {totalSents} 句</span>
-        <button class="btn btn-sm" type="button" data-expand-all>展开全部解析</button>
-        <button class="btn btn-sm" type="button" data-collapse-all>收起全部解析</button>
+        <button class="btn btn-sm btn-primary" type="button" data-expand-all>展开全部解析</button>
+        <button class="btn btn-sm btn-primary" type="button" data-collapse-all>收起全部解析</button>
       </div>
     </div>
 
@@ -94,7 +92,7 @@ const groups = [
                 <h3 lang="en">{p.title}</h3>
                 {p.byline && <p class="passage-byline" lang="en">{p.byline}</p>}
               </div>
-              <button class="btn btn-sm passage-toggle no-print" type="button" data-passage-toggle aria-pressed="false">展开本篇解析</button>
+              <button class="btn btn-sm btn-primary passage-toggle no-print" type="button" data-passage-toggle aria-pressed="false">展开本篇解析</button>
             </header>
 
             {p.kind === 'dialogue' && p.turns ? (
@@ -134,8 +132,6 @@ const groups = [
         ))}
       </section>
     ))}
-
-    <p class="en-note">p.10–11 的 Project 是“制作假期剪贴簿”的任务，不是课文，不在背诵清单里。</p>
   </section>
 
   <script is:inline>

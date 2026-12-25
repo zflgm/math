@@ -17,34 +17,29 @@ const writingHref = `/en/g6a/${content.slug}/writing/`;
   <section class="page-card card homework-page">
     <header class="hw-head">
       <h2>本单元作业</h2>
-      <button class="btn btn-sm print-page-btn hw-print no-print" type="button" data-print>打印</button>
+      <button class="btn btn-sm btn-primary print-page-btn hw-print no-print" type="button" data-print>打印</button>
     </header>
-    <p class="hw-lead">两张纸质试卷 + 一篇写作，就这些。</p>
 
     <ol class="hw-list">
       <li class="hw-item">
         <span class="hw-no">1</span>
         <div class="hw-body">
           <h3>本单元试卷 · 第 1 张</h3>
-          <p>用自己手里的本单元纸质套卷。</p>
         </div>
       </li>
       <li class="hw-item">
         <span class="hw-no">2</span>
         <div class="hw-body">
           <h3>本单元试卷 · 第 2 张</h3>
-          <p>同样用纸质套卷，两张可以分两次做。</p>
         </div>
       </li>
       <li class="hw-item">
         <span class="hw-no">3</span>
         <div class="hw-body">
           <h3>写作 · {content.homeworkWriting}</h3>
-          <p>按写作页的句骨架写一篇本单元作文。<a href={writingHref}>打开写作讲义 →</a></p>
+          <p><a href={writingHref}>打开写作讲义 →</a></p>
         </div>
       </li>
     </ol>
-
-    <p class="hw-foot">其他内容为课堂选讲，不单独布置作业。</p>
   </section>
 </EnUnitShell>

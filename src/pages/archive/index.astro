@@ -59,7 +59,6 @@ const normalize = (s: string) => s.toLowerCase().replace(/\s+/g, '');
       <div class="hero-copy">
         <span class="eyebrow">资料归档 · 六年级上册</span>
         <h1>资料归档</h1>
-        <p class="lead">这里保存暂未进入当前培优题表的题目，以及原实验版站点的页面快照。它们不会被删除，按原因整理在这里，方便以后复盘、调整单元或补充题库时随时查阅。</p>
       </div>
       <div class="stats-card card" aria-label="归档概况">
         <div class="stat"><strong>{entries.length}</strong><span>归档题目</span></div>
@@ -73,16 +72,14 @@ const normalize = (s: string) => s.toLowerCase().replace(/\s+/g, '');
       <div class="legacy-main">
         <span class="legacy-tag">旧站快照</span>
         <h2>原实验版「应用题动画课」完整存档</h2>
-        <p>改版前的实验站点全部页面原样保留，包括旧版讲义与动画页面。它只作为资料参考，不再更新。</p>
       </div>
-      <a class="btn" href="/legacy/">进入旧站快照 →</a>
+      <a class="btn btn-primary" href="/legacy/">进入旧站快照 →</a>
     </section>
 
     <section class="archive-db" aria-label="归档题目">
       <div class="sec-head">
         <div>
           <h2 class="section-title">归档题目</h2>
-          <p class="section-sub">按归档原因分组；可搜索题目、编号或归档说明。</p>
         </div>
       </div>
 
@@ -105,7 +102,6 @@ const normalize = (s: string) => s.toLowerCase().replace(/\s+/g, '');
             <div class="group-head">
               <div>
                 <h3>{g.label} <span class="group-count">{g.items.length} 道</span></h3>
-                <p>{g.desc}</p>
               </div>
             </div>
             <div class="arc-grid">
@@ -152,7 +148,6 @@ const normalize = (s: string) => s.toLowerCase().replace(/\s+/g, '');
 .archive-hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr);gap:32px;align-items:center;padding:18px 0 24px}
 .eyebrow{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--primary-600);background:var(--primary-50);padding:4px 10px;border-radius:999px;margin-bottom:12px}
 .archive-hero h1{font-size:clamp(28px,4vw,40px);line-height:1.2;letter-spacing:-.02em;font-weight:850}
-.lead{margin-top:12px;color:var(--ink-2);font-size:16px;line-height:1.85;max-width:660px}
 .stats-card{padding:18px 20px;display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
 .stat{display:flex;flex-direction:column;gap:2px}
 .stat strong{font-size:26px;font-weight:850;line-height:1.1;letter-spacing:-.02em;color:var(--ink)}
@@ -160,15 +155,9 @@ const normalize = (s: string) => s.toLowerCase().replace(/\s+/g, '');
 .legacy-card{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 20px;background:linear-gradient(180deg,#fbfcff,#f5f8ff);border-color:#d9e4fa;margin-bottom:28px}
 .legacy-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--primary-600);background:var(--primary-50);padding:2px 8px;border-radius:6px;margin-bottom:6px}
 .legacy-main h2{font-size:17px;font-weight:800;line-height:1.4}
-.legacy-main p{font-size:13.5px;color:var(--muted);line-height:1.7;margin-top:4px}
 .archive-db .sec-head{margin-bottom:12px}
 .toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;margin-bottom:20px;flex-wrap:wrap;position:sticky;top:70px;z-index:20}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
-.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700;color:var(--ink-2);min-height:34px}
-.chip b{font-weight:800;color:var(--muted);margin-left:2px}
-.chip:hover{border-color:#cbd5e1;background:var(--surface-2)}
-.chip.on{background:var(--primary);border-color:var(--primary);color:#fff}
-.chip.on b{color:rgba(255,255,255,.82)}
 .arc-search{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--surface);min-width:230px;flex:0 1 280px}
 .arc-search:focus-within{border-color:#9db7f5;box-shadow:0 0 0 3px rgba(36,87,214,.1)}
 .arc-search span{color:var(--muted);font-size:16px;line-height:1}
@@ -178,7 +167,6 @@ const normalize = (s: string) => s.toLowerCase().replace(/\s+/g, '');
 .group-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:10px}
 .group-head h3{font-size:17px;font-weight:800;line-height:1.4;display:flex;align-items:center;gap:8px}
 .group-count{font-size:12px;font-weight:750;color:var(--muted);background:#eef2f7;padding:2px 8px;border-radius:999px}
-.group-head p{font-size:13px;color:var(--muted);line-height:1.65;margin-top:3px}
 .arc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .arc-card{padding:16px 18px;display:flex;flex-direction:column;min-width:0}
 .arc-card[hidden]{display:none}

@@ -81,19 +81,17 @@ const solutionOf = (q: (typeof items)[number]['q']) =>
     <div class="hw-toolbar no-print">
       <nav class="breadcrumb" aria-label="面包屑">
         <a href="/">首页</a><span class="sep">/</span>
-        <a href="/g6a/">六年级上册</a><span class="sep">/</span>
         <a href="/g6a/homework/">作业打印</a><span class="sep">/</span>
         <span class="current">第 {set.id} 套</span>
       </nav>
       <div class="hw-actions">
-        <a class="btn" href="/g6a/homework/">← 作业列表</a>
+        <a class="btn btn-primary" href="/g6a/homework/">← 作业列表</a>
         <div class="hw-print-group">
           <button class="btn btn-primary" type="button" data-print-mode="questions">打印题目</button>
-          <button class="btn" type="button" data-print-mode="answers">打印答案与解析</button>
-          <button class="btn" type="button" data-print-mode="both">题目 + 答案</button>
+          <button class="btn btn-primary" type="button" data-print-mode="answers">打印答案与解析</button>
+          <button class="btn btn-primary" type="button" data-print-mode="both">题目 + 答案</button>
         </div>
       </div>
-      <p class="hw-hint">题号已改成和课堂讲课一致的本单元题号。点“打印题目”只印题目；点“打印答案与解析”只印答案；点“题目 + 答案”按题目在前、答案在后导出。在打印窗口里把“目标打印机”选成“另存为 PDF”即可保存到电脑；按钮和下方对照表不会被打印。题图已随页面内嵌，网络不稳也不会缺图。</p>
     </div>
 
     <article class="sheet question-sheet">
@@ -107,7 +105,6 @@ const solutionOf = (q: (typeof items)[number]['q']) =>
           <span class="fld">用时 <i></i></span>
           <span class="fld">对 <i class="short"></i> / {items.length}</span>
         </div>
-        <p class="sheet-tip">独立完成，做完再对照解析；题号与课堂讲课顺序一致，卡住的题号先圈出来。</p>
       </header>
 
       <ol class="hw-questions">
@@ -120,7 +117,7 @@ const solutionOf = (q: (typeof items)[number]['q']) =>
                 <img src={inlineImage(q.stemImage)} alt={`第 ${no} 题配图`} loading="eager" decoding="sync" />
               </figure>
             )}
-            <div class="work-space"><span class="ws-hint no-print">作答区（打印时保留为空白）</span></div>
+            <div class="work-space"></div>
           </li>
         ))}
       </ol>
@@ -130,7 +127,6 @@ const solutionOf = (q: (typeof items)[number]['q']) =>
       <header class="sheet-head">
         <div class="sheet-kicker">六年级上册 · 数学 · 家庭作业答案</div>
         <h2 class="sheet-title" id="answers-title">第 {set.id} 套｜{set.title}</h2>
-        <p class="answer-meta">参考答案与解析 · 共 {items.length} 题 · 题号与课堂讲课顺序一致</p>
       </header>
 
       <div class="answer-list">
@@ -170,7 +166,7 @@ const solutionOf = (q: (typeof items)[number]['q']) =>
     </div>
 
     <details class="hw-map card no-print">
-      <summary>本卷题目对照（仅屏幕显示，不打印）</summary>
+      <summary>本卷题目对照</summary>
       <ol>
         {items.map(({ q, no }) => (
           <li>
@@ -190,7 +186,6 @@ const solutionOf = (q: (typeof items)[number]['q']) =>
 .hw-toolbar{padding-top:4px}
 .hw-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px}
 .hw-print-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.hw-hint{margin-top:8px;font-size:12.5px;color:var(--muted);line-height:1.65}
 
 .sheet{margin-top:14px;padding:32px 40px 26px;background:#fff;border:1px solid #d3ddec;border-radius:16px;box-shadow:var(--shadow-1);color:#111}
 .answer-sheet{margin-top:24px}
@@ -202,7 +197,6 @@ const solutionOf = (q: (typeof items)[number]['q']) =>
 .fld i{display:inline-block;width:74px;height:15px;border-bottom:1px solid #94a3b8;font-style:normal}
 .fld i.short{width:34px}
 .fld b{display:inline-block;width:26px;height:15px;border-bottom:1px solid #94a3b8}
-.sheet-tip{margin-top:10px;font-size:12.5px;color:#64748b}
 
 .hw-questions{list-style:none;margin-top:4px}
 .hw-q{padding-top:18px}
@@ -219,9 +213,7 @@ const solutionOf = (q: (typeof items)[number]['q']) =>
 .work-space{display:flex;justify-content:flex-end;align-items:flex-start;margin-top:8px;height:150px;padding:6px 10px;border:1px dashed #e2e8f0;border-radius:8px}
 .hw-space-short .work-space{height:120px}
 .hw-space-draw .work-space{height:170px}
-.ws-hint{font-size:11px;color:#cbd5e1;line-height:1.4}
 
-.answer-meta{margin-top:8px;font-size:13px;color:#64748b;line-height:1.6}
 .answer-list{margin-top:4px}
 .ans-item{padding-top:18px}
 .ans-item + .ans-item{margin-top:18px;border-top:1px dashed #d5deec;padding-top:16px}
@@ -277,7 +269,6 @@ const solutionOf = (q: (typeof items)[number]['q']) =>
   .sheet-kicker{font-size:9pt;color:#333!important}
   .sheet-title{font-size:16pt}
   .sheet-fields{font-size:9.5pt;gap:6px 16px}
-  .sheet-tip{font-size:9pt}
   .sheet-head{padding-bottom:10px}
   .hw-q{padding-top:8px;break-inside:avoid;page-break-inside:avoid}
   .hw-q + .hw-q{margin-top:8px;padding-top:8px;border-top:1px dashed #bbb}
@@ -297,7 +288,6 @@ const solutionOf = (q: (typeof items)[number]['q']) =>
   body.print-answers-only .answer-sheet{display:block!important}
   body.print-both .answer-sheet{display:block!important;break-before:page;page-break-before:always}
 
-  .answer-meta{font-size:9pt;color:#333!important;margin-top:4px}
   .answer-list{margin-top:2px}
   .ans-item{padding-top:10px}
   .ans-item + .ans-item{margin-top:10px;border-top:1px dashed #bbb;padding-top:10px}

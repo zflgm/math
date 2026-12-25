@@ -23,6 +23,16 @@ import NumberLinePlayer from '../../../components/NumberLinePlayer.astro';
 import CircularChasePlayer from '../../../components/CircularChasePlayer.astro';
 import SegmentBillingPlayer from '../../../components/SegmentBillingPlayer.astro';
 import InvariantPartsPlayer from '../../../components/InvariantPartsPlayer.astro';
+import RightTriSemisPlayer from '../../../components/RightTriSemisPlayer.astro';
+import CircleRectQuarterPlayer from '../../../components/CircleRectQuarterPlayer.astro';
+import SemicircleCenterTriPlayer from '../../../components/SemicircleCenterTriPlayer.astro';
+import SemicircleCutABPlayer from '../../../components/SemicircleCutABPlayer.astro';
+import TwoSectorOverlapPlayer from '../../../components/TwoSectorOverlapPlayer.astro';
+import QuarterMinusSemicirclePlayer from '../../../components/QuarterMinusSemicirclePlayer.astro';
+import SemicircleAreaRatioPlayer from '../../../components/SemicircleAreaRatioPlayer.astro';
+import ParallelogramDiffPlayer from '../../../components/ParallelogramDiffPlayer.astro';
+import SectorTriangleDiffPlayer from '../../../components/SectorTriangleDiffPlayer.astro';
+import SemicircleTriRectPlayer from '../../../components/SemicircleTriRectPlayer.astro';
 import TapeDiagram from '../../../components/TapeDiagram.astro';
 import { renderInline, renderRich, extractPitfall } from '../../../lib/render';
 import { unitMap } from '../../../data/units';
@@ -64,33 +74,6 @@ const pctVariants: Record<string, 'S07-16' | 'S12-22' | 'S13-22'> = { 'S07-16': 
 const pctVariant = pctVariants[q.id];
 const animModel = q.animModel || '';
 const hasAnim = Boolean(animModel || pctVariant);
-const animHints: Record<string, string> = {
-  'pct-discount': '跟着步骤走：每点一次“下一步”，数量关系就多露出一点。也可以按 ← → 键切换。',
-  'coin-roll': '跟着游戏币滚一圈：每点一次“下一步”，扫过的区域就多露出一块。也可以按 ← → 键切换。',
-  'minute-sweep': '从 7:30 到 8:00：每点一次“下一步”，看分针扫过的区域怎样变成半个圆。也可以按 ← → 键切换。',
-  'coins-equal': '先看沿直线滚 1 圈，再看绕另一枚硬币滚 1 周：对比圆心走的路程和自转圈数。',
-  'coin-around': '跟着小圆绕大圆滚一周：每点一次“下一步”，看圆心路程和自转圈数怎样一起变。',
-  'coin-corner': '跟着游戏币从 A 沿 A→B→C 滚到“现在位置”：注意 B 处要绕圆弧，C 处不绕。',
-  'dog-yard': '小狗拴在房屋墙角：每点一次“下一步”，看它扫过的 3/4 个圆怎样一块一块拼出来。',
-  'cow-quarter': '牛拴在草地一角：跟着绳子扫过 1/4 个圆，再看剩下的草地有多少。',
-  'sheep-triangle': '小羊拴在正三角形顶点：先扫大扇形，再看绳子绕过两个底角各补出一个小扇形。',
-  'cow-warehouse': '牛拴在仓库外：每一步只讲一块——先看路线怎么走（三条路线互不接力），再看扫出的图形。',
-  'taiji': '太极图：先看 S 形曲线把圆分成两条鱼，再把白鱼转 180° 压到蓝鱼上，验证它们一样大。',
-  'leaf-square': '叶形：先看两个 1/4 圆怎么画出来，重叠处就是叶形；再用“1/4 圆 − 直角三角形”算出一片弓形。',
-  'rect-quarter': '两个 1/4 圆合起来正好盖满 6×4 长方形：重叠的叶形和上方月牙形就是涂色，用“大扇形＋小扇形−长方形”。',
-  'sector-120-bow': '先算右边 120° 扇形（37.68），再把左边拆成“3×5 直角三角形 − 弓形”，弓形＝60° 扇形−三角形。',
-  'semicircle-cut': '图（1）直接相加；图（4）把两块不规则阴影拆成“三角形 ± 弓形”，两片弓形一加一减正好抵消。',
-  'two-semicircle': '两个半圆叠在三角形上：先看两个半圆和弧的交点 D，再用“两个半圆和 − 三角形”求涂色。',
-  'track-lane-400': '两条直道先抵消，再把左右两个弯道拼成一个整圆：起跑线的差距，就是整圆的周长差。',
-  'track-lane-200': '200 m 只跑半圈：一条直道＋一个弯道，所以差距只有 400 m 的一半，别多乘 2。',
-  'track-lane-judge': '先算出相邻跑道整圆的周长差，再把它和题目给的 7.85 m 对一对。',
-  'numline-two': '点 B 可能在 A 的右边，也可能在左边：两个方向各走一遍，答案才完整。',
-  'numline-four': '向右移就是加正数、向左移就是加负数：一次走一步，看箭头落在哪个数上。',
-  'circle-chase': '让两个人真的走起来：看相差怎样从 0 涨到 1 圈，就知道为什么要用“路程差÷速度差”。',
-  'seg-billing': '一把价格尺上看三笔钱：每一笔落在哪一段，就按那一段的折扣算。',
-  'invariant-parts': '男生那 3 格从头到尾没动：变的只是全班的总份数，抓住不变量，1 份就好求了。',
-};
-const animHint = animHints[animModel] || '跟着步骤走：每点一次“下一步”，数量关系就多露出一点。也可以按 ← → 键切换。';
 // 第一单元的线段图都是“思路图”，属于解析辅助，不进题目卡，放进解析区并默认折叠。
 const allQuestions = await getCollection('questions');
 const unitNumbers = new Map(
@@ -113,8 +96,7 @@ const siblings = q.variantOf
   <div class="container">
     <nav class="breadcrumb detail-breadcrumb" aria-label="面包屑">
       <a href="/">首页</a><span class="sep">/</span>
-      <a href="/g6a/">六年级上册</a><span class="sep">/</span>
-      <a href={`/g6a/unit-${q.unit}/`}>{unit.title}</a><span class="sep">/</span>
+      <a href={`/g6a/unit-${q.unit}/`}>第 {Number(q.unit)} 单元 {unit.title}</a><span class="sep">/</span>
       <span class="current">本单元第 {unitNumbers.get(q.id)} 题</span>
     </nav>
 
@@ -130,7 +112,7 @@ const siblings = q.variantOf
             {q.clue && <p class="clue">{q.clue}</p>}
             <div class="empty-actions">
               <a class="btn btn-primary" href={`/g6a/unit-${q.unit}/`}>返回「{unit.title}」</a>
-              <a class="btn" href="/g6a/">看全部题目</a>
+              <a class="btn btn-primary" href="/g6a/">按难度找题</a>
             </div>
           </section>
         ) : (
@@ -157,7 +139,6 @@ const siblings = q.variantOf
                 <details class="read-guide">
                   <summary class="read-guide-summary">
                     <span class="read-guide-title">破题关键 · 读题定位</span>
-                    <span class="read-guide-hint">先读题圈画，再点开对照</span>
                     <span class="read-guide-toggle" aria-hidden="true"></span>
                   </summary>
                   <div class="read-guide-body">
@@ -172,7 +153,6 @@ const siblings = q.variantOf
                         </li>
                       ))}
                     </ol>
-                    <p class="read-guide-foot">先自己说一说、在题上圈一圈，不急着列式；说完再展开对照。</p>
                   </div>
                 </details>
               </section>
@@ -186,7 +166,6 @@ const siblings = q.variantOf
             {q.diagram && (
               <section id="diagram" class="card block diagram-block">
                 <div class="block-label">思路图</div>
-                <p class="diagram-hint">文字想不明白时再展开，用线段把数量关系摆出来。</p>
                 <TapeDiagram name={q.diagram} collapsed={true} />
               </section>
             )}
@@ -194,7 +173,6 @@ const siblings = q.variantOf
             {hasAnim && (
               <section id="anim" class="card block">
                 <div class="block-label">分步动画</div>
-                <p class="anim-hint">{animHint}</p>
                 {animModel === 'coin-roll' && <CoinRollPlayer />}
                 {animModel === 'minute-sweep' && <MinuteHandPlayer />}
                 {animModel === 'coins-equal' && <EqualCoinsPlayer />}
@@ -209,6 +187,16 @@ const siblings = q.variantOf
       {animModel === 'rect-quarter' && <RectQuarterPlayer />}
       {animModel === 'sector-120-bow' && <Sector120Player />}
       {animModel === 'semicircle-cut' && <SemicircleCutPlayer />}
+                {animModel === 'right-tri-semis' && <RightTriSemisPlayer />}
+                {animModel === 'circle-rect-quarter' && <CircleRectQuarterPlayer />}
+                {animModel === 'semicircle-center-tri' && <SemicircleCenterTriPlayer />}
+                {animModel === 'semicircle-cut-ab' && <SemicircleCutABPlayer />}
+                {animModel === 'two-45-sectors' && <TwoSectorOverlapPlayer />}
+                {animModel === 'quarter-minus-semicircle' && <QuarterMinusSemicirclePlayer />}
+                {animModel === 'semicircle-area-ratio' && <SemicircleAreaRatioPlayer />}
+                {animModel === 'parallelogram-diff' && <ParallelogramDiffPlayer />}
+                {animModel === 'sector-tri-diff' && <SectorTriangleDiffPlayer />}
+                {animModel === 'semicircle-tri-rect' && <SemicircleTriRectPlayer />}
       {animModel === 'two-semicircle' && <TwoSemiPlayer />}
       {animModel === 'track-lane-400' && <TrackLanePlayer variant="s04-13" />}
       {animModel === 'track-lane-200' && <TrackLanePlayer variant="s13-12" />}
@@ -254,7 +242,6 @@ const siblings = q.variantOf
             {(siblings.length > 0 || q.variantOf) && (
               <section id="variant" class="card block">
                 <div class="block-label">同型变式</div>
-                <p class="anim-hint">同一个模型，换一组数再走一遍。</p>
                 <div class="variant-list">
                   {siblings.map((s) => (
                     <a class="variant-item" href={`/g6a/q/${s.id.toLowerCase()}/`}>
@@ -268,7 +255,9 @@ const siblings = q.variantOf
             )}
             {conclusionForHost && (
               <section class="conclusion-link no-print" aria-label="相关二级结论">
-                <a href={`/g6a/conclusions/#${conclusionForHost.id.toLowerCase()}`}>
+                <a href={conclusionForHost.group === q.unit || conclusionForHost.group === '01-02'
+                  ? `/g6a/unit-${q.unit}/conclusions/#${conclusionForHost.id.toLowerCase()}`
+                  : `/g6a/conclusions/#${conclusionForHost.id.toLowerCase()}`}>
                   <span class="conclusion-link-tag">二级结论</span>
                   <span class="conclusion-link-text">{conclusionForHost.id} · {conclusionForHost.title}</span>
                   <span class="conclusion-link-arrow" aria-hidden="true">→</span>
@@ -304,7 +293,6 @@ const siblings = q.variantOf
 .stem-figure{margin:14px 0 2px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px 12px;overflow-x:auto}
 .stem-figure img{display:block;width:100%;max-width:720px;height:auto;margin:0 auto}
 .diagram-block{background:linear-gradient(180deg,#fbfdff,#fff)}
-.diagram-hint{font-size:14px;color:var(--muted);line-height:1.7;margin:-4px 0 12px}
 .clue-block{background:linear-gradient(180deg,#f5f8ff,#fff);border-color:#d5e2fb}
 .clue-block .prose{font-size:17.5px;line-height:1.9;color:var(--ink);font-weight:500}
 .read-guide-card{padding:0;overflow:hidden}
@@ -314,7 +302,6 @@ const siblings = q.variantOf
 .read-guide-summary:focus-visible{outline:2px solid var(--primary);outline-offset:-2px;border-radius:16px}
 .read-guide-title{display:inline-flex;align-items:center;gap:7px;font-size:15px;font-weight:850;letter-spacing:.04em;color:var(--primary-600)}
 .read-guide-title::before{content:"";width:4px;height:17px;border-radius:2px;background:var(--primary)}
-.read-guide-hint{font-size:13.5px;line-height:1.5;color:var(--muted);font-weight:500}
 .read-guide-toggle{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:var(--primary-600);white-space:nowrap}
 .read-guide-toggle::before{content:"展开"}
 .read-guide-toggle::after{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px)}
@@ -328,7 +315,6 @@ const siblings = q.variantOf
 .read-guide-content{min-width:0;flex:1}
 .read-guide-label{font-size:13px;line-height:1.5;font-weight:850;letter-spacing:.03em;color:var(--primary-600);margin-bottom:3px}
 .read-guide-content .prose{font-size:16.5px;line-height:1.8;color:var(--ink);font-weight:500;margin:0}
-.read-guide-foot{margin:14px 0 0;padding:10px 13px;border-radius:9px;background:#eef4ff;color:#35528f;font-size:13.5px;line-height:1.7;font-weight:600}
 .solution{font-size:17px;line-height:2;color:#1f2937}
 .solution :global(p){margin:0 0 12px}
 .solution :global(p:last-child){margin-bottom:0}
@@ -348,7 +334,6 @@ const siblings = q.variantOf
 .pitfall .block-label{color:var(--danger)}
 .pitfall .block-label::before{background:var(--danger)}
 .pitfall .prose{font-size:16.5px;line-height:1.9;color:#7a2e2a}
-.anim-hint{font-size:14px;color:var(--muted);line-height:1.7;margin:-4px 0 12px}
 .variant-list{display:flex;flex-direction:column;gap:8px}
 .variant-item{display:flex;align-items:center;gap:10px;padding:11px 14px;border:1px solid var(--line);border-radius:10px;color:var(--ink);font-size:14px;font-weight:700;transition:border-color .16s,background .16s}
 .variant-item:hover{text-decoration:none;border-color:#c7d7fb;background:var(--primary-50)}

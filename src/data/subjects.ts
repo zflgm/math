@@ -17,14 +17,12 @@ export interface StageMeta {
   /** live = 已上线，可进入；soon = 筹备中，仅占位展示 */
   status: 'live' | 'soon';
   brief: string;
-  /** 学段入口，如 /g6a/；筹备中为空串 */
+  /** 学段独立目录地址（如 /g6a/）；首页不渲染底部跳转按钮，单元行是唯一入口 */
   href: string;
   /** 已上线学段的单元列表；筹备中为空数组 */
   units: StageUnit[];
   /** 标题栏中的小入口（如基础学习）；缺省不显示 */
   learnHref?: string;
-  /** 卡片底部入口按钮文案；缺省为“进入{name}” */
-  enterLabel?: string;
 }
 
 export interface SubjectMeta {
@@ -60,7 +58,6 @@ export const subjects: SubjectMeta[] = [
         brief: '',
         href: '/g6b/bank/',
         learnHref: '/g6b/basic/',
-        enterLabel: '进入六年级下册精讲题库',
         units: [
           { id: '01', title: '比和比例关系', short: '比和比例', href: '/g6b/unit-01/' },
           { id: '02', title: '扇形统计图', short: '扇形统计图', href: '/g6b/unit-02/' },

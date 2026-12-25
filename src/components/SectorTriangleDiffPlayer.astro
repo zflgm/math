@@ -1,0 +1,279 @@
+---
+// 第 3 单元第 39 题 S04-19：涂色①比②大 2 cm²（π 取 3），同加公共空白差不变，求 △ABC 面积
+// 坐标与题干图 u3-s04-19.svg 完全一致：C(530,100) 直角，AC、BC 为直角边，CD=CB=3cm（190px）
+const A = [160.6, 100], B = [530, 290], C = [530, 100], D = [340, 100], P = [375.4, 210.5];
+const tri = `M${A[0]} ${A[1]} L${C[0]} ${C[1]} L${B[0]} ${B[1]} Z`;
+const sec = `M${C[0]} ${C[1]} L${D[0]} ${D[1]} A190 190 0 0 0 ${B[0]} ${B[1]} Z`;
+const area1 = `M${A[0]} ${A[1]} L${D[0]} ${D[1]} A190 190 0 0 0 ${P[0]} ${P[1]} Z`;
+const area2 = `M${P[0]} ${P[1]} A190 190 0 0 0 ${B[0]} ${B[1]} Z`;
+const shared = `M${D[0]} ${D[1]} L${C[0]} ${C[1]} L${B[0]} ${B[1]} L${P[0]} ${P[1]} A190 190 0 0 1 ${D[0]} ${D[1]} Z`;
+---
+<div class="std-player" data-std-player tabindex="0" aria-label="面积差反求三角形面积分步动画：同加公共空白差不变">
+  <div class="std-head">
+    <div class="std-stat"><span>已知：① − ②</span><strong>2 cm²</strong></div>
+    <div class="std-stat"><span>1/4 扇形面积（π 取 3）</span><strong data-s1>—</strong></div>
+    <div class="std-stat"><span>△ABC 比扇形大</span><strong data-s2>—</strong></div>
+    <div class="std-stat std-stat-accent"><span>△ABC 面积</span><strong data-st>—</strong></div>
+  </div>
+
+  <div class="std-body">
+    <div class="std-stage">
+      <svg viewBox="110 30 500 350" role="img" aria-label="直角三角形ABC中角C为90度，以C为圆心3厘米为半径画扇形CDB，涂色1比2大2平方厘米，同加中间空白比较面积差">
+        <!-- 底层：三角形与扇形的公共空白 -->
+        <path d={shared} fill="#ffffff" data-shared/>
+        <!-- ① 与 ② 两块涂色（相互独立路径，终态可干净淡化） -->
+        <path d={area1} fill="#fb923c" fill-opacity="0.82" data-a1/>
+        <path d={area2} fill="#60a5fa" fill-opacity="0.82" data-a2/>
+        <!-- 高亮公共空白用的暖黄覆盖层 -->
+        <path d={shared} fill="#fde047" data-shared-hi opacity="0"/>
+        <!-- 第5步终态：整个三角形干净淡蓝覆盖（盖住①与白，②在三角形外单独淡出） -->
+        <path d={tri} fill="#93c5fd" data-final-tri opacity="0"/>
+
+        <!-- 轮廓线与圆弧 -->
+        <path d="M340 100 A190 190 0 0 0 530 290" fill="none" stroke="#334155" stroke-width="2.8"/>
+        <path d={tri} fill="none" stroke="#334155" stroke-width="2.8" stroke-linejoin="round"/>
+        <path d="M514 100 L514 116 L530 116" fill="none" stroke="#475569" stroke-width="2"/>
+
+        <!-- 组合轮廓：①＋白＝三角形（橙框），②＋白＝扇形（蓝框） -->
+        <path d={tri} fill="none" stroke="#ea580c" stroke-width="5" stroke-linejoin="round" data-tri-ring opacity="0"/>
+        <path d={sec} fill="none" stroke="#2563eb" stroke-width="5" stroke-linejoin="round" data-sec-ring opacity="0"/>
+
+        <!-- 扇形半径强调 -->
+        <g data-rads opacity="0">
+          <line x1={C[0]} y1={C[1]} x2={D[0]} y2={D[1]} stroke="#2563eb" stroke-width="4.5"/>
+          <line x1={C[0]} y1={C[1]} x2={B[0]} y2={B[1]} stroke="#2563eb" stroke-width="4.5"/>
+          <text x="420" y="90" text-anchor="middle" class="std-r-lab">3 cm</text>
+          <text x="545" y="200" class="std-r-lab">3 cm</text>
+        </g>
+
+        <!-- 标签 -->
+        <text class="std-letter" x="128" y="94">A</text>
+        <text class="std-letter" x="330" y="84">D</text>
+        <text class="std-letter" x="542" y="94">C</text>
+        <text class="std-letter" x="540" y="316">B</text>
+        <text x="248" y="146" text-anchor="middle" class="std-num" data-n1>①</text>
+        <text x="446" y="258" text-anchor="middle" class="std-num" data-n2>②</text>
+        <g data-white-ui opacity="0">
+          <rect x="412" y="146" width="92" height="30" rx="8" fill="#fffbeb" stroke="#f59e0b" data-white-box/>
+          <text x="458" y="167" text-anchor="middle" class="std-white-t" data-white-t>S白（公共）</text>
+        </g>
+
+        <!-- 终态面积大字 -->
+        <g data-final-ui opacity="0">
+          <rect x="308" y="124" width="128" height="54" rx="10" fill="#eff6ff" stroke="#60a5fa"/>
+          <text x="372" y="146" text-anchor="middle" class="std-fin-k">S△ABC</text>
+          <text x="372" y="170" text-anchor="middle" class="std-fin-v">8.75 cm²</text>
+        </g>
+
+        <text x="360" y="368" text-anchor="middle" class="std-note">∠C＝90°，BC＝CD＝3 cm，弧 DB 是半径 3 cm 的四分之一圆弧（π 取 3）</text>
+      </svg>
+    </div>
+
+    <aside class="std-board" aria-label="同加空白差不变看板">
+      <div class="std-board-title">同加同一块空白，差不变</div>
+      <div class="std-item" data-i="1">
+        <span class="std-k">四分之一扇形 CDB</span>
+        <b>S扇形 ＝ 3 × 3² ÷ 4 ＝ <em>6.75 cm²</em></b>
+        <small>注意本题 π 取 3，不是 3.14</small>
+      </div>
+      <div class="std-item" data-i="2">
+        <span class="std-k">给①和②同时加上中间空白 S白</span>
+        <p>①＋S白 ＝ <b>△ABC</b>（橙框）<br>②＋S白 ＝ <b>扇形 CDB</b>（蓝框）</p>
+      </div>
+      <div class="std-item" data-i="3">
+        <span class="std-k">两式相减，S白 两边抵消</span>
+        <b class="std-eq">△ABC − 扇形 ＝ ① − ② ＝ 2 cm²</b>
+      </div>
+      <div class="std-final" data-final-box>
+        <span>S△ABC ＝ S扇形 ＋ 2</span>
+        <strong>6.75 ＋ 2 ＝ 8.75 cm²</strong>
+      </div>
+    </aside>
+  </div>
+
+  <p class="std-caption" data-caption aria-live="polite"></p>
+
+  <div class="player-controls">
+    <button class="btn btn-sm btn-primary" type="button" data-prev disabled>← 上一步</button>
+    <button class="btn btn-sm btn-primary" type="button" data-play>▶ 播放</button>
+    <button class="btn btn-sm btn-primary" type="button" data-next>下一步 →</button>
+    <button class="btn btn-sm btn-primary" type="button" data-reset>重置</button>
+    <span class="player-progress" data-progress>第 1 步 / 共 5 步</span>
+    <span class="player-dots" data-dots></span>
+  </div>
+</div>
+
+<style>
+.std-player{margin-top:6px;outline:none}
+.std-player:focus-visible{outline:2px solid var(--primary);outline-offset:4px;border-radius:12px}
+.std-head{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.std-stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:1px;min-width:0}
+.std-stat span{font-size:11px;color:var(--muted);font-weight:650}
+.std-stat strong{font-size:15px;font-weight:800;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.std-stat-accent{background:var(--primary-50);border-color:var(--primary-100)}
+.std-stat-accent strong{color:var(--primary-600)}
+.std-body{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(250px,1fr);gap:14px;align-items:stretch}
+.std-stage{background:linear-gradient(180deg,#fbfdff,#f6f9ff);border:1px solid var(--line);border-radius:14px;padding:4px 8px;overflow:hidden;display:flex;align-items:center}
+.std-stage svg{display:block;width:100%;height:auto;max-height:420px;margin:0 auto}
+.std-letter{font-family:var(--font-sans);font-size:16px;font-weight:800;fill:#172033}
+.std-r-lab{font-family:var(--font-sans);font-size:13px;font-weight:850;fill:#1d4ed8;paint-order:stroke;stroke:#fff;stroke-width:4px}
+.std-num{font-family:var(--font-sans);font-size:21px;font-weight:850;fill:#172033;paint-order:stroke;stroke:#fff;stroke-width:4px}
+.std-white-t{font-family:var(--font-sans);font-size:12px;font-weight:850;fill:#92400e}
+.std-fin-k{font-family:var(--font-sans);font-size:13px;font-weight:800;fill:#1e40af}
+.std-fin-v{font-family:var(--font-sans);font-size:19px;font-weight:850;fill:#1d4ed8}
+.std-note{font-family:var(--font-sans);font-size:12px;font-weight:650;fill:#64748b}
+.std-board{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:9px}
+.std-board-title{font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.06em}
+.std-item{border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fbfcfe;opacity:.4;transition:all .25s}
+.std-item.is-on{opacity:1;background:#fff;border-color:#bfdbfe}
+.std-k{display:block;font-size:11.5px;font-weight:750;color:var(--muted);margin-bottom:4px}
+.std-item b{font-size:13.5px;color:var(--ink-2)}
+.std-item b em{font-style:normal;color:var(--primary-600)}
+.std-item small{display:block;font-size:11.5px;color:#b45309;margin-top:3px;font-weight:650}
+.std-item p{margin:0;font-size:13px;line-height:1.75;color:var(--ink-2)}
+.std-item p b{color:var(--ink)}
+.std-eq{color:var(--primary-600)!important;font-size:14px!important}
+.std-final{margin-top:auto;border-radius:11px;padding:10px 12px;background:#f1f5f9;color:var(--muted);opacity:.4;transition:all .3s}
+.std-final.is-on{opacity:1;background:var(--primary-50);border:1px solid #bfdbfe;color:var(--primary-600)}
+.std-final span{font-size:12px;font-weight:700}
+.std-final strong{display:block;font-size:19px;font-weight:850;margin-top:3px;font-variant-numeric:tabular-nums}
+.std-caption{font-size:14px;line-height:1.75;color:var(--ink-2);margin-top:12px;min-height:50px}
+.std-caption strong{color:var(--primary-600)}
+@media (max-width:900px){.std-body{grid-template-columns:1fr}.std-head{grid-template-columns:repeat(2,1fr)}.player-dots{display:none}}
+</style>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector('[data-std-player]');
+    if (!root) return;
+    const $ = (sel) => root.querySelector(sel);
+    const base = { secHi: 0, rads: 0, whiteHi: 0, rings: 0, cancel: 0, fin: 0 };
+    const steps = [
+      { ...base, html: '<strong>第 1 步 · 原题看条件</strong>：∠C＝90°，BC＝CD＝3 cm，弧 DB 是以 C 为圆心的四分之一圆弧。涂色①比②大 <strong>2 cm²</strong>。①和②形状都很别扭，直接求不好求。' },
+      { ...base, secHi: 1, rads: 1, s1v: '6.75 cm²', html: '<strong>第 2 步 · 先算好算的四分之一扇形</strong>：扇形 CDB 圆心角 90°、半径 3 cm，面积＝3×3²÷4＝<strong>6.75 cm²</strong>（本题 π 取 3，千万别代 3.14）。' },
+      { ...base, whiteHi: 1, rings: 1, s1v: '6.75 cm²', html: '<strong>第 3 步 · 给①和②同时补上同一块空白 S白</strong>：看图！①＋S白 正好拼成 <strong>△ABC</strong>（橙框）；②＋S白 正好拼成 <strong>扇形 CDB</strong>（蓝框）。两块涂色都变成了“规则大图形的一部分”。' },
+      { ...base, whiteHi: 1, rings: 1, cancel: 1, s1v: '6.75 cm²', s2v: '2 cm²', html: '<strong>第 4 步 · 公共空白相减抵消（差不变）</strong>：两个大图形里都含有同一块 S白，相减时 S白 抵消！所以 <strong>S△ABC − S扇形 ＝ ① − ② ＝ 2 cm²</strong>——三角形正好比扇形大 2 cm²。' },
+      { ...base, fin: 1, s1v: '6.75 cm²', s2v: '2 cm²', stv: '8.75 cm²', html: '<strong>第 5 步 · 移项得答案</strong>：S△ABC＝S扇形＋2＝6.75＋2＝<strong>8.75 cm²</strong>。检验：8.75 − 6.75＝2，正好是①比②多的面积。' },
+    ];
+    const keys = ['secHi', 'rads', 'whiteHi', 'rings', 'cancel', 'fin'];
+    let cur = { ...base }, step = 0, raf = null, playTimer = null, playing = false, lastAnimMs = 0;
+    const totalSteps = steps.length;
+
+    const dots = $('[data-dots]');
+    steps.forEach((_, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'player-dot'; b.setAttribute('aria-label', `第 ${i + 1} 步`);
+      b.addEventListener('click', () => { stopPlay(); go(i); });
+      dots.appendChild(b);
+    });
+    const dotEls = [...dots.children];
+
+    function render(s) {
+      // 扇形底色强调：在公共空白下垫浅蓝，避免把①的橙色盖掉
+      $('[data-shared]').setAttribute('fill', s.secHi > 0 ? '#dbeafe' : '#ffffff');
+      $('[data-a2]').style.fillOpacity = String(0.82 + 0.15 * s.secHi * (1 - s.fin));
+      $('[data-shared-hi]').style.opacity = String(s.whiteHi * (1 - s.cancel) * (1 - s.fin) * 0.75);
+      $('[data-tri-ring]').style.opacity = String(s.rings * (1 - s.fin));
+      $('[data-sec-ring]').style.opacity = String(s.rings * (1 - s.fin) * (0.4 + 0.6 * s.secHi));
+      $('[data-rads]').style.opacity = String(s.rads * (1 - 0.65 * s.fin));
+
+      // 第 4 步白块淡出“已抵消”感，①②稍提亮；第 5 步三角整体收拢成干净蓝
+      const cancelDim = s.cancel * (1 - s.fin);
+      $('[data-a1]').style.fillOpacity = String(0.82 + 0.18 * cancelDim);
+      $('[data-a2]').style.opacity = String(1 - s.fin);
+      $('[data-n2]').style.opacity = String(1 - s.fin);
+      $('[data-n1]').style.opacity = String(1 - s.fin);
+      $('[data-n1]').style.opacity = String(1 - s.fin);
+      $('[data-shared-hi]').style.opacity = String(s.whiteHi * (1 - s.cancel) * (1 - s.fin) * 0.75 + s.cancel * (1 - s.fin) * 0.12);
+
+      $('[data-white-ui]').style.opacity = String(s.whiteHi * (1 - s.fin));
+      $('[data-white-t]').textContent = s.cancel > 0.5 ? '两边相减抵消' : 'S白（公共）';
+      $('[data-white-box]').setAttribute('width', s.cancel > 0.5 ? '112' : '92');
+      $('[data-white-box]').setAttribute('x', s.cancel > 0.5 ? '402' : '412');
+
+      $('[data-final-tri]').style.opacity = String(s.fin * 0.92);
+      $('[data-final-ui]').style.opacity = String(s.fin);
+      $('[data-tri-ring]').style.opacity = String(Math.max(s.rings * (1 - s.fin), s.fin * 0));
+    }
+
+    function cancelAnim() { if (raf) { cancelAnimationFrame(raf); raf = null; } }
+    function animateTo(target, duration) {
+      cancelAnim();
+      const from = { ...cur };
+      let same = true;
+      keys.forEach((k) => { if (Math.abs(target[k] - from[k]) > 0.001) same = false; });
+      if (duration <= 0 || same) { cur = { ...target }; render(cur); lastAnimMs = 0; return; }
+      const start = performance.now();
+      lastAnimMs = duration;
+      function frame(now) {
+        const t = Math.min(1, (now - start) / duration);
+        const e = t * t * (3 - 2 * t);
+        const next = {};
+        keys.forEach((k) => { next[k] = from[k] + (target[k] - from[k]) * e; });
+        cur = next;
+        render(cur);
+        if (t < 1) raf = requestAnimationFrame(frame);
+        else { raf = null; cur = { ...target }; render(cur); }
+      }
+      raf = requestAnimationFrame(frame);
+    }
+
+    function paintStep() {
+      const s = steps[step];
+      $('[data-caption]').innerHTML = s.html;
+      $('[data-s1]').textContent = s.s1v || '—';
+      $('[data-s2]').textContent = s.s2v || '—';
+      $('[data-st]').textContent = s.stv || '—';
+      $('[data-i="1"]').classList.toggle('is-on', step >= 1);
+      $('[data-i="2"]').classList.toggle('is-on', step >= 2);
+      $('[data-i="3"]').classList.toggle('is-on', step >= 3);
+      $('[data-final-box]').classList.toggle('is-on', step === totalSteps - 1);
+      $('[data-progress]').textContent = `第 ${step + 1} 步 / 共 ${totalSteps} 步`;
+      $('[data-prev]').disabled = step === 0;
+      $('[data-next]').disabled = step === totalSteps - 1;
+      $('[data-next]').textContent = step === totalSteps - 1 ? '已讲完' : '下一步 →';
+      dotEls.forEach((d, i) => d.setAttribute('aria-current', i === step ? 'true' : 'false'));
+    }
+
+    function go(n) {
+      step = Math.max(0, Math.min(totalSteps - 1, n));
+      paintStep();
+      const s = steps[step];
+      const target = {};
+      keys.forEach((k) => { target[k] = s[k]; });
+      animateTo(target, 1350);
+      if (playing && step === totalSteps - 1) {
+        setTimeout(() => { if (playing && step === totalSteps - 1) stopPlay(); }, 1350 + 1200);
+      }
+    }
+    function stopPlay() {
+      playing = false;
+      if (playTimer) { clearTimeout(playTimer); playTimer = null; }
+      $('[data-play]').textContent = '▶ 播放';
+    }
+    function playNext() {
+      if (!playing) return;
+      if (step >= totalSteps - 1) { stopPlay(); return; }
+      go(step + 1);
+      playTimer = setTimeout(playNext, lastAnimMs + 1700);
+    }
+    function togglePlay() {
+      if (playing) { stopPlay(); return; }
+      if (step === totalSteps - 1) { cancelAnim(); cur = { ...base }; step = 0; paintStep(); render(cur); }
+      playing = true;
+      $('[data-play]').textContent = '❚❚ 暂停';
+      playNext();
+    }
+    $('[data-next]').addEventListener('click', () => { stopPlay(); go(step + 1); });
+    $('[data-prev]').addEventListener('click', () => { stopPlay(); go(step - 1); });
+    $('[data-play]').addEventListener('click', togglePlay);
+    $('[data-reset]').addEventListener('click', () => { stopPlay(); cancelAnim(); step = 0; cur = { ...base }; paintStep(); render(cur); });
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); stopPlay(); go(step + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); stopPlay(); go(step - 1); }
+      if (e.key === ' ') { e.preventDefault(); togglePlay(); }
+    });
+    paintStep();
+    render(cur);
+  })();
+</script>

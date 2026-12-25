@@ -1,0 +1,325 @@
+---
+// 第 3 单元第 44 题 S06-21：半圆直径 AB=40，①比②少 28 cm²，反求直角边 BC（π 取 3.14）
+// 严格对齐题干解析 4 步（不用长方形）：1 求半圆面积 → 2 差不变求三角形面积 → 3 公式逆运算反求 BC → 4 检验并作答
+// 比例 8px = 1cm：AB=320px（40cm），BC=262.4px（32.8cm），半圆半径 160px（20cm）
+const B = [160, 300], A = [480, 300], C = [160, 37.6], O = [320, 300], P = [288.66, 143.1];
+const tri = `M${B[0]} ${B[1]} L${A[0]} ${A[1]} L${C[0]} ${C[1]} Z`;
+const semi = `M${B[0]} ${B[1]} A160 160 0 0 1 ${A[0]} ${A[1]} Z`;
+const area1 = `M${P[0]} ${P[1]} A160 160 0 0 1 ${A[0]} ${A[1]} Z`;
+const area2 = `M${C[0]} ${C[1]} L${B[0]} ${B[1]} A160 160 0 0 1 ${P[0]} ${P[1]} Z`;
+const shared = `M${B[0]} ${B[1]} L${A[0]} ${A[1]} L${P[0]} ${P[1]} A160 160 0 0 0 ${B[0]} ${B[1]} Z`;
+---
+<div class="str-player" data-str-player tabindex="0" aria-label="已知面积差反求直角边分步动画">
+  <div class="str-head">
+    <div class="str-stat"><span>半圆半径 r</span><strong data-s1>—</strong></div>
+    <div class="str-stat"><span>半圆面积（π 取 3.14）</span><strong data-s2>—</strong></div>
+    <div class="str-stat"><span>△ABC 面积</span><strong data-s3>—</strong></div>
+    <div class="str-stat str-stat-accent"><span>直角边 BC</span><strong data-st>—</strong></div>
+  </div>
+
+  <div class="str-body">
+    <div class="str-stage">
+      <svg viewBox="50 0 506 398" role="img" aria-label="直角三角形ABC中角B为90度，以AB为直径作半圆，涂色1比2少28平方厘米">
+        <!-- 半圆与三块区域（①、②涂色，中间公共空白） -->
+        <path d={semi} fill="#e2e8f0" data-semi-bg/>
+        <path d={semi} fill="#bfdbfe" data-semi-fill/>
+        <path d={shared} fill="#ffffff" data-shared/>
+        <path d={shared} fill="#fde047" data-shared-hi opacity="0"/>
+        <path d={area1} fill="#38bdf8" data-a1/>
+        <path d={area2} fill="#fb923c" data-a2/>
+        <path d="M160 300 A160 160 0 0 1 480 300" fill="none" stroke="#2563eb" stroke-width="3" data-semi-arc/>
+        <text x="405" y="206" text-anchor="middle" class="str-num">①</text>
+        <text x="192" y="178" text-anchor="middle" class="str-num">②</text>
+
+        <!-- 公共空白标签 -->
+        <g data-white-ui opacity="0">
+          <rect x="206" y="218" width="158" height="28" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+          <text x="285" y="237" text-anchor="middle" class="str-white-t">S白（公共空白）</text>
+        </g>
+
+        <!-- 半径线（从圆心 O 向上生长） -->
+        <g data-rad-ui opacity="0">
+          <line x1={O[0]} y1={O[1]} x2={O[0]} y2={300 - 160} stroke="#1d4ed8" stroke-width="4" data-rad-line/>
+          <circle cx={O[0]} cy={O[1]} r="4.5" fill="#1d4ed8"/>
+          <text x={O[0] - 10} y={214} text-anchor="end" class="str-r-lab">r = 20 cm</text>
+        </g>
+
+        <!-- 第 1 步半圆面积结果标签 -->
+        <g data-semi-area-tag opacity="0">
+          <rect x="174" y="258" width="138" height="28" rx="8" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.5"/>
+          <text x="243" y="277" text-anchor="middle" class="str-blue-t">S半圆＝628 cm²</text>
+        </g>
+
+        <!-- 原三角形 ABC 与顶点字母 -->
+        <path d={tri} fill="none" stroke="#334155" stroke-width="3" stroke-linejoin="round"/>
+        <text x="490" y="314" class="str-pt">A</text>
+        <text x="130" y="315" class="str-pt">B</text>
+        <text x="148" y="28" class="str-pt">C</text>
+
+        <!-- 三角形面积 656 标签 -->
+        <g data-tri-area opacity="0">
+          <rect x="228" y="252" width="136" height="28" rx="8" fill="#fff7ed" stroke="#fb923c" stroke-width="1.5"/>
+          <text x="296" y="271" text-anchor="middle" class="str-area-t">S△＝656 cm²</text>
+        </g>
+
+        <!-- 底部 AB 尺寸线 -->
+        <g data-ab-dim>
+          <line x1="160" y1="334" x2="480" y2="334" class="str-dim" data-ab-line/>
+          <path d="M160 329 L160 339 M480 329 L480 339" class="str-dim"/>
+          <text x="320" y="356" text-anchor="middle" class="str-dim-t">AB ＝ 40 cm（半圆直径）</text>
+        </g>
+
+        <!-- 左侧 BC 尺寸线与高亮 -->
+        <line x1="106" y1={C[1]} x2="106" y2={B[1]} class="str-dim" data-bc-dim/>
+        <path d="M101 37.6 L111 37.6 M101 300 L111 300" class="str-dim" data-bc-ticks/>
+        <text x="92" y="168.8" text-anchor="middle" class="str-bc-t" data-bc-text transform="rotate(-90 92 168.8)">BC ＝ ? cm</text>
+        <line x1="160" y1="300" x2="160" y2="37.6" stroke="#ea580c" stroke-width="6" stroke-linecap="round" data-bc-hi opacity="0"/>
+        <!-- AB 直角边高亮（第 3 步） -->
+        <line x1="160" y1="300" x2="480" y2="300" stroke="#ea580c" stroke-width="6" stroke-linecap="round" data-ab-hi opacity="0"/>
+
+        <path d="M178 300 L178 282 L160 282" fill="none" stroke="#1e293b" stroke-width="2.4"/>
+
+        <!-- 右上空白区：反求算式 / 检验算式卡片（不压圆弧与斜边） -->
+        <g data-calc-card opacity="0">
+          <rect x="320" y="14" width="214" height="112" rx="12" fill="#ffffff" stroke="#fdba74" stroke-width="2"/>
+          <text x="427" y="40" text-anchor="middle" class="str-calc-h" data-calc-h>反求 BC</text>
+          <text x="332" y="67" class="str-calc-l" data-calc-1>40 × BC ÷ 2 ＝ 656</text>
+          <text x="332" y="91" class="str-calc-l" data-calc-2>20 × BC ＝ 656</text>
+          <text x="332" y="115" class="str-calc-l str-calc-b" data-calc-3>BC ＝ 656 ÷ 20 ＝ 32.8</text>
+        </g>
+
+        <text x="62" y="386" class="str-note" data-bottom-note>已知：① 比 ② 少 28 cm²（即 ② − ① ＝ 28 cm²）</text>
+      </svg>
+    </div>
+
+    <aside class="str-board" aria-label="四步解析看板">
+      <div class="str-board-title">与下方解析对应的 4 步</div>
+      <div class="str-item" data-i="1">
+        <span class="str-k">第 1 步 · 求半圆面积</span>
+        <b>r＝40÷2＝20 cm<br>S半圆＝3.14×20²÷2＝<em>628 cm²</em></b>
+      </div>
+      <div class="str-item" data-i="2">
+        <span class="str-k">第 2 步 · 用“差不变”求三角形面积</span>
+        <p>△ABC＝②＋S白，半圆＝①＋S白<br>相减时 S白 抵消：S△ABC−S半圆＝②−①＝28<br><b>S△ABC＝628＋28＝656 cm²</b></p>
+      </div>
+      <div class="str-item" data-i="3">
+        <span class="str-k">第 3 步 · 反求 BC 的长度</span>
+        <p>40×BC÷2＝656 → 20×BC＝656<br><b>BC＝656÷20＝32.8 cm</b></p>
+      </div>
+      <div class="str-item" data-i="4">
+        <span class="str-k">第 4 步 · 检验并作答</span>
+        <p>检验：40×32.8÷2＝656 cm²<br>656−628＝28 cm²，正好是②比①多的面积</p>
+      </div>
+      <div class="str-final" data-final-box>
+        <span>S△ABC ＝ 40 × BC ÷ 2 ＝ 656</span>
+        <strong>答：BC ＝ 32.8 cm</strong>
+      </div>
+    </aside>
+  </div>
+
+  <p class="str-caption" data-caption aria-live="polite"></p>
+
+  <div class="player-controls">
+    <button class="btn btn-sm btn-primary" type="button" data-prev disabled>← 上一步</button>
+    <button class="btn btn-sm btn-primary" type="button" data-play>▶ 播放</button>
+    <button class="btn btn-sm btn-primary" type="button" data-next>下一步 →</button>
+    <button class="btn btn-sm btn-primary" type="button" data-reset>重置</button>
+    <span class="player-progress" data-progress>第 1 步 / 共 4 步</span>
+    <span class="player-dots" data-dots></span>
+  </div>
+</div>
+
+<style>
+.str-player{margin-top:6px;outline:none}
+.str-player:focus-visible{outline:2px solid var(--primary);outline-offset:4px;border-radius:12px}
+.str-head{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.str-stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:1px;min-width:0}
+.str-stat span{font-size:11px;color:var(--muted);font-weight:650}
+.str-stat strong{font-size:15px;font-weight:800;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.str-stat-accent{background:var(--primary-50);border-color:var(--primary-100)}
+.str-stat-accent strong{color:var(--primary-600)}
+.str-body{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(255px,1fr);gap:14px;align-items:stretch}
+.str-stage{background:linear-gradient(180deg,#fbfdff,#f6f9ff);border:1px solid var(--line);border-radius:14px;padding:4px 8px;overflow:hidden;display:flex;align-items:center}
+.str-stage svg{display:block;width:100%;height:auto;max-height:440px;margin:0 auto}
+.str-dim{stroke:#64748b;stroke-width:1.8}
+.str-dim-t{font-family:var(--font-sans);font-size:13px;font-weight:800;fill:#334155}
+.str-bc-t{font-family:var(--font-sans);font-size:14.5px;font-weight:850;fill:#c2410c}
+.str-pt{font-family:var(--font-sans);font-size:19px;font-weight:800;fill:#172033}
+.str-num{font-family:var(--font-sans);font-size:20px;font-weight:850;fill:#172033;paint-order:stroke;stroke:#fff;stroke-width:4px}
+.str-white-t{font-family:var(--font-sans);font-size:12.5px;font-weight:850;fill:#92400e}
+.str-r-lab{font-family:var(--font-sans);font-size:12.5px;font-weight:850;fill:#1d4ed8;paint-order:stroke;stroke:#fff;stroke-width:4px}
+.str-blue-t{font-family:var(--font-sans);font-size:13px;font-weight:850;fill:#1d4ed8}
+.str-area-t{font-family:var(--font-sans);font-size:13.5px;font-weight:850;fill:#c2410c}
+.str-calc-h{font-family:var(--font-sans);font-size:13.5px;font-weight:850;fill:#c2410c}
+.str-calc-l{font-family:var(--font-sans);font-size:14px;font-weight:750;fill:#1e293b}
+.str-calc-b{font-weight:850;fill:#c2410c}
+.str-note{font-family:var(--font-sans);font-size:12.5px;font-weight:700;fill:#475569}
+.str-board{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.str-board-title{font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.04em}
+.str-item{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fbfcfe;opacity:.4;transition:all .25s}
+.str-item.is-on{opacity:1;background:#fff;border-color:#bfdbfe}
+.str-k{display:block;font-size:11.5px;font-weight:750;color:var(--muted);margin-bottom:3px}
+.str-item b{font-size:12.5px;color:var(--ink-2);line-height:1.55;font-weight:700}
+.str-item b em{font-style:normal;color:var(--primary-600)}
+.str-item p{margin:0;font-size:12px;line-height:1.6;color:var(--ink-2)}
+.str-item p b{color:var(--primary-600)}
+.str-final{margin-top:auto;border-radius:11px;padding:9px 12px;background:#f1f5f9;color:var(--muted);opacity:.4;transition:all .3s}
+.str-final.is-on{opacity:1;background:var(--primary-50);border:1px solid #bfdbfe;color:var(--primary-600)}
+.str-final span{font-size:12px;font-weight:700}
+.str-final strong{display:block;font-size:18px;font-weight:850;margin-top:2px;font-variant-numeric:tabular-nums}
+.str-caption{font-size:14px;line-height:1.75;color:var(--ink-2);margin-top:12px;min-height:50px}
+.str-caption strong{color:var(--primary-600)}
+@media (max-width:900px){.str-body{grid-template-columns:1fr}.str-head{grid-template-columns:repeat(2,1fr)}.player-dots{display:none}}
+</style>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector('[data-str-player]');
+    if (!root) return;
+    const $ = (sel) => root.querySelector(sel);
+    const base = { semiHi: 0, rad: 0, whiteHi: 0, cancel: 0, triArea: 0, bcFocus: 0, calc: 0, fin: 0 };
+    const steps = [
+      { ...base, semiHi: 1, rad: 1, s1v: '20 cm', s2v: '628 cm²',
+        html: '<strong>第 1 步 · 求半圆的面积</strong>：AB＝40 cm 是半圆的直径，半径 r＝40÷2＝20 cm。半圆面积＝3.14×20²÷2＝<strong>628 cm²</strong>（半圆里包含涂色①和中间空白）。' },
+      { ...base, whiteHi: 1, s1v: '20 cm', s2v: '628 cm²', s3v: '656 cm²',
+        html: '<strong>第 2 步 · 用“差不变”求三角形面积</strong>：三角形＝②＋黄色空白，半圆＝①＋黄色空白。<strong>同一块空白两边都有，相减抵消</strong>，所以三角形比半圆正好多出②比①多的 <strong>28 cm²</strong>：S△ABC＝628＋28＝<strong>656 cm²</strong>。' },
+      { ...base, cancel: 1, triArea: 1, bcFocus: 1, calc: 1, s1v: '20 cm', s2v: '628 cm²', s3v: '656 cm²', stv: '32.8 cm',
+        html: '<strong>第 3 步 · 反求 BC 的长度</strong>：∠B＝90°，AB＝40 cm 和 BC 是两条直角边。由 40×BC÷2＝656，先算 40÷2＝20 得 20×BC＝656，所以 BC＝656÷20＝<strong>32.8 cm</strong>。' },
+      { ...base, cancel: 1, triArea: 1, bcFocus: 1, calc: 1, fin: 1, s1v: '20 cm', s2v: '628 cm²', s3v: '656 cm²', stv: '32.8 cm',
+        html: '<strong>第 4 步 · 检验并作答</strong>：代回检验，三角形面积 40×32.8÷2＝656 cm²，比半圆 628 cm² 正好多 656−628＝<strong>28 cm²</strong>，与“①比②少 28 cm²”一致。<strong>答：BC 的长度是 32.8 cm。</strong>' },
+    ];
+    const keys = ['semiHi', 'rad', 'whiteHi', 'cancel', 'triArea', 'bcFocus', 'calc', 'fin'];
+    let cur = { ...base }, step = 0, raf = null, playTimer = null, playing = false, lastAnimMs = 0;
+    const totalSteps = steps.length;
+
+    const dots = $('[data-dots]');
+    steps.forEach((_, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'player-dot'; b.setAttribute('aria-label', `第 ${i + 1} 步`);
+      b.addEventListener('click', () => { stopPlay(); go(i); });
+      dots.appendChild(b);
+    });
+    const dotEls = [...dots.children];
+
+    function render(s) {
+      // 第 1 步：半圆整体强调；第 2 步起回归常态让黄块与①②说话
+      $('[data-semi-bg]').style.opacity = String(1 - s.whiteHi - s.cancel);
+      $('[data-semi-fill]').setAttribute('fill-opacity', String(0.35 + 0.65 * Math.max(s.semiHi - s.whiteHi - s.cancel, 0) + 0.45 * s.fin));
+      $('[data-semi-arc]').setAttribute('stroke-width', String(3 + 2.5 * s.semiHi * (1 - s.whiteHi) * (1 - s.cancel)));
+      $('[data-rad-ui]').style.opacity = String(s.rad * (1 - s.cancel));
+      $('[data-rad-line]').setAttribute('y2', String(300 - 160 * s.rad));
+      $('[data-semi-area-tag]').style.opacity = String(s.semiHi * (1 - s.whiteHi) * (1 - s.cancel));
+
+      // 第 2 步：公共空白黄色高亮，第 3 步 cancel 后淡出（相减抵消）
+      const hiOp = s.whiteHi * (1 - s.cancel);
+      $('[data-shared-hi]').style.opacity = String(hiOp * 0.78);
+      $('[data-white-ui]').style.opacity = String(hiOp);
+
+      // 第 3、4 步：两条直角边强调、BC 数值
+      $('[data-ab-hi]').style.opacity = String(s.bcFocus * 0.9);
+      $('[data-bc-hi]').style.opacity = String(s.bcFocus);
+      $('[data-bc-dim]').style.opacity = String(0.65 + 0.35 * s.bcFocus);
+      $('[data-bc-text]').textContent = s.bcFocus > 0.5 ? 'BC ＝ 32.8 cm' : 'BC ＝ ? cm';
+      $('[data-tri-area]').style.opacity = String(s.triArea * (1 - s.fin));
+
+      // 右上算式卡片：第 3 步反求，第 4 步检验
+      $('[data-calc-card]').style.opacity = String(s.calc);
+      $('[data-bottom-note]').textContent = s.fin > 0.5
+        ? '结论：BC ＝ 32.8 cm（② − ① ＝ 28 cm² 成立）'
+        : '已知：① 比 ② 少 28 cm²（即 ② − ① ＝ 28 cm²）';
+    }
+
+    function cancelAnim() { if (raf) { cancelAnimationFrame(raf); raf = null; } }
+    function animateTo(target, duration) {
+      cancelAnim();
+      const from = { ...cur };
+      let same = true;
+      keys.forEach((k) => { if (Math.abs(target[k] - from[k]) > 0.001) same = false; });
+      if (duration <= 0 || same) { cur = { ...target }; render(cur); lastAnimMs = 0; return; }
+      const start = performance.now();
+      lastAnimMs = duration;
+      function frame(now) {
+        const t = Math.min(1, (now - start) / duration);
+        const e = t * t * (3 - 2 * t);
+        const next = {};
+        keys.forEach((k) => { next[k] = from[k] + (target[k] - from[k]) * e; });
+        cur = next;
+        render(cur);
+        if (t < 1) raf = requestAnimationFrame(frame);
+        else { raf = null; cur = { ...target }; render(cur); }
+      }
+      raf = requestAnimationFrame(frame);
+    }
+
+    function paintStep() {
+      const s = steps[step];
+      $('[data-caption]').innerHTML = s.html;
+      $('[data-s1]').textContent = s.s1v || '—';
+      $('[data-s2]').textContent = s.s2v || '—';
+      $('[data-s3]').textContent = s.s3v || '—';
+      $('[data-st]').textContent = s.stv || '—';
+      // 卡片文案按步骤在 paintStep 切换，避免每帧插值闪烁
+      if (s.fin > 0.5) {
+        $('[data-calc-h]').textContent = '检验';
+        $('[data-calc-1]').textContent = '40 × 32.8 ÷ 2 ＝ 656';
+        $('[data-calc-2]').textContent = '656 − 628 ＝ 28 cm²';
+        $('[data-calc-3]').textContent = '正好是 ② − ① ✓';
+      } else {
+        $('[data-calc-h]').textContent = '反求 BC';
+        $('[data-calc-1]').textContent = '40 × BC ÷ 2 ＝ 656';
+        $('[data-calc-2]').textContent = '20 × BC ＝ 656';
+        $('[data-calc-3]').textContent = 'BC ＝ 656 ÷ 20 ＝ 32.8';
+      }
+      $('[data-i="1"]').classList.toggle('is-on', step >= 0);
+      $('[data-i="2"]').classList.toggle('is-on', step >= 1);
+      $('[data-i="3"]').classList.toggle('is-on', step >= 2);
+      $('[data-i="4"]').classList.toggle('is-on', step >= 3);
+      $('[data-final-box]').classList.toggle('is-on', step === totalSteps - 1);
+      $('[data-progress]').textContent = `第 ${step + 1} 步 / 共 ${totalSteps} 步`;
+      $('[data-prev]').disabled = step === 0;
+      $('[data-next]').disabled = step === totalSteps - 1;
+      $('[data-next]').textContent = step === totalSteps - 1 ? '已讲完' : '下一步 →';
+      dotEls.forEach((d, i) => d.setAttribute('aria-current', i === step ? 'true' : 'false'));
+    }
+
+    function go(n) {
+      step = Math.max(0, Math.min(totalSteps - 1, n));
+      paintStep();
+      const s = steps[step];
+      const target = {};
+      keys.forEach((k) => { target[k] = s[k]; });
+      animateTo(target, 1500);
+      if (playing && step === totalSteps - 1) {
+        setTimeout(() => { if (playing && step === totalSteps - 1) stopPlay(); }, 2700);
+      }
+    }
+    function stopPlay() {
+      playing = false;
+      if (playTimer) { clearTimeout(playTimer); playTimer = null; }
+      $('[data-play]').textContent = '▶ 播放';
+    }
+    function playNext() {
+      if (!playing) return;
+      if (step >= totalSteps - 1) { stopPlay(); return; }
+      go(step + 1);
+      playTimer = setTimeout(playNext, lastAnimMs + 1700);
+    }
+    function togglePlay() {
+      if (playing) { stopPlay(); return; }
+      if (step === totalSteps - 1) { cancelAnim(); cur = { ...base }; step = 0; paintStep(); render(cur); }
+      playing = true;
+      $('[data-play]').textContent = '❚❚ 暂停';
+      playNext();
+    }
+    $('[data-next]').addEventListener('click', () => { stopPlay(); go(step + 1); });
+    $('[data-prev]').addEventListener('click', () => { stopPlay(); go(step - 1); });
+    $('[data-play]').addEventListener('click', togglePlay);
+    $('[data-reset]').addEventListener('click', () => { stopPlay(); cancelAnim(); step = 0; cur = { ...base }; paintStep(); render(cur); });
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); stopPlay(); go(step + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); stopPlay(); go(step - 1); }
+      if (e.key === ' ') { e.preventDefault(); togglePlay(); }
+    });
+    go(0);
+  })();
+</script>

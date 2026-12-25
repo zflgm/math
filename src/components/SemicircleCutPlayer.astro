@@ -1,157 +1,245 @@
 ---
-const p1Semi = 'M100 250 A100 100 0 0 1 300 250 Z';
-const p1Tri = 'M100 250 L300 250 L200 450 Z';
-const a1 = 'M520 100 A150 150 0 0 0 370 250 L370 400 Z';
-const a2 = 'M520 250 A150 150 0 0 1 370 400 L640 400 Z';
-const bowTL = 'M520 100 A150 150 0 0 0 370 250 L520 100 Z';
-const triTLB = 'M520 100 L370 250 L370 400 Z';
-const bowOB = 'M520 250 A150 150 0 0 1 370 400 L520 250 Z';
-const triOBR = 'M520 250 L370 400 L640 400 Z';
+const L = [240, 200], O = [360, 200], T = [360, 80], B = [240, 320], R = [456, 320];
+const M = [300, 200];
+const bowL = 'M360 80 A120 120 0 0 0 240 200 Z';
+const bowR = 'M360 200 A120 120 0 0 1 240 320 Z';
+const triL = 'M360 80 L240 200 L240 320 Z';
+const triR = 'M360 200 L240 320 L456 320 Z';
+const sectorL = 'M360 200 L360 80 A120 120 0 0 0 240 200 Z';
+const sectorR = 'M240 200 L360 200 A120 120 0 0 1 240 320 Z';
 ---
-<div class="sc-player" data-sc-player tabindex="0" aria-label="半圆拼三角形与割补求面积的分步动画">
-  <div class="sc-head">
-    <div class="sc-stat"><span>图（1）半圆</span><strong>25.12 dm²</strong></div>
-    <div class="sc-stat"><span>图（1）三角形</span><strong>32 dm²</strong></div>
-    <div class="sc-stat"><span>图（1）合计</span><strong data-v1>0 dm²</strong></div>
-    <div class="sc-stat sc-stat-accent"><span>图（4）涂色</span><strong data-v4>0 cm²</strong></div>
+<div class="sc4-player" data-sc4-player tabindex="0" aria-label="图4割补求涂色面积分步动画：左弓形绕 OL 中点旋转 180 度补入右侧">
+  <div class="sc4-head">
+    <div class="sc4-stat"><span>△TLB 面积</span><strong data-statl>—</strong></div>
+    <div class="sc4-stat"><span>△OBR 面积</span><strong data-statr>—</strong></div>
+    <div class="sc4-stat"><span>弓形① 与 弓形②</span><strong data-statb>—</strong></div>
+    <div class="sc4-stat sc4-stat-accent"><span>涂色总面积</span><strong data-statt>—</strong></div>
   </div>
 
-  <div class="sc-stage">
-    <svg viewBox="24 30 660 510" role="img" aria-label="图1：直径8分米的半圆下接底8分米高8分米的三角形；图4：割补后的组合图形，OT=OL=5厘米，BR=9厘米">
-      <defs>
-        <pattern id="scHatch" width="11" height="11" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
-          <rect width="11" height="11" fill="#ffedd5"/>
-          <line x1="0" y1="0" x2="0" y2="11" stroke="#1e3a8a" stroke-width="1.8" opacity="0.32"/>
-        </pattern>
-      </defs>
+  <div class="sc4-body">
+    <div class="sc4-stage">
+      <svg viewBox="56 34 480 356" role="img" aria-label="图4：OT=OL=5厘米，LB=5厘米，BR=9厘米，左弓形旋转180度后补入右侧缺口，化成两个三角形">
+        <defs>
+          <pattern id="sc4Hatch" width="10" height="10" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+            <rect width="10" height="10" fill="#eff6ff"/>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#3b82f6" stroke-width="1.6" opacity="0.35"/>
+          </pattern>
+          <filter id="sc4Lift" x="-30%" y="-30%" width="160%" height="160%">
+            <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#9a3412" flood-opacity="0.28"/>
+          </filter>
+          <marker id="sc4Arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 Z" fill="#ea580c"/>
+          </marker>
+        </defs>
 
-      <text class="sc-tag" x="56" y="62">（1）</text>
-      <text class="sc-tag" x="374" y="62">（4）</text>
+        <!-- 两个 1/4 扇形对照底色（第 3 步证明弓形全等） -->
+        <g data-g-sector opacity="0">
+          <path d={sectorL} fill="#fb923c" fill-opacity="0.14"/>
+          <path d={sectorR} fill="#2dd4bf" fill-opacity="0.16"/>
+        </g>
 
-      <!-- 图（1） -->
-      <path class="sc-fill sc-fill-a" data-q1 d={p1Semi}/>
-      <path class="sc-fill sc-fill-b" data-t1 d={p1Tri}/>
-      <path class="sc-line" d="M100 250 A100 100 0 0 1 300 250"/>
-      <line class="sc-line" x1="100" y1="250" x2="300" y2="250"/>
-      <path class="sc-line" d="M100 250 L200 450 L300 250"/>
-      <text class="sc-inner" x="200" y="206">半圆</text>
-      <text class="sc-inner" x="200" y="352">三角形</text>
+        <!-- 拆解后的两个三角形底（左 △TLB、右 △OBR） -->
+        <g data-g-tri opacity="0">
+          <path d={triL} fill="#bfdbfe" fill-opacity="0.85"/>
+          <path d={triR} fill="#bfdbfe" fill-opacity="0.85"/>
+          <!-- 右侧挖掉的弓形空位（白色缺口，等左边弓形补进来） -->
+          <path data-g-slot d={bowR} fill="#ffffff" fill-opacity="0.96"/>
+          <path d={bowR} fill="none" stroke="#0d9488" stroke-width="2" stroke-dasharray="5 4" data-slot-dash/>
+        </g>
 
-      <line class="sc-dim" x1="82" y1="250" x2="82" y2="450"/>
-      <path class="sc-tick" d="M77 250 L87 250 M77 450 L87 450"/>
-      <text class="sc-dim-text sc-dim-left" x="72" y="358">8 dm</text>
-      <line class="sc-dim" x1="100" y1="480" x2="300" y2="480"/>
-      <path class="sc-tick" d="M100 475 L100 485 M300 475 L300 485"/>
-      <text class="sc-dim-text" x="200" y="508">8 dm</text>
+        <!-- 原图蓝色涂色（仅第 1 步原图状态） -->
+        <g data-g-orig opacity="1">
+          <path d="M360 80 A120 120 0 0 0 240 200 L240 320 Z" fill="#93c5fd"/>
+          <path d="M360 200 A120 120 0 0 1 240 320 L456 320 Z" fill="#93c5fd"/>
+        </g>
 
-      <!-- 图（4） -->
-      <path class="sc-fill sc-fill-a" data-a1 d={a1}/>
-      <path class="sc-fill sc-fill-a" data-a2 d={a2}/>
-      <path class="sc-tri" data-tA d={triTLB}/>
-      <path class="sc-tri" data-tB d={triOBR}/>
-      <path class="sc-shade sc-bow" data-b1 d={bowTL}/>
-      <path class="sc-shade sc-bow" data-b2 d={bowOB}/>
+        <!-- 原图轮廓线（与题干图完全一致，不多画弦） -->
+        <path d="M360 80 A120 120 0 0 0 240 200" class="sc4-ln" data-line-rem1/>
+        <path d="M360 200 A120 120 0 0 1 240 320" class="sc4-ln" data-line-rem2/>
+        <line x1={O[0]} y1={O[1]} x2={T[0]} y2={T[1]} class="sc4-ln" data-line-rem3/>
+        <line x1={L[0]} y1={L[1]} x2={O[0]} y2={O[1]} class="sc4-ln" data-line-rem4/>
+        <line x1={L[0]} y1={L[1]} x2={B[0]} y2={B[1]} class="sc4-ln"/>
+        <line x1={B[0]} y1={B[1]} x2={R[0]} y2={R[1]} class="sc4-ln"/>
+        <line x1={T[0]} y1={T[1]} x2={B[0]} y2={B[1]} class="sc4-ln"/>
+        <line x1={O[0]} y1={O[1]} x2={R[0]} y2={R[1]} class="sc4-ln"/>
 
-      <path class="sc-line" d="M520 100 A150 150 0 0 0 370 250"/>
-      <path class="sc-line" d="M520 250 A150 150 0 0 1 370 400"/>
-      <line class="sc-line" x1="520" y1="100" x2="520" y2="250"/>
-      <line class="sc-line" x1="370" y1="250" x2="520" y2="250"/>
-      <line class="sc-line" x1="370" y1="250" x2="370" y2="400"/>
-      <line class="sc-line" x1="370" y1="400" x2="640" y2="400"/>
-      <line class="sc-line sc-line-thin" x1="520" y1="100" x2="370" y2="400"/>
-      <line class="sc-line sc-line-thin" x1="520" y1="250" x2="640" y2="400"/>
+        <!-- 辅助弦（虚线）与终态三角形边（实线） -->
+        <line x1={T[0]} y1={T[1]} x2={L[0]} y2={L[1]} class="sc4-chord" data-chord/>
+        <line x1={O[0]} y1={O[1]} x2={B[0]} y2={B[1]} class="sc4-chord" data-chord/>
+        <g data-g-solid opacity="0">
+          <line x1={T[0]} y1={T[1]} x2={L[0]} y2={L[1]} class="sc4-ln"/>
+          <line x1={O[0]} y1={O[1]} x2={B[0]} y2={B[1]} class="sc4-ln"/>
+        </g>
 
-      <circle cx="520" cy="250" r="4.5" fill="#172033"/>
-      <text class="sc-letter" x="530" y="92">T</text>
-      <text class="sc-letter" x="532" y="274">O</text>
-      <text class="sc-letter" x="348" y="242">L</text>
-      <text class="sc-letter" x="348" y="424">B</text>
-      <text class="sc-letter" x="648" y="424">R</text>
+        <!-- 扇形半径与 90° 角强调层 -->
+        <g data-g-sector-top opacity="0">
+          <path d="M360 200 L360 80 M360 200 L240 200" stroke="#ea580c" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+          <path d="M240 200 L360 200 M240 200 L240 320" stroke="#0d9488" stroke-width="4.5" fill="none" stroke-linecap="round" opacity="0.85"/>
+          <path d="M360 180 L340 180 L340 200" fill="none" stroke="#ea580c" stroke-width="2.6"/>
+          <path d="M240 220 L260 220 L260 200" fill="none" stroke="#0d9488" stroke-width="2.6"/>
+          <rect x="312" y="214" width="44" height="22" rx="6" fill="#fff7ed" stroke="#fdba74"/>
+          <text x="334" y="230" class="sc4-mini sc4-c-orange">90°</text>
+          <rect x="262" y="166" width="44" height="22" rx="6" fill="#f0fdfa" stroke="#5eead4"/>
+          <text x="284" y="182" class="sc4-mini sc4-c-teal">90°</text>
+          <text x="368" y="138" class="sc4-lab sc4-c-orange">r = 5</text>
+          <text x="286" y="236" class="sc4-lab sc4-c-teal">r = 5</text>
+        </g>
 
-      <line class="sc-dim" x1="556" y1="100" x2="556" y2="250"/>
-      <path class="sc-tick" d="M551 100 L561 100 M551 250 L561 250"/>
-      <text class="sc-dim-text" x="566" y="182">5 cm</text>
-      <line class="sc-dim" x1="350" y1="250" x2="350" y2="400"/>
-      <path class="sc-tick" d="M345 250 L355 250 M345 400 L355 400"/>
-      <text class="sc-dim-text sc-dim-left" x="344" y="330">5 cm</text>
-      <line class="sc-dim" x1="370" y1="436" x2="640" y2="436"/>
-      <path class="sc-tick" d="M370 431 L370 441 M640 431 L640 441"/>
-      <text class="sc-dim-text" x="505" y="464">9 cm</text>
+        <!-- 拆解标签 -->
+        <g data-g-decomp opacity="0">
+          <rect x="190" y="138" width="78" height="26" rx="8" fill="#fff7ed" stroke="#fb923c"/>
+          <text x="229" y="157" class="sc4-tag-text sc4-c-orange">＋弓形①</text>
+          <rect x="282" y="258" width="78" height="26" rx="8" fill="#f0fdfa" stroke="#2dd4bf"/>
+          <text x="321" y="277" class="sc4-tag-text sc4-c-teal">−弓形②</text>
+        </g>
 
-      <text class="sc-value" data-v-tlb x="396" y="298">12.5</text>
-      <text class="sc-value" data-v-obr x="540" y="378">22.5</text>
+        <!-- 旋转轨迹与中心 M -->
+        <g data-g-rotui opacity="0">
+          <path d="M275.15 115.15 A88.4 88.4 0 0 0 324.85 284.85" fill="none" stroke="#ea580c" stroke-width="2.4" stroke-dasharray="6 6" marker-end="url(#sc4Arrow)"/>
+          <circle cx={M[0]} cy={M[1]} r="6" fill="#ea580c" stroke="#fff" stroke-width="2.5"/>
+          <rect x="286" y="206" width="68" height="24" rx="7" fill="#fff7ed" stroke="#fdba74"/>
+          <text x="320" y="223" class="sc4-mini sc4-c-orange">中点 M</text>
+        </g>
 
-      <text class="sc-cancel" data-cancel x="520" y="522">两片弓形完全一样：一加一减，正好抵消</text>
-    </svg>
+        <!-- 会动的弓形①（绕 M 旋转 180°；橙→蓝交叉淡化融入 △OBR） -->
+        <g data-bow1-g transform="rotate(0 300 200)" opacity="0">
+          <path d={bowL} fill="#f97316" data-bow-orange/>
+          <path d={bowL} fill="#93c5fd" data-bow-blue opacity="0"/>
+        </g>
+
+        <!-- 面积数字与尺寸标注 -->
+        <g data-g-vals opacity="0">
+          <text x="282" y="206" class="sc4-area" text-anchor="middle">12.5</text>
+          <text x="356" y="286" class="sc4-area" text-anchor="middle">22.5</text>
+        </g>
+
+        <circle cx={O[0]} cy={O[1]} r="4.5" fill="#172033"/>
+        <text class="sc4-letter" x="372" y="194">O</text>
+        <text class="sc4-letter" x="218" y="196">L</text>
+        <text class="sc4-letter" x="370" y="74">T</text>
+        <text class="sc4-letter" x="220" y="326">B</text>
+        <text class="sc4-letter" x="466" y="326">R</text>
+
+        <line class="sc4-dim" x1="394" y1="80" x2="394" y2="200"/>
+        <path class="sc4-dim" d="M389 80 L399 80 M389 200 L399 200"/>
+        <text class="sc4-dim-t" x="404" y="144">5 cm</text>
+        <line class="sc4-dim" x1="196" y1="200" x2="196" y2="320"/>
+        <path class="sc4-dim" d="M191 200 L201 200 M191 320 L201 320"/>
+        <text class="sc4-dim-t" x="186" y="264" text-anchor="end">5 cm</text>
+        <line class="sc4-dim" x1="240" y1="352" x2="456" y2="352"/>
+        <path class="sc4-dim" d="M240 347 L240 357 M456 347 L456 357"/>
+        <text class="sc4-dim-t" x="348" y="374" text-anchor="middle">9 cm</text>
+      </svg>
+    </div>
+
+    <aside class="sc4-board" aria-label="割补拆解看板">
+      <div class="sc4-board-title">割补拆解看板</div>
+      <div class="sc4-row" data-row="1">
+        <span class="sc4-row-k">左边涂色</span>
+        <div class="sc4-formula"><b class="sc4-chip-tri">△TLB</b><i class="sc4-plus">＋</i><b class="sc4-chip-bow1">弓形①</b></div>
+      </div>
+      <div class="sc4-row" data-row="2">
+        <span class="sc4-row-k">右边涂色</span>
+        <div class="sc4-formula"><b class="sc4-chip-tri">△OBR</b><i class="sc4-minus">－</i><b class="sc4-chip-bow2">弓形②</b></div>
+      </div>
+      <div class="sc4-row sc4-row-reveal" data-row="3">
+        <span class="sc4-row-k">弓形比较</span>
+        <div class="sc4-eq">弓形① ＝ 弓形②<small>半径都是 5 cm，圆心角都是 90°</small></div>
+      </div>
+      <div class="sc4-row sc4-row-reveal" data-row="4">
+        <span class="sc4-row-k">旋转割补</span>
+        <div class="sc4-move">左弓形剪下，绕 M 转 <b>180°</b><small>刚好补满右边的缺口，一加一减抵消</small></div>
+      </div>
+      <div class="sc4-final" data-final-box>
+        <span>只剩 △TLB ＋ △OBR</span>
+        <strong>12.5 ＋ 22.5 ＝ 35 cm²</strong>
+      </div>
+    </aside>
   </div>
 
-  <p class="sc-caption" data-caption aria-live="polite"></p>
+  <p class="sc4-caption" data-caption aria-live="polite"></p>
 
   <div class="player-controls">
-    <button class="btn btn-sm" type="button" data-prev disabled>← 上一步</button>
+    <button class="btn btn-sm btn-primary" type="button" data-prev disabled>← 上一步</button>
     <button class="btn btn-sm btn-primary" type="button" data-play>▶ 播放</button>
-    <button class="btn btn-sm" type="button" data-next>下一步 →</button>
-    <button class="btn btn-sm btn-ghost" type="button" data-reset>重置</button>
-    <span class="player-progress" data-progress>第 1 步 / 共 7 步</span>
+    <button class="btn btn-sm btn-primary" type="button" data-next>下一步 →</button>
+    <button class="btn btn-sm btn-primary" type="button" data-reset>重置</button>
+    <span class="player-progress" data-progress>第 1 步 / 共 5 步</span>
     <span class="player-dots" data-dots></span>
   </div>
 </div>
 
 <style>
-.sc-player{margin-top:6px;outline:none}
-.sc-player:focus-visible{outline:2px solid var(--primary);outline-offset:4px;border-radius:12px}
-.sc-head{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
-.sc-stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:1px;min-width:0}
-.sc-stat span{font-size:11px;color:var(--muted);font-weight:650}
-.sc-stat strong{font-size:15px;font-weight:800;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
-.sc-stat-accent{background:var(--primary-50);border-color:var(--primary-100)}
-.sc-stat-accent strong{color:var(--primary-600)}
-.sc-stage{background:linear-gradient(180deg,#fbfdff,#f8fbff);border:1px solid var(--line);border-radius:14px;padding:4px 10px;overflow:hidden}
-.sc-stage svg{display:block;width:100%;height:auto;max-height:480px;margin:0 auto}
-.sc-tag{font-family:var(--font-sans);font-size:20px;font-weight:800;fill:#172033}
-.sc-fill{opacity:0;stroke:none}
-.sc-fill-a{fill:#93c5fd}
-.sc-fill-b{fill:#bfdbfe}
-.sc-shade{fill:#ea580c;fill-opacity:.55;stroke:none;opacity:0;transition:fill-opacity .4s ease,stroke-dasharray .4s ease}
-.sc-tri{fill:url(#scHatch);stroke:none;opacity:0}
-.sc-line{fill:none;stroke:#334155;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
-.sc-line-thin{stroke-width:2.2}
-.sc-letter{font-family:var(--font-sans);font-size:15px;font-weight:800;fill:#172033}
-.sc-inner{font-family:var(--font-sans);font-size:11px;font-weight:700;fill:#475569;text-anchor:middle}
-.sc-dim{stroke:#64748b;stroke-width:1.8}
-.sc-tick{stroke:#64748b;stroke-width:1.8}
-.sc-dim-text{font-family:var(--font-sans);font-size:12px;font-weight:750;fill:#475569;text-anchor:middle}
-.sc-dim-left{text-anchor:end}
-.sc-cancel{font-family:var(--font-sans);font-size:13px;font-weight:800;fill:#b91c1c;text-anchor:middle;opacity:0;transition:opacity .4s ease}
-.sc-value{font-family:var(--font-sans);font-size:13px;font-weight:800;fill:#1e3a8a;text-anchor:middle;opacity:0;transition:opacity .4s ease;paint-order:stroke;stroke:#eff6ff;stroke-width:5px}
-.sc-player.is-final .sc-tri{stroke:#1e3a8a;stroke-width:1.6;stroke-linejoin:round}
-.sc-player.is-cancel .sc-bow{fill-opacity:.08;stroke:#94a3b8;stroke-width:1.8;stroke-dasharray:8 6}
-.sc-player.is-cancel .sc-cancel{opacity:1}
-.sc-caption{font-size:14px;line-height:1.75;color:var(--ink-2);margin-top:12px;min-height:50px}
-.sc-caption strong{color:var(--primary-600)}
-@media (max-width:720px){.sc-head{grid-template-columns:repeat(2,1fr)}.player-dots{display:none}}
+.sc4-player{margin-top:6px;outline:none}
+.sc4-player:focus-visible{outline:2px solid var(--primary);outline-offset:4px;border-radius:12px}
+.sc4-head{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.sc4-stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:1px;min-width:0}
+.sc4-stat span{font-size:11px;color:var(--muted);font-weight:650}
+.sc4-stat strong{font-size:15px;font-weight:800;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.sc4-stat-accent{background:var(--primary-50);border-color:var(--primary-100)}
+.sc4-stat-accent strong{color:var(--primary-600)}
+.sc4-body{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(230px,1fr);gap:14px;align-items:stretch}
+.sc4-stage{background:linear-gradient(180deg,#fbfdff,#f6f9ff);border:1px solid var(--line);border-radius:14px;padding:4px 8px;overflow:hidden;display:flex;align-items:center}
+.sc4-stage svg{display:block;width:100%;height:auto;max-height:430px;margin:0 auto}
+.sc4-ln{fill:none;stroke:#334155;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.sc4-chord{stroke:#64748b;stroke-width:2.2;stroke-dasharray:7 6;opacity:0}
+.sc4-letter{font-family:var(--font-sans);font-size:15px;font-weight:800;fill:#172033;paint-order:stroke;stroke:#fff;stroke-width:4px}
+.sc4-dim{stroke:#64748b;stroke-width:1.7}
+.sc4-dim-t{font-family:var(--font-sans);font-size:12px;font-weight:750;fill:#475569}
+.sc4-lab{font-family:var(--font-sans);font-size:12.5px;font-weight:800}
+.sc4-mini{font-family:var(--font-sans);font-size:11.5px;font-weight:800;text-anchor:middle}
+.sc4-tag-text{font-family:var(--font-sans);font-size:12.5px;font-weight:800;text-anchor:middle}
+.sc4-area{font-family:var(--font-sans);font-size:14px;font-weight:850;fill:#1e3a8a;paint-order:stroke;stroke:#eff6ff;stroke-width:5px}
+.sc4-c-orange{fill:#c2410c}
+.sc4-c-teal{fill:#0f766e}
+.sc4-board{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.sc4-board-title{font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.06em}
+.sc4-row{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fbfcfe;transition:border-color .25s,background .25s,opacity .25s;opacity:.45}
+.sc4-row.is-on{opacity:1;border-color:#bfdbfe;background:#fff}
+.sc4-row-k{display:block;font-size:11.5px;font-weight:750;color:var(--muted);margin-bottom:4px}
+.sc4-formula{display:flex;align-items:center;gap:5px;font-size:13px;flex-wrap:wrap}
+.sc4-formula i{font-style:normal;font-weight:800}
+.sc4-plus{color:#ea580c}
+.sc4-minus{color:#0d9488}
+.sc4-chip-tri{background:#dbeafe;color:#1e40af;padding:2px 8px;border-radius:6px;font-weight:800}
+.sc4-chip-bow1{background:#ffedd5;color:#c2410c;padding:2px 8px;border-radius:6px;font-weight:800}
+.sc4-chip-bow2{background:#ccfbf1;color:#0f766e;padding:2px 8px;border-radius:6px;font-weight:800}
+.sc4-row-reveal{display:none}
+.sc4-row-reveal.is-shown{display:block}
+.sc4-eq{font-size:14px;font-weight:850;color:#0f766e}
+.sc4-eq small,.sc4-move small{display:block;font-size:11.5px;font-weight:600;color:var(--muted);margin-top:3px;line-height:1.5}
+.sc4-move{font-size:13px;font-weight:750;color:var(--ink-2)}
+.sc4-move b{color:#ea580c}
+.sc4-final{margin-top:auto;border-radius:11px;padding:10px 12px;background:#f1f5f9;color:var(--muted);opacity:.45;transition:all .3s}
+.sc4-final.is-on{opacity:1;background:var(--primary-50);border:1px solid #bfdbfe;color:var(--primary-600)}
+.sc4-final span{display:block;font-size:11.5px;font-weight:700}
+.sc4-final strong{display:block;font-size:18px;font-weight:850;margin-top:3px;font-variant-numeric:tabular-nums}
+.sc4-caption{font-size:14px;line-height:1.75;color:var(--ink-2);margin-top:12px;min-height:50px}
+.sc4-caption strong{color:var(--primary-600)}
+@media (max-width:900px){.sc4-body{grid-template-columns:1fr}.sc4-head{grid-template-columns:repeat(2,1fr)}.player-dots{display:none}}
 </style>
 
 <script is:inline>
-  const root = document.querySelector('[data-sc-player]');
-  if (root) {
+  (() => {
+    const root = document.querySelector('[data-sc4-player]');
+    if (!root) return;
     const $ = (sel) => root.querySelector(sel);
-    const q1 = $('[data-q1]'), t1 = $('[data-t1]');
-    const a1 = $('[data-a1]'), a2 = $('[data-a2]');
-    const b1 = $('[data-b1]'), b2 = $('[data-b2]'), tA = $('[data-tA]'), tB = $('[data-tB]');
-    const dots = $('[data-dots]');
+    const $$ = (sel) => [...root.querySelectorAll(sel)];
+    const zero = { orig: 1, tri: 0, slot: 0, sector: 0, angle: 0, rotUi: 0, merge: 0, bow1op: 0, decomp: 0, vals: 0, statl: '—', statr: '—', statb: '—', statt: '—', html: '' };
     const steps = [
-      { q1: 0, t1: 0, a1: 0, a2: 0, b1: 0, b2: 0, tA: 0, tB: 0, v1: '—', v4: '—', html: '图（1）是半圆接一个倒放的三角形（单位 dm）；图（4）是同样的图形割补重拼后的样子（单位 cm），OT＝OL＝5 cm，BR＝9 cm，弧 TL、弧 OB 都是 1/4 圆。先算图（1）。' },
-      { q1: 1, t1: 0, a1: 0, a2: 0, b1: 0, b2: 0, tA: 0, tB: 0, v1: '25.12 dm²', v4: '—', html: '图（1）上半圆：直径 8 dm，半径 4 dm，面积 3.14×4²÷2＝<strong>25.12 dm²</strong>。' },
-      { q1: 1, t1: 1, a1: 0, a2: 0, b1: 0, b2: 0, tA: 0, tB: 0, v1: '57.12 dm²', v4: '—', html: '下半三角形：底 8 dm、高 8 dm，8×8÷2＝32 dm²。图（1）阴影 = 25.12＋32＝<strong>57.12 dm²</strong>。' },
-      { q1: 1, t1: 1, a1: 1, a2: 0, b1: 1, b2: 0, tA: 1, tB: 0, v1: '57.12 dm²', v4: '—', html: '图（4）左边那块不规则，拆成 △TLB ＋ 弓形 TL：三角形 5×5÷2＝12.5 cm²；弓形 = 1/4 圆 − 直角三角形 = 3.14×5²÷4−5×5÷2＝19.625−12.5＝<strong>7.125 cm²</strong>。' },
-      { q1: 1, t1: 1, a1: 1, a2: 1, b1: 1, b2: 1, tA: 1, tB: 1, v1: '57.12 dm²', v4: '—', html: '右边那块是 △OBR <b>减去</b>弓形 OB：三角形 9×5÷2＝22.5 cm²，再挖掉同样的一片 7.125 cm² 弓形。' },
-      { q1: 1, t1: 1, a1: 1, a2: 1, b1: 1, b2: 1, tA: 1, tB: 1, v1: '57.12 dm²', v4: '—', html: '关键一步：两片弓形完全一样（半径都是 5 cm，圆心角都是 90°）。左块<b>加了</b>它、右块<b>减了</b>它，一加一减正好抵消。' },
-      { q1: 1, t1: 1, a1: 0, a2: 0, b1: 0, b2: 0, tA: 1, tB: 1, v1: '57.12 dm²', v4: '35 cm²', html: '抵消后只剩两个三角形：12.5＋22.5＝<strong>35 cm²</strong>。答：图（1）57.12 dm²，图（4）35 cm²。' },
+      { ...zero, html: '<strong>第 1 步 · 只看图（4）</strong>：$OT=OL=5$ cm，$LB=5$ cm，$BR=9$ cm。两块涂色一凸一凹，硬算都很麻烦——想想能不能把左边多出来的一块补到右边？' },
+      { ...zero, orig: 0, tri: 1, slot: 1, bow1op: 1, decomp: 1, html: '<strong>第 2 步 · 拆成「三角形 ± 弓形」</strong>：补画虚线弦 $TL$、$OB$。左边涂色＝△TLB ＋ <strong>弓形①</strong>；右边涂色＝△OBR － <strong>弓形②</strong>（白色缺口就是要减掉的部分）。' },
+      { ...zero, orig: 0, tri: 1, slot: 1, bow1op: 1, decomp: 1, sector: 1, statb: '全等', html: '<strong>第 3 步 · 两片弓形全等</strong>：弓形① 在圆心 $O$ 的 1/4 圆扇形里，弓形② 在圆心 $L$ 的 1/4 圆扇形里。半径都是 $5$ cm、圆心角都是 $90^\\circ$，所以<strong>弓形①＝弓形②</strong>，面积根本不用算！' },
+      { ...zero, orig: 0, tri: 1, slot: 1, bow1op: 1, decomp: 0, angle: 180, rotUi: 1, statb: '全等', html: '<strong>第 4 步 · 剪下弓形①，绕中点 M 转 180°</strong>：$M$ 是 $OL$ 的中点。转半圈后 $T$ 落到 $B$、$L$ 落到 $O$，弓形① 正好嵌进右侧白色缺口——左边只剩 △TLB，右边补满成 △OBR！' },
+      { ...zero, orig: 0, tri: 1, slot: 1, bow1op: 1, merge: 1, angle: 180, statl: '12.5 cm²', statr: '22.5 cm²', statb: '抵消', statt: '35 cm²', vals: 1, html: '<strong>第 5 步 · 割补完成，直接相加</strong>：弓形① 一加一补正好抵消，涂色＝△TLB＋△OBR。$5\\times5\\div2=12.5$ cm²，$9\\times5\\div2=22.5$ cm²，合计 <strong>35 cm²</strong>。' },
     ];
-    let step = 0, cur = { q1: 0, t1: 0, a1: 0, a2: 0, b1: 0, b2: 0, tA: 0, tB: 0 }, raf = null, playTimer = null, playing = false, lastAnimMs = 0;
+    const keys = ['orig', 'tri', 'slot', 'sector', 'angle', 'rotUi', 'merge', 'bow1op', 'decomp', 'vals'];
+    const init = {};
+    keys.forEach((k) => { init[k] = zero[k]; });
+    let cur = { ...init }, step = 0, raf = null, playTimer = null, playing = false, lastAnimMs = 0;
     const totalSteps = steps.length;
 
+    const dots = $('[data-dots]');
     steps.forEach((_, i) => {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'player-dot'; b.setAttribute('aria-label', `第 ${i + 1} 步`);
@@ -160,24 +248,33 @@ const triOBR = 'M520 250 L370 400 L640 400 Z';
     });
     const dotEls = [...dots.children];
 
-    function render(state) {
-      const c = (v) => Math.max(0, Math.min(1, v));
-      q1.style.opacity = String(c(state.q1));
-      t1.style.opacity = String(c(state.t1));
-      a1.style.opacity = String(c(state.a1));
-      a2.style.opacity = String(c(state.a2));
-      b1.style.opacity = String(c(state.b1));
-      b2.style.opacity = String(c(state.b2));
-      tA.style.opacity = String(c(state.tA) * .9);
-      tB.style.opacity = String(c(state.tB) * .9);
+    function render(s) {
+      $('[data-g-orig]').style.opacity = s.orig;
+      $('[data-g-tri]').style.opacity = s.tri;
+      $('[data-g-slot]').style.opacity = s.slot * (1 - s.merge);
+      $('[data-slot-dash]').style.opacity = s.slot * (1 - s.merge);
+      $('[data-g-sector]').style.opacity = s.sector;
+      $('[data-g-sector-top]').style.opacity = s.sector;
+      $('[data-g-rotui]').style.opacity = s.rotUi;
+      $('[data-g-decomp]').style.opacity = s.decomp;
+      $('[data-g-vals]').style.opacity = s.vals;
+      $('[data-bow1-g]').setAttribute('transform', `rotate(${s.angle} 300 200)`);
+      $('[data-bow1-g]').style.opacity = s.bow1op * (1 - s.merge);
+      $('[data-bow-orange]').style.opacity = String(1 - s.merge);
+      $('[data-bow-blue]').style.opacity = String(s.merge);
+      $$('[data-chord]').forEach((el) => { el.style.opacity = String(Math.max(0, s.tri - s.merge) * (s.tri > 0 ? 1 : 0)); });
+      $('[data-g-solid]').style.opacity = s.merge;
+      const remOp = String(1 - s.merge);
+      ['[data-line-rem1]', '[data-line-rem2]', '[data-line-rem3]', '[data-line-rem4]'].forEach((sel) => { $(sel).style.opacity = remOp; });
+      $('[data-g-tri]').style.opacity = s.tri;
     }
+
     function cancelAnim() { if (raf) { cancelAnimationFrame(raf); raf = null; } }
     function animateTo(target, duration) {
       cancelAnim();
       const from = { ...cur };
-      const keys = ['q1', 't1', 'a1', 'a2', 'b1', 'b2', 'tA', 'tB'];
       let same = true;
-      keys.forEach((k) => { if (Math.abs(target[k] - from[k]) > .001) same = false; });
+      keys.forEach((k) => { if (Math.abs(target[k] - from[k]) > 0.001) same = false; });
       if (duration <= 0 || same) { cur = { ...target }; render(cur); lastAnimMs = 0; return; }
       const start = performance.now();
       lastAnimMs = duration;
@@ -193,33 +290,42 @@ const triOBR = 'M520 250 L370 400 L640 400 Z';
       }
       raf = requestAnimationFrame(frame);
     }
+
     function paintStep() {
       const s = steps[step];
-      $('[data-caption]').innerHTML = s.html;
-      $('[data-v1]').textContent = s.v1;
-      $('[data-v4]').textContent = s.v4;
-      root.classList.toggle('is-cancel', step === 5);
-      root.classList.toggle('is-final', step === totalSteps - 1);
-      const last = step === totalSteps - 1;
-      root.querySelector('[data-v-tlb]').style.opacity = last ? '1' : '0';
-      root.querySelector('[data-v-obr]').style.opacity = last ? '1' : '0';
+      $('[data-caption]').textContent = '';
+      // 说明文字里只保留简单加粗与公式文本，避免外部依赖
+      $('[data-caption]').innerHTML = s.html
+        .replace(/\$([^$]+)\$/g, (_, m) => m.replace(/\\times/g, '×').replace(/\\div/g, '÷').replace(/\\circ/g, '°').replace(/\\/g, ''));
+      $('[data-statl]').textContent = s.statl;
+      $('[data-statr]').textContent = s.statr;
+      $('[data-statb]').textContent = s.statb;
+      $('[data-statt]').textContent = s.statt;
+      $('[data-row="1"]').classList.toggle('is-on', step >= 1);
+      $('[data-row="2"]').classList.toggle('is-on', step >= 1);
+      $('[data-row="3"]').classList.toggle('is-shown', step >= 2);
+      $('[data-row="3"]').classList.toggle('is-on', step >= 2);
+      $('[data-row="4"]').classList.toggle('is-shown', step >= 3);
+      $('[data-row="4"]').classList.toggle('is-on', step >= 3);
+      $('[data-final-box]').classList.toggle('is-on', step === totalSteps - 1);
       $('[data-progress]').textContent = `第 ${step + 1} 步 / 共 ${totalSteps} 步`;
       $('[data-prev]').disabled = step === 0;
       $('[data-next]').disabled = step === totalSteps - 1;
       $('[data-next]').textContent = step === totalSteps - 1 ? '已讲完' : '下一步 →';
       dotEls.forEach((d, i) => d.setAttribute('aria-current', i === step ? 'true' : 'false'));
     }
+
     function go(n) {
-      const next = Math.max(0, Math.min(totalSteps - 1, n));
-      step = next; paintStep();
+      step = Math.max(0, Math.min(totalSteps - 1, n));
+      paintStep();
       const s = steps[step];
-      let diff = 0;
-      ['q1', 't1', 'a1', 'a2', 'b1', 'b2', 'tA', 'tB'].forEach((k) => { diff = Math.max(diff, Math.abs(s[k] - cur[k])); });
-      let dur = 0;
-      if (diff > .001) dur = 1250;
-      animateTo({ q1: s.q1, t1: s.t1, a1: s.a1, a2: s.a2, b1: s.b1, b2: s.b2, tA: s.tA, tB: s.tB }, dur);
+      const target = {};
+      keys.forEach((k) => { target[k] = s[k]; });
+      const movingRot = Math.abs(target.angle - cur.angle) > 0.01;
+      const dur = movingRot ? 2600 : 1100;
+      animateTo(target, dur);
       if (playing && step === totalSteps - 1) {
-        setTimeout(() => { if (playing && step === totalSteps - 1) stopPlay(); }, lastAnimMs + 1100);
+        setTimeout(() => { if (playing && step === totalSteps - 1) stopPlay(); }, dur + 1200);
       }
     }
     function stopPlay() {
@@ -231,11 +337,11 @@ const triOBR = 'M520 250 L370 400 L640 400 Z';
       if (!playing) return;
       if (step >= totalSteps - 1) { stopPlay(); return; }
       go(step + 1);
-      playTimer = setTimeout(playNext, lastAnimMs + 1500);
+      playTimer = setTimeout(playNext, lastAnimMs + 1700);
     }
     function togglePlay() {
       if (playing) { stopPlay(); return; }
-      if (step === totalSteps - 1) { cancelAnim(); step = 0; cur = { q1: 0, t1: 0, a1: 0, a2: 0, b1: 0, b2: 0, tA: 0, tB: 0 }; paintStep(); render(cur); }
+      if (step === totalSteps - 1) { cancelAnim(); cur = { ...init }; step = 0; paintStep(); render(cur); }
       playing = true;
       $('[data-play]').textContent = '❚❚ 暂停';
       playNext();
@@ -243,7 +349,7 @@ const triOBR = 'M520 250 L370 400 L640 400 Z';
     $('[data-next]').addEventListener('click', () => { stopPlay(); go(step + 1); });
     $('[data-prev]').addEventListener('click', () => { stopPlay(); go(step - 1); });
     $('[data-play]').addEventListener('click', togglePlay);
-    $('[data-reset]').addEventListener('click', () => { stopPlay(); cancelAnim(); step = 0; cur = { q1: 0, t1: 0, a1: 0, a2: 0, b1: 0, b2: 0, tA: 0, tB: 0 }; paintStep(); render(cur); });
+    $('[data-reset]').addEventListener('click', () => { stopPlay(); cancelAnim(); step = 0; cur = { ...init }; paintStep(); render(cur); });
     root.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowRight') { e.preventDefault(); stopPlay(); go(step + 1); }
       if (e.key === 'ArrowLeft') { e.preventDefault(); stopPlay(); go(step - 1); }
@@ -251,8 +357,5 @@ const triOBR = 'M520 250 L370 400 L640 400 Z';
     });
     paintStep();
     render(cur);
-  }
+  })();
 </script>
-
-
-
